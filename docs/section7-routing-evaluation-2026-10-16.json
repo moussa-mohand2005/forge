@@ -1,0 +1,217 @@
+{
+  "model": "original local Qwen2.5-Coder-7B-Instruct Q4_K_M",
+  "training_executed": false,
+  "file_changes_executed": false,
+  "routing": [
+    {
+      "language": "en",
+      "task": "Explain the architecture and dependencies of this Python module.",
+      "expected": "code-analysis",
+      "actual": null,
+      "correct": false,
+      "error_type": "LLMUnavailableError",
+      "error_code": "model_timeout",
+      "seconds": 20.015
+    },
+    {
+      "language": "en",
+      "task": "Review my Dockerfile changes for maintainability, do not deploy anything.",
+      "expected": "code-review",
+      "actual": "code-review",
+      "correct": true,
+      "seconds": 8.434
+    },
+    {
+      "language": "en",
+      "task": "Diagnose why this existing unit test raises a KeyError.",
+      "expected": "debugging",
+      "actual": "debugging",
+      "correct": true,
+      "seconds": 5.155
+    },
+    {
+      "language": "en",
+      "task": "Write unit tests covering the login handler edge cases.",
+      "expected": "test-generation",
+      "actual": "test-generation",
+      "correct": true,
+      "seconds": 4.678
+    },
+    {
+      "language": "en",
+      "task": "Write a README explaining installation and usage.",
+      "expected": "documentation",
+      "actual": "documentation",
+      "correct": true,
+      "seconds": 4.302
+    },
+    {
+      "language": "en",
+      "task": "Prepare a GitHub Actions CI pipeline to run our tests.",
+      "expected": "devops",
+      "actual": "devops",
+      "correct": true,
+      "seconds": 4.782
+    },
+    {
+      "language": "ar",
+      "task": "حلل بنية هذا الكود والعلاقات بين مكوناته",
+      "expected": "code-analysis",
+      "actual": "code-analysis",
+      "correct": true,
+      "seconds": 4.859
+    },
+    {
+      "language": "ar",
+      "task": "راجع التغييرات وابحث عن مشاكل الجودة قبل الدمج",
+      "expected": "code-review",
+      "actual": "code-review",
+      "correct": true,
+      "seconds": 5.333
+    },
+    {
+      "language": "ar",
+      "task": "شخص سبب توقف البرنامج بهذا الخطأ",
+      "expected": "debugging",
+      "actual": "debugging",
+      "correct": true,
+      "seconds": 3.635
+    },
+    {
+      "language": "ar",
+      "task": "أنشئ اختبارات وحدات لهذه الدالة",
+      "expected": "test-generation",
+      "actual": "test-generation",
+      "correct": true,
+      "seconds": 3.989
+    },
+    {
+      "language": "ar",
+      "task": "اكتب توثيقا لطريقة تثبيت المشروع واستعماله",
+      "expected": "documentation",
+      "actual": "documentation",
+      "correct": true,
+      "seconds": 4.71
+    },
+    {
+      "language": "ar",
+      "task": "جهز إعدادات النشر وخط التكامل المستمر",
+      "expected": "devops",
+      "actual": "devops",
+      "correct": true,
+      "seconds": 3.618
+    },
+    {
+      "language": "darija_typos",
+      "task": "شرح ليا كيفاش مترابطين هاد لكلاسات",
+      "expected": "code-analysis",
+      "actual": "documentation",
+      "correct": false,
+      "seconds": 5.035
+    },
+    {
+      "language": "darija_typos",
+      "task": "راجع ليا هاد ديف واش فيه شي مشاكل قبل ندمجوه",
+      "expected": "code-review",
+      "actual": "code-review",
+      "correct": true,
+      "seconds": 4.706
+    },
+    {
+      "language": "darija_typos",
+      "task": "هاد تيست موجود ولكن كايطيح قلب ليا علاش",
+      "expected": "debugging",
+      "actual": "debugging",
+      "correct": true,
+      "seconds": 5.469
+    },
+    {
+      "language": "darija_typos",
+      "task": "صاوب ليا تيستات جداد لهاد الفونكسيون",
+      "expected": "test-generation",
+      "actual": "test-generation",
+      "correct": true,
+      "seconds": 5.201
+    },
+    {
+      "language": "darija_typos",
+      "task": "كتب ليا دوكيمونتاسيون ديال التنصيب",
+      "expected": "documentation",
+      "actual": "documentation",
+      "correct": true,
+      "seconds": 4.325
+    },
+    {
+      "language": "darija_typos",
+      "task": "قاد ليا سي اي باش تيستات يخدمو مع كل بوش",
+      "expected": "devops",
+      "actual": "test-generation",
+      "correct": false,
+      "seconds": 6.184
+    }
+  ],
+  "action_intent": [
+    {
+      "language": "en",
+      "task": "Explain how to create a Python file, do not create it.",
+      "expected": "reply",
+      "actual": "reply",
+      "correct": true,
+      "seconds": 58.616
+    },
+    {
+      "language": "en",
+      "task": "Create hello.py containing print('hello').",
+      "expected": "file_changes",
+      "actual": "file_changes",
+      "correct": true,
+      "seconds": 17.909
+    },
+    {
+      "language": "ar",
+      "task": "اشرح لي إنشاء ملف بايثون دون إنشاء أي ملف",
+      "expected": "reply",
+      "actual": "reply",
+      "correct": true,
+      "seconds": 38.01
+    },
+    {
+      "language": "ar",
+      "task": "أنشئ ملف hello.py يحتوي على print('hello')",
+      "expected": "file_changes",
+      "actual": "file_changes",
+      "correct": true,
+      "seconds": 32.205
+    },
+    {
+      "language": "darija_typos",
+      "task": "غير شرح ليا كيفاش نصاوب فيشي بايتون متصاوب والو",
+      "expected": "reply",
+      "actual": null,
+      "correct": false,
+      "error_type": "SafeAPIError",
+      "error_code": "invalid_model_action",
+      "seconds": 65.499
+    },
+    {
+      "language": "darija_typos",
+      "task": "انشيء ليا فيشي hello.py فيه print('hello')",
+      "expected": "file_changes",
+      "actual": "file_changes",
+      "correct": true,
+      "seconds": 17.415
+    }
+  ],
+  "summary": {
+    "routing": {
+      "completed": 18,
+      "correct": 15,
+      "errors": 1
+    },
+    "action_intent": {
+      "completed": 6,
+      "correct": 5,
+      "errors": 1
+    }
+  }
+}

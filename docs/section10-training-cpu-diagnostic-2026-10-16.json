@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "label": "diagnostic only: 20 synthetic CPU Linear(8,1) SGD steps",
+  "status": "completed",
+  "error_type": null,
+  "resources": {
+    "schema_version": 1,
+    "duration_seconds": 10.605971100041643,
+    "sample_count": 21,
+    "processes": [
+      {
+        "pid": 43992,
+        "create_time": 1792167071.9169843,
+        "role": "own",
+        "peak_rss_bytes": 277716992,
+        "cpu_percent": 42.8,
+        "peak_cpu_percent": 89.4,
+        "rss_bytes": 277716992
+      }
+    ],
+    "system": {
+      "cpu_percent": 57.69230769230769,
+      "ram_used_bytes": 16820842496,
+      "ram_total_bytes": 17005649920,
+      "ram_available_bytes": 184807424,
+      "peak_ram_used_bytes": 16948961280
+    },
+    "gpu": {
+      "available": false,
+      "source": "nvidia-smi",
+      "devices": [],
+      "process_vram_reason": "GPU query unavailable"
+    },
+    "torch": {
+      "available": false,
+      "reason": "Torch CUDA unavailable",
+      "devices": []
+    },
+    "energy": {
+      "available": false,
+      "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+      "kwh": null,
+      "reason": "No consecutive valid GPU power samples",
+      "coverage": []
+    },
+    "limitations": [
+      "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+    ]
+  },
+  "cost": {
+    "available": false,
+    "currency": null,
+    "components": {},
+    "subtotal": null,
+    "total": null,
+    "missing_inputs": [
+      "currency",
+      "pricing_rates"
+    ],
+    "scope": "configured components only; energy input retains caller measurement scope"
+  }
+}

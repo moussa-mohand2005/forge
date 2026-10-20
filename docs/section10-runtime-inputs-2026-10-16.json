@@ -1,0 +1,9 @@
+{
+  "version": "section10-runtime-probes-v1",
+  "counts": {"diagnostic": 2},
+  "scope": "Synthetic diagnostic prompts, not training data or a quality benchmark",
+  "cases": [
+    {"name": "stream", "max_tokens": 32, "message": "Reply with exactly READY and nothing else."},
+    {"name": "continuation", "max_tokens": 16, "message": "Write a Python function factorial with a short docstring. Return just code."}
+  ]
+}

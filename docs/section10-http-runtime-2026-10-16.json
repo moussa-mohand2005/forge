@@ -1,0 +1,435 @@
+{
+  "scope": "Live original model via ASGI API; API emission TTFT, not browser/network receipt.",
+  "training_executed": false,
+  "event_types": [
+    "delta",
+    "done"
+  ],
+  "inference": {
+    "timestamp": "2026-10-16T16:33:48.497845+00:00",
+    "kind": "chat",
+    "model": "artifact:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "prompt_tokens": 93,
+    "completion_tokens": 2,
+    "usage_complete": true,
+    "usage_scope": "server_reported_counts_only; unknown_or_unfinished_rounds_not_estimated",
+    "latency_ms": 1237,
+    "status": "completed",
+    "model_version": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "prompt_version": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+    "dataset_version": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+    "quantization": "Q4_K_M",
+    "context_limit": 8192,
+    "route": "chat",
+    "agent_id": null,
+    "tool_name": null,
+    "trace_id": "12999148c31444e1891d3cd1f7b66163",
+    "timing": {
+      "trace_id": "12999148c31444e1891d3cd1f7b66163",
+      "round_count": 1,
+      "rounds": [
+        {
+          "round": 1,
+          "server": {
+            "prompt_ms": 232.29,
+            "predicted_ms": 249.76,
+            "predicted_n": 2.0
+          },
+          "stream_first_content_ms": 250.465,
+          "finish_reason": "stop",
+          "budget_ms": 22.973,
+          "usage": {
+            "prompt_tokens": 93,
+            "completion_tokens": 2
+          },
+          "usage_reported": true,
+          "wall_ms": 537.298,
+          "effective_completion_tokens_per_second": 3.7223
+        }
+      ],
+      "request_ms": 596.527,
+      "ttft_ms": 274.249,
+      "ttft_scope": "first_nonempty_model_stream_content_including_budget_and_transport",
+      "prefill_ms": 232.29,
+      "prefill_source": "server_timings",
+      "decode_ms": 249.76,
+      "tokens_per_second": 8.0077,
+      "tokens_per_second_scope": "server_predicted_tokens_over_decode_time",
+      "budget_ms": 22.973,
+      "status": "completed",
+      "settings": {
+        "temperature": 0.2,
+        "max_tokens": 2048,
+        "stream": true
+      },
+      "prompt_sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+      "resources": {
+        "schema_version": 1,
+        "duration_seconds": 0.6363744998816401,
+        "sample_count": 3,
+        "processes": [
+          {
+            "pid": 21560,
+            "create_time": 1792167031.3617551,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 4487819264,
+            "cpu_percent": 411.4,
+            "peak_cpu_percent": 549.2,
+            "rss_bytes": 4487819264
+          },
+          {
+            "pid": 8432,
+            "create_time": 1792167031.38684,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 7524352,
+            "cpu_percent": 0.0,
+            "peak_cpu_percent": 0,
+            "rss_bytes": 7524352
+          },
+          {
+            "pid": 27764,
+            "create_time": 1792168405.537206,
+            "role": "own",
+            "peak_rss_bytes": 126418944,
+            "cpu_percent": 82.3,
+            "peak_cpu_percent": 82.3,
+            "rss_bytes": 126418944
+          }
+        ],
+        "system": {
+          "cpu_percent": 100.0,
+          "ram_used_bytes": 15634862080,
+          "ram_total_bytes": 17005649920,
+          "ram_available_bytes": 1370787840,
+          "peak_ram_used_bytes": 15634862080
+        },
+        "gpu": {
+          "available": false,
+          "source": "nvidia-smi",
+          "devices": [],
+          "process_vram_reason": "GPU query unavailable"
+        },
+        "torch": {
+          "available": false,
+          "reason": "Torch module not supplied",
+          "devices": []
+        },
+        "energy": {
+          "available": false,
+          "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+          "complete": false,
+          "kwh": null,
+          "reason": "No consecutive valid GPU power samples",
+          "coverage": [],
+          "missing_devices": [],
+          "missing_intervals": [],
+          "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+        },
+        "limitations": [
+          "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+        ]
+      },
+      "known_usage": {
+        "prompt_tokens": 93,
+        "completion_tokens": 2
+      },
+      "usage_complete": true,
+      "usage_scope": "server_reported_counts_only; unknown_or_unfinished_rounds_not_estimated",
+      "visible_ttft_ms": 1200.75,
+      "visible_ttft_scope": "first_redacted_delta_emitted_by_API_not_browser_receipt"
+    },
+    "resources": {
+      "schema_version": 1,
+      "duration_seconds": 0.6363744998816401,
+      "sample_count": 3,
+      "processes": [
+        {
+          "pid": 21560,
+          "create_time": 1792167031.3617551,
+          "role": "model_server_or_child",
+          "peak_rss_bytes": 4487819264,
+          "cpu_percent": 411.4,
+          "peak_cpu_percent": 549.2,
+          "rss_bytes": 4487819264
+        },
+        {
+          "pid": 8432,
+          "create_time": 1792167031.38684,
+          "role": "model_server_or_child",
+          "peak_rss_bytes": 7524352,
+          "cpu_percent": 0.0,
+          "peak_cpu_percent": 0,
+          "rss_bytes": 7524352
+        },
+        {
+          "pid": 27764,
+          "create_time": 1792168405.537206,
+          "role": "own",
+          "peak_rss_bytes": 126418944,
+          "cpu_percent": 82.3,
+          "peak_cpu_percent": 82.3,
+          "rss_bytes": 126418944
+        }
+      ],
+      "system": {
+        "cpu_percent": 100.0,
+        "ram_used_bytes": 15634862080,
+        "ram_total_bytes": 17005649920,
+        "ram_available_bytes": 1370787840,
+        "peak_ram_used_bytes": 15634862080
+      },
+      "gpu": {
+        "available": false,
+        "source": "nvidia-smi",
+        "devices": [],
+        "process_vram_reason": "GPU query unavailable"
+      },
+      "torch": {
+        "available": false,
+        "reason": "Torch module not supplied",
+        "devices": []
+      },
+      "energy": {
+        "available": false,
+        "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+        "complete": false,
+        "kwh": null,
+        "reason": "No consecutive valid GPU power samples",
+        "coverage": [],
+        "missing_devices": [],
+        "missing_intervals": [],
+        "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+      },
+      "limitations": [
+        "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+      ]
+    },
+    "cost": {
+      "available": false,
+      "currency": null,
+      "components": {},
+      "subtotal": null,
+      "total": null,
+      "missing_inputs": [
+        "currency",
+        "pricing_rates"
+      ],
+      "subtotal_scope": "priced configured components only",
+      "energy_coverage": {
+        "available": false,
+        "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+        "complete": false,
+        "kwh": null,
+        "reason": "No consecutive valid GPU power samples",
+        "coverage": [],
+        "missing_devices": [],
+        "missing_intervals": [],
+        "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+      },
+      "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+    },
+    "manifest_id": "sha256:96fec04ba7e4138cc051a80d73eb2121cfea40fef63632b7b673342844b754f7",
+    "provenance": {
+      "schema_version": 1,
+      "model": {
+        "artifact_id": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+        "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+        "size_bytes": 4683073536,
+        "reason": null,
+        "metadata": {
+          "gguf_version": 3,
+          "tensor_count": 339,
+          "architecture": "qwen2",
+          "version": null,
+          "file_type": 15,
+          "quantization": "Q4_K_M",
+          "quantization_version": 2,
+          "tokenizer_sha256": "b0fbd5287ac1fd0914a401fb029e30099f1bb99c54e49bad4abfea4063ad329c",
+          "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+          "chat_templates_sha256": "59f3c4d68054d8b4d4eb92e2db95eead81a6f1db4b32c88cd2c43fcbdc66dc38",
+          "unverified_fields": {
+            "version": "absent_or_unsupported_in_artifact"
+          }
+        },
+        "metadata_reason": null
+      },
+      "dataset": {
+        "artifact_id": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+        "sha256": "7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+        "size_bytes": 417,
+        "reason": null,
+        "summary": {
+          "version": "section10-runtime-probes-v1"
+        }
+      },
+      "prompt": {
+        "sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+        "reason": null,
+        "scope": "ordered_system_messages_json"
+      },
+      "inference_settings": {
+        "values": {
+          "temperature": 0.2,
+          "max_tokens": 2048,
+          "stream": true
+        },
+        "reason": null,
+        "omission_policy": "only_finite_allowlisted_numeric_and_boolean_settings"
+      },
+      "runtime": {
+        "values": {},
+        "generation_settings": {
+          "n_ctx": 8192
+        },
+        "reported_model_sha256": null,
+        "reported_digest_matches_local_artifact": false,
+        "connection_status": "matched_local_process",
+        "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact",
+        "local_process": {
+          "verified": true,
+          "pid": 21560,
+          "create_time": 1792167031.3617551,
+          "endpoint_port": 8080,
+          "server_executable": {
+            "artifact_id": "sha256:7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+            "sha256": "7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+            "size_bytes": 9216,
+            "reason": null,
+            "version": null,
+            "version_reason": "not_probed_without_executing_server"
+          },
+          "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact"
+        },
+        "evidence_scope": "local_process_inspection_and_caller_supplied_props_not_remote_attestation"
+      },
+      "environment": {
+        "python": "3.13.3",
+        "python_implementation": "CPython",
+        "platform": "Windows",
+        "platform_release": "10",
+        "machine": "AMD64",
+        "logical_cpu_count": 8,
+        "gpu": null,
+        "gpu_reason": "not_probed",
+        "tool_versions": {
+          "fastapi": "0.124.0",
+          "httpx": "0.28.1",
+          "uvicorn": "0.34.0",
+          "llama-cpp-python": null,
+          "torch": "2.12.0",
+          "transformers": "4.57.3",
+          "psutil": "7.1.3"
+        },
+        "tool_versions_reason": "null_means_distribution_not_installed_in_backend_python",
+        "scope": "backend_process_not_inference_server"
+      },
+      "manifest_id": "sha256:96fec04ba7e4138cc051a80d73eb2121cfea40fef63632b7b673342844b754f7"
+    }
+  },
+  "task": {
+    "trace_id": "12999148c31444e1891d3cd1f7b66163",
+    "status": "completed",
+    "duration_ms": 18097.741,
+    "timestamp": "2026-10-16T16:33:48.520317+00:00",
+    "usage": {
+      "input_tokens": 93,
+      "output_tokens": 2
+    },
+    "usage_complete": true,
+    "usage_scope": "known_server_counts; not an estimate of missing usage",
+    "resources": {
+      "schema_version": 1,
+      "duration_seconds": 18.097685900051147,
+      "sample_count": 36,
+      "processes": [
+        {
+          "pid": 21560,
+          "create_time": 1792167031.3617551,
+          "role": "model_server_or_child",
+          "peak_rss_bytes": 4487819264,
+          "cpu_percent": 0.0,
+          "peak_cpu_percent": 461.6,
+          "rss_bytes": 4478685184
+        },
+        {
+          "pid": 8432,
+          "create_time": 1792167031.38684,
+          "role": "model_server_or_child",
+          "peak_rss_bytes": 7524352,
+          "cpu_percent": 0.0,
+          "peak_cpu_percent": 0,
+          "rss_bytes": 7524352
+        },
+        {
+          "pid": 27764,
+          "create_time": 1792168405.537206,
+          "role": "own",
+          "peak_rss_bytes": 129695744,
+          "cpu_percent": 133.7,
+          "peak_cpu_percent": 133.7,
+          "rss_bytes": 129695744
+        }
+      ],
+      "system": {
+        "cpu_percent": 25.0,
+        "ram_used_bytes": 15657959424,
+        "ram_total_bytes": 17005649920,
+        "ram_available_bytes": 1347690496,
+        "peak_ram_used_bytes": 15692951552
+      },
+      "gpu": {
+        "available": false,
+        "source": "nvidia-smi",
+        "devices": [],
+        "process_vram_reason": "GPU query unavailable"
+      },
+      "torch": {
+        "available": false,
+        "reason": "Torch module not supplied",
+        "devices": []
+      },
+      "energy": {
+        "available": false,
+        "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+        "complete": false,
+        "kwh": null,
+        "reason": "No consecutive valid GPU power samples",
+        "coverage": [],
+        "missing_devices": [],
+        "missing_intervals": [],
+        "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+      },
+      "limitations": [
+        "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+      ]
+    },
+    "cost": {
+      "available": false,
+      "currency": null,
+      "components": {},
+      "subtotal": null,
+      "total": null,
+      "missing_inputs": [
+        "currency",
+        "pricing_rates"
+      ],
+      "subtotal_scope": "priced configured components only",
+      "energy_coverage": {
+        "available": false,
+        "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+        "complete": false,
+        "kwh": null,
+        "reason": "No consecutive valid GPU power samples",
+        "coverage": [],
+        "missing_devices": [],
+        "missing_intervals": [],
+        "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+      },
+      "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+    },
+    "manifest_ids": [
+      "sha256:96fec04ba7e4138cc051a80d73eb2121cfea40fef63632b7b673342844b754f7"
+    ],
+    "scope": "full_HTTP_response_including_routing_tools_and_stream"
+  }
+}

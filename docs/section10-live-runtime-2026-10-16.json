@@ -1,0 +1,1508 @@
+{
+  "scope": "original local GGUF inference and tooling; no fine-tuning",
+  "training_executed": false,
+  "provenance": {
+    "schema_version": 1,
+    "model": {
+      "artifact_id": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "size_bytes": 4683073536,
+      "reason": null,
+      "metadata": {
+        "gguf_version": 3,
+        "tensor_count": 339,
+        "architecture": "qwen2",
+        "version": null,
+        "file_type": 15,
+        "quantization": "Q4_K_M",
+        "quantization_version": 2,
+        "tokenizer_sha256": "b0fbd5287ac1fd0914a401fb029e30099f1bb99c54e49bad4abfea4063ad329c",
+        "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+        "chat_templates_sha256": "59f3c4d68054d8b4d4eb92e2db95eead81a6f1db4b32c88cd2c43fcbdc66dc38",
+        "unverified_fields": {
+          "version": "absent_or_unsupported_in_artifact"
+        }
+      },
+      "metadata_reason": null
+    },
+    "dataset": {
+      "artifact_id": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+      "sha256": "7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+      "size_bytes": 417,
+      "reason": null,
+      "summary": {
+        "version": "section10-runtime-probes-v1"
+      }
+    },
+    "prompt": {
+      "sha256": null,
+      "reason": "system_prompt_not_provided",
+      "scope": "system_prompt_only"
+    },
+    "inference_settings": {
+      "values": {},
+      "reason": "no_supported_settings_provided",
+      "omission_policy": "only_finite_allowlisted_numeric_and_boolean_settings"
+    },
+    "runtime": {
+      "values": {},
+      "generation_settings": {},
+      "reported_model_sha256": null,
+      "reported_digest_matches_local_artifact": false,
+      "connection_status": "matched_local_process",
+      "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact",
+      "local_process": {
+        "verified": true,
+        "pid": 21560,
+        "create_time": 1792167031.3617551,
+        "endpoint_port": 8080,
+        "server_executable": {
+          "artifact_id": "sha256:7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+          "sha256": "7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+          "size_bytes": 9216,
+          "reason": null,
+          "version": null,
+          "version_reason": "not_probed_without_executing_server"
+        },
+        "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact"
+      },
+      "evidence_scope": "local_process_inspection_and_caller_supplied_props_not_remote_attestation"
+    },
+    "environment": {
+      "python": "3.13.3",
+      "python_implementation": "CPython",
+      "platform": "Windows",
+      "platform_release": "10",
+      "machine": "AMD64",
+      "logical_cpu_count": 8,
+      "gpu": null,
+      "gpu_reason": "not_probed",
+      "tool_versions": {
+        "fastapi": "0.124.0",
+        "httpx": "0.28.1",
+        "uvicorn": "0.34.0",
+        "llama-cpp-python": null,
+        "torch": "2.12.0",
+        "transformers": "4.57.3",
+        "psutil": "7.1.3"
+      },
+      "tool_versions_reason": "null_means_distribution_not_installed_in_backend_python",
+      "scope": "backend_process_not_inference_server"
+    },
+    "manifest_id": "sha256:c503017e599b3793f6c0d0d920b39e6707dd7f55262e08c26323307a81d28db1"
+  },
+  "stream": {
+    "outcome": "completed",
+    "events": [
+      {
+        "type": "delta",
+        "elapsed_ms": 9063.823
+      },
+      {
+        "type": "done",
+        "elapsed_ms": 9063.839
+      }
+    ],
+    "duration_ms": 9142.405
+  },
+  "continuation": {
+    "outcome": "completed",
+    "events": [
+      {
+        "type": "delta",
+        "elapsed_ms": 5891.968
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 6429.994
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 7366.983
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 7714.11
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 8077.138
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 8764.379
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 9021.165
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 9280.717
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 9589.408
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 9961.825
+      },
+      {
+        "type": "continuation",
+        "elapsed_ms": 10230.852
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 10605.176
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 10924.483
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 11217.098
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 11512.988
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 11943.868
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 12250.407
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 12531.444
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 12891.98
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 13416.992
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 13682.693
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 13963.849
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 14337.811
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 15248.602
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 16095.683
+      },
+      {
+        "type": "continuation",
+        "elapsed_ms": 16098.916
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 17060.728
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 17323.373
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 17656.101
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 17931.262
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 18235.287
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 18531.207
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 18881.881
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 21112.185
+      },
+      {
+        "type": "delta",
+        "elapsed_ms": 22401.692
+      },
+      {
+        "type": "done",
+        "elapsed_ms": 22401.707
+      }
+    ],
+    "duration_ms": 22488.031
+  },
+  "workflow": {
+    "steps": [
+      "select_agent",
+      "read_connectors",
+      "run_agent"
+    ],
+    "status": "completed",
+    "usage": {
+      "prompt_tokens": 522,
+      "completion_tokens": 146
+    }
+  },
+  "trajectories": {
+    "events": [
+      {
+        "timestamp": "2026-10-16T16:11:32.749222+00:00",
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "span_id": "1d89b8367ddd46b8b5d3372facb29903",
+        "parent_span_id": null,
+        "stage": "diagnostic",
+        "status": "started"
+      },
+      {
+        "timestamp": "2026-10-16T16:11:33.653710+00:00",
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "span_id": "a16e191197d9411a97ce7e6ecfdd6ac3",
+        "parent_span_id": "1d89b8367ddd46b8b5d3372facb29903",
+        "stage": "inference",
+        "status": "started"
+      },
+      {
+        "timestamp": "2026-10-16T16:11:41.813036+00:00",
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "span_id": "a16e191197d9411a97ce7e6ecfdd6ac3",
+        "parent_span_id": null,
+        "stage": "generation.round",
+        "status": "completed",
+        "duration_ms": 8022.026,
+        "details": {
+          "round": 1,
+          "prompt_tokens": 96,
+          "completion_tokens": 2,
+          "budget_ms": 136.268,
+          "prefill_ms": 7733.214,
+          "decode_ms": 255.188
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:11:41.848000+00:00",
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "span_id": "a16e191197d9411a97ce7e6ecfdd6ac3",
+        "parent_span_id": null,
+        "stage": "inference",
+        "status": "completed",
+        "details": {
+          "request_ms": 8161.008,
+          "ttft_ms": 7897.757,
+          "prefill_ms": 7733.214,
+          "decode_ms": 255.188,
+          "tokens_per_second": 7.8374,
+          "prompt_sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25"
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:11:41.849157+00:00",
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "span_id": "a16e191197d9411a97ce7e6ecfdd6ac3",
+        "parent_span_id": "1d89b8367ddd46b8b5d3372facb29903",
+        "stage": "inference",
+        "status": "completed",
+        "duration_ms": 8195.447
+      },
+      {
+        "timestamp": "2026-10-16T16:11:41.892088+00:00",
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "span_id": "1d89b8367ddd46b8b5d3372facb29903",
+        "parent_span_id": null,
+        "stage": "inference",
+        "status": "completed",
+        "details": {
+          "manifest_id": "f33714b981bb0c90c205da2b236ade5dbdd1daef0e40cf6d84cccbc663393eae",
+          "prompt_tokens": 96,
+          "completion_tokens": 2
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:11:41.893133+00:00",
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "span_id": "1d89b8367ddd46b8b5d3372facb29903",
+        "parent_span_id": null,
+        "stage": "diagnostic",
+        "status": "completed",
+        "duration_ms": 9143.917
+      },
+      {
+        "timestamp": "2026-10-16T16:11:41.894142+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "a3de7f6f67b34f028a520c62ef9c7968",
+        "parent_span_id": null,
+        "stage": "diagnostic",
+        "status": "started"
+      },
+      {
+        "timestamp": "2026-10-16T16:11:43.175629+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "390aaef7b4404795bb351ee8e3398660",
+        "parent_span_id": "a3de7f6f67b34f028a520c62ef9c7968",
+        "stage": "inference",
+        "status": "started"
+      },
+      {
+        "timestamp": "2026-10-16T16:11:52.124856+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "390aaef7b4404795bb351ee8e3398660",
+        "parent_span_id": null,
+        "stage": "generation.round",
+        "status": "completed",
+        "duration_ms": 8896.042,
+        "details": {
+          "round": 1,
+          "prompt_tokens": 103,
+          "completion_tokens": 16,
+          "budget_ms": 52.273,
+          "prefill_ms": 3935.588,
+          "decode_ms": 4926.419
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:11:57.992551+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "390aaef7b4404795bb351ee8e3398660",
+        "parent_span_id": null,
+        "stage": "generation.round",
+        "status": "completed",
+        "duration_ms": 5790.047,
+        "details": {
+          "round": 2,
+          "prompt_tokens": 119,
+          "completion_tokens": 16,
+          "budget_ms": 76.532,
+          "prefill_ms": 268.071,
+          "decode_ms": 5490.527
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:12:04.295542+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "390aaef7b4404795bb351ee8e3398660",
+        "parent_span_id": null,
+        "stage": "generation.round",
+        "status": "completed",
+        "duration_ms": 6245.505,
+        "details": {
+          "round": 3,
+          "prompt_tokens": 135,
+          "completion_tokens": 13,
+          "budget_ms": 56.012,
+          "prefill_ms": 871.324,
+          "decode_ms": 5338.829
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:12:04.333331+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "390aaef7b4404795bb351ee8e3398660",
+        "parent_span_id": null,
+        "stage": "inference",
+        "status": "completed",
+        "details": {
+          "request_ms": 21121.324,
+          "ttft_ms": 4020.531,
+          "prefill_ms": 5074.983,
+          "decode_ms": 15755.775,
+          "tokens_per_second": 2.8561,
+          "prompt_sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25"
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:12:04.334472+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "390aaef7b4404795bb351ee8e3398660",
+        "parent_span_id": "a3de7f6f67b34f028a520c62ef9c7968",
+        "stage": "inference",
+        "status": "completed",
+        "duration_ms": 21158.843
+      },
+      {
+        "timestamp": "2026-10-16T16:12:04.382045+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "a3de7f6f67b34f028a520c62ef9c7968",
+        "parent_span_id": null,
+        "stage": "inference",
+        "status": "completed",
+        "details": {
+          "manifest_id": "5be9a8849b8605204e2e59054535b15008cb1c49d862a238813e6f61a84e07fe",
+          "prompt_tokens": 357,
+          "completion_tokens": 45
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:12:04.383082+00:00",
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "span_id": "a3de7f6f67b34f028a520c62ef9c7968",
+        "parent_span_id": null,
+        "stage": "diagnostic",
+        "status": "completed",
+        "duration_ms": 22488.939
+      },
+      {
+        "timestamp": "2026-10-16T16:12:04.387084+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "55067c5bd9ec4e4b8aa8fad82c3caf9d",
+        "parent_span_id": null,
+        "stage": "workflow.agent",
+        "status": "started",
+        "agent_id": "code-analysis"
+      },
+      {
+        "timestamp": "2026-10-16T16:12:07.746054+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "9604f170ad0d49888eb879d2f0501225",
+        "parent_span_id": "55067c5bd9ec4e4b8aa8fad82c3caf9d",
+        "stage": "tool",
+        "status": "started",
+        "tool_name": "documents.read"
+      },
+      {
+        "timestamp": "2026-10-16T16:12:07.747120+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "9604f170ad0d49888eb879d2f0501225",
+        "parent_span_id": null,
+        "stage": "approval",
+        "status": "not_required",
+        "tool_name": "documents.read"
+      },
+      {
+        "timestamp": "2026-10-16T16:12:07.800677+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "9604f170ad0d49888eb879d2f0501225",
+        "parent_span_id": "55067c5bd9ec4e4b8aa8fad82c3caf9d",
+        "stage": "tool",
+        "status": "completed",
+        "duration_ms": 54.624,
+        "tool_name": "documents.read"
+      },
+      {
+        "timestamp": "2026-10-16T16:12:07.993799+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "68a35e146b62464c98ff3b31c44ada32",
+        "parent_span_id": "55067c5bd9ec4e4b8aa8fad82c3caf9d",
+        "stage": "agent.inference",
+        "status": "started",
+        "agent_id": "code-analysis"
+      },
+      {
+        "timestamp": "2026-10-16T16:12:08.864035+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "c59c9106c8554f1986924bfacf87fa2f",
+        "parent_span_id": "68a35e146b62464c98ff3b31c44ada32",
+        "stage": "inference",
+        "status": "started"
+      },
+      {
+        "timestamp": "2026-10-16T16:13:23.463248+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "c59c9106c8554f1986924bfacf87fa2f",
+        "parent_span_id": null,
+        "stage": "generation.round",
+        "status": "completed",
+        "duration_ms": 74417.47,
+        "details": {
+          "round": 1,
+          "prompt_tokens": 522,
+          "completion_tokens": 146,
+          "budget_ms": 180.829,
+          "prefill_ms": 40697.455,
+          "decode_ms": 33661.182
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:13:23.498318+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "c59c9106c8554f1986924bfacf87fa2f",
+        "parent_span_id": null,
+        "stage": "inference",
+        "status": "completed",
+        "details": {
+          "request_ms": 74601.297,
+          "prefill_ms": 40697.455,
+          "decode_ms": 33661.182,
+          "tokens_per_second": 4.3373,
+          "prompt_sha256": "95b8845d9b276ed87897021dd30d062d2b21eded019c96fb3ec11bc23299f0d6"
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:13:23.499310+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "c59c9106c8554f1986924bfacf87fa2f",
+        "parent_span_id": "68a35e146b62464c98ff3b31c44ada32",
+        "stage": "inference",
+        "status": "completed",
+        "duration_ms": 74635.274
+      },
+      {
+        "timestamp": "2026-10-16T16:13:23.545445+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "68a35e146b62464c98ff3b31c44ada32",
+        "parent_span_id": null,
+        "stage": "inference",
+        "status": "completed",
+        "details": {
+          "manifest_id": "2d2e33b63f8ddf57927f32f669bf8cde8fb6da8268b90b7b3dd137049d16de2c",
+          "prompt_tokens": 522,
+          "completion_tokens": 146
+        }
+      },
+      {
+        "timestamp": "2026-10-16T16:13:23.546368+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "68a35e146b62464c98ff3b31c44ada32",
+        "parent_span_id": "55067c5bd9ec4e4b8aa8fad82c3caf9d",
+        "stage": "agent.inference",
+        "status": "completed",
+        "duration_ms": 75552.57,
+        "agent_id": "code-analysis"
+      },
+      {
+        "timestamp": "2026-10-16T16:13:23.548413+00:00",
+        "trace_id": "f2893386531d492188f06712964af136",
+        "span_id": "55067c5bd9ec4e4b8aa8fad82c3caf9d",
+        "parent_span_id": null,
+        "stage": "workflow.agent",
+        "status": "completed",
+        "duration_ms": 79161.329,
+        "agent_id": "code-analysis"
+      }
+    ],
+    "window": "last_2MiB",
+    "limit": 60
+  },
+  "inference_records": [
+    {
+      "timestamp": "2026-10-16T16:11:41.889732+00:00",
+      "kind": "chat",
+      "model": "artifact:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "prompt_tokens": 96,
+      "completion_tokens": 2,
+      "latency_ms": 9099,
+      "status": "completed",
+      "model_version": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "prompt_version": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+      "dataset_version": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+      "quantization": "Q4_K_M",
+      "context_limit": 8192,
+      "route": "chat",
+      "agent_id": null,
+      "tool_name": null,
+      "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+      "timing": {
+        "trace_id": "d693cb51faf24fd2ad22699fb193f098",
+        "round_count": 1,
+        "rounds": [
+          {
+            "round": 1,
+            "server": {
+              "prompt_ms": 7733.214,
+              "predicted_ms": 255.188,
+              "predicted_n": 2.0
+            },
+            "stream_first_content_ms": 7760.361,
+            "finish_reason": "stop",
+            "budget_ms": 136.268,
+            "wall_ms": 8022.026,
+            "usage": {
+              "prompt_tokens": 96,
+              "completion_tokens": 2
+            },
+            "effective_completion_tokens_per_second": 0.2493
+          }
+        ],
+        "request_ms": 8161.008,
+        "ttft_ms": 7897.757,
+        "ttft_scope": "first_nonempty_model_stream_content_including_budget_and_transport",
+        "prefill_ms": 7733.214,
+        "prefill_source": "server_timings",
+        "decode_ms": 255.188,
+        "tokens_per_second": 7.8374,
+        "tokens_per_second_scope": "server_predicted_tokens_over_decode_time",
+        "budget_ms": 136.268,
+        "status": "completed",
+        "settings": {
+          "temperature": 0.2,
+          "max_tokens": 32,
+          "stream": true
+        },
+        "prompt_sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+        "resources": {
+          "schema_version": 1,
+          "duration_seconds": 8.23930580005981,
+          "sample_count": 15,
+          "processes": [
+            {
+              "pid": 21560,
+              "create_time": 1792167031.3617551,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 5330972672,
+              "cpu_percent": 515.4,
+              "peak_cpu_percent": 632.6,
+              "rss_bytes": 5330972672
+            },
+            {
+              "pid": 8432,
+              "create_time": 1792167031.38684,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 13250560,
+              "cpu_percent": 0.0,
+              "peak_cpu_percent": 0,
+              "rss_bytes": 13250560
+            },
+            {
+              "pid": 5484,
+              "create_time": 1792167062.1840065,
+              "role": "own",
+              "peak_rss_bytes": 118202368,
+              "cpu_percent": 9.9,
+              "peak_cpu_percent": 14.6,
+              "rss_bytes": 118190080
+            }
+          ],
+          "system": {
+            "cpu_percent": 100.0,
+            "ram_used_bytes": 16756236288,
+            "ram_total_bytes": 17005649920,
+            "ram_available_bytes": 249413632,
+            "peak_ram_used_bytes": 16781733888
+          },
+          "gpu": {
+            "available": false,
+            "source": "nvidia-smi",
+            "devices": [],
+            "process_vram_reason": "GPU query unavailable"
+          },
+          "torch": {
+            "available": false,
+            "reason": "Torch module not supplied",
+            "devices": []
+          },
+          "energy": {
+            "available": false,
+            "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+            "kwh": null,
+            "reason": "No consecutive valid GPU power samples",
+            "coverage": []
+          },
+          "limitations": [
+            "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+          ]
+        }
+      },
+      "resources": {
+        "schema_version": 1,
+        "duration_seconds": 8.23930580005981,
+        "sample_count": 15,
+        "processes": [
+          {
+            "pid": 21560,
+            "create_time": 1792167031.3617551,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 5330972672,
+            "cpu_percent": 515.4,
+            "peak_cpu_percent": 632.6,
+            "rss_bytes": 5330972672
+          },
+          {
+            "pid": 8432,
+            "create_time": 1792167031.38684,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 13250560,
+            "cpu_percent": 0.0,
+            "peak_cpu_percent": 0,
+            "rss_bytes": 13250560
+          },
+          {
+            "pid": 5484,
+            "create_time": 1792167062.1840065,
+            "role": "own",
+            "peak_rss_bytes": 118202368,
+            "cpu_percent": 9.9,
+            "peak_cpu_percent": 14.6,
+            "rss_bytes": 118190080
+          }
+        ],
+        "system": {
+          "cpu_percent": 100.0,
+          "ram_used_bytes": 16756236288,
+          "ram_total_bytes": 17005649920,
+          "ram_available_bytes": 249413632,
+          "peak_ram_used_bytes": 16781733888
+        },
+        "gpu": {
+          "available": false,
+          "source": "nvidia-smi",
+          "devices": [],
+          "process_vram_reason": "GPU query unavailable"
+        },
+        "torch": {
+          "available": false,
+          "reason": "Torch module not supplied",
+          "devices": []
+        },
+        "energy": {
+          "available": false,
+          "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+          "kwh": null,
+          "reason": "No consecutive valid GPU power samples",
+          "coverage": []
+        },
+        "limitations": [
+          "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+        ]
+      },
+      "cost": {
+        "available": false,
+        "currency": null,
+        "components": {},
+        "subtotal": null,
+        "total": null,
+        "missing_inputs": [
+          "currency",
+          "pricing_rates"
+        ],
+        "scope": "configured components only; energy input retains caller measurement scope"
+      },
+      "manifest_id": "sha256:f33714b981bb0c90c205da2b236ade5dbdd1daef0e40cf6d84cccbc663393eae",
+      "provenance": {
+        "schema_version": 1,
+        "model": {
+          "artifact_id": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+          "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+          "size_bytes": 4683073536,
+          "reason": null,
+          "metadata": {
+            "gguf_version": 3,
+            "tensor_count": 339,
+            "architecture": "qwen2",
+            "version": null,
+            "file_type": 15,
+            "quantization": "Q4_K_M",
+            "quantization_version": 2,
+            "tokenizer_sha256": "b0fbd5287ac1fd0914a401fb029e30099f1bb99c54e49bad4abfea4063ad329c",
+            "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+            "chat_templates_sha256": "59f3c4d68054d8b4d4eb92e2db95eead81a6f1db4b32c88cd2c43fcbdc66dc38",
+            "unverified_fields": {
+              "version": "absent_or_unsupported_in_artifact"
+            }
+          },
+          "metadata_reason": null
+        },
+        "dataset": {
+          "artifact_id": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+          "sha256": "7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+          "size_bytes": 417,
+          "reason": null,
+          "summary": {
+            "version": "section10-runtime-probes-v1"
+          }
+        },
+        "prompt": {
+          "sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+          "reason": null,
+          "scope": "ordered_system_messages_json"
+        },
+        "inference_settings": {
+          "values": {
+            "temperature": 0.2,
+            "max_tokens": 32,
+            "stream": true
+          },
+          "reason": null,
+          "omission_policy": "only_finite_allowlisted_numeric_and_boolean_settings"
+        },
+        "runtime": {
+          "values": {},
+          "generation_settings": {
+            "n_ctx": 8192
+          },
+          "reported_model_sha256": null,
+          "reported_digest_matches_local_artifact": false,
+          "connection_status": "matched_local_process",
+          "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact",
+          "local_process": {
+            "verified": true,
+            "pid": 21560,
+            "create_time": 1792167031.3617551,
+            "endpoint_port": 8080,
+            "server_executable": {
+              "artifact_id": "sha256:7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+              "sha256": "7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+              "size_bytes": 9216,
+              "reason": null,
+              "version": null,
+              "version_reason": "not_probed_without_executing_server"
+            },
+            "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact"
+          },
+          "evidence_scope": "local_process_inspection_and_caller_supplied_props_not_remote_attestation"
+        },
+        "environment": {
+          "python": "3.13.3",
+          "python_implementation": "CPython",
+          "platform": "Windows",
+          "platform_release": "10",
+          "machine": "AMD64",
+          "logical_cpu_count": 8,
+          "gpu": null,
+          "gpu_reason": "not_probed",
+          "tool_versions": {
+            "fastapi": "0.124.0",
+            "httpx": "0.28.1",
+            "uvicorn": "0.34.0",
+            "llama-cpp-python": null,
+            "torch": "2.12.0",
+            "transformers": "4.57.3",
+            "psutil": "7.1.3"
+          },
+          "tool_versions_reason": "null_means_distribution_not_installed_in_backend_python",
+          "scope": "backend_process_not_inference_server"
+        },
+        "manifest_id": "sha256:f33714b981bb0c90c205da2b236ade5dbdd1daef0e40cf6d84cccbc663393eae"
+      }
+    },
+    {
+      "timestamp": "2026-10-16T16:12:04.380442+00:00",
+      "kind": "chat",
+      "model": "artifact:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "prompt_tokens": 357,
+      "completion_tokens": 45,
+      "latency_ms": 22441,
+      "status": "completed",
+      "model_version": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "prompt_version": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+      "dataset_version": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+      "quantization": "Q4_K_M",
+      "context_limit": 8192,
+      "route": "chat",
+      "agent_id": null,
+      "tool_name": null,
+      "trace_id": "ed211654570c4673836d5e314a13a141",
+      "timing": {
+        "trace_id": "ed211654570c4673836d5e314a13a141",
+        "round_count": 3,
+        "rounds": [
+          {
+            "round": 1,
+            "server": {
+              "prompt_ms": 3935.588,
+              "predicted_ms": 4926.419,
+              "predicted_n": 16.0
+            },
+            "stream_first_content_ms": 3967.213,
+            "finish_reason": "length",
+            "budget_ms": 52.273,
+            "wall_ms": 8896.042,
+            "usage": {
+              "prompt_tokens": 103,
+              "completion_tokens": 16
+            },
+            "effective_completion_tokens_per_second": 1.7986
+          },
+          {
+            "round": 2,
+            "server": {
+              "prompt_ms": 268.071,
+              "predicted_ms": 5490.527,
+              "predicted_n": 16.0
+            },
+            "stream_first_content_ms": 297.674,
+            "finish_reason": "length",
+            "budget_ms": 76.532,
+            "wall_ms": 5790.047,
+            "usage": {
+              "prompt_tokens": 119,
+              "completion_tokens": 16
+            },
+            "effective_completion_tokens_per_second": 2.7634
+          },
+          {
+            "round": 3,
+            "server": {
+              "prompt_ms": 871.324,
+              "predicted_ms": 5338.829,
+              "predicted_n": 13.0
+            },
+            "stream_first_content_ms": 905.659,
+            "finish_reason": "stop",
+            "budget_ms": 56.012,
+            "wall_ms": 6245.505,
+            "usage": {
+              "prompt_tokens": 135,
+              "completion_tokens": 13
+            },
+            "effective_completion_tokens_per_second": 2.0815
+          }
+        ],
+        "request_ms": 21121.324,
+        "ttft_ms": 4020.531,
+        "ttft_scope": "first_nonempty_model_stream_content_including_budget_and_transport",
+        "prefill_ms": 5074.983,
+        "prefill_source": "server_timings",
+        "decode_ms": 15755.775,
+        "tokens_per_second": 2.8561,
+        "tokens_per_second_scope": "server_predicted_tokens_over_decode_time",
+        "budget_ms": 184.817,
+        "status": "completed",
+        "settings": {
+          "temperature": 0.2,
+          "max_tokens": 16,
+          "stream": true
+        },
+        "prompt_sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+        "resources": {
+          "schema_version": 1,
+          "duration_seconds": 21.26798649993725,
+          "sample_count": 37,
+          "processes": [
+            {
+              "pid": 21560,
+              "create_time": 1792167031.3617551,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 5331673088,
+              "cpu_percent": 284.3,
+              "peak_cpu_percent": 545.5,
+              "rss_bytes": 5331673088
+            },
+            {
+              "pid": 8432,
+              "create_time": 1792167031.38684,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 13250560,
+              "cpu_percent": 0.0,
+              "peak_cpu_percent": 0,
+              "rss_bytes": 13250560
+            },
+            {
+              "pid": 5484,
+              "create_time": 1792167062.1840065,
+              "role": "own",
+              "peak_rss_bytes": 119439360,
+              "cpu_percent": 6.0,
+              "peak_cpu_percent": 13.7,
+              "rss_bytes": 119418880
+            }
+          ],
+          "system": {
+            "cpu_percent": 100.0,
+            "ram_used_bytes": 16613130240,
+            "ram_total_bytes": 17005649920,
+            "ram_available_bytes": 392519680,
+            "peak_ram_used_bytes": 16935006208
+          },
+          "gpu": {
+            "available": false,
+            "source": "nvidia-smi",
+            "devices": [],
+            "process_vram_reason": "GPU query unavailable"
+          },
+          "torch": {
+            "available": false,
+            "reason": "Torch module not supplied",
+            "devices": []
+          },
+          "energy": {
+            "available": false,
+            "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+            "kwh": null,
+            "reason": "No consecutive valid GPU power samples",
+            "coverage": []
+          },
+          "limitations": [
+            "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+          ]
+        }
+      },
+      "resources": {
+        "schema_version": 1,
+        "duration_seconds": 21.26798649993725,
+        "sample_count": 37,
+        "processes": [
+          {
+            "pid": 21560,
+            "create_time": 1792167031.3617551,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 5331673088,
+            "cpu_percent": 284.3,
+            "peak_cpu_percent": 545.5,
+            "rss_bytes": 5331673088
+          },
+          {
+            "pid": 8432,
+            "create_time": 1792167031.38684,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 13250560,
+            "cpu_percent": 0.0,
+            "peak_cpu_percent": 0,
+            "rss_bytes": 13250560
+          },
+          {
+            "pid": 5484,
+            "create_time": 1792167062.1840065,
+            "role": "own",
+            "peak_rss_bytes": 119439360,
+            "cpu_percent": 6.0,
+            "peak_cpu_percent": 13.7,
+            "rss_bytes": 119418880
+          }
+        ],
+        "system": {
+          "cpu_percent": 100.0,
+          "ram_used_bytes": 16613130240,
+          "ram_total_bytes": 17005649920,
+          "ram_available_bytes": 392519680,
+          "peak_ram_used_bytes": 16935006208
+        },
+        "gpu": {
+          "available": false,
+          "source": "nvidia-smi",
+          "devices": [],
+          "process_vram_reason": "GPU query unavailable"
+        },
+        "torch": {
+          "available": false,
+          "reason": "Torch module not supplied",
+          "devices": []
+        },
+        "energy": {
+          "available": false,
+          "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+          "kwh": null,
+          "reason": "No consecutive valid GPU power samples",
+          "coverage": []
+        },
+        "limitations": [
+          "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+        ]
+      },
+      "cost": {
+        "available": false,
+        "currency": null,
+        "components": {},
+        "subtotal": null,
+        "total": null,
+        "missing_inputs": [
+          "currency",
+          "pricing_rates"
+        ],
+        "scope": "configured components only; energy input retains caller measurement scope"
+      },
+      "manifest_id": "sha256:5be9a8849b8605204e2e59054535b15008cb1c49d862a238813e6f61a84e07fe",
+      "provenance": {
+        "schema_version": 1,
+        "model": {
+          "artifact_id": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+          "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+          "size_bytes": 4683073536,
+          "reason": null,
+          "metadata": {
+            "gguf_version": 3,
+            "tensor_count": 339,
+            "architecture": "qwen2",
+            "version": null,
+            "file_type": 15,
+            "quantization": "Q4_K_M",
+            "quantization_version": 2,
+            "tokenizer_sha256": "b0fbd5287ac1fd0914a401fb029e30099f1bb99c54e49bad4abfea4063ad329c",
+            "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+            "chat_templates_sha256": "59f3c4d68054d8b4d4eb92e2db95eead81a6f1db4b32c88cd2c43fcbdc66dc38",
+            "unverified_fields": {
+              "version": "absent_or_unsupported_in_artifact"
+            }
+          },
+          "metadata_reason": null
+        },
+        "dataset": {
+          "artifact_id": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+          "sha256": "7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+          "size_bytes": 417,
+          "reason": null,
+          "summary": {
+            "version": "section10-runtime-probes-v1"
+          }
+        },
+        "prompt": {
+          "sha256": "e59f8d4e9c450418b31118637fafaf4c70e4d50ef4db8f050934619dcdcb6e25",
+          "reason": null,
+          "scope": "ordered_system_messages_json"
+        },
+        "inference_settings": {
+          "values": {
+            "temperature": 0.2,
+            "max_tokens": 16,
+            "stream": true
+          },
+          "reason": null,
+          "omission_policy": "only_finite_allowlisted_numeric_and_boolean_settings"
+        },
+        "runtime": {
+          "values": {},
+          "generation_settings": {
+            "n_ctx": 8192
+          },
+          "reported_model_sha256": null,
+          "reported_digest_matches_local_artifact": false,
+          "connection_status": "matched_local_process",
+          "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact",
+          "local_process": {
+            "verified": true,
+            "pid": 21560,
+            "create_time": 1792167031.3617551,
+            "endpoint_port": 8080,
+            "server_executable": {
+              "artifact_id": "sha256:7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+              "sha256": "7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+              "size_bytes": 9216,
+              "reason": null,
+              "version": null,
+              "version_reason": "not_probed_without_executing_server"
+            },
+            "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact"
+          },
+          "evidence_scope": "local_process_inspection_and_caller_supplied_props_not_remote_attestation"
+        },
+        "environment": {
+          "python": "3.13.3",
+          "python_implementation": "CPython",
+          "platform": "Windows",
+          "platform_release": "10",
+          "machine": "AMD64",
+          "logical_cpu_count": 8,
+          "gpu": null,
+          "gpu_reason": "not_probed",
+          "tool_versions": {
+            "fastapi": "0.124.0",
+            "httpx": "0.28.1",
+            "uvicorn": "0.34.0",
+            "llama-cpp-python": null,
+            "torch": "2.12.0",
+            "transformers": "4.57.3",
+            "psutil": "7.1.3"
+          },
+          "tool_versions_reason": "null_means_distribution_not_installed_in_backend_python",
+          "scope": "backend_process_not_inference_server"
+        },
+        "manifest_id": "sha256:5be9a8849b8605204e2e59054535b15008cb1c49d862a238813e6f61a84e07fe"
+      }
+    },
+    {
+      "timestamp": "2026-10-16T16:13:23.543873+00:00",
+      "kind": "agent",
+      "model": "artifact:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "prompt_tokens": 522,
+      "completion_tokens": 146,
+      "latency_ms": 75506,
+      "status": "completed",
+      "model_version": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "prompt_version": "95b8845d9b276ed87897021dd30d062d2b21eded019c96fb3ec11bc23299f0d6",
+      "dataset_version": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+      "quantization": "Q4_K_M",
+      "context_limit": 8192,
+      "route": "agent",
+      "agent_id": null,
+      "tool_name": null,
+      "trace_id": "f2893386531d492188f06712964af136",
+      "timing": {
+        "trace_id": "f2893386531d492188f06712964af136",
+        "round_count": 1,
+        "rounds": [
+          {
+            "round": 1,
+            "server": {
+              "prompt_ms": 40697.455,
+              "predicted_ms": 33661.182,
+              "predicted_n": 146.0
+            },
+            "stream_first_content_ms": null,
+            "finish_reason": "stop",
+            "budget_ms": 180.829,
+            "wall_ms": 74417.47,
+            "usage": {
+              "prompt_tokens": 522,
+              "completion_tokens": 146
+            },
+            "effective_completion_tokens_per_second": 1.9619
+          }
+        ],
+        "request_ms": 74601.297,
+        "ttft_ms": null,
+        "ttft_scope": "unavailable_nonstream",
+        "prefill_ms": 40697.455,
+        "prefill_source": "server_timings",
+        "decode_ms": 33661.182,
+        "tokens_per_second": 4.3373,
+        "tokens_per_second_scope": "server_predicted_tokens_over_decode_time",
+        "budget_ms": 180.829,
+        "status": "completed",
+        "settings": {
+          "temperature": 0.1,
+          "max_tokens": 2048,
+          "stream": false
+        },
+        "prompt_sha256": "95b8845d9b276ed87897021dd30d062d2b21eded019c96fb3ec11bc23299f0d6",
+        "resources": {
+          "schema_version": 1,
+          "duration_seconds": 74.70890280022286,
+          "sample_count": 120,
+          "processes": [
+            {
+              "pid": 21560,
+              "create_time": 1792167031.3617551,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 5331673088,
+              "cpu_percent": 400.2,
+              "peak_cpu_percent": 761.8,
+              "rss_bytes": 5074636800
+            },
+            {
+              "pid": 8432,
+              "create_time": 1792167031.38684,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 13250560,
+              "cpu_percent": 0.0,
+              "peak_cpu_percent": 0,
+              "rss_bytes": 13250560
+            },
+            {
+              "pid": 5484,
+              "create_time": 1792167062.1840065,
+              "role": "own",
+              "peak_rss_bytes": 120987648,
+              "cpu_percent": 19.7,
+              "peak_cpu_percent": 19.7,
+              "rss_bytes": 120877056
+            }
+          ],
+          "system": {
+            "cpu_percent": 100.0,
+            "ram_used_bytes": 16324980736,
+            "ram_total_bytes": 17005649920,
+            "ram_available_bytes": 680669184,
+            "peak_ram_used_bytes": 16698216448
+          },
+          "gpu": {
+            "available": false,
+            "source": "nvidia-smi",
+            "devices": [],
+            "process_vram_reason": "GPU query unavailable"
+          },
+          "torch": {
+            "available": false,
+            "reason": "Torch module not supplied",
+            "devices": []
+          },
+          "energy": {
+            "available": false,
+            "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+            "kwh": null,
+            "reason": "No consecutive valid GPU power samples",
+            "coverage": []
+          },
+          "limitations": [
+            "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+          ]
+        }
+      },
+      "resources": {
+        "schema_version": 1,
+        "duration_seconds": 74.70890280022286,
+        "sample_count": 120,
+        "processes": [
+          {
+            "pid": 21560,
+            "create_time": 1792167031.3617551,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 5331673088,
+            "cpu_percent": 400.2,
+            "peak_cpu_percent": 761.8,
+            "rss_bytes": 5074636800
+          },
+          {
+            "pid": 8432,
+            "create_time": 1792167031.38684,
+            "role": "model_server_or_child",
+            "peak_rss_bytes": 13250560,
+            "cpu_percent": 0.0,
+            "peak_cpu_percent": 0,
+            "rss_bytes": 13250560
+          },
+          {
+            "pid": 5484,
+            "create_time": 1792167062.1840065,
+            "role": "own",
+            "peak_rss_bytes": 120987648,
+            "cpu_percent": 19.7,
+            "peak_cpu_percent": 19.7,
+            "rss_bytes": 120877056
+          }
+        ],
+        "system": {
+          "cpu_percent": 100.0,
+          "ram_used_bytes": 16324980736,
+          "ram_total_bytes": 17005649920,
+          "ram_available_bytes": 680669184,
+          "peak_ram_used_bytes": 16698216448
+        },
+        "gpu": {
+          "available": false,
+          "source": "nvidia-smi",
+          "devices": [],
+          "process_vram_reason": "GPU query unavailable"
+        },
+        "torch": {
+          "available": false,
+          "reason": "Torch module not supplied",
+          "devices": []
+        },
+        "energy": {
+          "available": false,
+          "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+          "kwh": null,
+          "reason": "No consecutive valid GPU power samples",
+          "coverage": []
+        },
+        "limitations": [
+          "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+        ]
+      },
+      "cost": {
+        "available": false,
+        "currency": null,
+        "components": {},
+        "subtotal": null,
+        "total": null,
+        "missing_inputs": [
+          "currency",
+          "pricing_rates"
+        ],
+        "scope": "configured components only; energy input retains caller measurement scope"
+      },
+      "manifest_id": "sha256:2d2e33b63f8ddf57927f32f669bf8cde8fb6da8268b90b7b3dd137049d16de2c",
+      "provenance": {
+        "schema_version": 1,
+        "model": {
+          "artifact_id": "sha256:509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+          "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+          "size_bytes": 4683073536,
+          "reason": null,
+          "metadata": {
+            "gguf_version": 3,
+            "tensor_count": 339,
+            "architecture": "qwen2",
+            "version": null,
+            "file_type": 15,
+            "quantization": "Q4_K_M",
+            "quantization_version": 2,
+            "tokenizer_sha256": "b0fbd5287ac1fd0914a401fb029e30099f1bb99c54e49bad4abfea4063ad329c",
+            "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+            "chat_templates_sha256": "59f3c4d68054d8b4d4eb92e2db95eead81a6f1db4b32c88cd2c43fcbdc66dc38",
+            "unverified_fields": {
+              "version": "absent_or_unsupported_in_artifact"
+            }
+          },
+          "metadata_reason": null
+        },
+        "dataset": {
+          "artifact_id": "sha256:7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+          "sha256": "7f8a62c93ec8ddd5983a3a4ec6830f69964cc5bf7bd0a8b088db85b952b504ba",
+          "size_bytes": 417,
+          "reason": null,
+          "summary": {
+            "version": "section10-runtime-probes-v1"
+          }
+        },
+        "prompt": {
+          "sha256": "95b8845d9b276ed87897021dd30d062d2b21eded019c96fb3ec11bc23299f0d6",
+          "reason": null,
+          "scope": "ordered_system_messages_json"
+        },
+        "inference_settings": {
+          "values": {
+            "temperature": 0.1,
+            "max_tokens": 2048,
+            "stream": false
+          },
+          "reason": null,
+          "omission_policy": "only_finite_allowlisted_numeric_and_boolean_settings"
+        },
+        "runtime": {
+          "values": {},
+          "generation_settings": {
+            "n_ctx": 8192
+          },
+          "reported_model_sha256": null,
+          "reported_digest_matches_local_artifact": false,
+          "connection_status": "matched_local_process",
+          "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact",
+          "local_process": {
+            "verified": true,
+            "pid": 21560,
+            "create_time": 1792167031.3617551,
+            "endpoint_port": 8080,
+            "server_executable": {
+              "artifact_id": "sha256:7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+              "sha256": "7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24",
+              "size_bytes": 9216,
+              "reason": null,
+              "version": null,
+              "version_reason": "not_probed_without_executing_server"
+            },
+            "reason": "localprocesslistensconfiguredendpoint_andmodelargmatchesverifiedartifact"
+          },
+          "evidence_scope": "local_process_inspection_and_caller_supplied_props_not_remote_attestation"
+        },
+        "environment": {
+          "python": "3.13.3",
+          "python_implementation": "CPython",
+          "platform": "Windows",
+          "platform_release": "10",
+          "machine": "AMD64",
+          "logical_cpu_count": 8,
+          "gpu": null,
+          "gpu_reason": "not_probed",
+          "tool_versions": {
+            "fastapi": "0.124.0",
+            "httpx": "0.28.1",
+            "uvicorn": "0.34.0",
+            "llama-cpp-python": null,
+            "torch": "2.12.0",
+            "transformers": "4.57.3",
+            "psutil": "7.1.3"
+          },
+          "tool_versions_reason": "null_means_distribution_not_installed_in_backend_python",
+          "scope": "backend_process_not_inference_server"
+        },
+        "manifest_id": "sha256:2d2e33b63f8ddf57927f32f669bf8cde8fb6da8268b90b7b3dd137049d16de2c"
+      }
+    }
+  ],
+  "cost_example": {
+    "available": false,
+    "reason": "No actual user tariff, currency or billing rate supplied. Configured numeric examples belong to unit tests, not billed costs."
+  }
+}

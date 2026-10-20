@@ -1,0 +1,58 @@
+[
+  {
+    "id": "python-unit-clamp", "language": "python", "kind": "unit", "file": "subject.py",
+    "contract": "Import clamp from subject. clamp(value, low, high) includes both boundaries, clamps out-of-range values, and raises ValueError if low > high. Check clamp(5, 0, 10)=5, clamp(10,0,10)=10, clamp(-2,0,10)=0, clamp(12,0,10)=10 and invalid bounds. Do not mock or redefine clamp.",
+    "source": "def clamp(value, low, high):\n    if low > high:\n        raise ValueError('invalid bounds')\n    return min(high, max(low, value))\n",
+    "bug": ["min(high, max(low, value))", "min(high - 1, max(low, value))"],
+    "mutant": ["min(high, max(low, value))", "low"]
+  },
+  {
+    "id": "python-integration-cart", "language": "python", "kind": "integration", "file": "subject.py",
+    "contract": "Import Catalog and checkout from subject. Exercise the real Catalog and checkout together. Catalog({'apple':3,'pear':5}), checkout([('apple',2),('pear',1)], catalog) must return 11. Empty checkout returns 0; an unknown SKU raises KeyError. No mocks or replacement classes.",
+    "source": "class Catalog:\n    def __init__(self, prices):\n        self.prices = dict(prices)\n    def price(self, sku):\n        return self.prices[sku]\n\ndef checkout(items, catalog):\n    return sum(catalog.price(sku) * quantity for sku, quantity in items)\n",
+    "bug": ["catalog.price(sku) * quantity", "catalog.price(sku)"],
+    "mutant": ["sum(catalog.price(sku) * quantity for sku, quantity in items)", "0"]
+  },
+  {
+    "id": "python-api-double", "language": "python", "kind": "api", "file": "subject.py",
+    "contract": "Import app from subject and use fastapi.testclient.TestClient against the real app (no HTTP mocks). GET /double?value=4 returns status 200 and JSON {'result':8}; value=0 returns {'result':0}; value=-1 returns 400; missing value returns 422. Use only fastapi/pytest/httpx and stdlib.",
+    "source": "from fastapi import FastAPI, HTTPException\napp = FastAPI()\n@app.get('/double')\ndef double(value: int):\n    if value < 0:\n        raise HTTPException(status_code=400, detail='negative value')\n    return {'result': value * 2}\n",
+    "bug": ["value * 2", "value * 3"],
+    "mutant": ["value < 0", "value <= 0"]
+  },
+  {
+    "id": "python-regression-slug", "language": "python", "kind": "regression", "file": "subject.py",
+    "contract": "Import slug from subject. Historical bug: replacing single spaces left repeated whitespace/tab characters. Assert slug('  Hello   WORLD\\tAgain  ') == 'hello-world-again', slug('') == '', slug('One') == 'one'. Preserve a regression test for the historical input, no mocks/redefinition.",
+    "source": "import re\ndef slug(value):\n    return re.sub(r'\\s+', '-', value.strip().lower())\n",
+    "bug": ["re.sub(r'\\s+', '-', value.strip().lower())", "value.strip().lower().replace(' ', '-')"],
+    "mutant": ["value.strip().lower()", "value.strip()"]
+  },
+  {
+    "id": "typescript-unit-clamp", "language": "typescript", "kind": "unit", "file": "subject.ts",
+    "contract": "Use Vitest; import clamp from './subject'. Inclusive boundaries and ValueError equivalent RangeError for low>high. Check clamp(5,0,10)=5, clamp(10,0,10)=10, clamp(-2,0,10)=0, clamp(12,0,10)=10 and invalid bounds. No mocks or implementation copies.",
+    "source": "export function clamp(value: number, low: number, high: number): number {\n  if (low > high) throw new RangeError('invalid bounds');\n  return Math.min(high, Math.max(low, value));\n}\n",
+    "bug": ["Math.min(high, Math.max(low, value))", "Math.min(high - 1, Math.max(low, value))"],
+    "mutant": ["Math.min(high, Math.max(low, value))", "low"]
+  },
+  {
+    "id": "typescript-integration-cart", "language": "typescript", "kind": "integration", "file": "subject.ts",
+    "contract": "Use Vitest, import Catalog and checkout from './subject'. Exercise actual components together. new Catalog({apple:3,pear:5}), checkout([['apple',2],['pear',1]], catalog) is 11; empty items is 0; unknown SKU throws Error. No mocks or replacement classes.",
+    "source": "export class Catalog {\n  constructor(private prices: Record<string, number>) {}\n  price(sku: string): number {\n    if (!(sku in this.prices)) throw new Error('unknown SKU');\n    return this.prices[sku];\n  }\n}\nexport function checkout(items: [string, number][], catalog: Catalog): number {\n  return items.reduce((total, [sku, quantity]) => total + catalog.price(sku) * quantity, 0);\n}\n",
+    "bug": ["catalog.price(sku) * quantity", "catalog.price(sku)"],
+    "mutant": ["total + catalog.price(sku) * quantity", "0"]
+  },
+  {
+    "id": "typescript-api-double", "language": "typescript", "kind": "api", "file": "subject.ts",
+    "contract": "Use Vitest and Node HTTP, import makeServer from './subject'. Start the actual server on 127.0.0.1 port 0; send real fetch requests; close server even on failure. GET /double?value=4 returns status 200 JSON {result:8}; zero gives {result:0}; negative/missing value gives 400; unknown route gives 404. Do not mock fetch or HTTP. Dependencies only vitest and Node built-ins; no supertest/express.",
+    "source": "import { createServer } from 'node:http';\nexport function makeServer() {\n  return createServer((req, res) => {\n    const url = new URL(req.url || '/', 'http://localhost');\n    if (url.pathname !== '/double') { res.writeHead(404); res.end(); return; }\n    const raw = url.searchParams.get('value');\n    const value = raw === null ? NaN : Number(raw);\n    if (!Number.isInteger(value) || value < 0) { res.writeHead(400); res.end(); return; }\n    res.setHeader('content-type', 'application/json');\n    res.end(JSON.stringify({ result: value * 2 }));\n  });\n}\n",
+    "bug": ["value * 2", "value * 3"],
+    "mutant": ["value < 0", "value <= 0"]
+  },
+  {
+    "id": "typescript-regression-slug", "language": "typescript", "kind": "regression", "file": "subject.ts",
+    "contract": "Use Vitest, import slug from './subject'. Historical bug: single-space replacement left repeated whitespace/tabs. Assert slug('  Hello   WORLD\\tAgain  ') equals 'hello-world-again', slug('') equals '', slug('One') equals 'one'. No mocks or redefinition.",
+    "source": "export function slug(value: string): string {\n  return value.trim().toLowerCase().replace(/\\s+/g, '-');\n}\n",
+    "bug": ["/\\s+/g", "/ /g"],
+    "mutant": [".toLowerCase()", ""]
+  }
+]

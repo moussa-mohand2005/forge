@@ -1,0 +1,85 @@
+{
+  "source_archive": "forge-debugging-final.zip",
+  "archive_sha256": "72a7cb8ad766b361a65c6f5204fc757fa9c5b47042a121aed3e00b89ce889930",
+  "member_sha256": {
+    "configuration.json": "1485a597fa87e52db16989c5fc6b9f10bf244d02f3937f72c22b68e31af131f0",
+    "training-result.json": "21fd6b7a2d4bd97e2d132f78f79f417338de2b4de795d093be4db2f06a052f80",
+    "gpu-memory-rank-0.json": "70238c3c3fdc06f25b071955d8f94dc338f98e2630e01ecdc00879421bb3c893",
+    "gpu-memory-rank-1.json": "f97aad5f888e60e5e6b34b596d0f97c3155e1271f659967b534016c07636a336"
+  },
+  "scope": "Existing user-provided completed Kaggle training, imported read-only. No new Qwen training started.",
+  "experiment_binding": "aadafff10ffc04957c25cca1032b3788e26b317ec8f12525bd23ecb5afc5ae71",
+  "binding_matches": true,
+  "status": "completed",
+  "global_step": 48,
+  "training_seconds": 2798.145,
+  "gpu_peak_scope": "Torch peaks since reset immediately before train through best-adapter save and reporting; includes allocator reservation, not just live tensors.",
+  "gpu_peaks": {
+    "0": {
+      "peak_allocated_gib": 13.02913761138916,
+      "peak_reserved_gib": 14.16015625
+    },
+    "1": {
+      "peak_allocated_gib": 13.033312797546387,
+      "peak_reserved_gib": 14.025390625
+    }
+  },
+  "model": {
+    "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+  },
+  "hardware": {
+    "gpu_names": [
+      "Tesla T4, 15360 MiB",
+      "Tesla T4, 15360 MiB"
+    ],
+    "world_size": 2
+  },
+  "versions": {
+    "python": "3.13.15",
+    "packages": {
+      "accelerate": "1.14.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface_hub": "1.29.0",
+      "peft": "0.20.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.1",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.16.1"
+    },
+    "source_hashes": {
+      "train": "a511ce5ef7f9ce626f1e679cff8dc594111b552099e93a3a8c0e163167f1b195",
+      "validation": "468d0f2aa83064d153cdd0807541e00a088f3a9a53d27772b87acba3d96b0e0d"
+    },
+    "tokenizer_hashes": {
+      "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+      "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "encoded_hashes": {
+      "train": "2508edd5d27da31409b9ffbf5e289c27aeb6ba34e85b4a4044ae241fb76dc946",
+      "validation": "4e2e6498d62cca91e177e9beeb1d85557bcf1d119c9dc6662f5a473689fdf3d4"
+    },
+    "code_hashes": {
+      "training/eligibility.py": "6c172b1a11bde6b4d48fc61f145bb866f423292da0cd91e88cfbb81a74850597",
+      "training/kaggle/debugging_checkpoint.py": "b6e4dde32777db6bf4fd6716752f716f1f12479c135cbfd595b6a5973ad919f3",
+      "training/kaggle/debugging_data.py": "2b093496bf3f0b4ebff490d0cae501e837507cdbaae861a04253babb210464c1",
+      "training/kaggle/train_debugging_ddp.py": "53196398fb59bfe597568cf576460b84ad4d38377ec111574687f8f2599ac9f4",
+      "training/training_format.py": "2e83ef51df71fbd6bde58d00647a0655743fba77eebaf2adba9f3df8de941c03"
+    },
+    "max_tokens": 2048,
+    "seed": 42
+  },
+  "cpu_ram_during_this_historical_run": {
+    "available": false,
+    "reason": "not recorded in archive; cannot reconstruct retroactively"
+  },
+  "energy": {
+    "available": false,
+    "reason": "not recorded in archive; do not infer energy from T4 TDP or runtime"
+  },
+  "limits": "Archive hashes establish linkage/integrity of supplied files, not independent attestation of the original machine."
+}

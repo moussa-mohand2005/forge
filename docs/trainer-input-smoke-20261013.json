@@ -1,0 +1,76 @@
+{
+  "train": 356672,
+  "validation": 42347,
+  "training_executed": false,
+  "batches": {
+    "train": [
+      {
+        "shape": [
+          2,
+          1205
+        ],
+        "supervised_tokens": 99
+      },
+      {
+        "shape": [
+          2,
+          410
+        ],
+        "supervised_tokens": 103
+      },
+      {
+        "shape": [
+          2,
+          514
+        ],
+        "supervised_tokens": 35
+      },
+      {
+        "shape": [
+          2,
+          215
+        ],
+        "supervised_tokens": 164
+      }
+    ],
+    "validation": [
+      {
+        "shape": [
+          2,
+          1671
+        ],
+        "supervised_tokens": 131
+      },
+      {
+        "shape": [
+          2,
+          1735
+        ],
+        "supervised_tokens": 187
+      },
+      {
+        "shape": [
+          2,
+          1148
+        ],
+        "supervised_tokens": 91
+      },
+      {
+        "shape": [
+          2,
+          1548
+        ],
+        "supervised_tokens": 272
+      }
+    ]
+  },
+  "source_manifest_sha256": "aa924c323632bdd3265b62263515618c3c60678f9829a69d46771f86ecca4392",
+  "database_sha256": "c0577b3a8a70224496deda56dec697de53dc9206e14c4bc5681ff17a284f12c3",
+  "real_hf_trainer_instantiated": false,
+  "blockers": [
+    "accelerate unavailable locally",
+    "peft unavailable locally",
+    "Kaggle GPU report not received"
+  ],
+  "scope": "CPU data-loader only; eight batches/16 examples, no forward pass/backpropagation/model loading."
+}

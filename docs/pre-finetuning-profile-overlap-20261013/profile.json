@@ -1,0 +1,613 @@
+{
+  "source_manifest_sha256": "aa924c323632bdd3265b62263515618c3c60678f9829a69d46771f86ecca4392",
+  "datasets": {
+    "code-analysis": {
+      "splits": {
+        "train": {
+          "records": 0,
+          "eligible_flag_true": 0,
+          "not_approved": 0,
+          "languages": {},
+          "sources": {},
+          "tokens": {
+            "total": 0,
+            "minimum": null,
+            "maximum": 0,
+            "mean": 0.0
+          }
+        },
+        "validation": {
+          "records": 2171,
+          "eligible_flag_true": 0,
+          "not_approved": 2171,
+          "languages": {
+            "ruby": 191,
+            "c": 310,
+            "javascript": 508,
+            "php": 615,
+            "cpp": 87,
+            "objective-c": 6,
+            "go": 88,
+            "python": 90,
+            "lua": 6,
+            "sql": 2,
+            "typescript": 145,
+            "java": 60,
+            "csharp": 24,
+            "rust": 17,
+            "scala": 12,
+            "coffeescript": 3,
+            "swift": 7
+          },
+          "sources": {
+            "unknown": 2171
+          },
+          "tokens": {
+            "total": 889659,
+            "minimum": 88,
+            "maximum": 2034,
+            "mean": 409.79
+          }
+        },
+        "test": {
+          "records": 1374,
+          "eligible_flag_true": 0,
+          "not_approved": 1374,
+          "languages": {
+            "c": 184,
+            "python": 57,
+            "php": 179,
+            "ruby": 228,
+            "java": 212,
+            "javascript": 275,
+            "cpp": 51,
+            "csharp": 11,
+            "go": 89,
+            "objective-c": 3,
+            "typescript": 50,
+            "swift": 1,
+            "markdown": 1,
+            "powershell": 3,
+            "coffeescript": 3,
+            "rust": 18,
+            "scala": 6,
+            "html": 3
+          },
+          "sources": {
+            "unknown": 1374
+          },
+          "tokens": {
+            "total": 647503,
+            "minimum": 93,
+            "maximum": 2018,
+            "mean": 471.25
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "pending": 3545
+      },
+      "source_archive_sha256": "4b96a8419cc92800749319017c0435ef1604ce15c891d87298ab231e19a76955"
+    },
+    "code-review-code-refinement": {
+      "splits": {
+        "train": {
+          "records": 49421,
+          "eligible_flag_true": 49421,
+          "not_approved": 0,
+          "languages": {
+            "python": 8681,
+            "go": 8354,
+            "rb": 3752,
+            "php": 2844,
+            "java": 10135,
+            "cpp": 2428,
+            ".cs": 6862,
+            "javascript": 5864,
+            "c": 501
+          },
+          "sources": {
+            "unknown": 49421
+          },
+          "tokens": {
+            "total": 49564290,
+            "minimum": 96,
+            "maximum": 2031,
+            "mean": 1002.9
+          }
+        },
+        "validation": {
+          "records": 5620,
+          "eligible_flag_true": 5620,
+          "not_approved": 0,
+          "languages": {
+            "python": 1790,
+            "go": 865,
+            "cpp": 442,
+            "javascript": 921,
+            ".cs": 317,
+            "php": 193,
+            "java": 956,
+            "rb": 95,
+            "c": 41
+          },
+          "sources": {
+            "unknown": 5620
+          },
+          "tokens": {
+            "total": 5580389,
+            "minimum": 104,
+            "maximum": 1988,
+            "mean": 992.95
+          }
+        },
+        "test": {
+          "records": 6111,
+          "eligible_flag_true": 6111,
+          "not_approved": 0,
+          "languages": {
+            ".cs": 127,
+            "go": 2775,
+            "python": 463,
+            "java": 1425,
+            "php": 212,
+            "cpp": 191,
+            "javascript": 429,
+            "rb": 453,
+            "c": 36
+          },
+          "sources": {
+            "unknown": 6111
+          },
+          "tokens": {
+            "total": 6226538,
+            "minimum": 111,
+            "maximum": 1996,
+            "mean": 1018.91
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "unspecified": 61152
+      },
+      "source_archive_sha256": "04fbe729a789b49494d57fb56fd99daf5ad5872d40e61df7d2ac3f8a425b5699"
+    },
+    "code-review-comment-generation": {
+      "splits": {
+        "train": {
+          "records": 5546,
+          "eligible_flag_true": 5546,
+          "not_approved": 0,
+          "languages": {
+            "rb": 1063,
+            "javascript": 590,
+            "python": 534,
+            "go": 1419,
+            ".cs": 787,
+            "cpp": 201,
+            "c": 125,
+            "java": 527,
+            "php": 300
+          },
+          "sources": {
+            "unknown": 5546
+          },
+          "tokens": {
+            "total": 5572937,
+            "minimum": 90,
+            "maximum": 2046,
+            "mean": 1004.86
+          }
+        },
+        "validation": {
+          "records": 1074,
+          "eligible_flag_true": 1074,
+          "not_approved": 0,
+          "languages": {
+            "java": 475,
+            "rb": 23,
+            "php": 97,
+            "go": 360,
+            "javascript": 22,
+            ".cs": 34,
+            "cpp": 19,
+            "python": 44
+          },
+          "sources": {
+            "unknown": 1074
+          },
+          "tokens": {
+            "total": 1241545,
+            "minimum": 110,
+            "maximum": 2047,
+            "mean": 1156.0
+          }
+        },
+        "test": {
+          "records": 610,
+          "eligible_flag_true": 610,
+          "not_approved": 0,
+          "languages": {
+            "go": 317,
+            "javascript": 58,
+            "python": 85,
+            "cpp": 69,
+            "java": 38,
+            "c": 13,
+            "php": 30
+          },
+          "sources": {
+            "unknown": 610
+          },
+          "tokens": {
+            "total": 668787,
+            "minimum": 86,
+            "maximum": 2047,
+            "mean": 1096.37
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "unspecified": 7230
+      },
+      "source_archive_sha256": "1df555dc6493ea9738c186bc72e143905b5064e80a9b4cf436561c8781504d7b"
+    },
+    "code-review-diff-quality": {
+      "splits": {
+        "train": {
+          "records": 23177,
+          "eligible_flag_true": 23177,
+          "not_approved": 0,
+          "languages": {
+            "javascript": 3170,
+            "python": 5112,
+            "java": 3225,
+            "rb": 3138,
+            "go": 4208,
+            "php": 871,
+            ".cs": 2658,
+            "cpp": 507,
+            "c": 288
+          },
+          "sources": {
+            "unknown": 23177
+          },
+          "tokens": {
+            "total": 28037965,
+            "minimum": 115,
+            "maximum": 2048,
+            "mean": 1209.73
+          }
+        },
+        "validation": {
+          "records": 2434,
+          "eligible_flag_true": 2434,
+          "not_approved": 0,
+          "languages": {
+            "java": 867,
+            "go": 701,
+            "rb": 45,
+            "cpp": 131,
+            "php": 186,
+            ".cs": 61,
+            "python": 414,
+            "javascript": 29
+          },
+          "sources": {
+            "unknown": 2434
+          },
+          "tokens": {
+            "total": 2989728,
+            "minimum": 140,
+            "maximum": 2048,
+            "mean": 1228.32
+          }
+        },
+        "test": {
+          "records": 4052,
+          "eligible_flag_true": 4052,
+          "not_approved": 0,
+          "languages": {
+            "go": 1616,
+            "python": 469,
+            "javascript": 86,
+            "java": 1602,
+            "cpp": 204,
+            "c": 30,
+            "php": 45
+          },
+          "sources": {
+            "unknown": 4052
+          },
+          "tokens": {
+            "total": 5120774,
+            "minimum": 106,
+            "maximum": 2046,
+            "mean": 1263.76
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "unspecified": 29663
+      },
+      "source_archive_sha256": "31a5a82daa156a082f28474048e368b6e6bb32f70dcd376b382e6318b677bf6f"
+    },
+    "debugging": {
+      "splits": {
+        "train": {
+          "records": 756,
+          "eligible_flag_true": 756,
+          "not_approved": 0,
+          "languages": {
+            "unknown": 756
+          },
+          "sources": {
+            "unknown": 756
+          },
+          "tokens": {
+            "total": 936576,
+            "minimum": 285,
+            "maximum": 2048,
+            "mean": 1238.86
+          }
+        },
+        "validation": {
+          "records": 31,
+          "eligible_flag_true": 31,
+          "not_approved": 0,
+          "languages": {
+            "unknown": 31
+          },
+          "sources": {
+            "unknown": 31
+          },
+          "tokens": {
+            "total": 44930,
+            "minimum": 529,
+            "maximum": 2045,
+            "mean": 1449.35
+          }
+        },
+        "test": {
+          "records": 11,
+          "eligible_flag_true": 11,
+          "not_approved": 0,
+          "languages": {
+            "unknown": 11
+          },
+          "sources": {
+            "unknown": 11
+          },
+          "tokens": {
+            "total": 15509,
+            "minimum": 747,
+            "maximum": 2016,
+            "mean": 1409.91
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "unspecified": 798
+      },
+      "source_archive_sha256": "337bd7ce05d2f5714f359974b2c2c99969767c2caae6be2263170c37b09e9724"
+    },
+    "devops": {
+      "splits": {
+        "train": {
+          "records": 10036,
+          "eligible_flag_true": 10036,
+          "not_approved": 0,
+          "languages": {
+            "bash": 10036
+          },
+          "sources": {
+            "NL2Bash": 10036
+          },
+          "tokens": {
+            "total": 842463,
+            "minimum": 53,
+            "maximum": 358,
+            "mean": 83.94
+          }
+        },
+        "validation": {
+          "records": 1270,
+          "eligible_flag_true": 1270,
+          "not_approved": 0,
+          "languages": {
+            "bash": 1270
+          },
+          "sources": {
+            "NL2Bash": 1270
+          },
+          "tokens": {
+            "total": 106358,
+            "minimum": 55,
+            "maximum": 179,
+            "mean": 83.75
+          }
+        },
+        "test": {
+          "records": 1283,
+          "eligible_flag_true": 1283,
+          "not_approved": 0,
+          "languages": {
+            "bash": 1283
+          },
+          "sources": {
+            "NL2Bash": 1283
+          },
+          "tokens": {
+            "total": 108012,
+            "minimum": 54,
+            "maximum": 198,
+            "mean": 84.19
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "unspecified": 12589
+      },
+      "source_archive_sha256": "b8b21a362d8979e7d206f5d18d0c8394b197c6a0c2abeff6b1c55adcafce9f2d"
+    },
+    "documentation": {
+      "splits": {
+        "train": {
+          "records": 54179,
+          "eligible_flag_true": 54179,
+          "not_approved": 0,
+          "languages": {
+            "javascript": 54179
+          },
+          "sources": {
+            "unknown": 54179
+          },
+          "tokens": {
+            "total": 15509457,
+            "minimum": 77,
+            "maximum": 2047,
+            "mean": 286.26
+          }
+        },
+        "validation": {
+          "records": 8089,
+          "eligible_flag_true": 8089,
+          "not_approved": 0,
+          "languages": {
+            "javascript": 8089
+          },
+          "sources": {
+            "unknown": 8089
+          },
+          "tokens": {
+            "total": 2338551,
+            "minimum": 76,
+            "maximum": 2045,
+            "mean": 289.1
+          }
+        },
+        "test": {
+          "records": 7281,
+          "eligible_flag_true": 7281,
+          "not_approved": 0,
+          "languages": {
+            "javascript": 7281
+          },
+          "sources": {
+            "unknown": 7281
+          },
+          "tokens": {
+            "total": 2115012,
+            "minimum": 81,
+            "maximum": 2033,
+            "mean": 290.48
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "unspecified": 69549
+      },
+      "source_archive_sha256": "7797f2813a787b4b159d7c59098adfa9beaa230ff8af7d572de11bf12f2b6db7"
+    },
+    "test-generation": {
+      "splits": {
+        "train": {
+          "records": 213557,
+          "eligible_flag_true": 213557,
+          "not_approved": 0,
+          "languages": {
+            "unknown": 213557
+          },
+          "sources": {
+            "unknown": 213557
+          },
+          "tokens": {
+            "total": 66381999,
+            "minimum": 81,
+            "maximum": 2047,
+            "mean": 310.84
+          }
+        },
+        "validation": {
+          "records": 23829,
+          "eligible_flag_true": 23829,
+          "not_approved": 0,
+          "languages": {
+            "unknown": 23829
+          },
+          "sources": {
+            "unknown": 23829
+          },
+          "tokens": {
+            "total": 7509842,
+            "minimum": 92,
+            "maximum": 2037,
+            "mean": 315.16
+          }
+        },
+        "test": {
+          "records": 37801,
+          "eligible_flag_true": 37801,
+          "not_approved": 0,
+          "languages": {
+            "unknown": 37801
+          },
+          "sources": {
+            "unknown": 37801
+          },
+          "tokens": {
+            "total": 11728115,
+            "minimum": 88,
+            "maximum": 2048,
+            "mean": 310.26
+          }
+        }
+      },
+      "semantic_review_flags": {
+        "unspecified": 275187
+      },
+      "source_archive_sha256": "2f54f2ed4e12a45249cba5701519303f63e010db1a13f46466670578f7c06266"
+    }
+  },
+  "training_approved": false,
+  "tokenizer": {
+    "files": {
+      "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+      "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "add_generation_prompt": false,
+    "max_sequence_length": 2048,
+    "truncation": false
+  },
+  "sampling_proposal": {
+    "status": "not_finalized_pending_quality_and_overlap",
+    "split": "train",
+    "eligible_train_records": {
+      "code-analysis": 0,
+      "code-review-code-refinement": 49421,
+      "code-review-comment-generation": 5546,
+      "code-review-diff-quality": 23177,
+      "debugging": 756,
+      "devops": 10036,
+      "documentation": 54179,
+      "test-generation": 213557
+    },
+    "task_probabilities": {
+      "code-analysis": 0.0,
+      "code-review-code-refinement": 0.17482828,
+      "code-review-comment-generation": 0.05856604,
+      "code-review-diff-quality": 0.11972491,
+      "debugging": 0.02162304,
+      "devops": 0.07878368,
+      "documentation": 0.18305071,
+      "test-generation": 0.36342335
+    },
+    "formula": "p(task) proportional to sqrt(eligible train count); within-task sampling must be deterministic and training-only",
+    "limits": "Readiness flags are necessary, not sufficient semantic approval; no Test/Validation weighting. Language balancing not finalized."
+  }
+}

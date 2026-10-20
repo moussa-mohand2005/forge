@@ -1,0 +1,24 @@
+{
+  "currency": "MAD",
+  "checked_on": "2026-10-16",
+  "scope": "Published Moroccan ONEE residential reference, not a verified customer bill or selected SRM-CS tariff",
+  "source": "https://www.one.org.ma/FR/pages/interne.asp?esp=1&id1=3&id2=113&t2=1",
+  "rates_per_kwh": [
+    {"monthly_kwh_band": "0-100", "published_rate": 0.9010},
+    {"monthly_kwh_band": "101-150", "published_rate": 1.0732},
+    {"monthly_kwh_band": "151-200", "published_rate": 1.0732},
+    {"monthly_kwh_band": "201-300", "published_rate": 1.1676},
+    {"monthly_kwh_band": "301-500", "published_rate": 1.3817},
+    {"monthly_kwh_band": ">500", "published_rate": 1.5958}
+  ],
+  "selected_rate": null,
+  "current_customer_tariff_verified": false,
+  "limitations": [
+    "Provider, service area, contract, total household monthly consumption and customer tax treatment are not supplied.",
+    "The retrieved ONEE page still labels VAT as 18%; the government investment agency publishes electricity VAT 20% for 2026. Do not silently adjust or treat this page as a verified 2026 customer invoice.",
+    "Above 150 monthly kWh the source describes selective billing with tolerance. Marginal incremental cost can include a tier change for the rest of household consumption.",
+    "No electricity total can be computed without measured energy. GPU-only energy would exclude CPU, RAM, screen and other host consumption."
+  ],
+  "tax_context_source": "https://www.amdie.gov.ma/fiscalite-ar/",
+  "default_cost_config_changed": false
+}

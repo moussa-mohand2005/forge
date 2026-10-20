@@ -1,0 +1,53 @@
+{
+  "status": "overlap_audit_complete",
+  "source_manifest_sha256": "efb307c99ff25479959a1591481024ff1f54bdcd2d4bca38744e6c791f8bfe50",
+  "inventory_complete_for_project": true,
+  "datasets_scanned": [
+    "code-analysis",
+    "code-review-code-refinement",
+    "code-review-comment-generation",
+    "code-review-diff-quality",
+    "debugging",
+    "devops",
+    "documentation",
+    "test-generation"
+  ],
+  "benchmark_manifest_sha256": "ce3a8e5e329de9e0845f85f332fa73ee3235b496a65348ac6916181b36b9343c",
+  "benchmark_files": [
+    {
+      "path": "sample-frontend-app/src/App.tsx",
+      "sha256": "817dcf1680266a625727d668b55fe4c57871ed859ddd8c5f62bf1a9d063c3ec9"
+    },
+    {
+      "path": "sample-frontend-app/src/examples/buggyTaskLogic.ts",
+      "sha256": "f516fc0c1f60219a92dbe4a50cf1d6b1deedaa162ebf5c393143285c7193d785"
+    },
+    {
+      "path": "sample-frontend-app/src/utils/tasks.ts",
+      "sha256": "e913f98eae45a2cb5b08b4f33b540b7fa6f43f963ccaf1dcab5a1baf7156966a"
+    }
+  ],
+  "records_scanned": 580617,
+  "views_scanned": 685525,
+  "verified_cross_split_pairs": 3110,
+  "matches": {
+    "pairs": 3110,
+    "jaccard_5grams": 1836,
+    "benchmark_pairs": 0,
+    "exact_tokens": 1274
+  },
+  "training_approved": false,
+  "method": {
+    "exact": "Literal-preserving token sequence equality",
+    "near": "32 MinHash permutations, 8 bands of 4; actual 5-token-shingle Jaccard >= 0.90",
+    "seed": 42,
+    "candidate_caps": null,
+    "boilerplate_removed": true
+  },
+  "limitations": [
+    "Approximate retrieval can miss near matches; no universal clearance.",
+    "Renamed identifiers, partial/embedded clones and source fork ancestry not resolved.",
+    "Benchmark scope is only whole source files referenced by the supplied manifest, not all external benchmarks.",
+    "Target correctness and semantic eligibility are not established."
+  ]
+}

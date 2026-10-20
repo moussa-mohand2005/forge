@@ -1,0 +1,28 @@
+{
+  "source_manifest_sha256": "aa924c323632bdd3265b62263515618c3c60678f9829a69d46771f86ecca4392",
+  "profile_sha256": "8f9a815002b138024779f8fb225356e0b083f250a607d4dad9ee04d43f99d5f6",
+  "training_approved": false,
+  "source_archives_hash_checked_before_and_after": true,
+  "records_inventoried": 459713,
+  "eligible_train_rows_weight_checked": 356672,
+  "eligible_train_validation_rows_shape_and_special_markers_checked": 399019,
+  "formatter_invocations": 70,
+  "distinct_formatter_examples": 69,
+  "formatter_selection": "First three plus shortest and longest cached token count in each eligible Train/Validation split; one duplicate Debugging Validation selection retained in invocation count.",
+  "formatter_passed": true,
+  "cached_token_counts_matched_for_samples": true,
+  "maximum_sample_tokens": 2048,
+  "loss_mask": "Prompt and assistant role header masked; assistant response and end marker supervised; padding ignored.",
+  "scope_limits": "Full corpus was not freshly retokenized; actual model training/inference and semantic target validation were not performed. Code Analysis remains pending and excluded.",
+  "task_probabilities": {
+    "code-analysis": 0,
+    "code-review-code-refinement": 0.17482827830331021,
+    "code-review-comment-generation": 0.05856603853435852,
+    "code-review-diff-quality": 0.11972491204646461,
+    "debugging": 0.02162304310323337,
+    "devops": 0.07878367631491788,
+    "documentation": 0.18305070620240463,
+    "test-generation": 0.3634233454953108
+  },
+  "review": "Independent read-only reviewer Fermat reported no important findings in final formatter/sampling files."
+}

@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-09-23T09:44:56.524719+00:00",
+  "artifacts": {
+    "backend_coverage_percent": 86.52263374485597,
+    "real_training_verifier": true,
+    "docker_policy": true,
+    "security_smoke": {
+      "status": "passed",
+      "checks": 13
+    },
+    "documentation_integrity": {
+      "status": "passed",
+      "errors": 0
+    },
+    "release_readiness": {
+      "status": "not_ready",
+      "checks": 7,
+      "total_checks": 8
+    }
+  },
+  "benchmarks": {
+    "pre_finetuning": {
+      "agents": 6,
+      "samples": 60,
+      "successful": 60,
+      "truncated": 6,
+      "non_empty_rate": 1.0
+    },
+    "comparison_available": false
+  },
+  "telemetry": {
+    "events": 429,
+    "window": "last_1000_events",
+    "by_kind": {
+      "agent": 1,
+      "chat": 232,
+      "failure-analysis": 42,
+      "test-generation": 154
+    },
+    "by_status": {
+      "completed": 352,
+      "failed": 77
+    },
+    "prompt_tokens": 8220,
+    "completion_tokens": 5480,
+    "average_latency_ms": 102,
+    "completed": 352,
+    "success_rate": 0.8205,
+    "by_kind_detail": {
+      "agent": {
+        "requests": 1,
+        "completed": 0,
+        "success_rate": 0.0,
+        "average_latency_ms": 43247,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "chat": {
+        "requests": 232,
+        "completed": 156,
+        "success_rate": 0.6724,
+        "average_latency_ms": 1,
+        "prompt_tokens": 2340,
+        "completion_tokens": 1560
+      },
+      "failure-analysis": {
+        "requests": 42,
+        "completed": 42,
+        "success_rate": 1.0,
+        "average_latency_ms": 2,
+        "prompt_tokens": 1260,
+        "completion_tokens": 840
+      },
+      "test-generation": {
+        "requests": 154,
+        "completed": 154,
+        "success_rate": 1.0,
+        "average_latency_ms": 1,
+        "prompt_tokens": 4620,
+        "completion_tokens": 3080
+      }
+    },
+    "by_route": {
+      "agent": {
+        "requests": 1,
+        "completed": 0,
+        "success_rate": 0.0,
+        "average_latency_ms": 43247,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "chat": {
+        "requests": 51,
+        "completed": 34,
+        "success_rate": 0.6667,
+        "average_latency_ms": 1,
+        "prompt_tokens": 510,
+        "completion_tokens": 340
+      },
+      "failure-analysis": {
+        "requests": 17,
+        "completed": 17,
+        "success_rate": 1.0,
+        "average_latency_ms": 1,
+        "prompt_tokens": 510,
+        "completion_tokens": 340
+      },
+      "test-generation": {
+        "requests": 34,
+        "completed": 34,
+        "success_rate": 1.0,
+        "average_latency_ms": 1,
+        "prompt_tokens": 1020,
+        "completion_tokens": 680
+      }
+    },
+    "by_agent": {},
+    "by_tool": {},
+    "last_event_at": "2026-09-23T09:44:44.504250+00:00",
+    "experiment_manifest": {
+      "model_version": "Qwen2.5-Coder-7B-Instruct",
+      "prompt_version": "forge-prompts-v2",
+      "dataset_version": "not-finetuned",
+      "quantization": "unknown",
+      "context_limit": "unknown"
+    }
+  },
+  "verification": {
+    "browser_used": false,
+    "model_calls": false,
+    "training_touched": false
+  }
+}
