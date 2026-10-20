@@ -39,3 +39,11 @@ def test_document_checker_ignores_generated_and_dataset_directories(tmp_path: Pa
     (ignored / "bad.md").write_text("[missing](nowhere.md)\n", encoding="utf-8")
 
     assert check_documents(tmp_path) == []
+
+
+def test_document_checker_accepts_api_paths_and_ignores_named_virtualenv(tmp_path: Path):
+    (tmp_path / 'README.md').write_text('POST /api/workspace/conversations/1/chat\n', encoding='utf-8')
+    generated = tmp_path / '.venv-pipelines'
+    generated.mkdir()
+    (generated / 'NOTICE.md').write_text('[vendor](missing.md)\n', encoding='utf-8')
+    assert check_documents(tmp_path) == []

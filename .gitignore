@@ -35,3 +35,4 @@ docs/semantic-*/
 !training/train.jsonl
 !training/validation.jsonl
 ai-review.json
+*.tsbuildinfo

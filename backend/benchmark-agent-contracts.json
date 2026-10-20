@@ -1,0 +1,41 @@
+{
+  "mode": "contract-smoke",
+  "agents": [
+    {
+      "agent_id": "code-analysis",
+      "status": "ready",
+      "prompt_messages": 2,
+      "prompt_chars": 456
+    },
+    {
+      "agent_id": "code-review",
+      "status": "ready",
+      "prompt_messages": 2,
+      "prompt_chars": 460
+    },
+    {
+      "agent_id": "debugging",
+      "status": "ready",
+      "prompt_messages": 2,
+      "prompt_chars": 447
+    },
+    {
+      "agent_id": "test-generation",
+      "status": "ready",
+      "prompt_messages": 2,
+      "prompt_chars": 469
+    },
+    {
+      "agent_id": "documentation",
+      "status": "ready",
+      "prompt_messages": 2,
+      "prompt_chars": 477
+    },
+    {
+      "agent_id": "devops",
+      "status": "ready",
+      "prompt_messages": 2,
+      "prompt_chars": 470
+    }
+  ]
+}
