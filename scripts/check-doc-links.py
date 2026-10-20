@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import os
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -20,16 +21,17 @@ IGNORED_DIRS = {
 }
 MARKDOWN_LINK = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
 MACHINE_PATH = re.compile(
-    r"(?:[A-Za-z]:(?!//)[\\/]|\\\\[^\\/]+[\\/]+|/(?:Users|home|content|tmp|workspace)(?:/|$))"
+    r"(?:[A-Za-z]:(?!//)[\\/]|\\\\[^\\/]+[\\/]+|(?<![\w/])/(?:Users|home)(?:/|$))"
 )
 
 
 def _markdown_files(root: Path) -> list[Path]:
-    return [
-        path
-        for path in root.rglob("*.md")
-        if not any(part in IGNORED_DIRS for part in path.relative_to(root).parts)
-    ]
+    documents = []
+    for directory, directories, files in os.walk(root, followlinks=False):
+        directories[:] = [name for name in directories if name not in IGNORED_DIRS
+                          and not name.startswith('.venv') and not (Path(directory) / name).is_symlink()]
+        documents.extend(Path(directory) / name for name in files if name.endswith('.md'))
+    return documents
 
 
 def _is_external(target: str) -> bool:

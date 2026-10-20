@@ -6,7 +6,7 @@ Manifest SHA256: `aa924c323632bdd3265b62263515618c3c60678f9829a69d46771f86ecca43
 
 ## Evidence and interpretation
 
-Paths in this document are relative to the workspace root `C:/Users/LENOVO/Downloads/project Pr lotfi`.
+Paths in this document are relative to the workspace root `<workspace>`.
 
 - Current counts, archive names, hashes and token policy: `datasets/training-overlap-screened-20261013/manifest.json`.
 - Full per-split languages, sources, tokens and readiness flags: `docs/pre-finetuning-profile-overlap-20261013/profile.json`.

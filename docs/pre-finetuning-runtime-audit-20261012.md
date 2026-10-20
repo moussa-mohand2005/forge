@@ -4,7 +4,7 @@
 
 A frozen Qwen/Phi baseline on the latest derived dataset is **not yet established**. Qwen's local quantized artifact is present and fingerprinted; Phi is not present in the inspected inventory. The dataset benchmark still loads the earlier candidate bundle, discards individual predictions, and lacks semantic and executable correctness scoring. Local GPU fine-tuning is not supported by the observed hardware/PyTorch configuration, and training is not authorized.
 
-Audit workspace: `C:/Users/LENOVO/Downloads/project Pr lotfi`. Observations were collected on 2026-10-12, approximately 21:10–21:24 Africa/Casablanca (UTC+01:00). This is a report-only sidecar: no training, model inference, dataset-code execution, installation, download, service start/stop, external write, checklist edit, or code/data edit was performed. The sole intentional workspace write is this document through `apply_patch`. No credential stores, `.env` contents, or tokens were read. No internet lookup was needed: claims below concern local observations and inspected source, not current upstream availability.
+Audit workspace: `<workspace>`. Observations were collected on 2026-10-12, approximately 21:10–21:24 Africa/Casablanca (UTC+01:00). This is a report-only sidecar: no training, model inference, dataset-code execution, installation, download, service start/stop, external write, checklist edit, or code/data edit was performed. The sole intentional workspace write is this document through `apply_patch`. No credential stores, `.env` contents, or tokens were read. No internet lookup was needed: claims below concern local observations and inspected source, not current upstream availability.
 
 No applicable `AGENTS.md` was found in the workspace search or its checked ancestor directories. `git status --short` returned “not a git repository”; there is no Git diff/commit provenance available for this checkout. File hashes provide the reproducibility anchors instead. The using-superpowers workflow and verification-before-completion skill informed the evidence checks; no implementation workflow was invoked for this audit.
 
@@ -38,10 +38,10 @@ Treat `datasets/training-semantic-screened-20261012/manifest.json` as the latest
 Configured by `scripts/start-forge.ps1`:
 
 ```text
-Model: C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf
+Model: <user-home>/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf
 Bytes: 4683073536
 SHA256: 509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c
-Server: C:/Users/LENOVO/Tools/llama.cpp/b10999/llama-server.exe
+Server: <user-home>/Tools/llama.cpp/b10999/llama-server.exe
 --version: 0.4.1-dev (build 10999, commit b04d4e567)
 Compiler: Clang 20.1.8, Windows x86_64
 Server EXE SHA256: 7f87cd6a3cc28b6dfeb1e7a73393b8fdae99530c69bbec42f34fa9b980505f24
@@ -72,7 +72,7 @@ The first tokenizer hash command also encountered the `.cache` directory; six ac
 
 `Get-Command ollama` found no executable. No Ollama process or listener on 11434 was observed. The default `.ollama/models`, `AppData/Local/Programs/Ollama`, and `AppData/Local/Ollama` locations were absent. No override was found for `OLLAMA_MODELS`, `OLLAMA_HOST`, `HF_HOME`, `HUGGINGFACE_HUB_CACHE`, or `TRANSFORMERS_CACHE` in the audit shell. `LLAMA_SERVER_URL` was also unset there; another future process could have a different environment.
 
-The recursive `C:/Users/LENOVO/Models` inventory contained the Qwen GGUF and its cache files only. The checked HF hub contained only the Qwen tokenizer repository reference. No Phi artifact, exact variant, digest, or tokenizer was found in these locations or the inspected runtime configuration. This is a bounded inventory, not a whole-disk assertion. The project uses llama.cpp HTTP inference; Ollama is not a necessary dependency for the current path. Merely installing Ollama would not resolve the baseline gaps.
+The recursive `<user-home>/Models` inventory contained the Qwen GGUF and its cache files only. The checked HF hub contained only the Qwen tokenizer repository reference. No Phi artifact, exact variant, digest, or tokenizer was found in these locations or the inspected runtime configuration. This is a bounded inventory, not a whole-disk assertion. The project uses llama.cpp HTTP inference; Ollama is not a necessary dependency for the current path. Merely installing Ollama would not resolve the baseline gaps.
 
 ## Hardware and installed dependencies
 
@@ -90,7 +90,7 @@ Fresh CIM/CLI observations:
 
 The Qwen file alone is 4.36 GiB, larger than available RAM at the probe. CPU mmap inference may still be possible with reclaimable memory/pagefile, but context/KV-cache and API overhead add pressure; no throughput or safe context size has been demonstrated. Run models sequentially, with one request in flight, after checking current resources. Do not infer local 7B training capacity from quantized CPU inference. No GPU training environment or cloud runtime was inspected.
 
-Python launcher inventory: `C:/Python313/python.exe` is 3.13.3; `C:/Users/LENOVO/AppData/Local/Programs/Python/Python311/python.exe` is 3.11.9. Project `.venv-pipelines/Scripts/python.exe` is 3.13.3, with `include-system-site-packages=true`. A normal `-B -P` probe confirms user-site loading is enabled. Most packages below reside at `C:/Users/LENOVO/AppData/Roaming/Python/Python313/site-packages`, not inside the venv.
+Python launcher inventory: `<python-3.13>/python.exe` is 3.13.3; `<user-home>/AppData/Local/Programs/Python/Python311/python.exe` is 3.11.9. Project `.venv-pipelines/Scripts/python.exe` is 3.13.3, with `include-system-site-packages=true`. A normal `-B -P` probe confirms user-site loading is enabled. Most packages below reside at `<user-home>/AppData/Roaming/Python/Python313/site-packages`, not inside the venv.
 
 | Dependency | Observed local version/status |
 |---|---|
@@ -152,12 +152,12 @@ These actions are recommendations for a later implementation/run. They were not 
 Run these from the workspace root to reproduce read-only checks; they do not establish a scored baseline:
 
 ```powershell
-Set-Location -LiteralPath 'C:/Users/LENOVO/Downloads/project Pr lotfi'
+Set-Location -LiteralPath '<workspace>'
 & '.\.venv-pipelines\Scripts\python.exe' -B training/validate_training_gate.py datasets/training-semantic-screened-20261012/manifest.json
 Get-FileHash -Algorithm SHA256 -LiteralPath 'datasets/training-semantic-screened-20261012/manifest.json'
 Get-ChildItem -LiteralPath 'datasets/training-semantic-screened-20261012' -File -Filter '*.zip' | Get-FileHash -Algorithm SHA256
-& 'C:/Users/LENOVO/Tools/llama.cpp/b10999/llama-server.exe' --version
-Get-FileHash -Algorithm SHA256 -LiteralPath 'C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf'
+& '<user-home>/Tools/llama.cpp/b10999/llama-server.exe' --version
+Get-FileHash -Algorithm SHA256 -LiteralPath '<user-home>/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf'
 docker --version
 docker info --format '{{.ServerVersion}}'
 ```

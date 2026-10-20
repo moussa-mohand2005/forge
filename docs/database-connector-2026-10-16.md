@@ -55,7 +55,7 @@ Set `FORGE_READ_DATABASES` to a JSON object in the server environment, for examp
 {
   "reporting": {
     "driver": "sqlite",
-    "path": "C:/server/exports/reporting.db",
+    "path": "/srv/exports/reporting.db",
     "tables": {"inventory": ["id", "label"]}
   },
   "warehouse": {

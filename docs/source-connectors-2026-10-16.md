@@ -144,7 +144,7 @@ persistent server configuration was modified. Outside that child, GitHub remains
 unavailable because its allowlist is unset.
 
 The full backend suite was attempted. It failed collection because the active
-`C:\Python313` interpreter lacks `mcp` (`test_mcp_client.py`). While other workers
+`<python-3.13>` interpreter lacks `mcp` (`test_mcp_client.py`). While other workers
 were integrating MCP, a follow-up run excluding that test encountered 29 further
 collection errors from the same missing dependency through `app.mcp_client`.
 Dependencies and other workers' files were not modified to address this.
