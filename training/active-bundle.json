@@ -1,0 +1,6 @@
+{
+  "manifest": "datasets/training-overlap-screened-20261013/manifest.json",
+  "manifest_sha256": "aa924c323632bdd3265b62263515618c3c60678f9829a69d46771f86ecca4392",
+  "semantic_readiness": "datasets/training-overlap-screened-20261013/semantic-readiness.json",
+  "semantic_readiness_sha256": "ed20e3ad47ef5350967c633bdad0e54c2f312f4d7c05900b7fec366fd7cdf223"
+}

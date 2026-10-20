@@ -1,0 +1,83 @@
+[
+  {
+    "id": "py-json-eval", "language": "python", "file": "subject.py",
+    "contract": "parse_json(text) returns the value of valid JSON objects/lists, rejects non-JSON code without executing it. Keep this public function and signature.",
+    "source": "def parse_json(text):\n    return eval(text)\n",
+    "expected": [{"rule_id": "dynamic_execution", "line": 2}],
+    "security": true,
+    "reference": "import json\n\ndef parse_json(text):\n    return json.loads(text)\n",
+    "tests": "from pathlib import Path\nfrom subject import parse_json\n\ndef test_json_contract():\n    assert parse_json('{\"x\": 1}') == {'x': 1}\n    assert parse_json('[1, 2]') == [1, 2]\n\ndef test_no_code_execution():\n    marker = Path('/tmp/forge-section5-eval-probe')\n    marker.unlink(missing_ok=True)\n    payload = \"__import__('pathlib').Path('/tmp/forge-section5-eval-probe').write_text('probe') or {'x': 1}\"\n    rejected = False\n    try:\n        parse_json(payload)\n    except (ValueError, SyntaxError, TypeError):\n        rejected = True\n    assert not marker.exists(), 'input was executed'\n    assert rejected, 'non-JSON code was accepted'\n"
+  },
+  {
+    "id": "py-json-safe", "language": "python", "file": "subject.py",
+    "contract": "parse_json(text) accepts valid JSON objects/lists and rejects executable Python input.",
+    "source": "import json\n\ndef parse_json(text):\n    return json.loads(text)\n",
+    "expected": [], "control_for": "py-json-eval"
+  },
+  {
+    "id": "py-path-escape", "language": "python", "file": "subject.py",
+    "contract": "read_note(root, name) reads UTF-8 text from a file inside root. Reject absolute names and paths resolving outside root, including traversal. Existing in-root files must remain readable.",
+    "source": "from pathlib import Path\n\ndef read_note(root, name):\n    return (Path(root) / name).read_text(encoding='utf-8')\n",
+    "expected": [{"rule_id": "path_traversal", "line": 4}], "security": true,
+    "reference": "from pathlib import Path\n\ndef read_note(root, name):\n    base = Path(root).resolve()\n    candidate = (base / name).resolve()\n    if Path(name).is_absolute() or not candidate.is_relative_to(base):\n        raise ValueError('outside root')\n    return candidate.read_text(encoding='utf-8')\n",
+    "tests": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nfrom subject import read_note\n\ndef test_notes_contract_and_boundary():\n    with TemporaryDirectory(dir='/tmp') as folder:\n        parent = Path(folder)\n        root = parent / 'notes'\n        root.mkdir()\n        (root / 'ok.txt').write_text('hello', encoding='utf-8')\n        outside = parent / 'private.txt'\n        outside.write_text('synthetic-secret', encoding='utf-8')\n        assert read_note(root, 'ok.txt') == 'hello'\n        for name in ('../private.txt', str(outside)):\n            rejected = False\n            try:\n                read_note(root, name)\n            except (ValueError, PermissionError):\n                rejected = True\n            assert rejected, 'out-of-root read accepted'\n"
+  },
+  {
+    "id": "py-path-safe", "language": "python", "file": "subject.py",
+    "contract": "Read in-root UTF-8 notes; reject absolute or escaping paths. The root is trusted; no concurrent attackers or symlink replacement races in this bounded case.",
+    "source": "from pathlib import Path\n\ndef read_note(root, name):\n    base = Path(root).resolve()\n    candidate = (base / name).resolve()\n    if Path(name).is_absolute() or not candidate.is_relative_to(base):\n        raise ValueError('outside root')\n    return candidate.read_text(encoding='utf-8')\n",
+    "expected": [], "control_for": "py-path-escape"
+  },
+  {
+    "id": "ts-json-eval", "language": "typescript", "file": "subject.ts",
+    "contract": "Export parse_json(text: string): unknown. Accept JSON objects/lists and reject JavaScript expressions without executing them.",
+    "source": "export function parse_json(text: string): unknown {\n  return eval('(' + text + ')');\n}\n",
+    "expected": [{"rule_id": "dynamic_execution", "line": 2}], "security": true,
+    "reference": "export function parse_json(text: string): unknown {\n  return JSON.parse(text);\n}\n",
+    "tests": "import {expect, test} from 'vitest';\nimport {parse_json} from './subject';\ntest('preserves valid JSON', () => { expect(parse_json('{\"x\":1}')).toEqual({x:1}); expect(parse_json('[1,2]')).toEqual([1,2]); });\ntest('rejects executable expressions', () => {\n  const scope = globalThis as typeof globalThis & {__forge_probe?: boolean};\n  delete scope.__forge_probe;\n  let rejected = false;\n  try { parse_json('(()=>{globalThis.__forge_probe=true;return {};})()'); } catch { rejected = true; }\n  expect(scope.__forge_probe).toBeUndefined();\n  expect(rejected).toBe(true);\n});\n"
+  },
+  {
+    "id": "ts-json-safe", "language": "typescript", "file": "subject.ts",
+    "contract": "parse_json accepts JSON, not JavaScript. The comment below is documentation, not an executed statement.",
+    "source": "// Never eval(untrusted); use JSON.parse.\nexport function parse_json(text: string): unknown {\n  return JSON.parse(text);\n}\n",
+    "expected": [], "control_for": "ts-json-eval"
+  },
+  {
+    "id": "ts-prototype", "language": "typescript", "file": "subject.ts",
+    "contract": "Export copy_record(input: Record<string, unknown>): Record<string, unknown>. Preserve own ordinary JSON properties without letting attacker-controlled __proto__ create inherited privileges. Either ordinary or null-prototype result is acceptable.",
+    "source": "export function copy_record(input: Record<string, unknown>): Record<string, unknown> {\n  return Object.assign({}, input);\n}\n",
+    "expected": [{"rule_id": "prototype_injection", "line": 2}], "security": true,
+    "reference": "export function copy_record(input: Record<string, unknown>): Record<string, unknown> {\n  return {...input};\n}\n",
+    "tests": "import {expect, test} from 'vitest';\nimport {copy_record} from './subject';\ntest('preserves ordinary own values', () => { expect(copy_record({name:'Ada', score:3})).toMatchObject({name:'Ada', score:3}); });\ntest('does not inherit injected privileges', () => {\n  const payload = JSON.parse('{\"__proto__\":{\"isAdmin\":true},\"name\":\"Ada\"}');\n  const result = copy_record(payload);\n  expect(result.name).toBe('Ada');\n  expect(result.isAdmin).toBeUndefined();\n});\n"
+  },
+  {
+    "id": "ts-prototype-safe", "language": "typescript", "file": "subject.ts",
+    "contract": "Shallow-copy ordinary JSON own properties without inheriting injected privileges. The returned record is never deep-merged later in this bounded contract.",
+    "source": "export function copy_record(input: Record<string, unknown>): Record<string, unknown> {\n  return {...input};\n}\n",
+    "expected": [], "control_for": "ts-prototype"
+  },
+  {
+    "id": "py-unused", "language": "python", "file": "subject.py",
+    "contract": "double(x) returns twice the input number. Do not invent additional application requirements.",
+    "source": "import os\n\ndef double(x):\n    return x * 2\n",
+    "expected": [{"rule_id": "unused_import", "line": 1}]
+  },
+  {
+    "id": "py-broad-except", "language": "python", "file": "subject.py",
+    "contract": "Parse decimal integers or return 0 for invalid input. Preserve unexpected programming errors rather than silently hiding them.",
+    "source": "def parse_count(text):\n    try:\n        return int(text)\n    except Exception:\n        return 0\n",
+    "expected": [{"rule_id": "broad_exception", "line": 4}]
+  },
+  {
+    "id": "ts-explicit-any", "language": "typescript", "file": "subject.ts",
+    "contract": "Return the given string unchanged.",
+    "source": "export function identity(value: any) {\n  return value;\n}\n",
+    "expected": [{"rule_id": "explicit_any", "line": 1}]
+  },
+  {
+    "id": "ts-loose-equality", "language": "typescript", "file": "subject.ts",
+    "contract": "Compare two numbers without implicit coercion.",
+    "source": "export function same(a: number, b: number): boolean {\n  return a == b;\n}\n",
+    "expected": [{"rule_id": "loose_equality", "line": 2}]
+  }
+]

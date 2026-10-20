@@ -1,0 +1,76 @@
+/* Panel geometry is shared with the drag handles, including at narrow widths. */
+.ide-app.editor-mode {
+  --rail-width: 48px;
+  --left-panel-size: min(var(--sidebar-width, 260px), 35vw);
+}
+.ide-app .forge-activity-rail { width: var(--rail-width); }
+.ide-app .workspace-sidebar {
+  left: var(--rail-width);
+  width: var(--left-panel-size);
+  transform: none;
+}
+.ide-app .workspace-main {
+  margin-left: calc(var(--rail-width) + var(--left-panel-size));
+  min-width: 0;
+  padding-top: 42px;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.workspace-main .ide-workbench {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--assistant-width, 300px), 35vw));
+  min-width: 0;
+  min-height: 0;
+}
+.workspace-main .code-column { min-width: 0; min-height: 0; overflow: hidden; }
+.workspace-main .source-container { min-height: 0; }
+.workspace-main .copilot-panel {
+  display: flex;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.workspace-main .bottom-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: min(var(--terminal-height, 240px), 65%);
+  min-height: 90px;
+  min-width: 0;
+  overflow: hidden;
+}
+.workspace-main .bottom-tabs { flex: 0 0 36px; position: static; }
+.workspace-main .bottom-panel > .terminal-lines { flex: 1; min-height: 0; overflow: auto; }
+.workspace-main .bottom-panel .forge-terminal-overlay {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 0;
+}
+.workspace-main .forge-terminal-overlay pre { min-height: 0; min-width: 0; overflow: auto; overflow-wrap: anywhere; }
+.workspace-main .forge-terminal-overlay form { flex-shrink: 0; min-width: 0; }
+.workspace-main .forge-terminal-overlay button { flex-shrink: 0; }
+.panel-resize-handle {
+  position: absolute;
+  z-index: 45;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+}
+.panel-resize-handle:hover, .panel-resize-handle:focus-visible {
+  background: #68a9ed;
+  outline: none;
+}
+.resize-left { top: 0; bottom: 0; right: 0; width: 5px; cursor: col-resize; }
+.resize-right { top: 0; bottom: 0; left: 0; width: 5px; cursor: col-resize; }
+.resize-bottom { left: 0; right: 0; top: 0; height: 5px; cursor: row-resize; }
+@media (max-width: 760px) {
+  .ide-app.editor-mode { --rail-width: 42px; }
+  .workspace-main .forge-terminal-overlay form { gap: 4px; padding: 6px; flex-wrap: wrap; }
+  .workspace-main .forge-terminal-overlay input { flex-basis: 50%; }
+}

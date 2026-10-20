@@ -1,0 +1,31 @@
+{
+  "catalog_version": 1,
+  "created_at": "2026-09-18",
+  "purpose": "Source-level provenance and license triage before training in Google Colab.",
+  "training_policy": {
+    "automatic_license_approval": false,
+    "row_approval_required": true,
+    "evaluation_only_is_not_training_data": true
+  },
+  "tokenizer": {
+    "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "local_path": "training/tokenizers/Qwen2.5-Coder-7B-Instruct",
+    "chat_template_verified": true,
+    "vocab_size": 151643,
+    "weights_downloaded": false
+  },
+  "sources": [
+    {"id":"swe-gym","agent":"debugging","role":"training_candidate","url":"https://huggingface.co/datasets/SWE-Gym/SWE-Gym","revision":"bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb","license":"MIT","license_status":"review_required","row_approval":"pending"},
+    {"id":"codesearchnet-python","agent":"documentation","role":"training_candidate","url":"https://huggingface.co/datasets/code-search-net/code_search_net","revision":"bd0cf261e357a3eb5c8fba490d23ec1a1cd59555","license":"other","license_status":"repository_and_file_review_required","row_approval":"pending"},
+    {"id":"codesearchnet-javascript","agent":"documentation","role":"training_candidate","url":"https://huggingface.co/datasets/code-search-net/code_search_net","revision":"not_pinned_in_existing_manifest","license":"other","license_status":"revision_and_file_review_required","row_approval":"pending"},
+    {"id":"codereviewer-comment-generation","agent":"code-review","role":"training_candidate","url":"https://zenodo.org/records/6900648","revision":"zenodo-record-6900648","license":"source_specific_review_required","license_status":"record_and_repository_provenance_map_required","row_approval":"pending"},
+    {"id":"codereviewer-refinement","agent":"code-review","role":"training_candidate","url":"https://zenodo.org/records/6900648","revision":"zenodo-record-6900648","license":"source_specific_review_required","license_status":"record_and_repository_provenance_map_required","row_approval":"pending"},
+    {"id":"codereviewer-quality","agent":"code-review","role":"training_candidate","url":"https://zenodo.org/records/6900648","revision":"zenodo-record-6900648","license":"source_specific_review_required","license_status":"record_and_repository_provenance_map_required","row_approval":"pending"},
+    {"id":"cvefixes","agent":"code-analysis","role":"training_and_evaluation_candidate","url":"https://zenodo.org/records/13118970","revision":"CVEfixes_v1.0.8","license":"CC-BY-4.0_for_dataset_included_repositories_separate_review","license_status":"dataset_license_identified_repository_review_required","row_approval":"pending"},
+    {"id":"methods2test","agent":"test-generation","role":"training_candidate_java_junit","url":"https://github.com/microsoft/methods2test","revision":"574b84b633eaaa0efb83afd80b29878a9537ed90","license":"MIT_repo_extracted_repositories_review_required","license_status":"review_required","row_approval":"pending"},
+    {"id":"nl2bash","agent":"devops","role":"training_candidate_supplement","url":"https://github.com/TellinaTool/nl2bash","revision":"d6b9f5bdff45621d190134e31ab63b7bf7002190","license":"MIT_as_declared_by_repository","license_status":"data_scope_review_required","row_approval":"pending"},
+    {"id":"testgeneval","agent":"test-generation","role":"evaluation_only","url":"https://github.com/codymlewis/TestGenEval","revision":"67ea3ff37643b3078413d6e4fadaae00ce8d9e5d","license":"mixed_third_party_review_required","license_status":"not_for_training","row_approval":"not_for_training"},
+    {"id":"bugsjs","agent":"debugging","role":"evaluation_only_candidate","url":"https://github.com/BugSwarm/bugsjs","revision":"7abbad3e4df12cd5294110bb5db11b7d5bc758a6","license":"MIT_repo_underlying_projects_review_required","license_status":"not_for_training","row_approval":"not_for_training"},
+    {"id":"bugswarm","agent":"devops","role":"evaluation_or_metadata_only","url":"https://www.bugswarm.org/dataset/","revision":"not_downloaded","license":"artifact_specific_review_required","license_status":"blocked_windows_checkout_and_not_downloaded","row_approval":"not_for_training"}
+  ]
+}

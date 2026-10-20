@@ -1,0 +1,18 @@
+.integrated-terminal { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: #151a21; }
+.integrated-terminal[hidden], .terminal-session-pane[hidden] { display: none; }
+.workspace-main .bottom-panel[hidden] { display: none; }
+.terminal-session-tabs { display: flex; flex: 0 0 30px; gap: 4px; align-items: stretch; overflow-x: auto; scrollbar-width: thin; padding: 0 8px; background: #1b2028; border-bottom: 1px solid #2b3542; }
+.terminal-session-tab { display: flex; align-items: center; flex-shrink: 0; border-bottom: 1px solid transparent; }
+.terminal-session-tab.active { border-bottom-color: #7cb3eb; background: #222c38; }
+.terminal-session-tabs button { display: flex; align-items: center; padding: 4px 7px; color: #acbbce; font-size: 11px; white-space: nowrap; }
+.terminal-session-tabs button:hover { background: #303d4d; }
+.terminal-session-pane { display: flex; flex: 1; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+.terminal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex: 0 0 25px; padding: 0 10px; }
+.terminal-actions > span { margin-right: auto; font-size: 10px; color: #8b9eb4; }
+.terminal-actions button { display: grid; place-items: center; padding: 4px; color: #aebed2; border-radius: 3px; }
+.terminal-actions button:hover { background: #2c394b; }
+.xterm-host { flex: 1; min-width: 0; min-height: 0; overflow: hidden; padding: 0 8px 4px; }
+.xterm-host .xterm { height: 100%; }
+.xterm-host .xterm-viewport { scrollbar-width: thin; }
+.terminal-empty { margin: auto; padding: 12px; color: #abcff4; font-size: 12px; }
+.terminal-clipboard-error { padding: 4px 10px; color: #efb6a9; }

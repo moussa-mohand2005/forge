@@ -1,0 +1,201 @@
+{
+  "source_manifest_sha256": "aa924c323632bdd3265b62263515618c3c60678f9829a69d46771f86ecca4392",
+  "seed": 42,
+  "training_approved": false,
+  "replacement": true,
+  "formula": "p(task) proportional to sqrt(n); p(language|task) proportional to sqrt(n); row weight = p(task)*p(language|task)/n(bucket)",
+  "tasks": {
+    "code-analysis": {
+      "records": 0,
+      "probability": 0,
+      "languages": {}
+    },
+    "code-review-code-refinement": {
+      "records": 49421,
+      "probability": 0.17482827830331021,
+      "languages": {
+        "python": {
+          "records": 8681,
+          "probability": 0.14768107175215342
+        },
+        "go": {
+          "records": 8354,
+          "probability": 0.14487291304153335
+        },
+        "ruby": {
+          "records": 3752,
+          "probability": 0.09708930051502103
+        },
+        "php": {
+          "records": 2844,
+          "probability": 0.08452880968337965
+        },
+        "java": {
+          "records": 10135,
+          "probability": 0.15957021634722637
+        },
+        "c++": {
+          "records": 2428,
+          "probability": 0.07810238544756704
+        },
+        "csharp": {
+          "records": 6862,
+          "probability": 0.13130017780562564
+        },
+        "javascript": {
+          "records": 5864,
+          "probability": 0.12137715065831355
+        },
+        "c": {
+          "records": 501,
+          "probability": 0.03547797474917988
+        }
+      }
+    },
+    "code-review-comment-generation": {
+      "records": 5546,
+      "probability": 0.05856603853435852,
+      "languages": {
+        "ruby": {
+          "records": 1063,
+          "probability": 0.15425666502902813
+        },
+        "javascript": {
+          "records": 590,
+          "probability": 0.11492203597341372
+        },
+        "python": {
+          "records": 534,
+          "probability": 0.10933216147318084
+        },
+        "go": {
+          "records": 1419,
+          "probability": 0.17822495072466588
+        },
+        "csharp": {
+          "records": 787,
+          "probability": 0.13272864835304887
+        },
+        "c++": {
+          "records": 201,
+          "probability": 0.06707726312609043
+        },
+        "c": {
+          "records": 125,
+          "probability": 0.05289715467716136
+        },
+        "java": {
+          "records": 527,
+          "probability": 0.10861320099284927
+        },
+        "php": {
+          "records": 300,
+          "probability": 0.08194791965056149
+        }
+      }
+    },
+    "code-review-diff-quality": {
+      "records": 23177,
+      "probability": 0.11972491204646461,
+      "languages": {
+        "javascript": {
+          "records": 3170,
+          "probability": 0.13215592122085176
+        },
+        "python": {
+          "records": 5112,
+          "probability": 0.1678233623098135
+        },
+        "java": {
+          "records": 3225,
+          "probability": 0.1332974541086838
+        },
+        "ruby": {
+          "records": 3138,
+          "probability": 0.13148719626538607
+        },
+        "go": {
+          "records": 4208,
+          "probability": 0.15226316776547136
+        },
+        "php": {
+          "records": 871,
+          "probability": 0.06927333126189363
+        },
+        "csharp": {
+          "records": 2658,
+          "probability": 0.1210136843573275
+        },
+        "c++": {
+          "records": 507,
+          "probability": 0.052851945069430674
+        },
+        "c": {
+          "records": 288,
+          "probability": 0.03983393764114166
+        }
+      }
+    },
+    "debugging": {
+      "records": 756,
+      "probability": 0.02162304310323337,
+      "languages": {
+        "unknown": {
+          "records": 756,
+          "probability": 1
+        }
+      }
+    },
+    "devops": {
+      "records": 10036,
+      "probability": 0.07878367631491788,
+      "languages": {
+        "shell": {
+          "records": 10036,
+          "probability": 1
+        }
+      }
+    },
+    "documentation": {
+      "records": 54179,
+      "probability": 0.18305070620240463,
+      "languages": {
+        "javascript": {
+          "records": 54179,
+          "probability": 1
+        }
+      }
+    },
+    "test-generation": {
+      "records": 213557,
+      "probability": 0.3634233454953108,
+      "languages": {
+        "unknown": {
+          "records": 213557,
+          "probability": 1
+        }
+      }
+    }
+  },
+  "profile_sha256": "8f9a815002b138024779f8fb225356e0b083f250a607d4dad9ee04d43f99d5f6",
+  "tokenizer": {
+    "files": {
+      "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+      "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "add_generation_prompt": false,
+    "max_sequence_length": 2048,
+    "truncation": false
+  },
+  "status": "prepared_not_applied_to_training",
+  "epoch_draws": 356672,
+  "source_policy": "Natural source distribution within each task/language bucket; source metadata never inferred; no additional source weighting.",
+  "validation_policy": "Natural unweighted eligible Validation only; Code Analysis pending excluded from loss.",
+  "test_policy": "Never sampled or used for checkpoint selection.",
+  "limits": "Sampling with replacement may repeat small datasets; square-root balancing is a fixed initial policy, not empirically optimized. No packing, truncation, training, baseline, or semantic approval."
+}

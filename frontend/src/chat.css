@@ -1,0 +1,81 @@
+.copilot-panel { background: #191b20; border-left-color: #303238; }
+.copilot-panel .copilot-heading { position: relative; height: 54px; padding: 0 16px; border-bottom: 0; }
+.copilot-panel .assistant-heading-text { min-width: 0; }
+.copilot-panel .assistant-heading-text strong { font-size: 11px; letter-spacing: .6px; }
+.copilot-panel .assistant-heading-text small { display: none; }
+.copilot-panel .assistant-chat-switcher { position: relative; display: flex; align-items: center; gap: 8px; margin: 0 16px; padding: 0 0 12px; flex-shrink: 0; border-bottom: 1px solid #2b2d33; background: transparent; }
+.copilot-panel .assistant-chat-switcher select { flex: 1; min-width: 0; appearance: none; font-size: 12px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: #a8acb7; padding: 4px 24px 4px 0; cursor: pointer; }
+.copilot-panel .assistant-chat-switcher select:hover { color: #e6e7ec; }
+.copilot-panel .assistant-chat-switcher select option { background: #24262c; color: #e6e7ec; }
+.assistant-chat-switcher > svg { position: absolute; right: 4px; top: 7px; pointer-events: none; color: #8c909b; }
+.copilot-panel .assistant-chat-switcher button { flex: 0 0 32px; border-radius: 6px; }
+.copilot-panel .copilot-body { padding: 24px 18px; gap: 24px; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #41444d transparent; }
+.copilot-panel .chat-message { display: block; flex-shrink: 0; margin: 0; min-width: 0; max-width: 100%; font-size: 14px; line-height: 1.85; color: #dedfe5; letter-spacing: normal; }
+.copilot-panel .chat-message:not(.user-message) { align-self: stretch; width: 100%; padding: 0; background: transparent; border: 0; border-radius: 0; }
+.copilot-panel .chat-message.user-message { align-self: flex-end; width: fit-content; max-width: 90%; padding: 10px 15px; background: #2c2e36; border: 0; border-radius: 18px 18px 5px 18px; }
+.chat-content { min-width: 0; overflow-wrap: anywhere; }
+.chat-content p { margin: 0 0 9px; white-space: pre-wrap; text-align: start; unicode-bidi: plaintext; }
+.chat-content p:last-child { margin-bottom: 0; }
+.chat-content h4 { margin: 14px 0 8px; font-size: 14px; text-align: start; }
+.chat-content strong { color: #eef2f7; font-weight: 600; }
+.chat-content ol, .chat-content ul { margin: 10px 0; padding-inline-start: 24px; padding-inline-end: 0; }
+.chat-content li { padding-inline-start: 3px; margin: 7px 0; text-align: start; }
+.chat-content :not(pre) > code { display: inline; direction: ltr; unicode-bidi: isolate; background: #253142; color: #c0d7f2; border-radius: 4px; padding: 2px 5px; font: .9em Consolas, monospace; }
+.chat-code-block { margin: 14px 0; min-width: 0; max-width: 100%; border: 1px solid #35373f; border-radius: 12px; overflow: hidden; background: #14161a; text-align: left; unicode-bidi: isolate; }
+.chat-code-header { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; background: #22242a; font-size: 11px; color: #a2a6b2; }
+.chat-code-header button { display: flex; align-items: center; gap: 5px; padding: 3px 5px; border-radius: 4px; color: #bdcada; }
+.chat-code-header button:hover { background: #344154; }
+.chat-code-block pre { margin: 0; padding: 12px; overflow-x: auto; white-space: pre; direction: ltr; text-align: left; font: 12px/1.7 Consolas, monospace; color: #d6e4f3; }
+.chat-code-block small { display: block; padding: 6px 10px; }
+.chat-empty { margin: auto 0; padding: 36px 4px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #e0e2e9; text-align: center; }
+.chat-empty > svg { box-sizing: content-box; padding: 13px; color: #c3c9f4; background: #272a35; border: 1px solid #353946; border-radius: 16px; }
+.chat-empty > span { font-size: 18px; font-weight: 500; letter-spacing: -.3px; }
+.chat-empty > p { font-size: 13px; line-height: 1.7; color: #979ba8; text-align: center; margin: 0; }
+.copilot-panel .copilot-compose { padding: 12px; flex-shrink: 0; border-top: 0; }
+.copilot-panel .copilot-compose form { padding: 13px; border-radius: 18px; background: #26282f; border: 1px solid #3b3e48; transition: border-color .15s; }
+.copilot-panel .copilot-compose form:focus-within { border-color: #777e9b; }
+.copilot-panel .copilot-compose textarea { box-sizing: border-box; display: block; min-height: 64px; max-height: 180px; height: auto; font-size: 14px; line-height: 1.7; text-align: start; unicode-bidi: plaintext; resize: vertical; margin-bottom: 10px; color: #eceef4; }
+.copilot-panel .copilot-compose textarea::placeholder { color: #959aa8; }
+.copilot-panel .copilot-compose form button { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0; background: #e4e6f0; color: #20222a; }
+.copilot-panel .copilot-compose form button:hover:not(:disabled) { background: #fff; }
+.copilot-panel .copilot-compose form button:disabled { opacity: .3; cursor: not-allowed; }
+.copilot-panel .copilot-compose > small { display: flex; flex-wrap: wrap; font-size: 10px; color: #9196a3; margin-top: 10px; gap: 5px; }
+.copilot-panel .chat-loading, .copilot-panel .chat-error { font-size: 12px; line-height: 1.6; }
+.copilot-panel .chat-error { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.copilot-panel .chat-retry-button { padding: 3px 8px; border: 1px solid #557da5; border-radius: 4px; color: #dcecff; background: #253b55; font-size: 11px; }
+.copilot-panel .chat-retry-button:disabled { opacity: .55; cursor: default; }
+
+/* Keep advanced actions out of the reading area until requested. */
+.copilot-panel .assistant-brand { gap: 9px; letter-spacing: 0; color: #eef0f6; }
+.assistant-brand strong { font-size: 16px; font-weight: 600; letter-spacing: -.4px; }
+.copilot-panel .assistant-brand svg { color: #bdc5f4; }
+.assistant-header-actions { display: flex; align-items: center; gap: 4px; }
+.assistant-tools > summary, .assistant-new-chat { display: flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 9px; border: 0; border-radius: 8px; color: #b1b5c1; background: transparent; font-size: 12px; cursor: pointer; list-style: none; }
+.assistant-tools > summary::-webkit-details-marker { display: none; }
+.assistant-tools > summary:hover, .assistant-tools[open] > summary, .assistant-new-chat:hover { background: #2c2f38; color: #f0f1f6; }
+.assistant-new-chat { width: 32px; padding: 0; }
+.assistant-tools-menu { position: absolute; top: 48px; inset-inline: 12px; z-index: 46; max-height: min(380px, 60vh); overflow-y: auto; padding: 8px; border: 1px solid #414550; border-radius: 14px; background: #24272e; box-shadow: 0 14px 35px #0007; }
+.assistant-tools-title { display: grid; gap: 4px; padding: 8px 9px 12px; }
+.assistant-tools-title strong { color: #edf0f6; font-size: 13px; font-weight: 600; }
+.assistant-tools-title small { color: #969cac; font-size: 11px; }
+.assistant-agent-picker { display: grid; gap: 6px; margin: 0 8px 8px; color: #a9afbd; font-size: 11px; }
+.assistant-agent-picker select { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid #434957; border-radius: 8px; background: #1c1f26; color: #e3e6ee; font: inherit; font-size: 12px; }
+.assistant-tools-menu > button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 9px; border: 0; border-radius: 8px; color: #c6ccd9; background: transparent; text-align: left; }
+.assistant-tools-menu > button > svg { flex-shrink: 0; color: #b4bdd8; }
+.assistant-tools-menu > button > span { display: grid; gap: 4px; min-width: 0; }
+.assistant-tools-menu > button strong { font-size: 12px; font-weight: 500; color: #e5e8f0; }
+.assistant-tools-menu > button small { font-size: 11px; line-height: 1.4; color: #9ca3b3; }
+.assistant-tools-menu > button:hover:not(:disabled) { background: #343946; }
+.assistant-tools-menu > button:disabled { opacity: .4; cursor: not-allowed; }
+.assistant-tools-menu > p { margin: 8px 9px 4px; padding-top: 10px; border-top: 1px solid #363b46; font-size: 10px; line-height: 1.6; color: #8d95a5; }
+.assistant-file-toggle { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: calc(100% - 44px); height: 28px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; font-size: 11px; color: #a3a9b7; cursor: pointer; }
+.assistant-file-toggle > input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.assistant-file-toggle > svg { flex-shrink: 0; }
+.assistant-file-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.assistant-file-toggle:hover { background: #333640; }
+.assistant-file-toggle.active { color: #d2d8ed; background: #363c50; border-color: #505d80; }
+.assistant-file-toggle:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.assistant-file-toggle:has(input:focus-visible) { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+.assistant-local-dot { width: 5px; height: 5px; border-radius: 50%; background: #87b59b; }
+.copilot-panel :is(button, summary, select):focus-visible { outline: 2px solid #a5b4fc; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .copilot-panel .copilot-compose form { transition: none; } }

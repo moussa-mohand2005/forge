@@ -1,0 +1,18 @@
+{
+  "project_root": ".",
+  "tokenizer_path": "training/tokenizers/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "max_records_per_source": 10000,
+  "license_approvals": "training/pipelines/license-approvals.example.json",
+  "repository_groups": {},
+  "sources": [
+    {"source": "codesearchnet-python", "path": "training/real-data/raw/codesearchnet-python/train-00000-of-00001.parquet"},
+    {"source": "codesearchnet-javascript", "path": "datasets/agents/documentation/raw/javascript-train.parquet"},
+    {"source": "swe-gym", "path": "training/real-data/raw/swe-gym/train-00000-of-00001.parquet"},
+    {"source": "codereviewer-comment-generation", "path": "datasets/agents/code-review/raw/Comment_Generation.zip"},
+    {"source": "codereviewer-code-refinement", "path": "datasets/agents/code-review/raw/Code_Refinement.zip"},
+    {"source": "codereviewer-quality", "path": "datasets/agents/code-review/raw/Diff_Quality_Estimation.zip"},
+    {"source": "methods2test", "path": "datasets/agents/test-generation/raw/methods2test"},
+    {"source": "nl2bash", "path": "datasets/agents/devops/raw/nl2bash"}
+  ]
+}
