@@ -25,6 +25,9 @@ from backend.app.sandbox import SandboxRequest  # noqa: E402
 
 def run_smoke() -> dict[str, object]:
     checks: dict[str, bool] = {}
+    # Keep scratch space under the project root (sandbox policy), creating the
+    # git-ignored tmp/ directory when it is absent, e.g. in a clean CI checkout.
+    (ROOT / "tmp").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="security-smoke-", dir=ROOT / "tmp") as raw_dir:
         fixture = Path(raw_dir)
         relative = fixture.relative_to(ROOT).as_posix()
