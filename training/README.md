@@ -18,7 +18,7 @@ vulnerability supervision. The user confirmed the original Colab database
 and exporter are no longer available; do not auto-approve the cleaned export.
 No archive or source flag was overwritten to implement that hold.
 
-The downloaded upstream datasets and cleaned cloud-training pilot are in [real-data/README.md](real-data/README.md). Use that directory's JSONL files and source/license manifests for the real-data workflow. The root-level files described below are **synthetic format fixtures only**, not the real training corpus.
+The downloaded upstream datasets and cleaned cloud-training pilot live in the git-ignored `real-data/` directory (provisioned locally, not shipped in this repository); see its own `README.md` and use that directory's JSONL files and source/license manifests for the real-data workflow. The root-level files described below are **synthetic format fixtures only**, not the real training corpus.
 
 Before any full training run, prepare large archives with the streaming
 token-budget gate:
