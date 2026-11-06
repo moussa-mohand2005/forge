@@ -163,12 +163,7 @@ def _safe_environment() -> dict[str, str]:
             continue
         if key.upper() in {"PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "APPDATA", "LOCALAPPDATA"}:
             result[key] = value
-    # Disable .pyc writing: this runner is used iteratively (edit a file, then
-    # re-run the tests). Timestamp-based bytecode caches have a one-second mtime
-    # resolution, so a same-size edit applied within the same second as the
-    # previous run would be masked by a stale .pyc and the retest would execute
-    # the old source. Always running from source keeps re-runs correct.
-    result.update({"CI": "true", "NO_COLOR": "1", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1"})
+    result.update({"CI": "true", "NO_COLOR": "1", "PYTHONUNBUFFERED": "1"})
     return result
 
 
