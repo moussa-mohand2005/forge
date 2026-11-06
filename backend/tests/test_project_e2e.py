@@ -58,6 +58,11 @@ def test_bug_fix_approval_and_retest_flow(tmp_path: Path, monkeypatch):
     set_test_root(tmp_path, monkeypatch)
     project = tmp_path / "bug-project"
     (project / "tests").mkdir(parents=True)
+    # A root conftest.py makes the project root importable when the sandbox runs
+    # the `pytest` console script (which, unlike `python -m pytest`, does not put
+    # the working directory on sys.path), so `from app import answer` resolves
+    # the same way on every OS instead of failing collection in a clean CI.
+    (project / "conftest.py").write_text("", encoding="utf-8")
     (project / "app.py").write_text("def answer():\n    return 1\n", encoding="utf-8")
     (project / "tests" / "test_app.py").write_text(
         "from app import answer\n\ndef test_answer():\n    assert answer() == 2\n",
@@ -73,7 +78,7 @@ def test_bug_fix_approval_and_retest_flow(tmp_path: Path, monkeypatch):
     assert applied.json()["status"] == "applied"
     assert applied.json()["backup_id"]
     after = client.post("/api/sandbox/run", json={"workspace_path": "bug-project", "command": ["pytest", "-q"], "approved": True}).json()
-    assert after["status"] == "completed", {"before": before, "after": after}
+    assert after["status"] == "completed", after
     assert after["test_summary"] == {"passed": 1}, after
 
 
