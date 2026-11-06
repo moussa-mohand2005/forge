@@ -94,14 +94,16 @@
 
 ## 4. تحسين الأداء والتوكن — PDF §2 و§4
 
+- [x] جرد العتاد والمودل وتشغيل قياس CPU أولي فعلي بـ4/8 threads وFlash Attention off/on، بتكرارين لكل إعداد وحفظ 8 نتائج خام؛ نجح كذلك smoke حي للإكمال التلقائي بجولة إضافية دون فقد الجملة. الأدلة والحدود في docs/section4-progress-2026-10-22.md. هذه بداية القياسات وليست إكمال المرحلة أو إثبات جودة/سرعة الردود الطويلة.
+- [x] تجربة تطوير حية للسياق full/reduced (حالة واحدة × تكرارين) واختبار رد طويل للأعداد 1..120: السياق المخفض أعطى 40 الصحيحة مرتين بدل 44، والسلسلة الطويلة اكتملت بجوج إكمالات تلقائية بلا حذف أو تكرار. حفظ الطلبات والأحداث والموارد والقيود في docs/section4-progress-2026-10-22.md؛ لا تعميم للجودة ولا اكتمال لبقية مقارنات المرحلة.
 - [ ] قياس FP16 وINT8 وINT4 على نفس checkpoint حيث تسمح الموارد، وتوثيق أي إعداد متعذر.
 - [ ] مقارنة الجودة والزمن والذاكرة وحجم النموذج وtokens/second بين مستويات التكميم.
-- [ ] دراسة أثر KV cache على TTFT والزمن والذاكرة بقياسات فعلية.
-- [ ] دراسة efficient attention المدعومة بالعتاد/runtime، أو توثيق سبب عدم دعمها.
-- [ ] دراسة batching/concurrency وقياس throughput وlatency لكل مستخدم وحالات الازدحام والفشل.
-- [ ] قياس أثر تحسين الـprompt وتقليل/ضغط السياق على الجودة والتوكن والزمن؛ تجهيز اختيار السياق لا يعوض التجربة.
-- [ ] قياس كلفة خطوة اختيار الأداة بواسطة المودل وتحسينها عند الحاجة دون إعادة التوجيه بالكلمات المفتاحية.
-- [ ] تقييم الردود الطويلة والإكمال التلقائي: الاكتمال والتكرار وعدد الجولات والتوكن والزمن؛ streaming موجود ولا يحتاج إعادة بناء.
+- [x] دراسة KV cache فعلياً: تخصيص f16=224MiB مقابل q8-K/f16-V=171.5MiB بنفس السياق والـslots، native benchmark بتكرارين وHTTP هادئ مع TTFT/الزمن/RSS والأجوبة محفوظة. التوفير52.5MiB من KV فقط، لا RAM كاملة؛ لا تسريع عام مثبت ولا تغيير للمنتج. تجربة verbose الأولى محفوظة كتشخيص، لا مقارنة سببية. docs/section4-performance-2026-10-22.md.
+- [x] تشغيل Flash Attention off/on على CPU في runtime b10999 و4/8 threads، مع native averages والتشتت ومدخلات ثابتة. مدعومة فعلياً، لكن العينة القصيرة لا تعطي فائزاً شاملاً بين prefill وdecode، ولا تثبت أداء سياقات طويلة. docs/section4-performance-2026-10-22.md وdocs/section4-20261022/native-baseline.json.
+- [x] دراسة concurrency على السيرفر المحلي بجوج slots: نفس الحمولة serial/concurrent بتكرارين، latency/TTFT لكل طلب وthroughput الكلي والموارد، ثم ثلاثة طلبات مع queue موثقة بـrequests_deferred ورفض سياق مفرط قبل التوليد. بعد المراجعة أُعيدت الـ11 طلباً وكلها completed وusage_complete=true؛ الدليل النهائي accounting-audit.json وload-f16-accounted وqueue-f16-accounted في docs/section4-20261022. عينة تطوير قصيرة لا اختبار تحميل إنتاجي. docs/section4-performance-2026-10-22.md.
+- [x] قياس فعلي لـstandard/optimized prompt (دالتا clamp وReview × تكرارين) وfull/reduced context (حالة × تكرارين): حفظ التوكن والزمن وTTFT/RSS، اجتياز أربعة أكواد مولدة14 اختباراً لكل منها داخل Docker، ومراجعة مستقلة ثم عمياء للمضمون. اختصار Review قلّل output لكن خالف حد الجملتين؛ لا تحسن جودة عام مزعوم ولا إعداد منتج فُعّل بلا دليل. docs/section4-performance-2026-10-22.md والأدلة الخام المرتبطة به.
+- [x] قياس choose_workspace_action الحقيقية للشرح والإنشاء بالدارجة والنص المقتبس، على instruction أصلية ومرشح مختصر، بتكرارين: 6/6 صحيحة لكل منهما، ومتوسط 18.90s للأصل مقابل 19.79s للمرشح. المرشح خفّض input tokens لكن لم يثبت تسريعاً، فلم يُفعّل؛ لا keyword routing ولا تطبيق لملفات التجربة. القرارات وusage/timings الخام والحدود في docs/section4-20261022/selection-f16 وdocs/section4-progress-2026-10-22.md.
+- [x] تقييم الإكمال التلقائي حياً بجملة قصيرة ثم جواب120 سطراً/372 output tokens عبر3 جولات: اكتمال مطابق بلا missing/repeated، وقياسات TTFT/الزمن/التوكن/usage_complete وأسباب length/length/stop محفوظة في long-f16-accounted. ليست تجربة أجوبة فوق2048 token ولا ضماناً عاماً؛ حدود4 جولات باقية. عولج نقص تسجيل partial usage وfinish reasons بأربع حالات RED→GREEN و33 اختباراً موجهاً ناجحاً، دون إعادة بناء streaming. docs/section4-performance-2026-10-22.md.
 
 ## 5. جودة البرمجيات — PDF §2
 
@@ -131,7 +133,7 @@
 
 ## 8. GitHub وCI/CD ومساعدة النشر — PDF §2 و§5
 
-- [ ] نشر المشروع على GitHub والتحقق من تشغيل workflow الموجود فعليًا على push وpull request، مع حفظ روابط Runs وArtifacts.
+- [x] نشر المشروع على GitHub والتحقق من تشغيل workflow الموجود فعليًا على push وpull request، مع حفظ روابط Runs وArtifacts. المستودع moussa-mohand2005/forge، فرع codex/section8-ci-pilot، commit a39c5e4: رن push ورن pull_request (PR #1) كلاهما success مع artifacts (frontend-dist، backend-coverage، security-smoke). عولجت أسباب فشل مستقلة ظهرت في بيئة CI نظيفة (تسريب pytest-cov، تخطّي تستات التدريب/الداتا عند غياب numpy/datasets، إزالة release-readiness المعتمد على الداتا من CI، تخطّي artifact baseline غائب، قابلية استيراد مشروع e2e تحت console script، إنشاء tmp/ في security-smoke، رابط doc مكسور). هذا تحقق تشغيل CI فقط وليس إثبات جودة النموذج؛ الأدلة في docs/section8-ci-green-2026-11-06.md.
 - [ ] دمج مراجعة AI والتقييم المناسب في CI وتحديد وصول runner إلى النموذج بأمان دون تعريض الخدمة المحلية للإنترنت بلا حماية.
 - [ ] ربط عرض نتائج CI البعيدة بالـcommit/run الصحيح وتمييزها عن الفحوص والخطط المحلية.
 - [ ] تجربة مسار Git/PR إلى Review وTests وQuality وDocumentation ومساعدة النشر على مستودع تجريبي.
