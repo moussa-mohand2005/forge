@@ -65,16 +65,16 @@ def test_bug_fix_approval_and_retest_flow(tmp_path: Path, monkeypatch):
     )
     client = TestClient(app)
     edit = {"workspace_path": "bug-project", "file_path": "app.py", "expected_text": "return 1", "replacement_text": "return 2"}
-    before = client.post("/api/sandbox/run", json={"workspace_path": "bug-project", "command": ["pytest", "-q"], "approved": True})
-    assert before.json()["status"] == "failed"
+    before = client.post("/api/sandbox/run", json={"workspace_path": "bug-project", "command": ["pytest", "-q"], "approved": True}).json()
+    assert before["status"] == "failed", before
     assert client.post("/api/files/edit", json={**edit, "approved": False}).status_code == 409
     applied = client.post("/api/files/edit", json={**edit, "approved": True})
     assert applied.status_code == 200
     assert applied.json()["status"] == "applied"
     assert applied.json()["backup_id"]
-    after = client.post("/api/sandbox/run", json={"workspace_path": "bug-project", "command": ["pytest", "-q"], "approved": True})
-    assert after.json()["status"] == "completed"
-    assert after.json()["test_summary"] == {"passed": 1}
+    after = client.post("/api/sandbox/run", json={"workspace_path": "bug-project", "command": ["pytest", "-q"], "approved": True}).json()
+    assert after["status"] == "completed", {"before": before, "after": after}
+    assert after["test_summary"] == {"passed": 1}, after
 
 
 def test_git_project_inspection_is_read_only(tmp_path: Path, monkeypatch):
