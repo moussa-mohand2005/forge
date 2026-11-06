@@ -5,6 +5,8 @@ import subprocess
 import os
 import shutil
 
+import pytest
+
 
 def evaluate(task, response):
     # Import at call time so the red phase reports the missing behavior.
@@ -14,7 +16,13 @@ def evaluate(task, response):
 
 def test_saved_truncated_test_is_not_a_pass():
     root = Path(__file__).resolve().parents[2]
-    report = json.loads((root / "benchmarks/results/baseline-20260917-152648.json").read_text(encoding="utf-8-sig"))
+    baseline = root / "benchmarks/results/baseline-20260917-152648.json"
+    if not baseline.is_file():
+        # The recorded baseline run is a git-ignored local artifact, absent in
+        # clean environments such as CI; the evaluation logic it checks is
+        # covered by the other cases below.
+        pytest.skip("recorded baseline benchmark artifact is not present")
+    report = json.loads(baseline.read_text(encoding="utf-8-sig"))
     row = next(row for row in report["results"] if row["category"] == "test-generation")
     result = evaluate({"endpoint": row["endpoint"]}, row["response"])
     assert result["status"] == "fail"
