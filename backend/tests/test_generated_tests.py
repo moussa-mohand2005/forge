@@ -163,7 +163,16 @@ def test_python_coverage_selects_only_the_generated_file(tmp_path, monkeypatch):
     try:
         config.parse(command[1:])
         assert config.args == ['test_generated.py']
-    finally: config._ensure_unconfigure()
+    finally:
+        # Parsing --cov makes pytest-cov start a coverage collector during
+        # pytest_load_initial_conftests. Without a full session its matching
+        # pytest_unconfigure stop never runs, so the collector leaks onto the
+        # global stack and crashes a surrounding --cov run. Stop it here while
+        # it is still the top of the stack (a valid LIFO pop).
+        cov_plugin = config.pluginmanager.get_plugin('_cov')
+        if cov_plugin is not None and cov_plugin.cov_controller is not None:
+            cov_plugin.cov_controller.cov.stop()
+        config._ensure_unconfigure()
 
 
 def test_generated_parent_cannot_be_replaced_during_create(tmp_path, monkeypatch):

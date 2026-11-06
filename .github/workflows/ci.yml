@@ -31,7 +31,10 @@ jobs:
       - run: python -m pytest backend/tests --cov=backend/app --cov-report=term-missing --cov-report=xml
       - run: python scripts/security-smoke.py --output benchmarks/results/security-smoke.json
       - run: python scripts/check-doc-links.py
-      - run: python scripts/release-readiness.py
+      # release-readiness is the manual pre-fine-tuning gate (see README): it
+      # requires the externally provisioned, git-ignored dataset registry and so
+      # reports not_ready in a dataset-free CI environment by design. It stays a
+      # documented local command rather than a per-push platform-health gate.
       - run: python scripts/verify_starter_dataset.py
       - uses: actions/upload-artifact@v4
         if: always()
