@@ -7,9 +7,11 @@ from pathlib import Path
 from uuid import uuid4
 
 from app.errors import SafeAPIError
+from app.audit import audited_mutation
 from app.workspace_files import MAX_BYTES, read_file, target_path
 
 
+@audited_mutation('workspace.proposal_apply')
 def apply_approved_changes(root: Path, changes: list, write_lock) -> dict:
     backup_root = root / '.forge-backups' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     staged = []

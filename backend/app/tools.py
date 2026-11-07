@@ -82,6 +82,9 @@ def tool_input_schema(name: str) -> dict[str, object]:
 
 
 def _audit_tool_event(name: str, event: str) -> None:
+    name = name if name in TOOL_INDEX else 'unknown'
+    from app.audit import record_audit_event
+    record_audit_event('tool.' + event, event, metadata={'tool': name})
     audit_dir = sandbox.PROJECT_ROOT / "backend" / "runtime" / "audit"
     audit_dir.mkdir(parents=True, exist_ok=True)
     with (audit_dir / "tools.jsonl").open("a", encoding="utf-8") as stream:

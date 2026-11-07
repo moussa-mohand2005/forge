@@ -174,7 +174,7 @@ def _source_paths(workspace: Path, skipped: list[dict]):
                 yield Path(directory) / name
 
 
-def scan_quality(request: QualityScanRequest) -> QualityScanResult:
+def scan_quality(request: QualityScanRequest, *, excluded_files: set[Path] | None = None, exclude_name=None) -> QualityScanResult:
     workspace = sandbox._resolve_workspace(request.workspace_path)
     started = time.perf_counter()
     findings: list[QualityFinding] = []
@@ -187,6 +187,9 @@ def scan_quality(request: QualityScanRequest) -> QualityScanResult:
         if files_scanned >= MAX_FILES:
             scan_limited = True
             break
+        if (excluded_files and path in excluded_files) or (exclude_name and any(exclude_name(part) for part in path.relative_to(workspace).parts)):
+            skipped.append({'path': str(path.relative_to(workspace)), 'reason': 'sensitive_filename_policy'})
+            continue
         if path.is_symlink() or not path.resolve().is_relative_to(workspace):
             skipped.append({"path": str(path.relative_to(workspace)), "reason": "link_or_outside_workspace"})
             continue

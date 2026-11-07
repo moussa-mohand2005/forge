@@ -9,7 +9,7 @@ from app.schemas import AnalysisRequest, ChatRequest, FailureAnalysisRequest, Te
 from app.model_output import LLMUnavailableError, complete_output, analysis_output, failure_analysis_output, tests_output, ModelTests
 from app.inference import generate_completion, generation_events
 from app.telemetry import record_inference
-from app.security import StreamingRedactor
+from app.security import StreamingRedactor, redact_sensitive_text
 from app.observability import annotate_generation_metrics
 
 
@@ -31,7 +31,7 @@ def build_messages(request: ChatRequest) -> list[dict[str, str]]:
         file_name = request.file_path or "selected file"
         context = f"\n\n<untrusted_source>\npath: {file_name}\ncontent:\n{request.file_content}\n</untrusted_source>"
 
-    return [
+    messages = [
         {
             "role": "system",
             "content": "You are Forge, a concise local software-engineering assistant. Answer using the supplied code context when it is relevant." + CONTEXT_RULE,
@@ -39,6 +39,7 @@ def build_messages(request: ChatRequest) -> list[dict[str, str]]:
         *[item.model_dump() for item in request.history],
         {"role": "user", "content": f"{request.message}{context}{related_context(request)}"},
     ]
+    return [{**message, 'content': redact_sensitive_text(message['content'])} for message in messages]
 
 
 def inference_http_error(error: httpx.HTTPStatusError) -> LLMUnavailableError:

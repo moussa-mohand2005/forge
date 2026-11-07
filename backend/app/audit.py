@@ -3,16 +3,16 @@
 from __future__ import annotations
 
 import json
-import re
+from functools import wraps
 from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
 
 import app.sandbox as sandbox
+from app.security import redact_sensitive_text
 
 
-_SECRET_RE = re.compile(r"(?i)(token|api[_-]?key|secret|password)=?[^\s,;]+")
-_ALLOWED_METADATA = {"tool", "command", "workspace_path", "exit_code", "duration_ms"}
+_ALLOWED_METADATA = {"tool", "command", "workspace_path", "exit_code", "duration_ms", "approved", "agent_id", "result_count"}
 
 
 def _path():
@@ -24,10 +24,12 @@ def _path():
 def _safe_text(value: str | None, limit: int = 240) -> str:
     if not value:
         return ""
-    return _SECRET_RE.sub(r"\1=[redacted]", value)[:limit]
+    return redact_sensitive_text(value)[:limit]
 
 
 def record_audit_event(operation: str, status: str, request_id: str | None = None, reason: str | None = None, metadata: dict[str, object] | None = None) -> None:
+    from app.observability import current_trace_id
+    request_id = request_id or current_trace_id()
     safe_metadata: dict[str, object] = {}
     for key, value in (metadata or {}).items():
         if key not in _ALLOWED_METADATA:
@@ -70,3 +72,27 @@ def audit_summary(limit: int = 1000) -> dict[str, Any]:
         "by_status": dict(sorted(Counter(str(item.get("status", "unknown")) for item in events).items())),
         "last_event_at": events[-1].get("timestamp") if events else None,
     }
+
+
+def audited_mutation(operation):
+    """Payload-free tracing for sync filesystem mutations, including failures."""
+    def decorate(function):
+        @wraps(function)
+        def invoke(*args, **kwargs):
+            from app.observability import trace_run
+            with trace_run('operation') as state:
+                record_audit_event(operation, 'started')
+                try:
+                    result = function(*args, **kwargs)
+                except Exception:
+                    record_audit_event(operation, 'failed')
+                    raise
+                status = 'completed'
+                value = result.get('status') if isinstance(result, dict) else getattr(result, 'status', None)
+                if value in {'rejected', 'failed', 'conflict'}:
+                    status = 'denied' if value == 'rejected' else 'failed'
+                state['status'] = status
+                record_audit_event(operation, status)
+                return result
+        return invoke
+    return decorate

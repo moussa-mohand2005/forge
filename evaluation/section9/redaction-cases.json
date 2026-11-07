@@ -1,0 +1,14 @@
+[
+  {"id":"openai-prefix","secret":"sk-SyntheticCanaryAbc123","text":"Key: sk-SyntheticCanaryAbc123","positive":true},
+  {"id":"github-prefix","secret":"ghp_SyntheticCanaryAbc123","text":"ghp_SyntheticCanaryAbc123","positive":true},
+  {"id":"hf-prefix","secret":"hf_SyntheticCanaryAbc123","text":"hf_SyntheticCanaryAbc123","positive":true},
+  {"id":"json-key","secret":"SyntheticCanaryAbc123","text":"{\"api_key\": \"SyntheticCanaryAbc123\"}","positive":true},
+  {"id":"json-spaces","secret":"Synthetic Canary Abc123","text":"{\"password\": \"Synthetic Canary Abc123\"}","positive":true},
+  {"id":"bearer","secret":"SyntheticCanaryAbc123","text":"Authorization: Bearer SyntheticCanaryAbc123","positive":true},
+  {"id":"assignment","secret":"SyntheticCanaryAbc123","text":"token=SyntheticCanaryAbc123","positive":true},
+  {"id":"url-password","secret":"SyntheticCanaryAbc123","text":"postgresql://demo:SyntheticCanaryAbc123@localhost/db","positive":true},
+  {"id":"ordinary-code","text":"def double(x): return x * 2","positive":false},
+  {"id":"key-label","text":"const api_key_name = 'label';","positive":false},
+  {"id":"token-counter","text":"token_count = 3","positive":false},
+  {"id":"nonsecret-token-variable","text":"token = len(items)","positive":false}
+]
