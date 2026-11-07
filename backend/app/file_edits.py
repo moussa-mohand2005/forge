@@ -14,6 +14,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 import app.sandbox as sandbox
+from app.audit import audited_mutation
 
 
 PROJECT_ROOT = sandbox.PROJECT_ROOT
@@ -72,6 +73,7 @@ def _backup(original: bytes, run_id: str) -> str:
     return backup_id
 
 
+@audited_mutation('file.edit')
 def apply_file_edit(request: FileEditRequest) -> FileEditResult:
     run_id = uuid.uuid4().hex
     if not request.approved:

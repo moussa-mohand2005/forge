@@ -20,6 +20,7 @@ from starlette.requests import HTTPConnection
 from app.database import database
 from app.terminal import serve_terminal
 from app.proposal_edits import apply_approved_changes
+from app.audit import record_audit_event, audited_mutation
 from app.workspace_files import directory_page
 from app.errors import SafeAPIError
 from app.schemas import ChatRequest
@@ -209,6 +210,8 @@ async def workspace_file_reply(conversation_id: UUID, request: ChatRequest):
     # New-file requests can execute without overwriting user data. Mixed/existing
     # changes retain the existing approval UI and version-conflict checks.
     if all(change['expected_version'] is None for change in proposal['changes']):
+        record_audit_event('workspace.create_authorization', 'started', reason='current_user_intent_model_selected; not explicit human overwrite approval',
+                           metadata={'result_count': len(proposal['changes'])})
         result = await asyncio.to_thread(apply_approved_changes, root,
             [ProposedChange.model_validate(change) for change in proposal['changes']], _writes)
         proposal['applied'] = True
@@ -219,9 +222,12 @@ async def workspace_file_reply(conversation_id: UUID, request: ChatRequest):
 
 
 @router.post('/projects/{project_id}/proposals/apply')
+@audited_mutation('workspace.proposal_request')
 def apply_changes(project_id: UUID, body: ApplyProposal):
     if not body.approved:
+        record_audit_event('workspace.proposal_apply', 'denied', metadata={'approved': False})
         raise SafeAPIError(400, 'approval_required', 'Explicit approval is required before writing files.')
+    record_audit_event('workspace.proposal_apply', 'authorized', metadata={'approved': True, 'result_count': len(body.changes)})
     return apply_approved_changes(project_root(project_id), body.changes, _writes)
 
 
@@ -401,6 +407,7 @@ def raw_file(project_id: UUID, path: str, download: bool = False):
 
 
 @router.post('/projects/{project_id}/files')
+@audited_mutation('workspace.file_write')
 def write_file(project_id: UUID, body: FileChange):
     root = project_root(project_id)
     target = target_path(root, body.path)

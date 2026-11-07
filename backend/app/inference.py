@@ -9,6 +9,7 @@ from app.model_output import LLMUnavailableError, complete_output
 from app.token_budget import check_budget
 from app.observability import trace_run, trace_event, set_generation_metrics, current_trace_id
 from app.resource_metrics import ResourceMonitor
+from app.security import redact_sensitive_text
 import os
 
 
@@ -91,7 +92,8 @@ async def generation_events(client, base_url, payload, default_model):
 
 
 async def _generation_events(client, base_url, payload, default_model, measurement):
-    original_messages = [dict(message) for message in payload['messages']]
+    original_messages = [{**message, 'content': redact_sensitive_text(message['content'])} for message in payload['messages']]
+    payload['messages'] = [dict(message) for message in original_messages]
     requested_budget = payload['max_tokens']
     answer = ''
     model = default_model
