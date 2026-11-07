@@ -1,0 +1,94 @@
+{
+  "scenarios": [
+    {
+      "workspace": "node-web-app",
+      "plan": {
+        "status": "completed",
+        "workspace_path": "node-web-app",
+        "targets": [
+          "docker",
+          "github-actions",
+          "node"
+        ],
+        "checks": [
+          [
+            "npm",
+            "test"
+          ],
+          [
+            "npm",
+            "run",
+            "build"
+          ]
+        ],
+        "proposed_commands": [
+          [
+            "npm",
+            "run",
+            "build"
+          ],
+          [
+            "npm",
+            "start"
+          ],
+          [
+            "docker",
+            "build",
+            "."
+          ]
+        ],
+        "warnings": [
+          "GitHub Actions workflow detected; review permissions and secrets before publishing.",
+          "This is a read-only plan. Human approval is required before any build, push, or publish command."
+        ],
+        "approval_required": true,
+        "mutating": false
+      }
+    },
+    {
+      "workspace": "python-service",
+      "plan": {
+        "status": "completed",
+        "workspace_path": "python-service",
+        "targets": [
+          "docker"
+        ],
+        "checks": [],
+        "proposed_commands": [
+          [
+            "docker",
+            "build",
+            "."
+          ],
+          [
+            "docker",
+            "compose",
+            "up",
+            "--build"
+          ]
+        ],
+        "warnings": [
+          "This is a read-only plan. Human approval is required before any build, push, or publish command."
+        ],
+        "approval_required": true,
+        "mutating": false
+      }
+    },
+    {
+      "workspace": "library-no-deploy",
+      "plan": {
+        "status": "completed",
+        "workspace_path": "library-no-deploy",
+        "targets": [],
+        "checks": [],
+        "proposed_commands": [],
+        "warnings": [
+          "No deployment artifacts were detected; deployment was not proposed.",
+          "This is a read-only plan. Human approval is required before any build, push, or publish command."
+        ],
+        "approval_required": true,
+        "mutating": false
+      }
+    }
+  ]
+}
