@@ -7,6 +7,11 @@ export type RemoteCIResult = {
   artifacts: {id: number; name: string; expired: boolean; url: string}[]; warnings: string[];
 };
 
+export function isCurrentCIResult(result: RemoteCIResult, repository: string, commit: string, run: string) {
+  return result.repository.toLowerCase() === repository.trim().toLowerCase()
+    && result.requested_commit === commit.trim() && result.run_id === Number(run);
+}
+
 export function RemoteCIResultView({result}: {result: RemoteCIResult}) {
   const matched = result.binding_status === 'matched';
   return <div className="workflow-output">
@@ -46,6 +51,6 @@ export function RemoteCIStatus() {
       <label>Run ID <input aria-label="GitHub workflow run ID" type="number" min="1" value={run} onChange={e => {setRun(e.target.value); setResult(null);}} required /></label>
       <button type="submit" disabled={busy}>{busy ? 'Reading GitHub…' : 'Verify remote CI'}</button>
     </form>
-    {error && <p role="alert">{error}</p>}{result && <RemoteCIResultView result={result} />}
+    {error && <p role="alert">{error}</p>}{result && isCurrentCIResult(result, repository, commit, run) && <RemoteCIResultView result={result} />}
   </details>;
 }
