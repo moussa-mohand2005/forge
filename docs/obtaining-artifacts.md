@@ -11,7 +11,7 @@ were masked before the first commit).
 
 | Artifact | Where it comes from | Check |
 |---|---|---|
-| llama.cpp `b10999` (Windows CPU build) | GitHub release `ggml-org/llama.cpp`, tag `b10999`; unzip to `C:\Users\<you>\Tools\llama.cpp\b10999` | `llama-server.exe --version` |
+| llama.cpp `b10999` (Windows CPU build) | GitHub release `ggml-org/llama.cpp`, tag `b10999`; unzip to `%USERPROFILE%\Tools\llama.cpp\b10999` | `llama-server.exe --version` |
 | Base model `qwen2.5-coder-7b-instruct-q4_k_m.gguf` (4.68 GB) | Hugging Face `Qwen/Qwen2.5-Coder-7B-Instruct-GGUF`, revision `13fb94bfda8c8cf22497dc57b78f391a9acb426a` (Apache-2.0) | SHA-256 in `docs/section4-quant-20261116/artifact-verification-20261117.json` |
 | Fine-tuned adapter `forge-lora-v3-f16.gguf` (80.7 MB) | Kaggle output of the V3 training notebook (`datasets/train-qlora-unsloth.ipynb` → `forge-qlora-unsloth-adapter.zip`), converted with llama.cpp `convert_lora_to_gguf.py` (commands in `docs/section3-training-2026-11-23.md` §7) | SHA-256 `b86956715d7cc1ed036ada3255cda82b238a70b3b39378b563799dc176b27730` |
 | Optional: Phi-4-mini `Phi-4-mini-instruct-Q4_K_M.gguf` (2.49 GB) | `unsloth/Phi-4-mini-instruct-GGUF` @ `78eb92a46fc37e6b524df991ed9aca9bc6aa7b80` (MIT) | SHA-256 `88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a` |

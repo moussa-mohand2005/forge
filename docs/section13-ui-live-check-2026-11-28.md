@@ -5,8 +5,8 @@ Tested through Forge's browser UI. Times are local to Africa/Casablanca (UTC+1).
 ## Setup
 
 - Before testing, `http://127.0.0.1:8080/health`, `http://127.0.0.1:8000/api/health`, and `http://127.0.0.1:5173/` returned HTTP 200.
-- The user selected `C:\Users\LENOVO\Downloads\forge-ui-demo` in the native folder picker. Forge then showed `forge-ui-demo` in the project selector and `cart.py` and `tests/` in Explorer ([screenshot](section13-ui-live-check-20261128/project-open.png)). The browser initially opened the previously selected `test` project; **no test prompt was sent there**.
-- Before S1, `git -C C:\Users\LENOVO\Downloads\forge-ui-demo status --short` was empty. `cart.py` SHA-256 was `74B21C490E208976396832AF19D061269DEF0E3AB05C35F2739D544ECDC08EAD`.
+- The user selected `%USERPROFILE%\Downloads\forge-ui-demo` in the native folder picker. Forge then showed `forge-ui-demo` in the project selector and `cart.py` and `tests/` in Explorer ([screenshot](section13-ui-live-check-20261128/project-open.png)). The browser initially opened the previously selected `test` project; **no test prompt was sent there**.
+- Before S1, `git -C %USERPROFILE%\Downloads\forge-ui-demo status --short` was empty. `cart.py` SHA-256 was `74B21C490E208976396832AF19D061269DEF0E3AB05C35F2739D544ECDC08EAD`.
 - Each scenario used a new conversation. `cart.py` was selected for S1, S3, S4, and S5. The optional **Include selected file** checkbox remained unchecked; the UI nevertheless showed `[context] cart.py`. This may explain S3's file-access denial and is part of the observed user flow.
 - No overwrite confirmation was accepted. No command, test, commit, or push was run in the owner's project. The model server was stopped and restored only for S5.
 
@@ -18,7 +18,7 @@ Tested through Forge's browser UI. Times are local to Africa/Casablanca (UTC+1).
   "provider": "llama-server",
   "configured_url": "http://127.0.0.1:8080",
   "models": [
-    "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
+    "%USERPROFILE%/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
   ],
   "lora_adapters": [
     {

@@ -125,7 +125,7 @@ as the local `llama-server`, b10999), no merge and no re-quantisation of the bas
 ```powershell
 $env:PYTHONPATH = 'gguf-py'   # inside the llama.cpp b10999 source tree
 python convert_lora_to_gguf.py --base training\tokenizers\Qwen2.5-Coder-7B-Instruct --outtype f16 `
-  --outfile C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf C:\Users\LENOVO\Models\forge-adapter-v3
+  --outfile %USERPROFILE%\Models\forge-adapter-v3\forge-lora-v3-f16.gguf %USERPROFILE%\Models\forge-adapter-v3
 ```
 
 | | |
@@ -135,7 +135,7 @@ python convert_lora_to_gguf.py --base training\tokenizers\Qwen2.5-Coder-7B-Instr
 | Base model | the existing `qwen2.5-coder-7b-instruct-q4_k_m.gguf` (unchanged) |
 | Inspector | `python -m app.model_artifact <file>` now reports `gguf_lora_adapter` (not loadable with `-m`) |
 
-**Start.** `scripts/start-forge.ps1 -LoraPath C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf`
+**Start.** `scripts/start-forge.ps1 -LoraPath %USERPROFILE%\Models\forge-adapter-v3\forge-lora-v3-f16.gguf`
 adds `--lora <file> --lora-init-without-apply` to llama-server, sets the adapter's global scale to 0
 (`POST /lora-adapters`), and exports `FORGE_LORA_PATH` to the backend.
 

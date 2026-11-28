@@ -28,7 +28,7 @@ documentation and devops agents only:
 
 ```powershell
 & .\scripts\start-forge.ps1 `
-  -LoraPath 'C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf'
+  -LoraPath '%USERPROFILE%\Models\forge-adapter-v3\forge-lora-v3-f16.gguf'
 ```
 
 Project report: `docs/final-report.md`.

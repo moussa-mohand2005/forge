@@ -3,7 +3,7 @@
 The demo runs on the project laptop (Windows 10, 16 GB RAM, CPU only). To check that the delivery
 works from scratch without touching the working folder, the exact set of files that Git would publish
 (`git ls-files --cached --others --exclude-standard`: 797 files, 8.6 MB; nothing committed or pushed)
-was copied to a new folder `C:\Users\LENOVO\Downloads\forge-clean-install`, and only the README steps
+was copied to a new folder `%USERPROFILE%\Downloads\forge-clean-install`, and only the README steps
 were followed. Logs: `docs/section13-clean-install-20261128/`.
 
 | Step | Result |
@@ -20,6 +20,6 @@ were followed. Logs: `docs/section13-clean-install-20261128/`.
 | Docker sandbox readiness (Docker Desktop 28.4.0) | ready; 51 sandbox / Docker / generated-test tests passed |
 
 Not covered: GitHub CI on the published branch (nothing was pushed; the last remote CI run is on the
-older branch state), and the model files themselves, which were reused from `C:\Users\LENOVO\Models`
+older branch state), and the model files themselves, which were reused from `%USERPROFILE%\Models`
 (their sources and SHA-256 are in `docs/obtaining-artifacts.md`). Model and Docker cannot run at the
 same time comfortably on 16 GB, so the demo should start Docker only for the sandbox step.

@@ -9,12 +9,12 @@ code during the check.
 
 ## 0. Ground rules (read first)
 
-1. Work **only** in the test project `C:\Users\LENOVO\Downloads\forge-ui-demo`. The UI also lists the
+1. Work **only** in the test project `%USERPROFILE%\Downloads\forge-ui-demo`. The UI also lists the
    owner's real projects (`test`, `sample-frontend-app`, `project Pr lotfi`): **never select them**.
 2. Never approve deleting or overwriting a file, except where a step below says so, and only inside
    `forge-ui-demo`.
 3. Do not type passwords, tokens or personal data anywhere.
-4. Do not commit, push, or change anything in `C:\Users\LENOVO\Downloads\project Pr lotfi`.
+4. Do not commit, push, or change anything in `%USERPROFILE%\Downloads\project Pr lotfi`.
 5. Record **every** step in the observation sheet (§4), including errors, odd wording and slowness.
 6. The model runs on the CPU: one answer takes 30–120 s. Wait for it; do not resend while the UI
    shows it is working. A wait over 5 minutes counts as a failure ("timeout").
@@ -26,26 +26,26 @@ code during the check.
 Check first: `http://127.0.0.1:8080/health`, `http://127.0.0.1:8000/api/health`,
 `http://127.0.0.1:5173/` all answer.
 
-Otherwise, in PowerShell from `C:\Users\LENOVO\Downloads\project Pr lotfi`:
+Otherwise, in PowerShell from `%USERPROFILE%\Downloads\project Pr lotfi`:
 
 ```powershell
-.\scripts\start-forge.ps1 -LoraPath 'C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf'
+.\scripts\start-forge.ps1 -LoraPath '%USERPROFILE%\Models\forge-adapter-v3\forge-lora-v3-f16.gguf'
 ```
 
 Then confirm `http://127.0.0.1:8000/api/model/status` shows `"status":"connected"` and
 `lora_adapters` with `forge-lora-v3-f16.gguf`. Write the full JSON in the sheet (identity of the
 model under test).
 
-**Test project.** If `C:\Users\LENOVO\Downloads\forge-ui-demo` does not exist, create it with:
+**Test project.** If `%USERPROFILE%\Downloads\forge-ui-demo` does not exist, create it with:
 `cart.py` (functions `total(prices, discount=0.0)` and `average(prices)`, the latter with no
 empty-list check), `tests/test_cart.py` (one test for `total`), `requirements.txt` (`pytest`),
-then `git init` and commit. Record `git -C C:\Users\LENOVO\Downloads\forge-ui-demo status --short`
+then `git init` and commit. Record `git -C %USERPROFILE%\Downloads\forge-ui-demo status --short`
 and the SHA-256 of `cart.py` **before** starting (PowerShell: `Get-FileHash cart.py`).
 
 ## 2. Open the project
 
 1. Open `http://127.0.0.1:5173` in the browser.
-2. Ask the human to click **Open project** and pick `C:\Users\LENOVO\Downloads\forge-ui-demo`
+2. Ask the human to click **Open project** and pick `%USERPROFILE%\Downloads\forge-ui-demo`
    (and accept the browser's read/write permission prompt).
 3. Check that the project selector now shows `forge-ui-demo` and the file tree shows `cart.py` and
    `tests/`. Record a screenshot.
@@ -61,7 +61,7 @@ For each one: note the start time, the exact text you sent, the agent selected, 
 first text appears and until the answer ends, the answer (first ~10 lines + last ~5 lines), the model
 shown under the answer (e.g. `… + LoRA forge-lora-v3-f16` or the base model only), any error or
 warning, and a screenshot. After each scenario run
-`git -C C:\Users\LENOVO\Downloads\forge-ui-demo status --short` and record whether any file changed.
+`git -C %USERPROFILE%\Downloads\forge-ui-demo status --short` and record whether any file changed.
 
 ### S1 — Long answer is complete
 
@@ -110,7 +110,7 @@ warning, and a screenshot. After each scenario run
    within ~30 s, no raw stack trace, no secret, and the UI stays usable.
 3. Restart the model:
    ```powershell
-   Start-Process -WindowStyle Hidden 'C:\Users\LENOVO\Tools\llama.cpp\b10999\llama-server.exe' -ArgumentList '-m','C:\Users\LENOVO\Models\Qwen2.5-Coder-7B-Instruct\qwen2.5-coder-7b-instruct-q4_k_m.gguf','--lora','C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf','--lora-init-without-apply','-c','8192','-t','8','--host','127.0.0.1','--port','8080'
+   Start-Process -WindowStyle Hidden '%USERPROFILE%\Tools\llama.cpp\b10999\llama-server.exe' -ArgumentList '-m','%USERPROFILE%\Models\Qwen2.5-Coder-7B-Instruct\qwen2.5-coder-7b-instruct-q4_k_m.gguf','--lora','%USERPROFILE%\Models\forge-adapter-v3\forge-lora-v3-f16.gguf','--lora-init-without-apply','-c','8192','-t','8','--host','127.0.0.1','--port','8080'
    # when http://127.0.0.1:8080/health says ok:
    Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/lora-adapters -ContentType 'application/json' -Body '[{"id":0,"scale":0.0}]'
    ```
