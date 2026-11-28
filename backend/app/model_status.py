@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import PureWindowsPath
 
 import httpx
 from pydantic import BaseModel, Field
@@ -33,7 +33,7 @@ def probe_lora_adapters() -> list[dict[str, object]]:
     adapters = []
     for item in items if isinstance(items, list) else []:
         if isinstance(item, dict) and "id" in item:
-            adapters.append({"id": item.get("id"), "file": Path(str(item.get("path", ""))).name,
+            adapters.append({"id": item.get("id"), "file": PureWindowsPath(str(item.get("path", ""))).name,
                              "global_scale": item.get("scale")})
     return adapters
 

@@ -163,7 +163,10 @@ def _safe_environment() -> dict[str, str]:
             continue
         if key.upper() in {"PATH", "PATHEXT", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "APPDATA", "LOCALAPPDATA"}:
             result[key] = value
-    result.update({"CI": "true", "NO_COLOR": "1", "PYTHONUNBUFFERED": "1"})
+    # PYTHONDONTWRITEBYTECODE: no __pycache__ in the user's project. A cached .pyc whose source
+    # was edited within the same second with the same size (e.g. "return 1" -> "return 2" after an
+    # approved fix) is otherwise reused, and the re-test silently runs the old code (seen in Linux CI).
+    result.update({"CI": "true", "NO_COLOR": "1", "PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1"})
     return result
 
 

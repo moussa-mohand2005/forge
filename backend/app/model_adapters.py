@@ -18,7 +18,7 @@ Configuration (set by scripts/start-forge.ps1 -LoraPath):
 from __future__ import annotations
 
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 DEFAULT_ADAPTER_AGENTS = ("debugging", "code-review", "test-generation", "documentation", "devops")
 
@@ -58,7 +58,10 @@ def ensure_explicit_lora(payload: dict) -> None:
 
 def adapter_name() -> str:
     path = adapter_path()
-    return Path(path).stem if path else ""
+    if not path:
+        return ""
+    # a Windows path must give the same name on any OS (CI runs on Linux)
+    return Path(PureWindowsPath(path).name).stem
 
 
 def model_label(model: str, agent_id: str) -> str:
