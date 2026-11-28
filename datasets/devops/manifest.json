@@ -1,0 +1,30 @@
+{
+  "agent": "devops",
+  "source": "westenfelder/NL2SH-ALFA",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "records": 32427,
+      "file": "train.jsonl",
+      "sha256": "d58e0398e3da1b2980fb6cf9f3c2af588ec9358952c2fe5cfe5397a358c03ca1"
+    },
+    "validation": {
+      "records": 4053,
+      "file": "validation.jsonl",
+      "sha256": "28428fb69cdb8be3e644f19d3cda0c836fb6ab4404147d74e91b4752b38a1c6e"
+    },
+    "test": {
+      "records": 4053,
+      "file": "test.jsonl",
+      "sha256": "39565c17119936d1871919241de77a2f4ef42311205456845e082d5dab0ba4e3"
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training."
+  ]
+}

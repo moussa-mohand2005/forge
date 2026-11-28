@@ -1,0 +1,90 @@
+{
+  "dataset": "ronantakizawa/github-codereview",
+  "revision": "c3e3c6e7e9f61e3e7a5b52894bcd440d586ae6ca",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "source_files": {
+    "data/train/train-00000-of-00003.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\train\\train-00000-of-00003.parquet",
+      "bytes": 92874756,
+      "sha256": "b09b8bf2ed6a7ca8a19c85436a371480000554e64f989284f520e1a584118713"
+    },
+    "data/train/train-00000-of-00004.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\train\\train-00000-of-00004.parquet",
+      "bytes": 94926420,
+      "sha256": "a9909fcc1b1155839df8c8eee50fbd620453847107069e7ed983b7fcee962b45"
+    },
+    "data/train/train-00001-of-00003.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\train\\train-00001-of-00003.parquet",
+      "bytes": 92720973,
+      "sha256": "5b16766f3c0a4760aa285f540649688c66fa46002de4427db6cfc55ae1e3fe53"
+    },
+    "data/train/train-00001-of-00004.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\train\\train-00001-of-00004.parquet",
+      "bytes": 85399249,
+      "sha256": "ae3246d79fda242505202ed38f1b58f20132072ac167a7d5b171497c35bc2549"
+    },
+    "data/train/train-00002-of-00003.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\train\\train-00002-of-00003.parquet",
+      "bytes": 67270808,
+      "sha256": "22e12cc41705dfe50477ae6c4622f96b2b10c0d1ab4cdbf1fe56ba62f2b79156"
+    },
+    "data/train/train-00002-of-00004.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\train\\train-00002-of-00004.parquet",
+      "bytes": 99712998,
+      "sha256": "abc679cdb7fc301dd6de84f0d654d039f3191b567f9ec6277ff36a286c6465b6"
+    },
+    "data/train/train-00003-of-00004.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\train\\train-00003-of-00004.parquet",
+      "bytes": 81820175,
+      "sha256": "d3eda310c71c8642c9144ed279a257db8599f7a60a9e600523e600d7a623bee0"
+    },
+    "data/validation/validation-00000-of-00001.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\validation\\validation-00000-of-00001.parquet",
+      "bytes": 18732400,
+      "sha256": "17a1ef67cfe57c0addf1e401c30214846f975c9c540b1b25d5ebefebe638df5f"
+    },
+    "data/test/test-00000-of-00001.parquet": {
+      "local_file": "datasets\\code-review-official-source-20261118\\data\\test\\test-00000-of-00001.parquet",
+      "bytes": 19428825,
+      "sha256": "120a3a5dea843dbac5eaa24cd11c81614407d95d56f4d706034ccebf7f8e1411"
+    }
+  },
+  "source_split_rows": {
+    "train": 334323,
+    "validation": 10471,
+    "test": 11013
+  },
+  "filtered": {
+    "missing_repo_or_prompt_or_answer": 0,
+    "over_token_limit": 3225,
+    "normalized_exact_duplicates": 118918
+  },
+  "prepared_splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 186931,
+      "sha256": "6e465610f746f1364cb34c8aea1034365b09ad8caf1eabb1692cc051e83ec6cd",
+      "repositories": 359
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 23367,
+      "sha256": "59e4eeeddf3edbbfade6a71f22534b3587d47c8cdb2b4afeed60a30d6cfd27db",
+      "repositories": 187
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 23366,
+      "sha256": "f93dd14a6ffe3d110a65226dfb3ba7bda9a6fe7fb5a6071154eee653e3c75d2c",
+      "repositories": 186
+    }
+  },
+  "repository_split_policy": "deterministic greedy 80/10/10 by repo_name",
+  "repository_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "license_review": "pending per repository; source card metadata is other"
+}

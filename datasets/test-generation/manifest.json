@@ -1,0 +1,32 @@
+{
+  "agent": "test-generation",
+  "source": "kjain14/testgeneval",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "records": 1338,
+      "file": "train.jsonl",
+      "sha256": "82c3fb4c3321b5e0badee5fa000f97e8a807d70258c42939e46b46d756db0132"
+    },
+    "validation": {
+      "records": 167,
+      "file": "validation.jsonl",
+      "sha256": "8eff070e7b8b39bfd68029410b4287c2b1468ef3790b9ed930cc547432ba6dce"
+    },
+    "test": {
+      "records": 167,
+      "file": "test.jsonl",
+      "sha256": "1214cce1b8a35f955cb39422e7453eddd6acd4dc959e405c857c32afc10f5b07"
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training."
+  ],
+  "reconstructed_source_revision": "b1d85082bcedf9cc3bfde4191f912c20bd2ab428",
+  "source_revision_reconstruction": "Data-bearing commit from HF history; preparation notebook did not pin the revision. See docs/section1-audit-20261117/testgeneval-source-history.json."
+}

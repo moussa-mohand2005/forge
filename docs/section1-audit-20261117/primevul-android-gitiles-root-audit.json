@@ -1,0 +1,1862 @@
+{
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "api": "Android Gitiles JSON tree at exact source commit",
+  "unique_repositories": 30,
+  "unique_repo_commit_pairs": 144,
+  "candidate_rows": 3449,
+  "states": {
+    "tree_ok": 144
+  },
+  "root_license_candidate_pairs": 130,
+  "results": [
+    {
+      "repository": "https://android.googlesource.com/device/google/dragon",
+      "commit": "7df7ec13b1d222ac3a66797fbe432605ea8f973f",
+      "candidate_rows": 102,
+      "state": "tree_ok",
+      "tree_id": "47a6ffe7becdd3968bb1deb9fec3469bb4954ea0",
+      "root_entries": 51,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/kernel/common",
+      "commit": "69bfe2d957d903521d32324190c2754cb073be15",
+      "candidate_rows": 34,
+      "state": "tree_ok",
+      "tree_id": "3aa7576106aab494e6530ccd3b9fe36969636ce1",
+      "root_entries": 32,
+      "root_license_candidates": [
+        "COPYING",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/dalvik",
+      "commit": "338aeaf28e9981c15d0673b18487dba61eb5447c",
+      "candidate_rows": 4,
+      "state": "tree_ok",
+      "tree_id": "08b030eed25deb93283d48ae3f40d9f6a1f05e45",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/aac",
+      "commit": "5d4405f601fa11a8955fd7611532c982420e4206",
+      "candidate_rows": 12,
+      "state": "tree_ok",
+      "tree_id": "1890fa95db14a23bc83aea6eec77568e3f4ff661",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_FRAUNHOFER",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/dhcpcd",
+      "commit": "1390ace71179f04a09c300ee8d0300aa69d9db09",
+      "candidate_rows": 25,
+      "state": "tree_ok",
+      "tree_id": "0127506b596be662811a2a1a1f8d6537f75055f5",
+      "root_entries": 66,
+      "root_license_candidates": [
+        "MODULE_LICENSE_BSD_LIKE",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/flac",
+      "commit": "b499389da21d89d32deff500376c5ee4f8f0b04c",
+      "candidate_rows": 68,
+      "state": "tree_ok",
+      "tree_id": "74d7734c4605ee9ecde267b12af1b7bfd24b8815",
+      "root_entries": 6,
+      "root_license_candidates": [
+        "MODULE_LICENSE_BSD_LIKE",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/jhead",
+      "commit": "bae671597d47b9e5955c4cb742e468cebfd7ca6b",
+      "candidate_rows": 18,
+      "state": "tree_ok",
+      "tree_id": "e6c1fac71143a5b0cde5934c99649cf6d3528b8d",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_PUBLIC_DOMAIN",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libavc",
+      "commit": "42cf02965b11c397dd37a0063e683cef005bc0ae",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "a9583d14a0a5fe75cbf15def0bacd0995c9e4e13",
+      "root_entries": 8,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libavc",
+      "commit": "5acaa6fc86c73a750e5f4900c4e2d44bf22f683a",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "aedc9f8d00fda129a71b8f9f526ed1ff9871d05a",
+      "root_entries": 8,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libavc",
+      "commit": "5c3fd5d93a268abb20ff22f26009535b40db3c7d",
+      "candidate_rows": 17,
+      "state": "tree_ok",
+      "tree_id": "6e315a199309edf95b1e9b7e88632c14db5216b1",
+      "root_entries": 21,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libavc",
+      "commit": "7109ce3f8f90a28ca9f0ee6e14f6ac5e414c62cf",
+      "candidate_rows": 19,
+      "state": "tree_ok",
+      "tree_id": "ab17e578cddd7783ae425d7e253cf916b7e6cea2",
+      "root_entries": 19,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libavc",
+      "commit": "a583270e1c96d307469c83dc42bd3c5f1b9ef63f",
+      "candidate_rows": 7,
+      "state": "tree_ok",
+      "tree_id": "d5808f3d9d171dfc42f07b2f2298657fb792261b",
+      "root_entries": 19,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libhevc",
+      "commit": "1ab5ce7e42feccd49e49752e6f58f9097ac5d254",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "8713676562a0626e745149207030c4252f387c21",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libhevc",
+      "commit": "25c0ffbe6a181b4a373c3c9b421ea449d457e6ed",
+      "candidate_rows": 19,
+      "state": "tree_ok",
+      "tree_id": "913df726c9791e6a49cb4189f7b0e5e98294042f",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libhevc",
+      "commit": "3ed3c6b79a7b9a60c475dd4936ad57b0b92fd600",
+      "candidate_rows": 20,
+      "state": "tree_ok",
+      "tree_id": "bb14e547ae47374f2ce2ce432b460e6a7a3ae019",
+      "root_entries": 7,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libhevc",
+      "commit": "87fb7909c49e6a4510ba86ace1ffc83459c7e1b9",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "b393b517b722f5b6e411c5e0531cf5bfb487a88e",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libhevc",
+      "commit": "9f0fb67540d2259e4930d9bd5f1a1a6fb95af862",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "bf0365c2551c6c6aaa1e9165ce058654502f0b84",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libhevc",
+      "commit": "a33f6725d7e9f92330f995ce2dcf4faa33f6433f",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "7e6ae37f6336803d5fdf81ee713c6bba3ec416b1",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libhevc",
+      "commit": "ebaa71da6362c497310377df509651974401d258",
+      "candidate_rows": 6,
+      "state": "tree_ok",
+      "tree_id": "d13b4888d492befb6e57a0486758ee7d916516eb",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libmpeg2",
+      "commit": "7737780815fe523ad7b0e49456eb75d27a30818a",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "bf9a80782fd8bcbcd6f46538e57f64f5674af7f3",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libmpeg2",
+      "commit": "8b4ed5a23175b7ffa56eea4678db7287f825e985",
+      "candidate_rows": 7,
+      "state": "tree_ok",
+      "tree_id": "a4031d946e739a9855c61458b3c4c0f92d16474e",
+      "root_entries": 11,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libmpeg2",
+      "commit": "d1c775d1d8d2ed117d1e026719b7f9f089716597",
+      "candidate_rows": 6,
+      "state": "tree_ok",
+      "tree_id": "30f6ec9d73ec3e01cf3eaead51091573c335d771",
+      "root_entries": 11,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libmpeg2",
+      "commit": "f301cff2c1ddd880d9a2c77b22602a137519867b",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "4115190b4db5c76cd91159655e68e8b302204376",
+      "root_entries": 11,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libopus",
+      "commit": "0d052d64480a30e83fcdda80f4774624e044beb7",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "fc7709f5bf07328286a5dcf3a3fc59c69317ae2c",
+      "root_entries": 45,
+      "root_license_candidates": [
+        "AUTHORS",
+        "COPYING",
+        "MODULE_LICENSE_BSD",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libvpx",
+      "commit": "4974dcbd0289a2530df2ee2a25b5f92775df80da",
+      "candidate_rows": 35,
+      "state": "tree_ok",
+      "tree_id": "3ed942b9ce5b4cefa5cafa2e4d8a6054fd594624",
+      "root_entries": 20,
+      "root_license_candidates": [
+        "MODULE_LICENSE_BSD",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libvpx",
+      "commit": "55cd1dd7c8d0a3de907d22e0f12718733f4e41d9",
+      "candidate_rows": 7,
+      "state": "tree_ok",
+      "tree_id": "b402cf8e98d622ff0adf4c176b36415753ffcdd1",
+      "root_entries": 14,
+      "root_license_candidates": [
+        "MODULE_LICENSE_BSD",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libvpx",
+      "commit": "65c49d5b382de4085ee5668732bcb0f6ecaf7148",
+      "candidate_rows": 97,
+      "state": "tree_ok",
+      "tree_id": "1cf0d9f4e90df947e65f0c156719a80a7d705d39",
+      "root_entries": 19,
+      "root_license_candidates": [
+        "MODULE_LICENSE_BSD",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libvpx",
+      "commit": "fdb1b40e7bb147c07bda988c9501ad223795d12d",
+      "candidate_rows": 13,
+      "state": "tree_ok",
+      "tree_id": "ec0cc698998c8bbef49304c1270de5da07f2f4b9",
+      "root_entries": 19,
+      "root_license_candidates": [
+        "MODULE_LICENSE_BSD",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libxml2",
+      "commit": "308396a55280f69ad4112d4f9892f4cbeff042aa",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "9ee6e4521bc314b383519de537439cd53431df82",
+      "root_entries": 151,
+      "root_license_candidates": [
+        "AUTHORS",
+        "Copyright",
+        "MODULE_LICENSE_MIT",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/libxml2",
+      "commit": "51e0cb2e5ec18eaf6fb331bc573ff27b743898f4",
+      "candidate_rows": 34,
+      "state": "tree_ok",
+      "tree_id": "7d6926695711aae8f8ca71b97d935d3d3d0c5f92",
+      "root_entries": 151,
+      "root_license_candidates": [
+        "AUTHORS",
+        "Copyright",
+        "MODULE_LICENSE_MIT",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/skia",
+      "commit": "77c955200ddd1761d6ed7a6c1578349fedbb55e4",
+      "candidate_rows": 15,
+      "state": "tree_ok",
+      "tree_id": "208f41733764440fd0f00b213bfb4c99744b3573",
+      "root_entries": 42,
+      "root_license_candidates": [
+        "AUTHORS",
+        "LICENSE",
+        "MODULE_LICENSE_BSD",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/sonivox",
+      "commit": "56d153259cc3e16a6a0014199a2317dde333c978",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "3b7aa227659f87e6e39bbfa4484cb1c98d8ec0b2",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/sonivox",
+      "commit": "cadfb7a3c96d4fef06656cf37143e1b3e62cae86",
+      "candidate_rows": 4,
+      "state": "tree_ok",
+      "tree_id": "87fce96a1a1fc3b17f887e9e26c98fdc64166e6f",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/sonivox",
+      "commit": "e999f077f6ef59d20282f1e04786816a31fb8be6",
+      "candidate_rows": 31,
+      "state": "tree_ok",
+      "tree_id": "556282b6bcab23207fe0cb8dad2f10a1e77c3c9c",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/tremolo",
+      "commit": "659030a2e80c38fb8da0a4eb68695349eec6778b",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "3dad52aee699caa47f479f04fca5b6dd968478d2",
+      "root_entries": 6,
+      "root_license_candidates": [
+        "MODULE_LICENSE_BSD_LIKE",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/external/v8",
+      "commit": "a24543157ae2cdd25da43e20f4e48a07481e6ceb",
+      "candidate_rows": 198,
+      "state": "tree_ok",
+      "tree_id": "76e408ade56f04e6da9b483cab9b5885333f8f79",
+      "root_entries": 50,
+      "root_license_candidates": [
+        "AUTHORS",
+        "LICENSE",
+        "MODULE_LICENSE_BSD",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "086d84f45ab7b64d1a7ed7ac8ba5833664a6a5ab",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "05678105c5712f7a425231183a207eccbe498430",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "0c3b93c8c2027e74af642967eee5c142c8fd185d",
+      "candidate_rows": 108,
+      "state": "tree_ok",
+      "tree_id": "a8da04fbac3e3803271fbc1e76a4a76b251649a2",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "1171e7c047bf79e7c93342bb6a812c9edd86aa84",
+      "candidate_rows": 9,
+      "state": "tree_ok",
+      "tree_id": "9144f9fb6a5f276161c83e367a4fbc0a2a8217c4",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "1e9801783770917728b7edbdeff3d0ec09c621ac",
+      "candidate_rows": 26,
+      "state": "tree_ok",
+      "tree_id": "fb935b10fa0ac015868c8f0c3512a1b07c4c15f5",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "224858e719d045c8554856b12c4ab73d2375cf33",
+      "candidate_rows": 35,
+      "state": "tree_ok",
+      "tree_id": "7aae8271a085e360ad615823d09a2d293bec2649",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "22f824feac43d5758f9a70b77f2aca840ba62c3b",
+      "candidate_rows": 12,
+      "state": "tree_ok",
+      "tree_id": "ddc4b6ec557aa96a5d54d6a9a48ccb240d118d3e",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "2434839bbd168469f80dd9a22f1328bc81046398",
+      "candidate_rows": 5,
+      "state": "tree_ok",
+      "tree_id": "371ad6159b619a5dd91c7abab6ca70734f91c56c",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "2b4667baa5a2badbdfec1794156ee17d4afef37c",
+      "candidate_rows": 48,
+      "state": "tree_ok",
+      "tree_id": "1e7d03dfd7b565f3116eeb04ead83bfa2e8e5a56",
+      "root_entries": 14,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "3944c65637dfed14a5a895685edfa4bacaf9f76e",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "fd0dbc6e9151aebd8e93da347fb383f93ab3b5b8",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "3b1c9f692c4d4b7a683c2b358fc89e831a641b88",
+      "candidate_rows": 15,
+      "state": "tree_ok",
+      "tree_id": "b6b03b0235cd20b88c44409e7883f09c99d593ab",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "3c4edac2a5b00dec6c8579a0ee658cfb3bb16d94",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "676e9ddb2b9944e523c5ffa37c6c0f0f5d30f146",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "44749eb4f273f0eb681d0fa013e3beef754fa687",
+      "candidate_rows": 11,
+      "state": "tree_ok",
+      "tree_id": "80e9b46954c614dc1725c60267b72d34f7e888b7",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "453b351ac5bd2b6619925dc966da60adf6b3126c",
+      "candidate_rows": 5,
+      "state": "tree_ok",
+      "tree_id": "c73891caec36cbc235b5822239deb66d2fadea3c",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "4f236c532039a61f0cf681d2e3c6e022911bbb5c",
+      "candidate_rows": 55,
+      "state": "tree_ok",
+      "tree_id": "4704455d5a0fe3f503beb1481df4229531ae971a",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "51504928746edff6c94a1c498cf99c0a83bedaed",
+      "candidate_rows": 8,
+      "state": "tree_ok",
+      "tree_id": "8dbbd8d07f670ca1c56a6519d80b38fb5f61b5eb",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "523f6b49c1a2289161f40cf9fe80b92e592e9441",
+      "candidate_rows": 16,
+      "state": "tree_ok",
+      "tree_id": "bde8ec5825a0b4a5ee9509336a877bdeb6a0ee52",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "5403587a74aee2fb57076528c3927851531c8afb",
+      "candidate_rows": 19,
+      "state": "tree_ok",
+      "tree_id": "630f36eda2cf59c2fbc020e68f36cb23ac893b7c",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "552a3b5df2a6876d10da20f72e4cc0d44ac2c790",
+      "candidate_rows": 4,
+      "state": "tree_ok",
+      "tree_id": "664bf15f5f1bd2d2ef41c24c8a01039a61089b94",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "590d1729883f700ab905cdc9ad850f3ddd7e1f56",
+      "candidate_rows": 24,
+      "state": "tree_ok",
+      "tree_id": "4f19492c120e82f7066e50a879c0480981646790",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "594bf934384920618d2b6ce0bcda1f60144cb3eb",
+      "candidate_rows": 5,
+      "state": "tree_ok",
+      "tree_id": "cb138bc2055101a16f9dc84a6d258cae35bf4cd1",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "5a6788730acfc6fd8f4a6ef89d2c376572a26b55",
+      "candidate_rows": 5,
+      "state": "tree_ok",
+      "tree_id": "a6658000ed28117808ca4267dda8b418cd2e2e54",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "5a856f2092f7086aa0fea9ae06b9255befcdcd34",
+      "candidate_rows": 34,
+      "state": "tree_ok",
+      "tree_id": "c4451c5fba8bfae83cacb2f8d34932ffe25543f8",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "5e751957ba692658b7f67eb03ae5ddb2cd3d970c",
+      "candidate_rows": 10,
+      "state": "tree_ok",
+      "tree_id": "d922546ec223bf6442467c9ef9efc6fc7d5646bc",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "60547808ca4e9cfac50028c00c58a6ceb2319301",
+      "candidate_rows": 12,
+      "state": "tree_ok",
+      "tree_id": "a04e4b9122d3d6d15a5c794eba70f6ae015622f4",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "630ed150f7201ddadb00b8b8ce0c55c4cc6e8742",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "0ea3328b08bbb4e5dd44c85798e5a6126ea1efa3",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "640b04121d7cd2cac90e2f7c82b97fce05f074a5",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "19843a22b20641539802319d0c8dc96a2577b2d1",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "65756b4082cd79a2d99b2ccb5b392291fd53703f",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "f6d3e2af2ee5fd46d6a7fe0e4c4c8d79d1a77428",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "6f1d990ce0f116a205f467d9eb2082795e33872b",
+      "candidate_rows": 5,
+      "state": "tree_ok",
+      "tree_id": "15375ec6e3ef50f3a474854b01d1ff12eb82a031",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "6fdee2a83432b3b150d6a34f231c4e2f7353c01e",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "89d951e6e825431c6e0fe175d1d5df0ae31ec3e1",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "6fe85f7e15203e48df2cc3e8e1c4bc6ad49dc968",
+      "candidate_rows": 46,
+      "state": "tree_ok",
+      "tree_id": "175705598616625d8f7cac9f55e372d6d3d1e444",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "7a282fb64fef25349e9d341f102d9cea3bf75baf",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "25f6a80e2e838fd5440f19187fca3ef3d8353f84",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "7fa3f552a6f34ed05c15e64ea30b8eed53f77a41",
+      "candidate_rows": 14,
+      "state": "tree_ok",
+      "tree_id": "ac964c4955325d3a42d1735604ddb650863d8db0",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "7fd96ebfc4c9da496c59d7c45e1f62be178e626d",
+      "candidate_rows": 12,
+      "state": "tree_ok",
+      "tree_id": "82765ebf1ecd23b6cb319955151dcbe2573982f9",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "89c03b3b9ff74a507a8b8334c50b08b334483556",
+      "candidate_rows": 8,
+      "state": "tree_ok",
+      "tree_id": "5411d2d32a4933a4982878e8ab39ca648ecd4855",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "8a3a2f6ea7defe1a81bb32b3c9f3537f84749b9d",
+      "candidate_rows": 22,
+      "state": "tree_ok",
+      "tree_id": "65f45858ce7d223efc9531d732439a71e6c407dc",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "8e438e153f661e9df8db0ac41d587e940352df06",
+      "candidate_rows": 17,
+      "state": "tree_ok",
+      "tree_id": "78300161723533706691d0890324d0c71c6ee63d",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "94d9e646454f6246bf823b6897bd6aea5f08eda3",
+      "candidate_rows": 174,
+      "state": "tree_ok",
+      "tree_id": "b3b831abb4860c06a436712636dfb35793156c15",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "9667e3eff2d34c3797c3b529370de47b2c1f1bf6",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "cddf3b6ae1401bed68a831c735c71319340447cc",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "97837bb6cbac21ea679843a0037779d3834bed64",
+      "candidate_rows": 87,
+      "state": "tree_ok",
+      "tree_id": "2ced355e96f4387a8b36e68da9f3d8ae10aaeb50",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "9cd8c3289c91254b3955bd7347cf605d6fa032c6",
+      "candidate_rows": 11,
+      "state": "tree_ok",
+      "tree_id": "620c1736f58909dd7b30de2d21f4b3980bce0143",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "9f9ba255a0c59544f3555c9c45512c3a2fac5fad",
+      "candidate_rows": 11,
+      "state": "tree_ok",
+      "tree_id": "25dd6dff5b4c4fd9549595d9b549ff2b4864c73a",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "a2d1d85726aa2a3126e9c331a8e00a8c319c9e2b",
+      "candidate_rows": 6,
+      "state": "tree_ok",
+      "tree_id": "aa3d06685b76e6bac9056e4c56aa8bea3c58ae2b",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "a4567c66f4764442c6cb7b5c1858810194480fb5",
+      "candidate_rows": 20,
+      "state": "tree_ok",
+      "tree_id": "5b8c7a88aaf36f6f4c94ce1f801ff76ddea0f0d8",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "ad40e57890f81a3cf436c5f06da66396010bd9e5",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "443635955497f7b71ef32c2e289476620c2e961f",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "b04aee833c5cfb6b31b8558350feb14bb1a0f353",
+      "candidate_rows": 111,
+      "state": "tree_ok",
+      "tree_id": "7c2d2f9e70830bc5db8485d6feb96ad5d4f487a8",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "b9096dc",
+      "candidate_rows": 6,
+      "state": "tree_ok",
+      "tree_id": "ddeaa7ddb01d54fd871e23c133c0bf3a45f4f2ba",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "bf7a67c33c0f044abeef3b9746f434b7f3295bb1",
+      "candidate_rows": 6,
+      "state": "tree_ok",
+      "tree_id": "4b998ed0cdccfdaa4c12708047936482da21aaea",
+      "root_entries": 14,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "c17ad2f0c7e00fd1bbf01d0dfed41f72d78267ad",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "b13cd7b4db737a23186aebcc5d5bad1653dfaff6",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "c2639afac631f5c1ffddf70ee8a6fe943d0bedf9",
+      "candidate_rows": 9,
+      "state": "tree_ok",
+      "tree_id": "c27259a026c7504057b012c923b53df5e751830e",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "c48ef757cc50906e8726a3bebc3b60716292cdba",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "2b2c7589065bf2dc4bd9a4efe765f8ea91e455a9",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "c66c43ad571ed2590dcd55a762c73c90d9744bac",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "a09ac2abed198e22d50a44ce6d6c1732fbc140a2",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "c82e31a7039a03dca7b37c65b7890ba5c1e18ced",
+      "candidate_rows": 13,
+      "state": "tree_ok",
+      "tree_id": "6238c3bcad634928c91a7b89c8d25cb5b78ea34c",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "c894aa36be535886a8e5ff02cdbcd07dd24618f6",
+      "candidate_rows": 69,
+      "state": "tree_ok",
+      "tree_id": "6dcd5d55bd051e1be66ac5e163b2c2589c439afb",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "c9ab2b0bb05a7e19fb057e79b36e232809d70122",
+      "candidate_rows": 193,
+      "state": "tree_ok",
+      "tree_id": "56b7491b0926f3cee5da173483e2d49e11969237",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "d07f5c14e811951ff9b411ceb84e7288e0d04aaf",
+      "candidate_rows": 41,
+      "state": "tree_ok",
+      "tree_id": "9e887387478634725d8b9d717a6cbe512e739708",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "d112f7d0c1dbaf0368365885becb11ca8d3f13a4",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "b719b6836ee243cb7ab78893df23b3be75d84de0",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "d834160d9759f1098df692b34e6eeb548f9e317b",
+      "candidate_rows": 6,
+      "state": "tree_ok",
+      "tree_id": "9a5c9a7ea009e1d06d060587e69056bc03af8a01",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "daa85dac2055b22dabbb3b4e537597e6ab73a866",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "073ee24d15c6082d47a3fa9c3b3340ca5f30f5cc",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "daef4327fe0c75b0a90bb8627458feec7a301e1f",
+      "candidate_rows": 12,
+      "state": "tree_ok",
+      "tree_id": "2d308e0650e3424dc9757fec3264cd1e01744167",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "dd3546765710ce8dd49eb23901d90345dec8282f",
+      "candidate_rows": 17,
+      "state": "tree_ok",
+      "tree_id": "126330cf58b84892d4d4690b9d82fd49d5a43744",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "dd3ca4d6b81a9ae2ddf358b7b93d2f8c010921f5",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "f9c0b2c9e07483955c3267d9d350d282240dab50",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "e248db02fbab2ee9162940bc19f087fd7d96cb9d",
+      "candidate_rows": 13,
+      "state": "tree_ok",
+      "tree_id": "62facf38819d5bbf83c4d888cb81844549443f79",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/av",
+      "commit": "f4f7e0c102819f039ebb1972b3dba1d3186bc1d1",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "2f76705c51780ee64c76fa80cd7873d077182462",
+      "root_entries": 11,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/base",
+      "commit": "1e72dc7a3074cd0b44d89afbf39bbf5000ef7cc3",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "f70ab923ed48b4b7d64d8f398de6a383c79b2f1a",
+      "root_entries": 33,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/base",
+      "commit": "4cff1f49ff95d990d6c2614da5d5a23d02145885",
+      "candidate_rows": 31,
+      "state": "tree_ok",
+      "tree_id": "9c4df3c5515684efbd2145bd9add4e738ef1f958",
+      "root_entries": 33,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/base",
+      "commit": "866dc26ad4a98cc835d075b627326e7d7e52ffa1",
+      "candidate_rows": 19,
+      "state": "tree_ok",
+      "tree_id": "54c57c23870e0246066e21e41d21c1168964ec17",
+      "root_entries": 34,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/base",
+      "commit": "d44e5bde18a41beda39d49189bef7f2ba7c8f3cb",
+      "candidate_rows": 44,
+      "state": "tree_ok",
+      "tree_id": "bf01666ec8db5fae35664bb8fd25a75e9eb91a95",
+      "root_entries": 33,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/ex",
+      "commit": "ede8f95361dcbf9757aaf6d25ce59fa3767344e3",
+      "candidate_rows": 19,
+      "state": "tree_ok",
+      "tree_id": "0e770228f769d1586bf5a6956d0420f85339533b",
+      "root_entries": 7,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/minikin",
+      "commit": "ed4c8d79153baab7f26562afb8930652dfbf853b",
+      "candidate_rows": 4,
+      "state": "tree_ok",
+      "tree_id": "7bcf2ce6b7cd2cf91c8703780bfba13274f55b80",
+      "root_entries": 3,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "047eec456943dc082e33220d28abb7df4e089f69",
+      "candidate_rows": 15,
+      "state": "tree_ok",
+      "tree_id": "0fac1ccb55e942beb438d4a32e39f5bd263a85b9",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "1f4b49e64adf4623eefda503bca61e253597b9bf",
+      "candidate_rows": 87,
+      "state": "tree_ok",
+      "tree_id": "3aa8699af956416a9169c1f5cae0adc7fabd5faf",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "38803268570f90e97452cd9a30ac831661829091",
+      "candidate_rows": 27,
+      "state": "tree_ok",
+      "tree_id": "faf6fa72d3f92d3a7e92bf768d589e2800e59e42",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "54cb02ad733fb71b1bdf78590428817fb780aff8",
+      "candidate_rows": 46,
+      "state": "tree_ok",
+      "tree_id": "e3f22acf46e924f17d0728d816ef4674977c73fd",
+      "root_entries": 10,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "7dcd0ec9c91688cfa3f679804ba6e132f9811254",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "b34e58be4744601456d6adebe655f92339e85260",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "85d253fab5e2c01bd90990667c6de25c282fc5cd",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "834b5c6a281923e92a83e4818fe4c42456e2c741",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "a40b30f5c43726120bfe69d41ff5aeb31fe1d02a",
+      "candidate_rows": 18,
+      "state": "tree_ok",
+      "tree_id": "e7a65c5e664372e198cb9d77e07cf73dcc3a491f",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "a59b827869a2ea04022dd225007f29af8d61837a",
+      "candidate_rows": 44,
+      "state": "tree_ok",
+      "tree_id": "f73b2b42a583950af1e873fe175141ed4f3a5a7f",
+      "root_entries": 10,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "d06421fd37fbb7fd07002e6738fac3a223cb1a62",
+      "candidate_rows": 8,
+      "state": "tree_ok",
+      "tree_id": "ed4b7304d408d1e134afecc83ba9a7093935cd83",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "d3c6ce463ac91ecbeb2128beb475d31d3ca6ef42",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "3b872b3b41de6a771f1cb4f6cdeb7b3ac00ee06e",
+      "root_entries": 12,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "dded8fdbb700d6cc498debc69a780915bc34d755",
+      "candidate_rows": 17,
+      "state": "tree_ok",
+      "tree_id": "9d5d2f18aa21bb11828361ca74285f5eba8c69da",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "e68cbc3e9e66df4231e70efa3e9c41abc12aea20",
+      "candidate_rows": 109,
+      "state": "tree_ok",
+      "tree_id": "a9f9f223944d8a00fa8c374dffad81a7701451a6",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/native",
+      "commit": "f3199c228aced7858b75a8070b8358c155ae0149",
+      "candidate_rows": 34,
+      "state": "tree_ok",
+      "tree_id": "1bfc505b18c785dbf50424a4db11745b0cc08e3d",
+      "root_entries": 9,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/frameworks/opt/net/wifi",
+      "commit": "a209ff12ba9617c10550678ff93d01fb72a33399",
+      "candidate_rows": 86,
+      "state": "tree_ok",
+      "tree_id": "1d023f32ee9f59c3174e94700cd9f08e4d0a63e4",
+      "root_entries": 1,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/hardware/broadcom/wlan",
+      "commit": "2c5a4fac8bc8198f6a2635ede776f8de40a0c3e1",
+      "candidate_rows": 43,
+      "state": "tree_ok",
+      "tree_id": "6dd20e95f82870642a05b05540957d6294922be8",
+      "root_entries": 3,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/hardware/qcom/audio",
+      "commit": "d72ea85c78a1a68bf99fd5804ad9784b4102fe57",
+      "candidate_rows": 18,
+      "state": "tree_ok",
+      "tree_id": "a5ccfc71f8faaca7cbc613c36428ffcb7f879f42",
+      "root_entries": 6,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/hardware/qcom/audio",
+      "commit": "ebbb82365172337c6c250c6cac4e326970a9e351",
+      "candidate_rows": 11,
+      "state": "tree_ok",
+      "tree_id": "ce4c14da5f30a70caf006c25fdcdccb3fa9e82db",
+      "root_entries": 6,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/hardware/ril",
+      "commit": "cd5f15f588a5d27e99ba12f057245bfe507f8c42",
+      "candidate_rows": 73,
+      "state": "tree_ok",
+      "tree_id": "61d5d795be9ea0606033f38cdc68fb7940b5f490",
+      "root_entries": 6,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/packages/apps/Bluetooth",
+      "commit": "122feb9a0b04290f55183ff2f0384c6c53756bd8",
+      "candidate_rows": 50,
+      "state": "tree_ok",
+      "tree_id": "1f9d7dee2e31ba8ab9e3b4bd3a2478344cf2116d",
+      "root_entries": 9,
+      "root_license_candidates": [],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "11fb7aa03437eccac98d90ca2de1730a02a515e2",
+      "candidate_rows": 12,
+      "state": "tree_ok",
+      "tree_id": "d7a9d23f7f8450078ec0e2967252d3fe208bb9ef",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "198888b8e0163bab7a417161c63e483804ae8e31",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "ad40027582a91390d8adc7e4aebcc37f5b7aa75e",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "30cec963095366536ca0b1306089154e09bfe1a9",
+      "candidate_rows": 39,
+      "state": "tree_ok",
+      "tree_id": "8d8e58b549c5942824fec00788f36104992e57ca",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "514139f4b40cbb035bb92f3e24d5a389d75db9e6",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "9ea3d10342f83d43e2213ff157cd5ff4293ff082",
+      "root_entries": 24,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "5216e6120160b28d76e9ee4dff9995e772647511",
+      "candidate_rows": 12,
+      "state": "tree_ok",
+      "tree_id": "de3e33d8d21f5bf06ecaded8ce9db8769e1417d4",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "6e4b8e505173f803a5fc05abc09f64eef89dc308",
+      "candidate_rows": 72,
+      "state": "tree_ok",
+      "tree_id": "56774ee58c5c27d048c31da41ab359768b73437c",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "830cb39cb2a0f1bf6704d264e2a5c5029c175dd7",
+      "candidate_rows": 18,
+      "state": "tree_ok",
+      "tree_id": "d5869568b050ec091dc27dced36583351efa7fe5",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "92a7bf8c44a236607c146240f3c0adc1ae01fedf",
+      "candidate_rows": 14,
+      "state": "tree_ok",
+      "tree_id": "1729cd0a095b315d66a76dfc04cf419f7a78c620",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "9b534de2aca5d790c2a1c4d76b545f16137d95dd",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "0741541fab6339c004230280e2d64b07458d7242",
+      "root_entries": 24,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "9fe27a9b445f7e911286ed31c1087ceac567736b",
+      "candidate_rows": 1,
+      "state": "tree_ok",
+      "tree_id": "cc2d7ded702a55b8d9b279423b2378d06b945e47",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "d4a34fefbf292d1e02336e4e272da3ef1e3eef85",
+      "candidate_rows": 2,
+      "state": "tree_ok",
+      "tree_id": "264f8632b36188f5e52f3c5e80aac362736c99bf",
+      "root_entries": 41,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/bt",
+      "commit": "e8bbf5b0889790cf8616f4004867f0ff656f0551",
+      "candidate_rows": 36,
+      "state": "tree_ok",
+      "tree_id": "8fb58b82f0ab600d37b7ef6cd0c39a0ab6619be4",
+      "root_entries": 35,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "014b01706cc64dc9c2ad94a96f62e07c058d0b5d",
+      "candidate_rows": 28,
+      "state": "tree_ok",
+      "tree_id": "9d06b225b0ca0f9e4eb2b045c4b86b17dd4a3175",
+      "root_entries": 54,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "81df1cc77722000f8d0025c1ab00ced123aa573c",
+      "candidate_rows": 21,
+      "state": "tree_ok",
+      "tree_id": "341f27dd2886b5039bf38d1d7e2164d8e0bfdd41",
+      "root_entries": 48,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "864e2e22fcd0cba3f5e67680ccabd0302dfda45d",
+      "candidate_rows": 59,
+      "state": "tree_ok",
+      "tree_id": "857c2c92b9ccf1c65a563dc539d0b33987d1790a",
+      "root_entries": 47,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "ad54cfed4516292654c997910839153264ae00a0",
+      "candidate_rows": 9,
+      "state": "tree_ok",
+      "tree_id": "72735690d255ad4d0b05610ac3c15208de39130c",
+      "root_entries": 47,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "ae18eb014609948a40e22192b87b10efc680daa7",
+      "candidate_rows": 7,
+      "state": "tree_ok",
+      "tree_id": "eec110478dae59646c6413ef602b58b5fba4d7be",
+      "root_entries": 47,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "d917514bd6b270df431ea4e781a865764d406120",
+      "candidate_rows": 3,
+      "state": "tree_ok",
+      "tree_id": "2a94a7e06cd4f03dc9bab888781ed7d58ce0899c",
+      "root_entries": 47,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/core",
+      "commit": "e8c62fb484151f76ab88b1d5130f38de24ac8c14",
+      "candidate_rows": 4,
+      "state": "tree_ok",
+      "tree_id": "d9f0dd6e806932662c1a158f10a1363ec569ea60",
+      "root_entries": 48,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE",
+        "README"
+      ],
+      "license_directories": []
+    },
+    {
+      "repository": "https://android.googlesource.com/platform/system/netd",
+      "commit": "931418b16c7197ca2df34c2a5609e49791125abe",
+      "candidate_rows": 50,
+      "state": "tree_ok",
+      "tree_id": "ac224f88b4e396cf812f77201b51af32623b14aa",
+      "root_entries": 13,
+      "root_license_candidates": [
+        "MODULE_LICENSE_APACHE2",
+        "NOTICE"
+      ],
+      "license_directories": []
+    }
+  ],
+  "limitation": "Root tree entries are repository-level evidence only; no per-file code license match or legal clearance."
+}

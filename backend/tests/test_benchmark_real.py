@@ -27,7 +27,32 @@ def test_task_signal_score_is_agent_specific():
     assert task_signal_score("documentation", "") == 0.0
 
 
+def test_benchmark_reads_only_the_test_split(tmp_path, monkeypatch):
+    import json
+    import zipfile
+
+    import pytest
+
+    from backend import benchmark_real
+    archive = tmp_path / "bundle.zip"
+    with zipfile.ZipFile(archive, "w") as z:      # train.jsonl first on purpose
+        z.writestr("devops/train.jsonl", json.dumps({"messages": [{"role": "user", "content": "TRAIN"}]}) + "\n")
+        z.writestr("devops/test.jsonl", json.dumps({"messages": [{"role": "user", "content": "TEST"}]}) + "\n")
+    monkeypatch.setitem(benchmark_real.DATASETS, "devops", archive)
+    assert benchmark_real.read_test_rows("devops", 5)[0]["messages"][0]["content"] == "TEST"
+    train = tmp_path / "train.jsonl"
+    train.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setitem(benchmark_real.DATASETS, "devops", train)
+    with pytest.raises(ValueError):
+        benchmark_real.read_test_rows("devops", 1)
+
+
 def test_validate_only_covers_all_agents():
+    import pytest
+
+    from backend.benchmark_real import DATASETS
+    if not all(path.is_file() for path in DATASETS.values()):
+        pytest.skip("local datasets/<agent>/test.jsonl not present (data is kept out of Git)")
     report = validate_only(1)
     assert report["mode"] == "validate-only"
     assert len(report["agents"]) == 6

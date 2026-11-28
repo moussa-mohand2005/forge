@@ -1,0 +1,58 @@
+{
+  "method": "per-agent cap, then sqrt(effective_size) mixing weights",
+  "balances": "train split only; validation/test are per-agent and untouched",
+  "seed": 20261107,
+  "agents": {
+    "debugging": {
+      "train_total": 1142,
+      "cap": null,
+      "effective": 1142,
+      "sqrt_weight": 33.793,
+      "mix_fraction": 0.0642
+    },
+    "code-review": {
+      "train_total": 186931,
+      "cap": 25000,
+      "effective": 25000,
+      "sqrt_weight": 158.114,
+      "mix_fraction": 0.3004,
+      "note": "capped: very large; avoid domination"
+    },
+    "code-analysis": {
+      "train_total": 20146,
+      "cap": 5000,
+      "effective": 5000,
+      "sqrt_weight": 70.711,
+      "mix_fraction": 0.1343,
+      "note": "capped low: weak/generic labels, quality pending"
+    },
+    "test-generation": {
+      "train_total": 1338,
+      "cap": null,
+      "effective": 1338,
+      "sqrt_weight": 36.579,
+      "mix_fraction": 0.0695
+    },
+    "documentation": {
+      "train_total": 4776,
+      "cap": null,
+      "effective": 4776,
+      "sqrt_weight": 69.109,
+      "mix_fraction": 0.1313
+    },
+    "devops": {
+      "train_total": 32427,
+      "cap": 25000,
+      "effective": 25000,
+      "sqrt_weight": 158.114,
+      "mix_fraction": 0.3004,
+      "note": "capped: large; avoid domination"
+    }
+  },
+  "how_to_use": "For each training step/epoch draw examples per agent in proportion to mix_fraction, taking at most `cap` distinct examples per agent (shuffle with SEED). Do not duplicate small agents heavily; prefer weighting.",
+  "notes": [
+    "Decontaminate against each agent's test split and public benchmarks before training.",
+    "Verify source licenses before the final run.",
+    "code-analysis is included at low weight pending a better-labelled source."
+  ]
+}

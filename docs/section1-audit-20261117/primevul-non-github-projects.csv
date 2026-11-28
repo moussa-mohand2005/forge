@@ -1,0 +1,130 @@
+project_url,candidate_rows_train_validation,project_groups,license_review_status
+http://git.0pointer.de/?p=avahi,86,avahi,"86/86 rows resolve to avahi-core/server.c at three exact commits; 83 bodies match fix refs, 3 match parent preimages; root LICENSE is LGPL-2.1; per-file/legal/semantic approval pending; see primevul-avahi-file-review.json"
+http://git.1wt.eu/web?p=haproxy-1.4,72,haproxy-1.4,pending; exact source-time/per-file review required
+http://git.altlinux.org/people/ldv/packages/?p=pam,8,altlinux,pending; exact source-time/per-file review required
+http://git.claws-mail.org/?p=claws,158,claws,5/5 exact source commits and root COPYING (GPL-3) verified; per-file review pending; see primevul-claws-mediatree-cpio-commit-review.json
+http://git.fedorahosted.org/cgit/cronie,13,cronie,pending; exact source-time/per-file review required
+http://git.fedorahosted.org/git/?p=linux-pam,19,linux-pam,pending; exact source-time/per-file review required
+http://git.fedorahosted.org/git/?p=sssd,98,sssd,98/98 rows resolve to four exact upstream files across four commits; 94 exact-ref bodies and 4 parent preimages verified; root COPYING GPL-3 at all refs; per-file/legal/semantic review pending; see primevul-sssd-file-review.json
+http://git.ghostscript.com/?p=mupdf,188,ghostscript,Mixed source URL: 95 active MuPDF rows across 7 exact mirror commits with root COPYING; 93 jbig2dec rows at one exact commit with AGPL-3 COPYING; per-file review pending. See primevul-ghostscript-multi-repo-url-reconciliation.json.
+http://git.gnome.org/browse/ekiga,48,ekiga,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.gnome.org/browse/empathy,65,empathy,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.gnome.org/browse/gdm,74,gdm,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.gnome.org/browse/gnome-screensaver,1,gnome-screensaver,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.gnome.org/browse/gnome-settings-daemon,62,gnome-settings-daemon,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.gnome.org/browse/libgdata,69,libgdata,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.gnome.org/browse/libxslt,15,libxslt,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.gnome.org/browse/vino,25,vino,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+http://git.infradead.org/?p=mtd-2.6,66,infradead,pending; exact source-time/per-file review required
+http://git.kernel.org/?p=linux/hotplug/udev,21,udev,pending; exact source-time/per-file review required
+http://git.kernel.org/?p=linux/kernel/git/davem/net-next,122,net-next,net-next maintainer tree: 122 rows across 1 exact kernel.org commits with root COPYING; per-file review and Linux-fork/benchmark lineage review pending. See primevul-linux-kernel-branch-license-review.json.
+http://git.kernel.org/?p=virt/kvm/qemu-kvm,27,qemu-kvm,pending; exact source-time/per-file review required
+http://git.kernel.org/cgit/fs/ext2/e2fsprogs,2,e2fsprogs,pending; exact source-time/per-file review required
+http://git.kernel.org/cgit/linux/kernel/git/linville/wireless,161,wireless,wireless maintainer tree: 161 rows across 1 exact kernel.org commits with root COPYING; per-file review and Linux-fork/benchmark lineage review pending. See primevul-linux-kernel-branch-license-review.json.
+http://git.kernel.org/cgit/linux/kernel/git/tip/tip,7,tip,tip maintainer tree: 7 rows across 1 exact kernel.org commits with root COPYING; per-file review and Linux-fork/benchmark lineage review pending. See primevul-linux-kernel-branch-license-review.json.
+http://git.linuxtv.org/cgit.cgi/media_tree,102,media_tree,pending; exact source-time/per-file review required
+http://git.openafs.org/?p=openafs,50,openafs,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/acl,13,acl,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/cpio,99,cpio,Exact commit and root COPYING verified on GitHub mirror identifying itself as Savannah mirror; original Savannah returned 502; per-file review pending; see primevul-claws-mediatree-cpio-commit-review.json
+http://git.savannah.gnu.org/cgit/freetype/freetype2-demos,1,freetype2-demos,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/gpsd,45,gpsd,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/grub,55,grub,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/libidn,8,libidn,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/libtool,56,libtool,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/mailutils,38,mailutils,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/patch,2,patch,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/screen,64,screen,pending; exact source-time/per-file review required
+http://git.savannah.gnu.org/cgit/wget,51,wget,pending; exact source-time/per-file review required
+http://git.sv.gnu.org/gitweb/?p=m4,4,m4,pending; exact source-time/per-file review required
+http://git.tuxfamily.org/chrony/chrony,197,chrony,197 rows / 2 exact commits in GitLab chrony/chrony; both exact roots contain GPL-2.0 COPYING. Per-file review pending; see primevul-chrony-gitlab-commit-license-review.json.
+http://git.wpitchoune.net/gitweb/?p=psensor,10,wpitchoune,pending; exact source-time/per-file review required
+http://gitweb.freedesktop.org/?p=dbus/dbus,343,dbus,343 rows across dbus and dbus-glib; all 6 exact commit pairs found in GNOME/Freedesktop GitLab with root legal marker(s); per-file review pending. See primevul-dbus-connman-commit-license-review.json.
+https://android.googlesource.com/device/google/dragon,102,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/kernel/common,34,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/dalvik,4,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/aac,12,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/dhcpcd,25,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/flac,68,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/jhead,18,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/libavc,46,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/libhevc,52,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/libmpeg2,18,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/libopus,1,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/libvpx,152,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/skia,15,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/sonivox,37,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/tremolo,3,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/external/v8,198,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/frameworks/av,1429,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/frameworks/base,96,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/frameworks/ex,19,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/frameworks/minikin,4,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/frameworks/native,410,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/frameworks/opt/net/wifi,86,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/hardware/broadcom/wlan,43,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/hardware/qcom/audio,29,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/hardware/ril,73,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/packages/apps/Bluetooth,50,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/system/bt,209,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/system/core,131,Android,pending; exact source-time/per-file review required
+https://android.googlesource.com/platform/system/netd,50,Android,pending; exact source-time/per-file review required
+https://anongit.mindrot.org/openssh,186,mindrot,"186 rows / 3 exact commits in official OpenSSH portable mirror; root LICENCE present at all 3 refs. Source file paths absent, so per-file license review pending; see primevul-openssh-github-mirror-license-review.json."
+https://bitbucket.org/jeromerobert/k4dirstat,17,k4dirstat,pending; exact source-time/per-file review required
+https://bitbucket.org/libgd/gd-libgd,4,gd-libgd,4 rows; exact legacy commit verified in current upstream GitHub repo; root COPYING terms captured at exact ref; source_file_path absent and multi-component notices require file-level review; see primevul-libgd-migrated-github-review.json
+https://bitbucket.org/naviserver/naviserver,86,naviserver,"86 rows; exact candidate commit verified in current NaviServer GitHub repo after Bitbucket migration; exact-ref license.terms is MPL-1.1; source_file_path absent, so per-file/legal/semantic review pending; see primevul-naviserver-migrated-github-review.json"
+https://bitbucket.org/ritt/elog,269,elog,Exact candidate commit verified in Bitbucket API; no root license found; only vendored CKEditor LICENSE.md identified; per-file/source-license review pending; see primevul-elog-bitbucket-commit-review.json
+https://cgit.freedesktop.org/accountsservice/commit/?id=f9abd359f71a5bce421b9ae23432f539a067847a,79,accountsservice,accountsservice exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/drm/drm-misc/commit/?id=9f1f1a2dab38d4ce87a13565cf4dc1b73bef3a5f,6,drm,Exact candidate commit verified in freedesktop GitLab drm/misc/kernel project; root COPYING present at exact ref; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/exempi/commit/?id=aabedb5e749dd59112a3fe1e8e08f2d934f56666,84,exempi,All six exact candidate commits verified in freedesktop GitLab libopenraw/exempi; root BSD-License.txt and COPYING present at each ref; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/pixman/commit/?id=857e40f3d2bc2cfb714913e0cd7e6184cf69aca3,28,pixman,pixman exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libICE/commit/?id=ff5e59f32255913bb1cdf51441b98c9107ae165b,2,libICE,libICE exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libXcursor/commit/?id=4794b5dd34688158fb51a2943032569d3780c4b8,33,xcursor,libXcursor exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libXdmcp/commit/?id=0554324ec6bbc2071f5d1f8ad211a1643e29eb1f,4,libXdmcp,libXdmcp exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libXfixes/commit/?id=61c1039ee23a2d1de712843bed3480654d7ef42e,20,libXfixes,libXfixes exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libXfont/commit/?id=d11ee5886e9d9ec610051a206b135a4cdc1e09a0,46,libxfont,libXfont exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libXpm/commit/?id=d1167418f0fd02a27f617ec5afd6db053afbe185,5,libXpm,Exact source commit verified against freedesktop GitLab API; root COPYING and COPYRIGHT present at exact ref; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libXv/commit/?id=d9da580b46a28ab497de2e94fdc7b9ff953dab17,3,libXv,libXv exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.freedesktop.org/xorg/lib/libXvMC/commit/?id=2cd95e7da8367cccdcdd5c9b160012d1dec5cbdb,11,libXvMC,libXvMC exact source commits verified against freedesktop GitLab API; root COPYING/legal markers present at all matched refs; per-file licensing pending; see primevul-freedesktop-cgit-gitlab-commit-review.json
+https://cgit.kde.org/konversation,108,kde,pending; exact source-time/per-file review required
+https://git.enlightenment.org/legacy/imlib2,18,enlightment,pending; exact source-time/per-file review required
+https://git.fedorahosted.org/cgit/freeipa,9,freeipa,pending; exact source-time/per-file review required
+https://git.gnome.org/browse/clutter,25,clutter,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+https://git.gnome.org/browse/evolution,29,evolution,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+https://git.gnome.org/browse/gcab,3,gcab,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+https://git.gnome.org/browse/gnome-shell,16,gnome-shell,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+https://git.gnome.org/browse/gnumeric,57,gnumeric,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+https://git.gnome.org/browse/libcroco,75,libcroco,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+https://git.gnome.org/browse/libsoup,120,libsoup,15 GNOME projects / 684 rows: all 26 exact repo-commit pairs found in GNOME GitLab; each exact commit has root legal marker(s). Per-source-file review pending; see primevul-gnome-gitlab-commit-license-review.json.
+https://git.gnunet.org/libextractor,5,libextractor,pending; exact source-time/per-file review required
+https://git.gnunet.org/libmicrohttpd,24,libmicrohttpd,pending; exact source-time/per-file review required
+https://git.kernel.org/pub/scm/linux/kernel/git/davem/sparc,62,sparc,sparc maintainer tree: 62 rows across 1 exact kernel.org commits with root COPYING; per-file review and Linux-fork/benchmark lineage review pending. See primevul-linux-kernel-branch-license-review.json.
+https://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev,54,linux-fbdev,linux-fbdev maintainer tree: 54 rows across 2 exact kernel.org commits with root COPYING; per-file review and Linux-fork/benchmark lineage review pending. See primevul-linux-kernel-branch-license-review.json.
+https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging,62,staging,staging maintainer tree: 62 rows across 1 exact kernel.org commits with root COPYING; per-file review and Linux-fork/benchmark lineage review pending. See primevul-linux-kernel-branch-license-review.json.
+https://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs,26,linux-fs,linux-fs maintainer tree: 26 rows across 1 exact kernel.org commits with root COPYING; per-file review and Linux-fork/benchmark lineage review pending. See primevul-linux-kernel-branch-license-review.json.
+https://git.kernel.org/pub/scm/network/connman/connman,194,connman,194 rows / 2 exact ConnMan commits; canonical kernel.org commit pages and root COPYING fetched at both refs; per-file review pending. See primevul-dbus-connman-commit-license-review.json.
+https://git.kernel.org/pub/scm/network/iproute2/iproute2,53,iproute2,pending; exact source-time/per-file review required
+https://git.lxde.org/gitweb/?p=lxde/pcmanfm,13,lxde,pending; exact source-time/per-file review required
+https://git.musl-libc.org/cgit/musl/commit/?id=45ca5d3fcb6f874bf5ba55d0e9651cef68515395,14,musl,pending; exact source-time/per-file review required
+https://git.netfilter.org/conntrack-tools,21,netfilter,pending; exact source-time/per-file review required
+https://git.nlnetlabs.nl/ldns,17,ldns,pending; exact source-time/per-file review required
+https://git.postgresql.org/gitweb/?p=postgresql,8,postgresql,pending; exact source-time/per-file review required
+https://git.savannah.gnu.org/cgit/libcdio,12,libcdio,pending; exact source-time/per-file review required
+https://git.shibboleth.net/view/?p=cpp-opensaml,17,shibboleth,pending; exact source-time/per-file review required
+https://git.strongswan.org/?p=strongswan,28,strongswan,pending; exact source-time/per-file review required
+https://git.tartarus.org/?p=simon/putty,96,tartarus,pending; exact source-time/per-file review required
+https://gitlab.com/cryptsetup/cryptsetup,89,cryptsetup,89/89 bodies match exact-ref unique file luks2_json_metadata.c; exact commit and root COPYING/COPYING.LGPL evidence recorded; legal/semantic review pending; see primevul-cryptsetup-file-review.json
+https://gitlab.com/federicomenaquintero/bzip2,1,bzip2,pending; exact source-time/per-file review required
+https://gitlab.com/graphviz/graphviz,50,graphviz,pending; exact source-time/per-file review required
+https://gitlab.com/gsasl/gsasl,4,gsasl,pending; exact source-time/per-file review required
+https://gitlab.com/libssh/libssh-mirror,34,libssh-mirror,pending; exact source-time/per-file review required
+https://gitlab.com/soundtouch/soundtouch,16,soundtouch,pending; exact source-time/per-file review required
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager,134,NetworkManager,"134/134 rows source-linked to two exact commits and full paths; 132 bodies match exact-ref files, 2 are verified commit-diff preimages. File notices: LGPL-2+ and GPL-2.0-or-later; broader legal/semantic review pending; see primevul-networkmanager-file-provenance-review.json"
+https://gitlab.freedesktop.org/libbsd/libbsd,7,libbsd,pending; exact source-time/per-file review required
+https://gitlab.freedesktop.org/polkit/polkit,57,polkit,pending; exact source-time/per-file review required
+https://gitlab.freedesktop.org/spice/spice-common,57,spice-common,57/57 rows tied to 5 exact commits; root COPYING present at each ref; 56 bodies match exact-ref files and 1 matches the exact parent-side preimage of a test commit. 54 source_commit_url fields missing; source/legal/semantic review pending; see primevul-spice-common-file-review.json
+https://gitlab.freedesktop.org/spice/usbredir,63,usbredir,63 rows; exact commit reconstructed from commit_id; unique full path usbredirparser/usbredirparser.c; 63/63 function bodies matched. Root and file legal evidence recorded; legal/semantic review pending; see primevul-usbredir-file-review.json
+https://gitlab.freedesktop.org/xorg/lib/libx11,115,libx11,"115 rows across 8 exact commits; 110 explicit basenames and 5 missing-path rows linked to unique changed files by symbol; 103 exact-ref bodies, 7 parent preimages; 5 need manual version review; root COPYING at all refs; legal/semantic review pending; see primevul-libx11-file-review.json"
+https://gitlab.gnome.org/GNOME/NetworkManager-vpnc,34,NetworkManager-vpnc,34/34 rows exact commit reconstructed from source commit_id; unique source file path resolved and all bodies match; root legal files recorded; source_commit_url absent; legal/semantic review pending; see primevul-networkmanager-vpnc-file-review.json
+https://gitlab.gnome.org/GNOME/gnome-bluetooth,54,gnome-bluetooth,54/54 rows match exact-ref function bodies in unique full path lib/bluetooth-client.c; exact commit/root legal markers verified; file-level notice evidence recorded; semantic/legal review pending; see primevul-gnome-bluetooth-file-review.json
+https://gitlab.gnome.org/GNOME/gthumb,4,gthumb,pending; exact source-time/per-file review required
+https://gitlab.matrix.org/matrix-org/olm,37,olm,pending; exact source-time/per-file review required

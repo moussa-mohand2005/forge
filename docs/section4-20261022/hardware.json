@@ -1,0 +1,27 @@
+{
+  "scope": "section4 initial local inference inventory; no training",
+  "captured_utc": "2026-10-22T18:21:21.5577972Z",
+  "computer": {
+    "TotalPhysicalMemory": 17005649920,
+    "NumberOfLogicalProcessors": 8
+  },
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz",
+    "NumberOfCores": 4,
+    "NumberOfLogicalProcessors": 8
+  },
+  "graphics": {
+    "Name": "Intel(R) UHD Graphics 620",
+    "AdapterRAM": 1073741824
+  },
+  "disk": {
+    "Used": 243490492416,
+    "Free": 11875565568
+  },
+  "models": [
+    {
+      "FullName": "C:\\Users\\LENOVO\\Models\\Qwen2.5-Coder-7B-Instruct\\qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+      "Length": 4683073536
+    }
+  ]
+}

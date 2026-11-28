@@ -1,0 +1,12 @@
+{
+  "grader_agent": "01a164fa-9563-7e80-a9ad-fa3326c90b31",
+  "grader_name": "Popper",
+  "protocol": "Fresh context, no tools/files/history. Received only anonymous answer A/B text and the three acceptance criteria. Did not receive filenames, experimental variants, timings or prior grades.",
+  "criteria": ["Identifies invalid index len(items)", "Provides -1 or len(items)-1 correction", "Explicitly addresses empty input"],
+  "grades": {"A": [true, true, true], "B": [true, true, true]},
+  "parent_mapping_not_shown_to_grader": {"A": "review-off-by-one-optimized", "B": "review-off-by-one-standard"},
+  "duplicate_scope": "Outputs for repetitions 0 and 1 are identical within each variant, as independently inspected by first reviewer Godel.",
+  "grader_notes": "A correction returns last item for nonempty lists and raises IndexError for empty input as stated. B corrected implementations return last item or None for empty input. No substantive errors found.",
+  "separate_instruction_compliance": "Optimized answers contain three sentences, violating their two-sentence limit. This was not hidden by the substantive content grade.",
+  "limitations": "Two unique development answers, assessed by another model; not human gold labels or a held-out benchmark. Godel's earlier review was not blinded and is not relabelled as blinded."
+}

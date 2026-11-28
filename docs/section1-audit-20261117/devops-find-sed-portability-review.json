@@ -1,0 +1,20 @@
+{
+  "scope": "Static syntax/portability review of one DevOps command retained in the active candidate; command not executed.",
+  "split": "train",
+  "candidate_row_sha256": "6b4164fa3d14f3b61bf6d64719b260efaa6612049ee9ff3456fd0fe72508971b",
+  "prompt": "Find all files with the extension .jpg in the current directory and its subdirectories, and delete the line containing the phrase \"DELETE ME\" in each file.",
+  "command": "```bash\nfind -d . -type f -name '*.jpg' -exec sed -i '/DELETE ME/d' {} +\n```",
+  "findutils_gnu": "`-d` is documented by GNU Findutils as a deprecated synonym for `-depth`; accepted in GNU find.",
+  "sed_gnu": "GNU sed documents `-i` as in-place editing with no backup suffix when none is specified.",
+  "decision": "No command mismatch for GNU/Linux semantics; retain active. Portability to BSD/macOS sed remains unverified because source prompt specifies no operating system.",
+  "sources": [
+    {
+      "title": "GNU Findutils: Directories",
+      "url": "https://www.gnu.org/software/findutils/manual/html_node/find_html/Directories.html"
+    },
+    {
+      "title": "GNU sed manual",
+      "url": "https://www.gnu.org/software/sed/manual/sed.html"
+    }
+  ]
+}

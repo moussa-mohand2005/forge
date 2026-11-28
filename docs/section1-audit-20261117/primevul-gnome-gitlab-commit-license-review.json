@@ -1,0 +1,887 @@
+{
+  "scope": "Active PrimeVul Code Analysis records whose project_url points to legacy git.gnome.org/browse repositories.",
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "method": "Mapped legacy project names to GNOME GitLab GNOME/<project>; checked each candidate commit via GitLab API, then exact-ref root tree and root legal marker contents. This is repository-level evidence only, not per-sample file legal review.",
+  "summary": {
+    "projects": 15,
+    "rows": 684,
+    "projects_found": 15,
+    "repo_commit_pairs": 26,
+    "exact_commit_pairs": 26,
+    "exact_commit_rows": 684,
+    "exact_pairs_with_root_license_markers": 26
+  },
+  "projects": {
+    "ekiga": {
+      "project_http": 200,
+      "project_id": 1741,
+      "project_path": "Archive/ekiga",
+      "web_url": "https://gitlab.gnome.org/Archive/ekiga",
+      "current_license": null,
+      "candidate_rows": 48,
+      "candidate_split_rows": {
+        "train": 48,
+        "validation": 0
+      },
+      "commits": {
+        "02654fc949722a78d41fcffac8687d73d8574647": {
+          "rows": 4,
+          "source_file_paths": [
+            "plugin-core.cpp"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Fixed plugin load",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "LICENSE"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            },
+            "LICENSE": {
+              "http": 200,
+              "bytes": 1087,
+              "sha256": "308adc08cfbf96c4ebcadc6142bf5e5c7482df9a4d179d4f84e2ca09016ea9c2",
+              "excerpt": "This program is free software; you can redistribute it and/or modify\nit under the terms of the GNU General Public License as published by\nthe Free Software Foundation; either version 2 of the License, or\n(at your option) any later version.\n\nThis prog"
+            }
+          }
+        },
+        "7d09807257963a4f5168a01aec1795a398746372": {
+          "rows": 44,
+          "source_file_paths": [
+            "opal-call.cpp"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Validate UTF-8 strings before showing them",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "LICENSE"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            },
+            "LICENSE": {
+              "http": 200,
+              "bytes": 1087,
+              "sha256": "308adc08cfbf96c4ebcadc6142bf5e5c7482df9a4d179d4f84e2ca09016ea9c2",
+              "excerpt": "This program is free software; you can redistribute it and/or modify\nit under the terms of the GNU General Public License as published by\nthe Free Software Foundation; either version 2 of the License, or\n(at your option) any later version.\n\nThis prog"
+            }
+          }
+        }
+      }
+    },
+    "evolution": {
+      "project_http": 200,
+      "project_id": 1604,
+      "project_path": "GNOME/evolution",
+      "web_url": "https://gitlab.gnome.org/GNOME/evolution",
+      "current_license": null,
+      "candidate_rows": 29,
+      "candidate_split_rows": {
+        "train": 29,
+        "validation": 0
+      },
+      "commits": {
+        "9c55a311325f5905d8b8403b96607e46cf343f21": {
+          "rows": 29,
+          "source_file_paths": [
+            "e-mail-parser.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "I#120 - Show security bar above message headers",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "COPYING-DOCS",
+            "COPYING-DOCS.CCBYSA",
+            "COPYING-DOCS.GFDL",
+            "COPYING.LGPL2",
+            "COPYING.LGPL3",
+            "COPYING.OPENLDAP"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 759,
+              "sha256": "b252eccfdb436b0833cd716b1ae5353733edbb6ea70f799b4b29228484897921",
+              "excerpt": "Code in Evolution is available under a variety of licenses.  Each file should\nhave a license header stating the license.  In the absence of that code is\navailable under the LGPLv2 or (at your choice) LGPLv3. See COPYING.LGPL2 and\nCOPYING.LGPL3 for th"
+            },
+            "COPYING-DOCS": {
+              "http": 200,
+              "bytes": 47,
+              "sha256": "2ccc0fb95c18886a78b68182527ce45a2304064410e8dc451c10c2866d973560",
+              "excerpt": "See COPYING-DOCS.CCBYSA and COPYING-DOCS.GFDL.\n"
+            },
+            "COPYING-DOCS.CCBYSA": {
+              "http": 200,
+              "bytes": 19434,
+              "sha256": "aadc61d50c8c8d974e342b5220b51ae1051aaeb820f028445586829e2a63e866",
+              "excerpt": "\t\t\t\t\t\tCreative Commons Attribution-ShareAlike 3.0 License\n\nTHE WORK (AS DEFINED BELOW) IS PROVIDED UNDER THE TERMS OF THIS CREATIVE COMMONS PUBLIC LICENSE (\"CCPL\" OR \"LICENSE\"). THE WORK IS PROTECTED BY COPYRIGHT AND/OR OTHER APPLICABLE LAW. ANY USE "
+            },
+            "COPYING-DOCS.GFDL": {
+              "http": 200,
+              "bytes": 22756,
+              "sha256": "49a76070162df3a77345064442e22f264494decef19f4b4524d49a3efb8e4f45",
+              "excerpt": "\t\t\t\t\t\tGNU Free Documentation License\n\t\t\t\t\t\tVersion 1.3, 3 November 2008\n\nCopyright \u00a9 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc. <http://fsf.org/>\n\nEveryone is permitted to copy and distribute verbatim copies of this license document,"
+            },
+            "COPYING.LGPL2": {
+              "http": 200,
+              "bytes": 26400,
+              "sha256": "18936841ccdf90ff4fb078439df11926dddbb95a6868fc4309dcf5d58c22e8b6",
+              "excerpt": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE\n\t\t       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and distribute verbatim c"
+            },
+            "COPYING.LGPL3": {
+              "http": 200,
+              "bytes": 7640,
+              "sha256": "64ae001375ff07b5f638207c44c2a140067db63cb2c0bce38cff22eaa7a3f1ea",
+              "excerpt": "\t\t   GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but c"
+            },
+            "COPYING.OPENLDAP": {
+              "http": 200,
+              "bytes": 2214,
+              "sha256": "310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569",
+              "excerpt": "The OpenLDAP Public License\n  Version 2.8, 17 August 2003\n\nRedistribution and use of this software and associated documentation\n(\"Software\"), with or without modification, are permitted provided\nthat the following conditions are met:\n\n1. Redistributi"
+            }
+          }
+        }
+      }
+    },
+    "gdm": {
+      "project_http": 200,
+      "project_id": 1856,
+      "project_path": "GNOME/gdm",
+      "web_url": "https://gitlab.gnome.org/GNOME/gdm",
+      "current_license": null,
+      "candidate_rows": 74,
+      "candidate_split_rows": {
+        "train": 74,
+        "validation": 0
+      },
+      "commits": {
+        "4e6e5335d29c039bed820c43bfd1c19cb62539ff": {
+          "rows": 74,
+          "source_file_paths": [
+            "gdm-display.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "display: Use autoptr to handle errors in look for existing users",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 18092,
+              "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+              "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.,\n 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA\n Everyone is permitted to copy and distr"
+            }
+          }
+        }
+      }
+    },
+    "libsoup": {
+      "project_http": 200,
+      "project_id": 1630,
+      "project_path": "GNOME/libsoup",
+      "web_url": "https://gitlab.gnome.org/GNOME/libsoup",
+      "current_license": null,
+      "candidate_rows": 120,
+      "candidate_split_rows": {
+        "train": 120,
+        "validation": 0
+      },
+      "commits": {
+        "f8a54ac85eec2008c85393f331cdd251af8266ad": {
+          "rows": 29,
+          "source_file_paths": [
+            "soup-auth-ntlm.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "NTLM: Avoid a potential heap buffer overflow in v2 authentication",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 25383,
+              "sha256": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+              "excerpt": "                  GNU LIBRARY GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and dist"
+            }
+          }
+        },
+        "0e7b2c1466434a992b6a387497432e1c97b6125c": {
+          "rows": 6,
+          "source_file_paths": [
+            "soup-auth-ntlm.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "NTLMv2 responses support",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 25383,
+              "sha256": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+              "excerpt": "                  GNU LIBRARY GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and dist"
+            }
+          }
+        },
+        "db2b0d5809d5f8226d47312b40992cadbcde439f": {
+          "rows": 31,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "cookie-jar: bail if hostname is an empty string",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 25383,
+              "sha256": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+              "excerpt": "                  GNU LIBRARY GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and dist"
+            }
+          }
+        },
+        "03c91c76daf70ee227f38304c5e45a155f45073d": {
+          "rows": 13,
+          "source_file_paths": [
+            "soup-filter-input-stream.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Fix chunked decoding buffer overrun (CVE-2017-2885)",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 25383,
+              "sha256": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+              "excerpt": "                  GNU LIBRARY GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and dist"
+            }
+          }
+        },
+        "cbeeb7a0f7f0e8b16f2d382157496f9100218dea": {
+          "rows": 41,
+          "source_file_paths": [
+            "soup-server.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "SoupServer: fix to not allow smuggling \"..\" into path",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 25383,
+              "sha256": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+              "excerpt": "                  GNU LIBRARY GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and dist"
+            }
+          }
+        }
+      }
+    },
+    "empathy": {
+      "project_http": 200,
+      "project_id": 1556,
+      "project_path": "Archive/empathy",
+      "web_url": "https://gitlab.gnome.org/Archive/empathy",
+      "current_license": null,
+      "candidate_rows": 65,
+      "candidate_split_rows": {
+        "train": 65,
+        "validation": 0
+      },
+      "commits": {
+        "739aca418457de752be13721218aaebc74bd9d36": {
+          "rows": 63,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "theme_adium_append_message: escape alias before displaying it",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "COPYING-DOCS",
+            "COPYING.LGPL",
+            "COPYING.SHARE-ALIKE"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            },
+            "COPYING-DOCS": {
+              "http": 200,
+              "bytes": 22962,
+              "sha256": "4748f03ed2dbcc14cde6ebc30799899c403e356a7465dc30fcf2b80c45fc0059",
+              "excerpt": "\n                GNU Free Documentation License\n                 Version 1.3, 3 November 2008\n\n\n Copyright (C) 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc.\n     <http://fsf.org/>\n Everyone is permitted to copy and distribute verbatim c"
+            },
+            "COPYING.LGPL": {
+              "http": 200,
+              "bytes": 26434,
+              "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+              "excerpt": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE\n\t\t       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and distribute verbatim c"
+            },
+            "COPYING.SHARE-ALIKE": {
+              "http": 200,
+              "bytes": 19780,
+              "sha256": "ace9aa2e5fdb07484390ee6aceffed571b02274fec5e2c5785dc9052409209a2",
+              "excerpt": "Attribution-ShareAlike 3.0 Unported\n\nCREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE LEGAL SERVICES. DISTRIBUTION OF THIS LICENSE DOES NOT CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS INFORMATION ON AN \"A"
+            }
+          }
+        },
+        "15a4eec2f156c4f60398a9d842279203f475ed89": {
+          "rows": 2,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "theme-adium: escape the name in actions as well",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "COPYING-DOCS",
+            "COPYING.LGPL",
+            "COPYING.SHARE-ALIKE"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            },
+            "COPYING-DOCS": {
+              "http": 200,
+              "bytes": 22962,
+              "sha256": "4748f03ed2dbcc14cde6ebc30799899c403e356a7465dc30fcf2b80c45fc0059",
+              "excerpt": "\n                GNU Free Documentation License\n                 Version 1.3, 3 November 2008\n\n\n Copyright (C) 2000, 2001, 2002, 2007, 2008 Free Software Foundation, Inc.\n     <http://fsf.org/>\n Everyone is permitted to copy and distribute verbatim c"
+            },
+            "COPYING.LGPL": {
+              "http": 200,
+              "bytes": 26434,
+              "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+              "excerpt": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE\n\t\t       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and distribute verbatim c"
+            },
+            "COPYING.SHARE-ALIKE": {
+              "http": 200,
+              "bytes": 19780,
+              "sha256": "ace9aa2e5fdb07484390ee6aceffed571b02274fec5e2c5785dc9052409209a2",
+              "excerpt": "Attribution-ShareAlike 3.0 Unported\n\nCREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE LEGAL SERVICES. DISTRIBUTION OF THIS LICENSE DOES NOT CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS INFORMATION ON AN \"A"
+            }
+          }
+        }
+      }
+    },
+    "libgdata": {
+      "project_http": 200,
+      "project_id": 1689,
+      "project_path": "Archive/libgdata",
+      "web_url": "https://gitlab.gnome.org/Archive/libgdata",
+      "current_license": null,
+      "candidate_rows": 69,
+      "candidate_split_rows": {
+        "train": 69,
+        "validation": 0
+      },
+      "commits": {
+        "6799f2c525a584dc998821a6ce897e463dad7840": {
+          "rows": 65,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "core: Validate SSL certificates for all connections",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 26436,
+              "sha256": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a",
+              "excerpt": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE\n\t\t       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and distribute verbatim c"
+            }
+          }
+        },
+        "8eff8fa9138859e03e58c2aa76600ab63eb5c29c": {
+          "rows": 4,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "core: Validate SSL certificates for all connections",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 26436,
+              "sha256": "5df07007198989c622f5d41de8d703e7bef3d0e79d62e24332ee739a452af62a",
+              "excerpt": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE\n\t\t       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and distribute verbatim c"
+            }
+          }
+        }
+      }
+    },
+    "vino": {
+      "project_http": 200,
+      "project_id": 1609,
+      "project_path": "Archive/vino",
+      "web_url": "https://gitlab.gnome.org/Archive/vino",
+      "current_license": null,
+      "candidate_rows": 25,
+      "candidate_split_rows": {
+        "train": 25,
+        "validation": 0
+      },
+      "commits": {
+        "9c8b9f81205203db6c31068babbfb8a734acacdb": {
+          "rows": 2,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Do not leak clipboard to unauthenticated clients",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            }
+          }
+        },
+        "860337231eaccfeed4f857afd0579546a260c23f": {
+          "rows": 2,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Reject new clients if in the deferred state",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            }
+          }
+        },
+        "dff52694a384fe95195f2211254026b752d63ec4": {
+          "rows": 19,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Avoid out-of-bounds memory accesses",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            }
+          }
+        },
+        "456dadbb5c5971d3448763a44c05b9ad033e522f": {
+          "rows": 2,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Avoid out-of-bounds memory accesses",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            }
+          }
+        }
+      }
+    },
+    "libcroco": {
+      "project_http": 200,
+      "project_id": 1780,
+      "project_path": "Archive/libcroco",
+      "web_url": "https://gitlab.gnome.org/Archive/libcroco",
+      "current_license": null,
+      "candidate_rows": 75,
+      "candidate_split_rows": {
+        "train": 75,
+        "validation": 0
+      },
+      "commits": {
+        "898e3a8c8c0314d2e6b106809a8e3e93cf9d4394": {
+          "rows": 35,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "input: check end of input before reading a byte",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "COPYING.LIB",
+            "COPYRIGHTS"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 25265,
+              "sha256": "94b03f1a60a7fd5007149530626a895a6ef5a8b9342abfd56860c5f3956f5d23",
+              "excerpt": "\t\t  GNU LIBRARY GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n                    675 Mass Ave, Cambridge, MA 02139, USA\n Everyone is permitted to copy and distribute verbatim copies\n of this"
+            },
+            "COPYING.LIB": {
+              "http": 200,
+              "bytes": 25265,
+              "sha256": "94b03f1a60a7fd5007149530626a895a6ef5a8b9342abfd56860c5f3956f5d23",
+              "excerpt": "\t\t  GNU LIBRARY GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n                    675 Mass Ave, Cambridge, MA 02139, USA\n Everyone is permitted to copy and distribute verbatim copies\n of this"
+            },
+            "COPYRIGHTS": {
+              "http": 200,
+              "bytes": 132,
+              "sha256": "09e476bf7510430cab344ae41a40e28864a5df5ef0edd6de68f9a8b3187b5c2e",
+              "excerpt": "Except where otherwise noted in the source code all the files are:\n\n Copyright (C) 2003-2004 Dodji Seketeli.  All Rights Reserved.\n\n"
+            }
+          }
+        },
+        "9ad72875e9f08e4c519ef63d44cdbd94aa9504f7": {
+          "rows": 40,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "tknzr: support only max long rgb values",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "COPYING.LIB",
+            "COPYRIGHTS"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 25265,
+              "sha256": "94b03f1a60a7fd5007149530626a895a6ef5a8b9342abfd56860c5f3956f5d23",
+              "excerpt": "\t\t  GNU LIBRARY GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n                    675 Mass Ave, Cambridge, MA 02139, USA\n Everyone is permitted to copy and distribute verbatim copies\n of this"
+            },
+            "COPYING.LIB": {
+              "http": 200,
+              "bytes": 25265,
+              "sha256": "94b03f1a60a7fd5007149530626a895a6ef5a8b9342abfd56860c5f3956f5d23",
+              "excerpt": "\t\t  GNU LIBRARY GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n                    675 Mass Ave, Cambridge, MA 02139, USA\n Everyone is permitted to copy and distribute verbatim copies\n of this"
+            },
+            "COPYRIGHTS": {
+              "http": 200,
+              "bytes": 132,
+              "sha256": "09e476bf7510430cab344ae41a40e28864a5df5ef0edd6de68f9a8b3187b5c2e",
+              "excerpt": "Except where otherwise noted in the source code all the files are:\n\n Copyright (C) 2003-2004 Dodji Seketeli.  All Rights Reserved.\n\n"
+            }
+          }
+        }
+      }
+    },
+    "gcab": {
+      "project_http": 200,
+      "project_id": 811,
+      "project_path": "GNOME/gcab",
+      "web_url": "https://gitlab.gnome.org/GNOME/gcab",
+      "current_license": null,
+      "candidate_rows": 3,
+      "candidate_split_rows": {
+        "train": 3,
+        "validation": 0
+      },
+      "commits": {
+        "bd2abee5f0a9b5cbe3a1ab1f338c4fb8f6ca797b": {
+          "rows": 3,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Do not crash when ncbytes is larger than the buffer size",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 26530,
+              "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+              "excerpt": "                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to co"
+            }
+          }
+        }
+      }
+    },
+    "gnome-shell": {
+      "project_http": 200,
+      "project_id": 546,
+      "project_path": "GNOME/gnome-shell",
+      "web_url": "https://gitlab.gnome.org/GNOME/gnome-shell",
+      "current_license": null,
+      "candidate_rows": 16,
+      "candidate_split_rows": {
+        "train": 16,
+        "validation": 0
+      },
+      "commits": {
+        "90c55e1977fde252b79bcfd9d0ef41144fb21fe2": {
+          "rows": 16,
+          "source_file_paths": [
+            "shell-gtk-embed.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "gtk-embed: ensure we only listen for window-created events once",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 18092,
+              "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+              "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.,\n 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA\n Everyone is permitted to copy and distr"
+            }
+          }
+        }
+      }
+    },
+    "gnome-settings-daemon": {
+      "project_http": 200,
+      "project_id": 664,
+      "project_path": "GNOME/gnome-settings-daemon",
+      "web_url": "https://gitlab.gnome.org/GNOME/gnome-settings-daemon",
+      "current_license": null,
+      "candidate_rows": 62,
+      "candidate_split_rows": {
+        "train": 62,
+        "validation": 0
+      },
+      "commits": {
+        "be513b3c7d80d0b7013d79ce46d7eeca929705cc": {
+          "rows": 62,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Implement autoconfiguration of the outputs",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 18002,
+              "sha256": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and distribute verbatim copies\n "
+            }
+          }
+        }
+      }
+    },
+    "gnome-screensaver": {
+      "project_http": 200,
+      "project_id": 1827,
+      "project_path": "Archive/gnome-screensaver",
+      "web_url": "https://gitlab.gnome.org/Archive/gnome-screensaver",
+      "current_license": null,
+      "candidate_rows": 1,
+      "candidate_split_rows": {
+        "train": 1,
+        "validation": 0
+      },
+      "commits": {
+        "d4dcbd65a2df3c093c4e3a74bbbc75383eb9eadb": {
+          "rows": 1,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Update which monitor the unlock dialog is on when layout changes",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "COPYING.LIB"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 17992,
+              "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA\n Everyone is permitted to copy and distribute verbatim copies\n of th"
+            },
+            "COPYING.LIB": {
+              "http": 200,
+              "bytes": 25266,
+              "sha256": "02ee88b63f268bba4c3c81e66e53b196846f44b61aa52855b44dfb2ae22b53f9",
+              "excerpt": "\n\t\t  GNU LIBRARY GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1991 Free Software Foundation, Inc.\n                    675 Mass Ave, Cambridge, MA 02139, USA\n Everyone is permitted to copy and distribute verbatim copies\n of thi"
+            }
+          }
+        }
+      }
+    },
+    "clutter": {
+      "project_http": 200,
+      "project_id": 1631,
+      "project_path": "Archive/clutter",
+      "web_url": "https://gitlab.gnome.org/Archive/clutter",
+      "current_license": null,
+      "candidate_rows": 25,
+      "candidate_split_rows": {
+        "train": 0,
+        "validation": 25
+      },
+      "commits": {
+        "e310c68d7b38d521e341f4e8a36f54303079d74e": {
+          "rows": 25,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "x11: trap errors when calling XIQueryDevice",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 26530,
+              "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+              "excerpt": "                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to co"
+            }
+          }
+        }
+      }
+    },
+    "gnumeric": {
+      "project_http": 200,
+      "project_id": 1547,
+      "project_path": "GNOME/gnumeric",
+      "web_url": "https://gitlab.gnome.org/GNOME/gnumeric",
+      "current_license": null,
+      "candidate_rows": 57,
+      "candidate_split_rows": {
+        "train": 0,
+        "validation": 57
+      },
+      "commits": {
+        "b5480b69345b3c6d56ee0ed9c9e9880bb2a08cdc": {
+          "rows": 57,
+          "source_file_paths": [],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "xls: fuzzed file crash.",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING",
+            "COPYING-gpl2",
+            "COPYING-gpl3"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 152,
+              "sha256": "173179711854ca1f04037c0e5aaa9a218d9c0d6999953b67d40f948f3dba3dd8",
+              "excerpt": "Gnumeric is available under your choice of two licenses:\n\n    GPL version 2 -- see the file COPYING-gpl2\n    GPL version 3 -- see the file COPYING-gpl3\n"
+            },
+            "COPYING-gpl2": {
+              "http": 200,
+              "bytes": 17993,
+              "sha256": "54e1afa760fa3649fa47c7838ac937771e74af695d4cf7d907bc61c107c83dc9",
+              "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n    51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA \n Everyone is permitted to copy and distribute verbatim copies\n of t"
+            },
+            "COPYING-gpl3": {
+              "http": 200,
+              "bytes": 35147,
+              "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+              "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license documen"
+            }
+          }
+        }
+      }
+    },
+    "libxslt": {
+      "project_http": 200,
+      "project_id": 1762,
+      "project_path": "GNOME/libxslt",
+      "web_url": "https://gitlab.gnome.org/GNOME/libxslt",
+      "current_license": null,
+      "candidate_rows": 15,
+      "candidate_split_rows": {
+        "train": 0,
+        "validation": 15
+      },
+      "commits": {
+        "dc11b6b379a882418093ecc8adf11f6166682e8d": {
+          "rows": 15,
+          "source_file_paths": [
+            "keys.c"
+          ],
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "commit_title": "Fix crash with empty xsl:key/@match attribute",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "Copyright"
+          ],
+          "files": {
+            "Copyright": {
+              "http": 200,
+              "bytes": 2968,
+              "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819",
+              "excerpt": "Licence for libxslt except libexslt\n----------------------------------------------------------------------\n Copyright (C) 2001-2002 Daniel Veillard.  All Rights Reserved.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\no"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "mode": "fixture",
+  "review": {
+    "status": "completed",
+    "repository": "fixture/demo-service",
+    "pull_request": 1,
+    "reviewed_head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "workflow_commit": null,
+    "run_id": null,
+    "diff_sha256": "2a3950c7a754f19d1717740697f3cbb4f1c12f8e8f7d6a9b0732dbe6e01fbacf",
+    "review": {
+      "findings": [
+        {
+          "path": "calc.py",
+          "line": 6,
+          "severity": "high",
+          "message": "Division by zero is not handled, which can lead to a runtime error."
+        }
+      ],
+      "verdict": "changes_requested"
+    },
+    "model_access": "loopback_only_no_tools",
+    "pr_code_executed": false,
+    "limitations": "AI suggestions require human review; reported source lines are not certified correct; no automatic edits or deployment"
+  },
+  "status": "completed"
+}

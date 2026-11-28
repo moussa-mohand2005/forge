@@ -1,0 +1,43 @@
+{
+  "scope": "PrimeVul active source rows for spice/usbredir, with missing source_commit_url reconstructed from the candidate commit_id.",
+  "project": "https://gitlab.freedesktop.org/spice/usbredir",
+  "project_id": 72,
+  "commit": {
+    "sha": "03c519ff5831ba75120e00ebebbf1d5a1f7220ab",
+    "api_exact": true,
+    "commit_url": "https://gitlab.freedesktop.org/spice/usbredir/-/commit/03c519ff5831ba75120e00ebebbf1d5a1f7220ab",
+    "source_commit_url_missing": true,
+    "candidate_source_file_basename": "usbredirparser.c",
+    "resolved_unique_full_path": "usbredirparser/usbredirparser.c",
+    "file_bytes": 64032,
+    "file_sha256": "454b51490c6088c9dd3eadccdaa50922c885ad251c9741c8a2188e6fc9e7e728",
+    "file_header": "/* usbredirparser.c usb redirection protocol parser\n\n   Copyright 2010-2012 Red Hat, Inc.\n\n   Red Hat Authors:\n   Hans de Goede <h***@redhat.com>\n\n   This library is free software; you can redistribute it and/or\n   modify it under the terms of the GNU Lesser General Public\n   License as published by the Free Software Foundation; either\n   version 2.1 of the License, or (at your option) any later version.\n\n   This library is distributed in the hope that it will be useful,\n   but WITHOUT ANY WARRANTY; without even the implied warranty of\n   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU\n   Lesser General Public License for more details.\n\n   You should have received a cop"
+  },
+  "root_legal_files_at_ref": {
+    "COPYING": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.,\n 51 Franklin Street, Fifth Flo"
+    },
+    "COPYING.LIB": {
+      "bytes": 26521,
+      "sha256": "592987e8510228d546540b84a22444bde98e48d03078d3b2eefcd889bec5ce8c",
+      "excerpt": "                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street,"
+    }
+  },
+  "summary": {
+    "candidate_rows": 63,
+    "train_rows": 63,
+    "validation_rows": 0,
+    "unique_commits": 1,
+    "unique_files": 1,
+    "exact_body_matches": 63,
+    "unresolved_rows": 0
+  },
+  "limitations": [
+    "The exact commit is reconstructed from commit_id because source_commit_url is missing.",
+    "Repository/file notices are evidence, not final legal clearance.",
+    "Semantic labels remain to review."
+  ],
+  "unresolved_rows": []
+}

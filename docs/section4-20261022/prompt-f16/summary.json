@@ -1,0 +1,98 @@
+[
+  {
+    "case": "python-boundary-standard",
+    "repetition": 0,
+    "status": "completed",
+    "ttft_ms": 5104.145,
+    "elapsed_ms": 13707.835,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  },
+  {
+    "case": "python-boundary-optimized",
+    "repetition": 0,
+    "status": "completed",
+    "ttft_ms": 4754.031,
+    "elapsed_ms": 14873.627,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  },
+  {
+    "case": "review-off-by-one-standard",
+    "repetition": 0,
+    "status": "completed",
+    "ttft_ms": 3875.787,
+    "elapsed_ms": 60979.902,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  },
+  {
+    "case": "review-off-by-one-optimized",
+    "repetition": 0,
+    "status": "completed",
+    "ttft_ms": 5095.801,
+    "elapsed_ms": 20005.371,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  },
+  {
+    "case": "review-off-by-one-optimized",
+    "repetition": 1,
+    "status": "completed",
+    "ttft_ms": 7028.249,
+    "elapsed_ms": 23984.248,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  },
+  {
+    "case": "review-off-by-one-standard",
+    "repetition": 1,
+    "status": "completed",
+    "ttft_ms": 4431.255,
+    "elapsed_ms": 58726.524,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  },
+  {
+    "case": "python-boundary-optimized",
+    "repetition": 1,
+    "status": "completed",
+    "ttft_ms": 4313.852,
+    "elapsed_ms": 13517.122,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  },
+  {
+    "case": "python-boundary-standard",
+    "repetition": 1,
+    "status": "completed",
+    "ttft_ms": 5508.647,
+    "elapsed_ms": 14738.16,
+    "continuations": 0,
+    "quality": {
+      "complete": null,
+      "reason": "needs functional/manual review; generated code not executed"
+    }
+  }
+]

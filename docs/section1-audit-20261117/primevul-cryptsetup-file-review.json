@@ -1,0 +1,45 @@
+{
+  "scope": "Active PrimeVul candidate rows for cryptsetup; exact commit, unique file path, file body, root legal files reviewed.",
+  "project": "https://gitlab.com/cryptsetup/cryptsetup",
+  "project_id": 195655,
+  "commit": {
+    "sha": "52f5cb8cedf22fb3e14c744814ec8af7614146c7",
+    "api_exact": true,
+    "url": "https://gitlab.com/cryptsetup/cryptsetup/-/commit/52f5cb8cedf22fb3e14c744814ec8af7614146c7",
+    "parent_sha": "f3ec1e2254e0c1f1e86cd1c4c3fe7b8b39e10af4",
+    "source_file_basename": "luks2_json_metadata.c",
+    "resolved_unique_full_path": "lib/luks2/luks2_json_metadata.c",
+    "exact_file_bytes": 66846,
+    "exact_file_sha256": "943a0efc4622ed26940181c252affe7b7ccfc90bd9a4fa4db6f2b49524cad94d",
+    "exact_file_header": "/*\n * LUKS - Linux Unified Key Setup v2\n *\n * Copyright (C) 2015-2020 Red Hat, Inc. All rights reserved.\n * Copyright (C) 2015-2020 Milan Broz\n * Copyright (C) 2015-2020 Ondrej Kozina\n *\n * This program is free software; you can redistribute it and/or\n * modify it under the terms of the GNU General Public License\n * as published by the Free Software Foundation; either version 2\n * of the License, or (at your option) any later version.\n *\n * This program is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n * GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License\n * along with this program; if not, writ",
+    "parent_file_sha256": "ebf7efae7ad2a92f186a45a86f16217c6ca48b9761e0218c183cfddf522f6d33",
+    "commit_diff_for_file": "@@ -679,11 +679,10 @@ static int hdr_validate_segments(struct crypt_device *cd, json_object *hdr_jobj)\n \tif (first_backup < 0)\n \t\tfirst_backup = count;\n \n-\tintervals = malloc(first_backup * sizeof(*intervals));\n-\tif (!intervals) {\n-\t\tlog_dbg(cd, \"Not enough memory.\");\n-\t\treturn 1;\n-\t}\n+\tif (first_backup <= count && (size_t)first_backup < SIZE_MAX / sizeof(*intervals))\n+\t\tintervals = malloc(first_backup * sizeof(*intervals));\n+\telse\n+\t\tintervals = NULL;\n \n \tfor (i = 0; i < first_backup; i++) {\n \t\tjobj = json_segments_get_segment(jobj_segments, i);\n@@ -692,8 +691,14 @@ static int hdr_validate_segments(struct crypt_device *cd, json_object *hdr_jobj)\n \t\t\tfree(intervals);\n \t\t\treturn 1;\n \t\t}\n-\t\tintervals[i].offset = json_segment_get_offset(jobj, 0);\n-\t\tintervals[i].length = json_segment_get_size(jobj, 0) ?: UINT64_MAX;\n+\t\tif (intervals != NULL) {\n+\t\t\tintervals[i].offset = json_segment_get_offset(jobj, 0);\n+\t\t\tintervals[i].length = json_segment_get_size(jobj, 0) ?: UINT64_MAX;\n+\t\t}\n+\t}\n+\tif (intervals == NULL) {\n+\t\tlog_dbg(cd, \"Not enough memory.\");\n+\t\treturn 1;\n \t}\n \n \tr = !validate_segment_intervals(cd, first_backup, intervals);\n"
+  },
+  "root_legal_files_at_ref": {
+    "COPYING": {
+      "bytes": 18802,
+      "sha256": "45670cce8b6a0ddd66c8016cd8ccef6cd71f35717cbacc7f1e895b3855207b33",
+      "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.,\n 51 Franklin Street, Fifth Flo"
+    },
+    "COPYING.LGPL": {
+      "bytes": 27247,
+      "sha256": "8c33cc37871654ec7ed87e6fbb896c8cf33ef5ef05b1611a5aed857596ffafa5",
+      "excerpt": "                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n 51 Franklin Street,"
+    }
+  },
+  "summary": {
+    "rows": 89,
+    "train": 89,
+    "validation": 0,
+    "exact_commits": 1,
+    "unique_full_files": 1,
+    "exact_file_body_matches": 88,
+    "parent_preimage_matches": 1,
+    "unresolved_rows": 0
+  },
+  "limitations": [
+    "File notices and root legal files are evidence, not final legal clearance.",
+    "Semantic and label review remain pending."
+  ],
+  "unresolved": []
+}

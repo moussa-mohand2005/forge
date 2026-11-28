@@ -1,0 +1,23 @@
+{
+  "scope": "Advisory static label-alignment spot-check within the 32 Code Analysis examples in the current semantic sample. Not a population audit or human label adjudication.",
+  "sample_records": 32,
+  "finding_count": 1,
+  "findings": [
+    {
+      "split": "train",
+      "line_before_quarantine": 425,
+      "id": 9595,
+      "target": 1,
+      "cwe_label": "CWE-347",
+      "row_sha256": "ccc0ec193e4e65e38959cf8c60d03f924a1a87373d9507987e48b0bd09d75028",
+      "function": "DetectRunCleanup",
+      "observation": "The function cleans detection-engine buffers and updates stream reassembly progress; the inspected function contains no cryptographic signature verification operation.",
+      "assessment": "high-confidence likely CWE label/function mismatch",
+      "decision": "moved to reversible quarantine pending human review",
+      "quarantine": "datasets/quarantine-20261118/code-analysis-cwe-label-mismatch/"
+    }
+  ],
+  "source_sample": "docs/section1-audit-20261117/semantic-review-sample.jsonl",
+  "official_cwe_reference": "https://cwe.mitre.org/data/definitions/347.html",
+  "training_approval": "not granted"
+}

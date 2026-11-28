@@ -1,0 +1,30 @@
+{
+  "agent": "code-review",
+  "source": "ronantakizawa/github-codereview",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "records": 186931,
+      "file": "train.jsonl",
+      "sha256": "40ee2c002762632152e133de5e613ba7a8a0a456f3878baa5e233661d1f8d3a0"
+    },
+    "validation": {
+      "records": 23367,
+      "file": "validation.jsonl",
+      "sha256": "3cecd7c303c6dd7d394daefe9efe21bec402e7f81e086ee1dfc63144ae3f45d8"
+    },
+    "test": {
+      "records": 23366,
+      "file": "test.jsonl",
+      "sha256": "acd8d61ac448cc094d5f59bed5f225a04ce9a83dd9c39da6f9b6104f33c045f4"
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training."
+  ]
+}

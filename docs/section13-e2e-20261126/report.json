@@ -1,0 +1,1741 @@
+{
+  "phase_model": "2026-11-26 02:23",
+  "stages": [
+    {
+      "stage": "model.status",
+      "http": 200,
+      "seconds": 1.1,
+      "body": {
+        "status": "connected",
+        "provider": "llama-server",
+        "configured_url": "http://127.0.0.1:8080",
+        "models": [
+          "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
+        ],
+        "lora_adapters": [
+          {
+            "id": 0,
+            "file": "forge-lora-v3-f16.gguf",
+            "global_scale": 0.0
+          }
+        ],
+        "adapter_agents": [
+          "code-review",
+          "debugging",
+          "devops",
+          "documentation",
+          "test-generation"
+        ],
+        "error": null,
+        "local_only": true
+      }
+    },
+    {
+      "stage": "project.manifest",
+      "http": 200,
+      "seconds": 0.1,
+      "body": {
+        "workspace_path": "demo-service",
+        "files_scanned": 2,
+        "truncated": false,
+        "languages": {
+          "Python": 2
+        },
+        "config_files": [],
+        "test_files": [
+          "tests/test_calc.py"
+        ],
+        "files": [
+          {
+            "path": "calc.py",
+            "language": "Python",
+            "size_bytes": 109,
+            "kind": "source",
+            "symbols": [
+              {
+                "kind": "function",
+                "name": "add",
+                "line": 1,
+                "end_line": 2
+              },
+              {
+                "kind": "function",
+                "name": "divide",
+                "line": 5,
+                "end_line": 7
+              }
+            ]
+          },
+          {
+            "path": "tests/test_calc.py",
+            "language": "Python",
+            "size_bytes": 132,
+            "kind": "test",
+            "symbols": [
+              {
+                "kind": "import",
+                "name": "calc.add",
+                "line": 1,
+                "end_line": 1
+              },
+              {
+                "kind": "import",
+                "name": "calc.divide",
+                "line": 1,
+                "end_line": 1
+              },
+              {
+                "kind": "function",
+                "name": "test_add",
+                "line": 4,
+                "end_line": 5
+              },
+              {
+                "kind": "function",
+                "name": "test_divide",
+                "line": 8,
+                "end_line": 9
+              }
+            ]
+          }
+        ],
+        "frameworks": [],
+        "dependencies": [],
+        "warnings": []
+      }
+    },
+    {
+      "stage": "context.select",
+      "http": 200,
+      "seconds": 0.0,
+      "body": {
+        "items": [
+          {
+            "path": "demo-service/tests/test_calc.py",
+            "content": "from calc import add, divide\n\n\ndef test_add():\n    assert add(2, 3) == 5\n\n\ndef test_divide():\n    assert divide(6, 2) == 3",
+            "start_line": 1,
+            "end_line": 9,
+            "reason": "related_test",
+            "rank": 1
+          }
+        ],
+        "omitted": [],
+        "warnings": [],
+        "mode": "compact"
+      }
+    },
+    {
+      "stage": "git.review (code-review agent)",
+      "http": 200,
+      "seconds": 38.1,
+      "body": {
+        "status": "completed",
+        "workspace_path": "demo-service",
+        "git_available": true,
+        "git_status": "## master\n M calc.py\n M tests/test_calc.py\n",
+        "warnings": [],
+        "review": {
+          "agent_id": "code-review",
+          "status": "completed",
+          "result": "No issues found.\n- Finding: none.\nNext step: no issues to address.",
+          "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf + LoRA forge-lora-v3-f16",
+          "usage": {
+            "prompt_tokens": 490,
+            "completion_tokens": 18
+          },
+          "safety_flags": []
+        }
+      }
+    },
+    {
+      "stage": "tests.generate",
+      "http": 200,
+      "seconds": 53.1,
+      "body": {
+        "test_code": "from calc import add, divide\n\ndef test_add_regression():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    assert add(0, 0) == 0\n\ndef test_divide_regression():\n    assert divide(10, 2) == 5.0\n    assert divide(-10, 2) == -5.0\n    assert divide(0, 1) == 0.0\n    with pytest.raises(ZeroDivisionError):\n        divide(1, 0)",
+        "explanation": "These tests cover the reported bug in the division function where dividing by zero should raise a ZeroDivisionError.",
+        "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "usage": {
+          "prompt_tokens": 254,
+          "completion_tokens": 168
+        }
+      }
+    },
+    {
+      "stage": "fix.propose (debugging agent)",
+      "http": 200,
+      "seconds": 44.0,
+      "body": {
+        "agent_id": "debugging",
+        "status": "completed",
+        "result": "Fix (diff):\ndiff --git a/calc.py b/calc.py\n--- a/calc.py\n+++ b/calc.py\n@@ -1,5 +1,6 @@\n def add(a, b):\n     return a + b\n \n \n def divide(a, b):\n+    if b == 0:\n+        raise ValueError('division by zero')\n     \"\"\"Return a divided by b.\"\"\"\n     return a / b",
+        "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf + LoRA forge-lora-v3-f16",
+        "usage": {
+          "prompt_tokens": 303,
+          "completion_tokens": 88
+        },
+        "safety_flags": []
+      }
+    },
+    {
+      "stage": "docker.readiness",
+      "http": 200,
+      "seconds": 0.1,
+      "body": {
+        "ready": true,
+        "server_version": "28.4.0"
+      }
+    },
+    {
+      "stage": "tests.existing (before fix)",
+      "http": 200,
+      "seconds": 2.5,
+      "body": {
+        "run_id": "docker-1795656529925625400",
+        "status": "completed",
+        "exit_code": 0,
+        "stdout": "..                                                                       [100%]\n2 passed in 0.05s\n",
+        "stderr": "",
+        "duration_ms": 2218,
+        "command": [
+          "pytest",
+          "-q"
+        ],
+        "workspace_path": "demo-service",
+        "test_summary": {
+          "passed": 2
+        },
+        "failure_details": []
+      }
+    },
+    {
+      "stage": "tests.generated.validate (before fix)",
+      "http": 200,
+      "seconds": 2.8,
+      "body": {
+        "run_id": "docker-1795656532401568400",
+        "status": "failed",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0\nrootdir: /workspace\nplugins: cov-7.0.0, anyio-4.16.0\ncollected 2 items\n\ntests/test_forge_generated_5144e1dab6104007a69bf7dc6e0a4ade.py .F        [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_divide_regression ____________________________\n\n    def test_divide_regression():\n        assert divide(10, 2) == 5.0\n        assert divide(-10, 2) == -5.0\n        assert divide(0, 1) == 0.0\n>       with pytest.raises(ZeroDivisionError):\n             ^^^^^^\nE       NameError: name 'pytest' is not defined\n\ntests/test_forge_generated_5144e1dab6104007a69bf7dc6e0a4ade.py:12: NameError\n=========================== short test summary info ============================\nFAILED tests/test_forge_generated_5144e1dab6104007a69bf7dc6e0a4ade.py::test_divide_regression\n========================= 1 failed, 1 passed in 0.15s ==========================\n",
+        "stderr": "",
+        "duration_ms": 2452,
+        "command": [
+          "pytest",
+          "tests/test_forge_generated_5144e1dab6104007a69bf7dc6e0a4ade.py"
+        ],
+        "workspace_path": "demo-service",
+        "test_summary": {
+          "passed": 1,
+          "failed": 1
+        },
+        "failure_details": [
+          "tests/test_forge_generated_5144e1dab6104007a69bf7dc6e0a4ade.py::test_divide_regression"
+        ],
+        "generated_test_path": "tests/test_generated.py"
+      }
+    },
+    {
+      "stage": "fix.apply WITHOUT approval (must be refused)",
+      "http": 409,
+      "seconds": 0.0,
+      "body": {
+        "code": "approval_required",
+        "detail": "Human approval is required for file edits",
+        "request_id": "484945a2757c4d688451e973c0e42edd"
+      }
+    },
+    {
+      "stage": "fix.apply with approval",
+      "http": 200,
+      "seconds": 0.1,
+      "body": {
+        "run_id": "cb26182fda6948c5b2392fe712f12464",
+        "status": "applied",
+        "workspace_path": "demo-service",
+        "file_path": "calc.py",
+        "occurrence_count": 1,
+        "backup_id": "edit-cb26182fda6948c5b2392fe712f12464.bak",
+        "message": "File edit applied after exact-match validation.",
+        "mutating": true
+      }
+    },
+    {
+      "stage": "tests.existing (after fix)",
+      "http": 200,
+      "seconds": 2.2,
+      "body": {
+        "run_id": "docker-1795656535280443900",
+        "status": "completed",
+        "exit_code": 0,
+        "stdout": "..                                                                       [100%]\n2 passed in 0.05s\n",
+        "stderr": "",
+        "duration_ms": 1963,
+        "command": [
+          "pytest",
+          "-q"
+        ],
+        "workspace_path": "demo-service",
+        "test_summary": {
+          "passed": 2
+        },
+        "failure_details": []
+      }
+    },
+    {
+      "stage": "tests.generated.validate (after fix)",
+      "http": 200,
+      "seconds": 2.3,
+      "body": {
+        "run_id": "docker-1795656537493240700",
+        "status": "failed",
+        "exit_code": 1,
+        "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0\nrootdir: /workspace\nplugins: cov-7.0.0, anyio-4.16.0\ncollected 2 items\n\ntests/test_forge_generated_43fae9e7839d48c89e270b7a8c263887.py .F        [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_divide_regression ____________________________\n\n    def test_divide_regression():\n        assert divide(10, 2) == 5.0\n        assert divide(-10, 2) == -5.0\n        assert divide(0, 1) == 0.0\n>       with pytest.raises(ZeroDivisionError):\n             ^^^^^^\nE       NameError: name 'pytest' is not defined\n\ntests/test_forge_generated_43fae9e7839d48c89e270b7a8c263887.py:12: NameError\n=========================== short test summary info ============================\nFAILED tests/test_forge_generated_43fae9e7839d48c89e270b7a8c263887.py::test_divide_regression\n========================= 1 failed, 1 passed in 0.15s ==========================\n",
+        "stderr": "",
+        "duration_ms": 2017,
+        "command": [
+          "pytest",
+          "tests/test_forge_generated_43fae9e7839d48c89e270b7a8c263887.py"
+        ],
+        "workspace_path": "demo-service",
+        "test_summary": {
+          "passed": 1,
+          "failed": 1
+        },
+        "failure_details": [
+          "tests/test_forge_generated_43fae9e7839d48c89e270b7a8c263887.py::test_divide_regression"
+        ],
+        "generated_test_path": "tests/test_generated.py"
+      }
+    },
+    {
+      "stage": "ci.plan",
+      "http": 200,
+      "seconds": 0.0,
+      "body": {
+        "status": "completed",
+        "checks": [
+          [
+            "pytest",
+            "-q"
+          ]
+        ],
+        "warnings": [],
+        "workspace_path": "demo-service",
+        "mutating": false
+      }
+    },
+    {
+      "stage": "monitoring.metrics",
+      "http": 200,
+      "seconds": 0.0,
+      "body": {
+        "events": 3,
+        "window": "last_1000_events",
+        "by_kind": {
+          "agent": 2,
+          "test-generation": 1
+        },
+        "by_status": {
+          "completed": 3
+        },
+        "prompt_tokens": 1047,
+        "completion_tokens": 274,
+        "average_latency_ms": 44865,
+        "completed": 3,
+        "success_rate": 1.0,
+        "by_kind_detail": {
+          "agent": {
+            "requests": 2,
+            "completed": 2,
+            "success_rate": 1.0,
+            "average_latency_ms": 40787,
+            "prompt_tokens": 793,
+            "completion_tokens": 106
+          },
+          "test-generation": {
+            "requests": 1,
+            "completed": 1,
+            "success_rate": 1.0,
+            "average_latency_ms": 53020,
+            "prompt_tokens": 254,
+            "completion_tokens": 168
+          }
+        },
+        "by_route": {
+          "agent": {
+            "requests": 2,
+            "completed": 2,
+            "success_rate": 1.0,
+            "average_latency_ms": 40787,
+            "prompt_tokens": 793,
+            "completion_tokens": 106
+          },
+          "test-generation": {
+            "requests": 1,
+            "completed": 1,
+            "success_rate": 1.0,
+            "average_latency_ms": 53020,
+            "prompt_tokens": 254,
+            "completion_tokens": 168
+          }
+        },
+        "by_agent": {},
+        "by_tool": {},
+        "last_event_at": "2026-11-26T01:26:09.577891+00:00",
+        "phase_timings": {
+          "request": {
+            "count": 19,
+            "failed": 2,
+            "total_ms": 160483.355,
+            "average_ms": 8446.492
+          },
+          "generation.round": {
+            "count": 3,
+            "failed": 0,
+            "total_ms": 132857.772,
+            "average_ms": 44285.924
+          },
+          "inference": {
+            "count": 3,
+            "failed": 0,
+            "total_ms": 133010.917,
+            "average_ms": 44336.972
+          },
+          "agent.inference": {
+            "count": 2,
+            "failed": 0,
+            "total_ms": 81929.339,
+            "average_ms": 40964.67
+          },
+          "operation": {
+            "count": 2,
+            "failed": 1,
+            "total_ms": 11.168,
+            "average_ms": 5.584
+          }
+        },
+        "phase_scope": "overlapping nested spans, not additive; bounded last 500 trajectory events",
+        "latest_tasks": [
+          {
+            "trace_id": "484945a2757c4d688451e973c0e42edd",
+            "status": "failed",
+            "duration_ms": 32.266,
+            "timestamp": "2026-11-26T01:28:55.168156+00:00",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "usage_complete": true,
+            "usage_scope": "known_server_counts; not an estimate of missing usage",
+            "resources": {
+              "schema_version": 1,
+              "duration_seconds": 0.032231500023044646,
+              "sample_count": 2,
+              "processes": [
+                {
+                  "pid": 20988,
+                  "create_time": 1795656501.8316848,
+                  "role": "own",
+                  "peak_rss_bytes": 124489728,
+                  "cpu_percent": 225.4,
+                  "peak_cpu_percent": 225.4,
+                  "rss_bytes": 124489728
+                }
+              ],
+              "system": {
+                "cpu_percent": null,
+                "ram_used_bytes": 12917530624,
+                "ram_total_bytes": 17005649920,
+                "ram_available_bytes": 4088119296,
+                "peak_ram_used_bytes": 12917530624
+              },
+              "gpu": {
+                "available": false,
+                "source": "nvidia-smi",
+                "devices": [],
+                "process_vram_reason": "GPU query unavailable"
+              },
+              "torch": {
+                "available": false,
+                "reason": "Torch module not supplied",
+                "devices": []
+              },
+              "energy": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "limitations": [
+                "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+              ]
+            },
+            "cost": {
+              "available": false,
+              "currency": null,
+              "components": {},
+              "subtotal": null,
+              "total": null,
+              "missing_inputs": [
+                "currency",
+                "pricing_rates"
+              ],
+              "subtotal_scope": "priced configured components only",
+              "energy_coverage": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+            },
+            "manifest_ids": [],
+            "scope": "full_HTTP_response_including_routing_tools_and_stream"
+          },
+          {
+            "trace_id": "0d2e010449e14281bf35b5dfa52325d3",
+            "status": "completed",
+            "duration_ms": 78.152,
+            "timestamp": "2026-11-26T01:28:55.248629+00:00",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "usage_complete": true,
+            "usage_scope": "known_server_counts; not an estimate of missing usage",
+            "resources": {
+              "schema_version": 1,
+              "duration_seconds": 0.07811639993451536,
+              "sample_count": 2,
+              "processes": [
+                {
+                  "pid": 20988,
+                  "create_time": 1795656501.8316848,
+                  "role": "own",
+                  "peak_rss_bytes": 124510208,
+                  "cpu_percent": 96.8,
+                  "peak_cpu_percent": 96.8,
+                  "rss_bytes": 124510208
+                }
+              ],
+              "system": {
+                "cpu_percent": 50.0,
+                "ram_used_bytes": 12918784000,
+                "ram_total_bytes": 17005649920,
+                "ram_available_bytes": 4086865920,
+                "peak_ram_used_bytes": 12918784000
+              },
+              "gpu": {
+                "available": false,
+                "source": "nvidia-smi",
+                "devices": [],
+                "process_vram_reason": "GPU query unavailable"
+              },
+              "torch": {
+                "available": false,
+                "reason": "Torch module not supplied",
+                "devices": []
+              },
+              "energy": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "limitations": [
+                "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+              ]
+            },
+            "cost": {
+              "available": false,
+              "currency": null,
+              "components": {},
+              "subtotal": null,
+              "total": null,
+              "missing_inputs": [
+                "currency",
+                "pricing_rates"
+              ],
+              "subtotal_scope": "priced configured components only",
+              "energy_coverage": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+            },
+            "manifest_ids": [],
+            "scope": "full_HTTP_response_including_routing_tools_and_stream"
+          },
+          {
+            "trace_id": "79fccaacc3d1448c9432df3808e7fb7d",
+            "status": "completed",
+            "duration_ms": 2199.199,
+            "timestamp": "2026-11-26T01:28:57.455561+00:00",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "usage_complete": true,
+            "usage_scope": "known_server_counts; not an estimate of missing usage",
+            "resources": {
+              "schema_version": 1,
+              "duration_seconds": 2.1991714000469074,
+              "sample_count": 6,
+              "processes": [
+                {
+                  "pid": 20988,
+                  "create_time": 1795656501.8316848,
+                  "role": "own",
+                  "peak_rss_bytes": 124588032,
+                  "cpu_percent": 12.7,
+                  "peak_cpu_percent": 12.7,
+                  "rss_bytes": 124526592
+                }
+              ],
+              "system": {
+                "cpu_percent": 61.40350877192982,
+                "ram_used_bytes": 12804780032,
+                "ram_total_bytes": 17005649920,
+                "ram_available_bytes": 4200869888,
+                "peak_ram_used_bytes": 12932644864
+              },
+              "gpu": {
+                "available": false,
+                "source": "nvidia-smi",
+                "devices": [],
+                "process_vram_reason": "GPU query unavailable"
+              },
+              "torch": {
+                "available": false,
+                "reason": "Torch module not supplied",
+                "devices": []
+              },
+              "energy": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "limitations": [
+                "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+              ]
+            },
+            "cost": {
+              "available": false,
+              "currency": null,
+              "components": {},
+              "subtotal": null,
+              "total": null,
+              "missing_inputs": [
+                "currency",
+                "pricing_rates"
+              ],
+              "subtotal_scope": "priced configured components only",
+              "energy_coverage": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+            },
+            "manifest_ids": [],
+            "scope": "full_HTTP_response_including_routing_tools_and_stream"
+          },
+          {
+            "trace_id": "23a0488c62004fd3980fedfd2f57cfe0",
+            "status": "completed",
+            "duration_ms": 2270.786,
+            "timestamp": "2026-11-26T01:28:59.729105+00:00",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "usage_complete": true,
+            "usage_scope": "known_server_counts; not an estimate of missing usage",
+            "resources": {
+              "schema_version": 1,
+              "duration_seconds": 2.2707502999110147,
+              "sample_count": 6,
+              "processes": [
+                {
+                  "pid": 20988,
+                  "create_time": 1795656501.8316848,
+                  "role": "own",
+                  "peak_rss_bytes": 124612608,
+                  "cpu_percent": 8.3,
+                  "peak_cpu_percent": 8.3,
+                  "rss_bytes": 124551168
+                }
+              ],
+              "system": {
+                "cpu_percent": 58.0,
+                "ram_used_bytes": 12798431232,
+                "ram_total_bytes": 17005649920,
+                "ram_available_bytes": 4207218688,
+                "peak_ram_used_bytes": 12829360128
+              },
+              "gpu": {
+                "available": false,
+                "source": "nvidia-smi",
+                "devices": [],
+                "process_vram_reason": "GPU query unavailable"
+              },
+              "torch": {
+                "available": false,
+                "reason": "Torch module not supplied",
+                "devices": []
+              },
+              "energy": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "limitations": [
+                "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+              ]
+            },
+            "cost": {
+              "available": false,
+              "currency": null,
+              "components": {},
+              "subtotal": null,
+              "total": null,
+              "missing_inputs": [
+                "currency",
+                "pricing_rates"
+              ],
+              "subtotal_scope": "priced configured components only",
+              "energy_coverage": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+            },
+            "manifest_ids": [],
+            "scope": "full_HTTP_response_including_routing_tools_and_stream"
+          },
+          {
+            "trace_id": "422dec7a6e5240308ac4a6d4ca154252",
+            "status": "completed",
+            "duration_ms": 38.55,
+            "timestamp": "2026-11-26T01:28:59.770290+00:00",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "usage_complete": true,
+            "usage_scope": "known_server_counts; not an estimate of missing usage",
+            "resources": {
+              "schema_version": 1,
+              "duration_seconds": 0.03851590002886951,
+              "sample_count": 2,
+              "processes": [
+                {
+                  "pid": 20988,
+                  "create_time": 1795656501.8316848,
+                  "role": "own",
+                  "peak_rss_bytes": 124555264,
+                  "cpu_percent": 0.0,
+                  "peak_cpu_percent": 0,
+                  "rss_bytes": 124555264
+                }
+              ],
+              "system": {
+                "cpu_percent": 25.0,
+                "ram_used_bytes": 12800098304,
+                "ram_total_bytes": 17005649920,
+                "ram_available_bytes": 4205551616,
+                "peak_ram_used_bytes": 12800098304
+              },
+              "gpu": {
+                "available": false,
+                "source": "nvidia-smi",
+                "devices": [],
+                "process_vram_reason": "GPU query unavailable"
+              },
+              "torch": {
+                "available": false,
+                "reason": "Torch module not supplied",
+                "devices": []
+              },
+              "energy": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "limitations": [
+                "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+              ]
+            },
+            "cost": {
+              "available": false,
+              "currency": null,
+              "components": {},
+              "subtotal": null,
+              "total": null,
+              "missing_inputs": [
+                "currency",
+                "pricing_rates"
+              ],
+              "subtotal_scope": "priced configured components only",
+              "energy_coverage": {
+                "available": false,
+                "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                "complete": false,
+                "kwh": null,
+                "reason": "No consecutive valid GPU power samples",
+                "coverage": [],
+                "missing_devices": [],
+                "missing_intervals": [],
+                "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+              },
+              "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+            },
+            "manifest_ids": [],
+            "scope": "full_HTTP_response_including_routing_tools_and_stream"
+          }
+        ],
+        "verified_provenance": {
+          "schema_version": 1,
+          "model": {
+            "artifact_id": null,
+            "sha256": null,
+            "size_bytes": null,
+            "reason": "path_not_configured",
+            "metadata": null,
+            "metadata_reason": "artifact_not_verified"
+          },
+          "dataset": {
+            "artifact_id": null,
+            "sha256": null,
+            "size_bytes": null,
+            "reason": "path_not_configured",
+            "summary": null
+          },
+          "prompt": {
+            "sha256": "697e5e6a464f502013786ae166770ac44b835f4d51e9a1fc3df37b427bee5ee6",
+            "reason": null,
+            "scope": "ordered_system_messages_json"
+          },
+          "inference_settings": {
+            "values": {
+              "temperature": 0.1,
+              "max_tokens": 2048,
+              "stream": false
+            },
+            "reason": null,
+            "omission_policy": "only_finite_allowlisted_numeric_and_boolean_settings"
+          },
+          "runtime": {
+            "values": {},
+            "generation_settings": {
+              "n_ctx": 8192
+            },
+            "reported_model_sha256": null,
+            "reported_digest_matches_local_artifact": false,
+            "connection_status": "unverified",
+            "reason": "server_pid_not_configured",
+            "local_process": {
+              "verified": false,
+              "pid": null,
+              "create_time": null,
+              "endpoint_port": null,
+              "server_executable": null,
+              "reason": "server_pid_not_configured"
+            },
+            "evidence_scope": "local_process_inspection_and_caller_supplied_props_not_remote_attestation"
+          },
+          "environment": {
+            "python": "3.13.3",
+            "python_implementation": "CPython",
+            "platform": "Windows",
+            "platform_release": "10",
+            "machine": "AMD64",
+            "logical_cpu_count": 8,
+            "gpu": null,
+            "gpu_reason": "not_probed",
+            "tool_versions": {
+              "fastapi": "0.124.0",
+              "httpx": "0.28.1",
+              "uvicorn": "0.34.0",
+              "llama-cpp-python": null,
+              "torch": "2.12.0",
+              "transformers": "4.57.3",
+              "psutil": "7.1.3"
+            },
+            "tool_versions_reason": "null_means_distribution_not_installed_in_backend_python",
+            "scope": "backend_process_not_inference_server"
+          },
+          "manifest_id": "sha256:eb2aa2c791491cd325d87753bba8e7f7db738ed3ffb2c560e5a07e2ee139bd39"
+        },
+        "timing_summary": {
+          "ttft_observed_requests": 0,
+          "average_ttft_ms": null,
+          "average_visible_ttft_ms": null,
+          "average_tokens_per_second": 4.57,
+          "observed_generation_rounds": 3,
+          "unavailable_values_are_not_zero": true
+        },
+        "experiment_manifest": {
+          "model_version": null,
+          "prompt_version": "697e5e6a464f502013786ae166770ac44b835f4d51e9a1fc3df37b427bee5ee6",
+          "dataset_version": null,
+          "quantization": null,
+          "context_limit": 8192
+        }
+      }
+    },
+    {
+      "stage": "audit.summary",
+      "http": 200,
+      "seconds": 0.0,
+      "body": {
+        "events": 4,
+        "by_operation": {
+          "file.edit": 4
+        },
+        "by_status": {
+          "completed": 1,
+          "failed": 1,
+          "started": 2
+        },
+        "last_event_at": "2026-11-26T01:28:55.238835+00:00"
+      }
+    }
+  ],
+  "phase_docker": "2026-11-26 02:28",
+  "fix_parsed": true,
+  "calc_after_fix": "def add(a, b):\n    return a + b\n\n\ndef divide(a, b):\n    if b == 0:\n        raise ValueError('division by zero')\n    \"\"\"Return a divided by b.\"\"\"\n    return a / b\n",
+  "previous_docker_runs": [
+    [
+      {
+        "stage": "docker.readiness",
+        "http": 200,
+        "seconds": 0.1,
+        "body": {
+          "ready": true,
+          "server_version": "28.4.0"
+        }
+      },
+      {
+        "stage": "tests.existing (before fix)",
+        "http": 200,
+        "seconds": 3.5,
+        "body": {
+          "run_id": "docker-1795656402169256800",
+          "status": "completed",
+          "exit_code": 0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.19s\n",
+          "stderr": "",
+          "duration_ms": 3219,
+          "command": [
+            "pytest",
+            "-q"
+          ],
+          "workspace_path": "demo-service",
+          "test_summary": {
+            "passed": 2
+          },
+          "failure_details": []
+        }
+      },
+      {
+        "stage": "tests.generated.validate (before fix)",
+        "http": 200,
+        "seconds": 3.2,
+        "body": {
+          "run_id": "docker-1795656405667576900",
+          "status": "failed",
+          "exit_code": 1,
+          "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0\nrootdir: /workspace\nplugins: cov-7.0.0, anyio-4.16.0\ncollected 2 items\n\ntests/test_forge_generated_c187225fa9714641805b02afd6c5d100.py .F        [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_divide_regression ____________________________\n\n    def test_divide_regression():\n        assert divide(10, 2) == 5.0\n        assert divide(-10, 2) == -5.0\n        assert divide(0, 1) == 0.0\n>       with pytest.raises(ZeroDivisionError):\n             ^^^^^^\nE       NameError: name 'pytest' is not defined\n\ntests/test_forge_generated_c187225fa9714641805b02afd6c5d100.py:12: NameError\n=========================== short test summary info ============================\nFAILED tests/test_forge_generated_c187225fa9714641805b02afd6c5d100.py::test_divide_regression\n========================= 1 failed, 1 passed in 0.21s ==========================\n",
+          "stderr": "",
+          "duration_ms": 2838,
+          "command": [
+            "pytest",
+            "tests/test_forge_generated_c187225fa9714641805b02afd6c5d100.py"
+          ],
+          "workspace_path": "demo-service",
+          "test_summary": {
+            "passed": 1,
+            "failed": 1
+          },
+          "failure_details": [
+            "tests/test_forge_generated_c187225fa9714641805b02afd6c5d100.py::test_divide_regression"
+          ],
+          "generated_test_path": "tests/test_generated.py"
+        }
+      },
+      {
+        "stage": "fix.apply WITHOUT approval (must be refused)",
+        "http": 409,
+        "seconds": 0.1,
+        "body": {
+          "code": "approval_required",
+          "detail": "Human approval is required for file edits",
+          "request_id": "5ac98bc138dd4b45912fa1850e3d1e68"
+        }
+      },
+      {
+        "stage": "fix.apply with approval",
+        "http": 200,
+        "seconds": 0.1,
+        "body": {
+          "run_id": "4ce1fc8cc99c4949a0d73ba73623073d",
+          "status": "conflict",
+          "workspace_path": "demo-service",
+          "file_path": "calc.py",
+          "occurrence_count": 0,
+          "backup_id": null,
+          "message": "Expected text must occur exactly once; file was not changed.",
+          "mutating": true
+        }
+      },
+      {
+        "stage": "tests.existing (after fix)",
+        "http": 200,
+        "seconds": 4.5,
+        "body": {
+          "run_id": "docker-1795656408993582400",
+          "status": "completed",
+          "exit_code": 0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.08s\n",
+          "stderr": "",
+          "duration_ms": 3960,
+          "command": [
+            "pytest",
+            "-q"
+          ],
+          "workspace_path": "demo-service",
+          "test_summary": {
+            "passed": 2
+          },
+          "failure_details": []
+        }
+      },
+      {
+        "stage": "tests.generated.validate (after fix)",
+        "http": 200,
+        "seconds": 3.9,
+        "body": {
+          "run_id": "docker-1795656413508002700",
+          "status": "failed",
+          "exit_code": 1,
+          "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0\nrootdir: /workspace\nplugins: cov-7.0.0, anyio-4.16.0\ncollected 2 items\n\ntests/test_forge_generated_36cd898d33ac4ef3b411c34a626d4bc8.py .F        [100%]\n\n=================================== FAILURES ===================================\n____________________________ test_divide_regression ____________________________\n\n    def test_divide_regression():\n        assert divide(10, 2) == 5.0\n        assert divide(-10, 2) == -5.0\n        assert divide(0, 1) == 0.0\n>       with pytest.raises(ZeroDivisionError):\n             ^^^^^^\nE       NameError: name 'pytest' is not defined\n\ntests/test_forge_generated_36cd898d33ac4ef3b411c34a626d4bc8.py:12: NameError\n=========================== short test summary info ============================\nFAILED tests/test_forge_generated_36cd898d33ac4ef3b411c34a626d4bc8.py::test_divide_regression\n========================= 1 failed, 1 passed in 0.34s ==========================\n",
+          "stderr": "",
+          "duration_ms": 3451,
+          "command": [
+            "pytest",
+            "tests/test_forge_generated_36cd898d33ac4ef3b411c34a626d4bc8.py"
+          ],
+          "workspace_path": "demo-service",
+          "test_summary": {
+            "passed": 1,
+            "failed": 1
+          },
+          "failure_details": [
+            "tests/test_forge_generated_36cd898d33ac4ef3b411c34a626d4bc8.py::test_divide_regression"
+          ],
+          "generated_test_path": "tests/test_generated.py"
+        }
+      },
+      {
+        "stage": "ci.plan",
+        "http": 200,
+        "seconds": 0.1,
+        "body": {
+          "status": "completed",
+          "checks": [
+            [
+              "pytest",
+              "-q"
+            ]
+          ],
+          "warnings": [],
+          "workspace_path": "demo-service",
+          "mutating": false
+        }
+      },
+      {
+        "stage": "monitoring.metrics",
+        "http": 200,
+        "seconds": 0.1,
+        "body": {
+          "events": 3,
+          "window": "last_1000_events",
+          "by_kind": {
+            "agent": 2,
+            "test-generation": 1
+          },
+          "by_status": {
+            "completed": 3
+          },
+          "prompt_tokens": 1047,
+          "completion_tokens": 274,
+          "average_latency_ms": 44865,
+          "completed": 3,
+          "success_rate": 1.0,
+          "by_kind_detail": {
+            "agent": {
+              "requests": 2,
+              "completed": 2,
+              "success_rate": 1.0,
+              "average_latency_ms": 40787,
+              "prompt_tokens": 793,
+              "completion_tokens": 106
+            },
+            "test-generation": {
+              "requests": 1,
+              "completed": 1,
+              "success_rate": 1.0,
+              "average_latency_ms": 53020,
+              "prompt_tokens": 254,
+              "completion_tokens": 168
+            }
+          },
+          "by_route": {
+            "agent": {
+              "requests": 2,
+              "completed": 2,
+              "success_rate": 1.0,
+              "average_latency_ms": 40787,
+              "prompt_tokens": 793,
+              "completion_tokens": 106
+            },
+            "test-generation": {
+              "requests": 1,
+              "completed": 1,
+              "success_rate": 1.0,
+              "average_latency_ms": 53020,
+              "prompt_tokens": 254,
+              "completion_tokens": 168
+            }
+          },
+          "by_agent": {},
+          "by_tool": {},
+          "last_event_at": "2026-11-26T01:26:09.577891+00:00",
+          "phase_timings": {
+            "request": {
+              "count": 12,
+              "failed": 1,
+              "total_ms": 150622.222,
+              "average_ms": 12551.852
+            },
+            "generation.round": {
+              "count": 3,
+              "failed": 0,
+              "total_ms": 132857.772,
+              "average_ms": 44285.924
+            },
+            "inference": {
+              "count": 3,
+              "failed": 0,
+              "total_ms": 133010.917,
+              "average_ms": 44336.972
+            },
+            "agent.inference": {
+              "count": 2,
+              "failed": 0,
+              "total_ms": 81929.339,
+              "average_ms": 40964.67
+            },
+            "operation": {
+              "count": 1,
+              "failed": 1,
+              "total_ms": 4.266,
+              "average_ms": 4.266
+            }
+          },
+          "phase_scope": "overlapping nested spans, not additive; bounded last 500 trajectory events",
+          "latest_tasks": [
+            {
+              "trace_id": "5ac98bc138dd4b45912fa1850e3d1e68",
+              "status": "failed",
+              "duration_ms": 64.002,
+              "timestamp": "2026-11-26T01:26:48.890216+00:00",
+              "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0
+              },
+              "usage_complete": true,
+              "usage_scope": "known_server_counts; not an estimate of missing usage",
+              "resources": {
+                "schema_version": 1,
+                "duration_seconds": 0.06393709999974817,
+                "sample_count": 2,
+                "processes": [
+                  {
+                    "pid": 16544,
+                    "create_time": 1795656222.5290322,
+                    "role": "own",
+                    "peak_rss_bytes": 131584000,
+                    "cpu_percent": 144.8,
+                    "peak_cpu_percent": 144.8,
+                    "rss_bytes": 131584000
+                  }
+                ],
+                "system": {
+                  "cpu_percent": 50.0,
+                  "ram_used_bytes": 12776128512,
+                  "ram_total_bytes": 17005649920,
+                  "ram_available_bytes": 4229521408,
+                  "peak_ram_used_bytes": 12776128512
+                },
+                "gpu": {
+                  "available": false,
+                  "source": "nvidia-smi",
+                  "devices": [],
+                  "process_vram_reason": "GPU query unavailable"
+                },
+                "torch": {
+                  "available": false,
+                  "reason": "Torch module not supplied",
+                  "devices": []
+                },
+                "energy": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "limitations": [
+                  "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+                ]
+              },
+              "cost": {
+                "available": false,
+                "currency": null,
+                "components": {},
+                "subtotal": null,
+                "total": null,
+                "missing_inputs": [
+                  "currency",
+                  "pricing_rates"
+                ],
+                "subtotal_scope": "priced configured components only",
+                "energy_coverage": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+              },
+              "manifest_ids": [],
+              "scope": "full_HTTP_response_including_routing_tools_and_stream"
+            },
+            {
+              "trace_id": "9170315066e84a9282249c9727df90e5",
+              "status": "completed",
+              "duration_ms": 58.768,
+              "timestamp": "2026-11-26T01:26:48.953182+00:00",
+              "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0
+              },
+              "usage_complete": true,
+              "usage_scope": "known_server_counts; not an estimate of missing usage",
+              "resources": {
+                "schema_version": 1,
+                "duration_seconds": 0.05870970000978559,
+                "sample_count": 2,
+                "processes": [
+                  {
+                    "pid": 16544,
+                    "create_time": 1795656222.5290322,
+                    "role": "own",
+                    "peak_rss_bytes": 131584000,
+                    "cpu_percent": 132.4,
+                    "peak_cpu_percent": 132.4,
+                    "rss_bytes": 131584000
+                  }
+                ],
+                "system": {
+                  "cpu_percent": null,
+                  "ram_used_bytes": 12772724736,
+                  "ram_total_bytes": 17005649920,
+                  "ram_available_bytes": 4232925184,
+                  "peak_ram_used_bytes": 12772724736
+                },
+                "gpu": {
+                  "available": false,
+                  "source": "nvidia-smi",
+                  "devices": [],
+                  "process_vram_reason": "GPU query unavailable"
+                },
+                "torch": {
+                  "available": false,
+                  "reason": "Torch module not supplied",
+                  "devices": []
+                },
+                "energy": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "limitations": [
+                  "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+                ]
+              },
+              "cost": {
+                "available": false,
+                "currency": null,
+                "components": {},
+                "subtotal": null,
+                "total": null,
+                "missing_inputs": [
+                  "currency",
+                  "pricing_rates"
+                ],
+                "subtotal_scope": "priced configured components only",
+                "energy_coverage": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+              },
+              "manifest_ids": [],
+              "scope": "full_HTTP_response_including_routing_tools_and_stream"
+            },
+            {
+              "trace_id": "2cde2895886c489e91922479b90bda77",
+              "status": "completed",
+              "duration_ms": 4491.849,
+              "timestamp": "2026-11-26T01:26:53.448078+00:00",
+              "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0
+              },
+              "usage_complete": true,
+              "usage_scope": "known_server_counts; not an estimate of missing usage",
+              "resources": {
+                "schema_version": 1,
+                "duration_seconds": 4.4918060998898,
+                "sample_count": 10,
+                "processes": [
+                  {
+                    "pid": 16544,
+                    "create_time": 1795656222.5290322,
+                    "role": "own",
+                    "peak_rss_bytes": 131649536,
+                    "cpu_percent": 22.1,
+                    "peak_cpu_percent": 22.1,
+                    "rss_bytes": 131588096
+                  }
+                ],
+                "system": {
+                  "cpu_percent": 100.0,
+                  "ram_used_bytes": 12927455232,
+                  "ram_total_bytes": 17005649920,
+                  "ram_available_bytes": 4078194688,
+                  "peak_ram_used_bytes": 12935004160
+                },
+                "gpu": {
+                  "available": false,
+                  "source": "nvidia-smi",
+                  "devices": [],
+                  "process_vram_reason": "GPU query unavailable"
+                },
+                "torch": {
+                  "available": false,
+                  "reason": "Torch module not supplied",
+                  "devices": []
+                },
+                "energy": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "limitations": [
+                  "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+                ]
+              },
+              "cost": {
+                "available": false,
+                "currency": null,
+                "components": {},
+                "subtotal": null,
+                "total": null,
+                "missing_inputs": [
+                  "currency",
+                  "pricing_rates"
+                ],
+                "subtotal_scope": "priced configured components only",
+                "energy_coverage": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+              },
+              "manifest_ids": [],
+              "scope": "full_HTTP_response_including_routing_tools_and_stream"
+            },
+            {
+              "trace_id": "202f8faae50d49629b1045d1a9e877ea",
+              "status": "completed",
+              "duration_ms": 3931.531,
+              "timestamp": "2026-11-26T01:26:57.384296+00:00",
+              "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0
+              },
+              "usage_complete": true,
+              "usage_scope": "known_server_counts; not an estimate of missing usage",
+              "resources": {
+                "schema_version": 1,
+                "duration_seconds": 3.931467800051905,
+                "sample_count": 9,
+                "processes": [
+                  {
+                    "pid": 16544,
+                    "create_time": 1795656222.5290322,
+                    "role": "own",
+                    "peak_rss_bytes": 131649536,
+                    "cpu_percent": 5.3,
+                    "peak_cpu_percent": 12.2,
+                    "rss_bytes": 131588096
+                  }
+                ],
+                "system": {
+                  "cpu_percent": 85.44303797468355,
+                  "ram_used_bytes": 12970631168,
+                  "ram_total_bytes": 17005649920,
+                  "ram_available_bytes": 4035018752,
+                  "peak_ram_used_bytes": 12980891648
+                },
+                "gpu": {
+                  "available": false,
+                  "source": "nvidia-smi",
+                  "devices": [],
+                  "process_vram_reason": "GPU query unavailable"
+                },
+                "torch": {
+                  "available": false,
+                  "reason": "Torch module not supplied",
+                  "devices": []
+                },
+                "energy": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "limitations": [
+                  "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+                ]
+              },
+              "cost": {
+                "available": false,
+                "currency": null,
+                "components": {},
+                "subtotal": null,
+                "total": null,
+                "missing_inputs": [
+                  "currency",
+                  "pricing_rates"
+                ],
+                "subtotal_scope": "priced configured components only",
+                "energy_coverage": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+              },
+              "manifest_ids": [],
+              "scope": "full_HTTP_response_including_routing_tools_and_stream"
+            },
+            {
+              "trace_id": "133e9249350443b18317b871d964b9ba",
+              "status": "completed",
+              "duration_ms": 66.218,
+              "timestamp": "2026-11-26T01:26:57.454153+00:00",
+              "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0
+              },
+              "usage_complete": true,
+              "usage_scope": "known_server_counts; not an estimate of missing usage",
+              "resources": {
+                "schema_version": 1,
+                "duration_seconds": 0.0661618000594899,
+                "sample_count": 2,
+                "processes": [
+                  {
+                    "pid": 16544,
+                    "create_time": 1795656222.5290322,
+                    "role": "own",
+                    "peak_rss_bytes": 131588096,
+                    "cpu_percent": 116.6,
+                    "peak_cpu_percent": 116.6,
+                    "rss_bytes": 131588096
+                  }
+                ],
+                "system": {
+                  "cpu_percent": 66.66666666666667,
+                  "ram_used_bytes": 12970123264,
+                  "ram_total_bytes": 17005649920,
+                  "ram_available_bytes": 4035526656,
+                  "peak_ram_used_bytes": 12970196992
+                },
+                "gpu": {
+                  "available": false,
+                  "source": "nvidia-smi",
+                  "devices": [],
+                  "process_vram_reason": "GPU query unavailable"
+                },
+                "torch": {
+                  "available": false,
+                  "reason": "Torch module not supplied",
+                  "devices": []
+                },
+                "energy": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "limitations": [
+                  "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+                ]
+              },
+              "cost": {
+                "available": false,
+                "currency": null,
+                "components": {},
+                "subtotal": null,
+                "total": null,
+                "missing_inputs": [
+                  "currency",
+                  "pricing_rates"
+                ],
+                "subtotal_scope": "priced configured components only",
+                "energy_coverage": {
+                  "available": false,
+                  "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+                  "complete": false,
+                  "kwh": null,
+                  "reason": "No consecutive valid GPU power samples",
+                  "coverage": [],
+                  "missing_devices": [],
+                  "missing_intervals": [],
+                  "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+                },
+                "scope": "configured components only; observed whole GPU devices, including other workloads; excludes CPU/RAM/host"
+              },
+              "manifest_ids": [],
+              "scope": "full_HTTP_response_including_routing_tools_and_stream"
+            }
+          ],
+          "verified_provenance": {
+            "schema_version": 1,
+            "model": {
+              "artifact_id": null,
+              "sha256": null,
+              "size_bytes": null,
+              "reason": "path_not_configured",
+              "metadata": null,
+              "metadata_reason": "artifact_not_verified"
+            },
+            "dataset": {
+              "artifact_id": null,
+              "sha256": null,
+              "size_bytes": null,
+              "reason": "path_not_configured",
+              "summary": null
+            },
+            "prompt": {
+              "sha256": "697e5e6a464f502013786ae166770ac44b835f4d51e9a1fc3df37b427bee5ee6",
+              "reason": null,
+              "scope": "ordered_system_messages_json"
+            },
+            "inference_settings": {
+              "values": {
+                "temperature": 0.1,
+                "max_tokens": 2048,
+                "stream": false
+              },
+              "reason": null,
+              "omission_policy": "only_finite_allowlisted_numeric_and_boolean_settings"
+            },
+            "runtime": {
+              "values": {},
+              "generation_settings": {
+                "n_ctx": 8192
+              },
+              "reported_model_sha256": null,
+              "reported_digest_matches_local_artifact": false,
+              "connection_status": "unverified",
+              "reason": "server_pid_not_configured",
+              "local_process": {
+                "verified": false,
+                "pid": null,
+                "create_time": null,
+                "endpoint_port": null,
+                "server_executable": null,
+                "reason": "server_pid_not_configured"
+              },
+              "evidence_scope": "local_process_inspection_and_caller_supplied_props_not_remote_attestation"
+            },
+            "environment": {
+              "python": "3.13.3",
+              "python_implementation": "CPython",
+              "platform": "Windows",
+              "platform_release": "10",
+              "machine": "AMD64",
+              "logical_cpu_count": 8,
+              "gpu": null,
+              "gpu_reason": "not_probed",
+              "tool_versions": {
+                "fastapi": "0.124.0",
+                "httpx": "0.28.1",
+                "uvicorn": "0.34.0",
+                "llama-cpp-python": null,
+                "torch": "2.12.0",
+                "transformers": "4.57.3",
+                "psutil": "7.1.3"
+              },
+              "tool_versions_reason": "null_means_distribution_not_installed_in_backend_python",
+              "scope": "backend_process_not_inference_server"
+            },
+            "manifest_id": "sha256:eb2aa2c791491cd325d87753bba8e7f7db738ed3ffb2c560e5a07e2ee139bd39"
+          },
+          "timing_summary": {
+            "ttft_observed_requests": 0,
+            "average_ttft_ms": null,
+            "average_visible_ttft_ms": null,
+            "average_tokens_per_second": 4.57,
+            "observed_generation_rounds": 3,
+            "unavailable_values_are_not_zero": true
+          },
+          "experiment_manifest": {
+            "model_version": null,
+            "prompt_version": "697e5e6a464f502013786ae166770ac44b835f4d51e9a1fc3df37b427bee5ee6",
+            "dataset_version": null,
+            "quantization": null,
+            "context_limit": 8192
+          }
+        }
+      },
+      {
+        "stage": "audit.summary",
+        "http": 200,
+        "seconds": 0.0,
+        "body": {
+          "events": 2,
+          "by_operation": {
+            "file.edit": 2
+          },
+          "by_status": {
+            "failed": 1,
+            "started": 1
+          },
+          "last_event_at": "2026-11-26T01:26:48.945969+00:00"
+        }
+      }
+    ]
+  ]
+}

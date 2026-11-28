@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-11-17T13:32:11.084926+00:00",
+  "pid": 6604,
+  "command": [
+    "C:\\Users\\LENOVO\\Tools\\llama.cpp\\b10999\\llama-server.exe",
+    "-m",
+    "C:\\Users\\LENOVO\\Models\\Qwen2.5-Coder-7B-Instruct\\qwen2.5-coder-7b-instruct-fp16.gguf",
+    "-c",
+    "4096",
+    "-t",
+    "8",
+    "-np",
+    "1",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8084"
+  ],
+  "memory": {
+    "rss": 12217667584,
+    "vms": 537239552,
+    "num_page_faults": 9836832,
+    "peak_wset": 12840415232,
+    "wset": 12217667584,
+    "peak_paged_pool": 29931520,
+    "paged_pool": 29931400,
+    "peak_nonpaged_pool": 17984,
+    "nonpaged_pool": 17256,
+    "pagefile": 537239552,
+    "peak_pagefile": 537243648,
+    "private": 537239552
+  },
+  "system_memory": {
+    "total": 17005649920,
+    "available": 178688000,
+    "percent": 98.9,
+    "used": 16826961920,
+    "free": 178688000
+  }
+}

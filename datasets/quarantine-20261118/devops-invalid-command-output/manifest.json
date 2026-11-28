@@ -1,0 +1,43 @@
+{
+  "reason": "Reversible quarantine of four high-confidence DevOps prompt/command mismatches: shell pipe operators were used to encode alternatives, or the answer only echoed a command instead of performing the requested action.",
+  "policy": "Exact rows were revalidated by SHA-256 from the current candidate; platform-dependent find/sed case remains active for review.",
+  "source_candidate": "datasets/training-candidate-assembled-20261118/devops",
+  "report": "docs/section1-audit-20261117/devops-semantic-spotcheck.json",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 1,
+      "sha256": "f1560193c0def6ff3d7539526042cad8b8d9e16cd9a245a7bf2c27b76f31b700",
+      "source_row_sha256": [
+        "b628606c856c3539b16cfb45821ffe087e4ae5e3b2693dc173ca0975536f4b65"
+      ],
+      "prompts": [
+        "Download the Amazon S3 bucket policy from a specified bucket"
+      ]
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 1,
+      "sha256": "206affa7252400eb90478440156f34da0186875b2341a2d06bd4686b16ab63e7",
+      "source_row_sha256": [
+        "243e11359b31f8963a62b10cdd6a77565fbf909009bdaa53e7d9ffa2f074806f"
+      ],
+      "prompts": [
+        "Build and install the bzImage|initramfs|kernel|ramdisk only"
+      ]
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 2,
+      "sha256": "c63e936246f0251839eca3f90121574018390948f0ea6684a1ef9849e37d35c5",
+      "source_row_sha256": [
+        "7723cfeb46cad0b4d7d9071b09e7fa34514b674ab3277ec51567dbd500d415df",
+        "89bd16d04a85d2d8616c18d1c1c851fb629e553db80d270018a4766b5a106305"
+      ],
+      "prompts": [
+        "Display the top 10 rank list for input difficulty level",
+        "Move one random word from the /usr/share/dict/words directory to a file named \"backup_[word]\" with the word in lowercase."
+      ]
+    }
+  }
+}

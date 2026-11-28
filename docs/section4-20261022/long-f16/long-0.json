@@ -1,0 +1,2731 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a software-engineering assistant."
+      },
+      {
+        "role": "user",
+        "content": "Output integers 1 through 120 inclusive, one per line, in ascending order. No heading, no code fences, no explanation. Do not omit or repeat any integer."
+      }
+    ],
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 128,
+    "cache_prompt": false,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 4987.275,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 5224.702,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 5452.306,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 5633.082,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 5818.258,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 6004.179,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 6185.685,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 6409.302,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 6585.388,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 6770.917,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 6952.029,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 7131.302,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 7313.603,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 7501.795,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 7674.921,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 7856.56,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 8044.794,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 8233.258,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 8437.707,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 8621.527,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 8854.812,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 9039.175,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 9226.875,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 9418.768,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 9629.227,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 9792.993,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 9979.554,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 10182.905,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 10345.918,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 10525.564,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 10731.834,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 10893.692,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 11076.156,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 11309.63,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 11532.63,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 11822.853,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 12018.832,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 12207.824,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 12403.368,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 12599.491,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 12802.231,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 12991.602,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 13202.953,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 13381.889,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 13572.532,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 13753.166,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 13972.212,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 14142.557,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 14325.807,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 14507.266,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 14678.644,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 14863.492,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 15052.423,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 15227.158,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 15413.0,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 15592.058,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 15766.457,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 15960.945,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 16142.802,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 16337.616,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 16528.752,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 16723.849,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 16909.157,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 17096.717,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 17275.034,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 17455.835,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 17637.032,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 17822.897,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 18008.576,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 18186.997,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 18374.167,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 18588.897,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 18761.774,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 18955.288,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 19156.938,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 19360.556,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 19589.841,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 19834.002,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 20052.853,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 20252.408,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 20477.037,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 20672.838,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 20867.058,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 21069.292,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 21273.941,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 21504.367,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 21687.599,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 21900.778,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 22114.315,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 22338.942,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 22584.557,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 22750.325,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 22938.108,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 23127.445,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 23335.249,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 23558.981,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 23745.442,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 23952.176,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 24132.403,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 24317.671,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 24505.871,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 24680.48,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 24869.597,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 25068.554,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 25278.886,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 25442.056,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 25628.534,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 25828.139,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 25989.845,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 26182.707,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 26366.987,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 26555.672,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 26743.889,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 26938.291,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 27127.235,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 27312.435,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 27494.659,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 27671.361,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 27857.547,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 28042.191,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 28220.56,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 28403.394,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 28585.483,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 28762.137,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 28963.975,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 29166.917,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 29387.39,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 29597.405,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 29615.106,
+      "event": {
+        "type": "continuation",
+        "round": 2
+      }
+    },
+    {
+      "elapsed_ms": 44363.417,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 44718.458,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 45299.419,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 45782.144,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 46044.755,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 46245.869,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 46474.976,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 46667.918,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 46871.338,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 47078.985,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 47270.596,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 47470.511,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 47665.237,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 47856.427,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 48076.137,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 48241.347,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 48442.74,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 48653.654,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 48859.351,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 49064.517,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 49269.243,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 49468.085,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 49675.577,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 49876.005,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 50079.278,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 50280.003,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 50493.905,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 50752.946,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 50919.503,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 51121.646,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 51330.418,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 51519.358,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 51709.937,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 51907.166,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 52097.347,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 52286.0,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 52484.816,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 52689.778,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 52883.281,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 53080.457,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 53268.993,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 53495.536,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 53670.218,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 53863.528,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 54067.333,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 54264.556,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 54476.084,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 54684.29,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 54877.452,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 55107.865,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 55291.683,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 55483.045,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 55680.277,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 55874.647,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 56067.891,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 56262.412,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 56452.936,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 56708.027,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 56935.29,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 57190.176,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 57417.335,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 57646.583,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 57889.819,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 58116.254,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 58341.496,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 58568.441,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 58799.198,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 59028.454,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 59257.213,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 59465.439,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 59662.992,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 59967.489,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 60208.982,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 60983.405,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 61444.727,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 61705.477,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 61985.462,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 62242.703,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 62463.471,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 62753.477,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 63005.753,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 63240.887,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 63486.913,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 63733.121,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 63977.549,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 64251.932,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 64553.117,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 64909.108,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 65194.736,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 65836.209,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 66300.697,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 66556.275,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 66777.711,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 67010.228,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 67226.285,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 67434.572,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 67644.109,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 67853.29,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 68073.796,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 68290.179,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 68501.192,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 68723.705,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 68945.592,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 69161.072,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 69396.886,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 69599.138,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 69808.094,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 70015.723,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 70219.055,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 70475.956,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 70744.448,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 71037.266,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 71356.483,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 71683.192,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 71920.883,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 72133.489,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 72374.326,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 72572.563,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 72758.195,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 72968.48,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 73161.154,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 73368.314,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 73576.403,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 73777.152,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 73982.36,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 74206.936,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 74414.546,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 74628.295,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 74630.682,
+      "event": {
+        "type": "continuation",
+        "round": 3
+      }
+    },
+    {
+      "elapsed_ms": 96853.216,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 97087.035,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 97288.62,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 97487.907,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 97690.06,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 97892.419,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 98089.893,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 98322.586,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 98534.538,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 98721.66,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 98918.01,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 99124.02,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 99313.403,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 99713.411,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 99916.575,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 100130.014,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 100338.069,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 100556.307,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 100759.863,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 100959.014,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 101166.568,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 101365.787,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 101562.16,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 101763.053,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 101964.238,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 102170.68,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 102386.378,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 102601.634,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 102791.725,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 102983.281,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 103172.103,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 103368.863,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 103561.35,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 103769.933,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 104030.228,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 104289.826,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 104524.082,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 104765.754,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 104970.992,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 105360.577,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 105748.798,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 106106.912,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 106337.618,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 106570.843,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 106795.326,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 106998.495,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 107196.474,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 107401.434,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 107628.195,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 107840.888,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 108131.371,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 108361.759,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 108587.285,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 108828.178,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 109087.653,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 109332.819,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 109607.367,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 109885.294,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 110152.636,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 110445.588,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 110696.003,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 110888.406,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 111104.255,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 111354.579,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 111549.853,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 111763.4,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 111976.523,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 112190.821,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 112436.002,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 112619.926,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 112814.718,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 113014.469,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 113211.5,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 113433.799,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 113736.361,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 114098.856,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 114660.258,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 115002.327,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 115253.819,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 115633.045,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 116696.739,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 117054.406,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 117782.991,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 118080.329,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 118402.328,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 118652.35,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 119057.026,
+      "event": {
+        "type": "delta",
+        "content": "3"
+      }
+    },
+    {
+      "elapsed_ms": 119407.671,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 119660.703,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 119965.81,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 120210.116,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 120442.214,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 120659.829,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 120889.458,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 121100.352,
+      "event": {
+        "type": "delta",
+        "content": "5"
+      }
+    },
+    {
+      "elapsed_ms": 121334.438,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 121529.298,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 121732.435,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 121927.138,
+      "event": {
+        "type": "delta",
+        "content": "6"
+      }
+    },
+    {
+      "elapsed_ms": 122146.558,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 122320.284,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 122509.721,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 122707.318,
+      "event": {
+        "type": "delta",
+        "content": "7"
+      }
+    },
+    {
+      "elapsed_ms": 122898.627,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 123099.574,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 123297.319,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 123488.756,
+      "event": {
+        "type": "delta",
+        "content": "8"
+      }
+    },
+    {
+      "elapsed_ms": 123676.299,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 123879.944,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 124101.147,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 124308.446,
+      "event": {
+        "type": "delta",
+        "content": "9"
+      }
+    },
+    {
+      "elapsed_ms": 124508.392,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 124721.139,
+      "event": {
+        "type": "delta",
+        "content": "1"
+      }
+    },
+    {
+      "elapsed_ms": 124937.395,
+      "event": {
+        "type": "delta",
+        "content": "2"
+      }
+    },
+    {
+      "elapsed_ms": 125144.243,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 125391.769,
+      "event": {
+        "type": "done",
+        "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120",
+        "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "usage": {
+          "prompt_tokens": 558,
+          "completion_tokens": 372
+        }
+      }
+    }
+  ],
+  "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n120",
+  "ttft_ms": 4987.275,
+  "status": "completed",
+  "scope": "client-received stream; automatic continuation enabled",
+  "usage": {
+    "prompt_tokens": 558,
+    "completion_tokens": 372
+  },
+  "elapsed_ms": 125418.184,
+  "continuations": 2,
+  "resources": {
+    "schema_version": 1,
+    "duration_seconds": 125.7299192000064,
+    "sample_count": 226,
+    "processes": [
+      {
+        "pid": 19992,
+        "create_time": 1792693386.4926631,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 9347072,
+        "cpu_percent": 0.0,
+        "peak_cpu_percent": 0,
+        "rss_bytes": 9330688
+      },
+      {
+        "pid": 15716,
+        "create_time": 1792693650.7129388,
+        "role": "own",
+        "peak_rss_bytes": 56455168,
+        "cpu_percent": 55.7,
+        "peak_cpu_percent": 55.7,
+        "rss_bytes": 56393728
+      },
+      {
+        "pid": 15860,
+        "create_time": 1792693386.4736552,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 5192003584,
+        "cpu_percent": 167.0,
+        "peak_cpu_percent": 777.7,
+        "rss_bytes": 4695154688
+      }
+    ],
+    "system": {
+      "cpu_percent": 100.0,
+      "ram_used_bytes": 15324860416,
+      "ram_total_bytes": 17005649920,
+      "ram_available_bytes": 1680789504,
+      "peak_ram_used_bytes": 16504995840
+    },
+    "gpu": {
+      "available": false,
+      "source": "nvidia-smi",
+      "devices": [],
+      "process_vram_reason": "GPU query unavailable"
+    },
+    "torch": {
+      "available": false,
+      "reason": "Torch module not supplied",
+      "devices": []
+    },
+    "energy": {
+      "available": false,
+      "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+      "complete": false,
+      "kwh": null,
+      "reason": "No consecutive valid GPU power samples",
+      "coverage": [],
+      "missing_devices": [],
+      "missing_intervals": [],
+      "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+    },
+    "limitations": [
+      "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+    ]
+  },
+  "repetition": 0,
+  "case": "long",
+  "quality": {
+    "complete": true,
+    "missing": [],
+    "repeated": [],
+    "line_count": 120
+  }
+}

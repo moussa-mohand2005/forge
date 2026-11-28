@@ -1,0 +1,132 @@
+{
+  "scope": "Current active six-agent candidate; exact matches after whitespace normalization. Does not detect paraphrase or code clones.",
+  "files": [
+    {
+      "agent": "code-review",
+      "split": "train",
+      "records": 117153
+    },
+    {
+      "agent": "code-review",
+      "split": "validation",
+      "records": 12507
+    },
+    {
+      "agent": "code-review",
+      "split": "test",
+      "records": 13265
+    },
+    {
+      "agent": "debugging",
+      "split": "train",
+      "records": 983
+    },
+    {
+      "agent": "debugging",
+      "split": "validation",
+      "records": 133
+    },
+    {
+      "agent": "debugging",
+      "split": "test",
+      "records": 113
+    },
+    {
+      "agent": "devops",
+      "split": "train",
+      "records": 30120
+    },
+    {
+      "agent": "devops",
+      "split": "validation",
+      "records": 4053
+    },
+    {
+      "agent": "devops",
+      "split": "test",
+      "records": 4053
+    },
+    {
+      "agent": "documentation",
+      "split": "train",
+      "records": 4776
+    },
+    {
+      "agent": "documentation",
+      "split": "validation",
+      "records": 597
+    },
+    {
+      "agent": "documentation",
+      "split": "test",
+      "records": 597
+    },
+    {
+      "agent": "test-generation",
+      "split": "train",
+      "records": 1100
+    },
+    {
+      "agent": "test-generation",
+      "split": "validation",
+      "records": 134
+    },
+    {
+      "agent": "test-generation",
+      "split": "test",
+      "records": 127
+    },
+    {
+      "agent": "code-analysis",
+      "split": "train",
+      "records": 37336
+    },
+    {
+      "agent": "code-analysis",
+      "split": "validation",
+      "records": 6279
+    }
+  ],
+  "summary": {
+    "user": {
+      "duplicate_groups": 1261,
+      "duplicate_record_memberships": 2744,
+      "cross_agent_or_split_groups": 0,
+      "cross_agent_or_split_record_memberships": 0
+    },
+    "conversation": {
+      "duplicate_groups": 0,
+      "duplicate_record_memberships": 0,
+      "cross_agent_or_split_groups": 0,
+      "cross_agent_or_split_record_memberships": 0
+    }
+  },
+  "user_duplicate_groups_by_partition": {
+    "code-review/train": {
+      "groups": 1066,
+      "memberships": 2308
+    },
+    "code-review/validation": {
+      "groups": 80,
+      "memberships": 190
+    },
+    "code-review/test": {
+      "groups": 98,
+      "memberships": 212
+    },
+    "debugging/train": {
+      "groups": 3,
+      "memberships": 6
+    },
+    "test-generation/train": {
+      "groups": 13,
+      "memberships": 26
+    },
+    "test-generation/test": {
+      "groups": 1,
+      "memberships": 2
+    }
+  },
+  "user_duplicate_groups_with_distinct_assistant_outputs": 1261,
+  "elapsed_seconds": 5609.5
+}

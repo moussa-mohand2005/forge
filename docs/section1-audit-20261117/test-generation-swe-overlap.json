@@ -1,0 +1,34 @@
+{
+  "audit": "exact TestGenEval task ID overlap with pinned SWE held-out task IDs",
+  "candidate_source": "kjain14/testgeneval",
+  "candidate_source_revision": null,
+  "heldout_list_sha256": "a6165135f6f4c2d3ad6adcaecbee24ee2e0f29fa4dbd9c5b76361b934d90dd3e",
+  "heldout_sources": [
+    "princeton-nlp/SWE-bench test",
+    "princeton-nlp/SWE-bench_Verified test",
+    "SWE-Gym/SWE-Gym-Lite train subset"
+  ],
+  "result": "zero exact task ID overlap",
+  "splits": {
+    "train": {
+      "records": 1338,
+      "unique_task_ids": 1338,
+      "exact_heldout_matches": 0,
+      "matching_ids": []
+    },
+    "validation": {
+      "records": 167,
+      "unique_task_ids": 167,
+      "exact_heldout_matches": 0,
+      "matching_ids": []
+    },
+    "test": {
+      "records": 167,
+      "unique_task_ids": 167,
+      "exact_heldout_matches": 0,
+      "matching_ids": []
+    }
+  },
+  "candidate_source_revision_reconstructed": "b1d85082bcedf9cc3bfde4191f912c20bd2ab428",
+  "source_revision_caveat": "Original preparation notebook loaded main without pinning; this is the sole data-bearing upstream commit identified in repository history, not a captured run-time lock."
+}

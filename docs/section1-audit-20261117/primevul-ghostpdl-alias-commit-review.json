@@ -1,0 +1,364 @@
+{
+  "canonical_repository": "ArtifexSoftware/ghostpdl",
+  "scope": "Candidate rows from project_url http://git.ghostscript.com/?p=mupdf whose commits did not match ArtifexSoftware/mupdf; compare against held-out ghostpdl repository.",
+  "source": "Pinned PrimeVul revision 4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "summary": {
+    "tested_commits": 27,
+    "exact_commits": 22,
+    "exact_commits_with_copying": 0,
+    "rows_exact_ghostpdl": 557,
+    "rows_exact_ghostpdl_with_copying": 0
+  },
+  "results": {
+    "79cccf641486a6595c43f1de1cd7ade696020a31": {
+      "rows": 55,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=79cccf641486"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 699654(2): preserve LockSafetyParams in the nulldevice",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "5516c614dc33662a2afdc377159f70218e67bde5": {
+      "rows": 5,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=5516c614dc33"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Improve restore robustness",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "b575e1ec42cc86f6a58c603f2a88fcc2af699cc8": {
+      "rows": 2,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=b575e1ec42cc86f6a58c603f2a88fcc2af699cc8"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 699668: handle stack overflow during error handling",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "241d91112771a6104de10b3948c3f350d6690c1d": {
+      "rows": 41,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=241d91112771a6104de10b3948c3f350d6690c1d"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 699664: Ensure the correct is in place before cleanup",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "b326a71659b7837d3acde954b18bda1a6f5e9498": {
+      "rows": 167,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=b326a71659b7837d3acde954b18bda1a6f5e9498"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 699655: Properly check the return value....",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "0edd3d6c634a577db261615a9dc2719bca7f6e01": {
+      "rows": 1,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=0edd3d6c634a577db261615a9dc2719bca7f6e01"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 699659: Don't just assume an object is a t_(a)struct",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "671fd59eb657743aa86fbc1895cb15872a317caa": {
+      "rows": 4,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=671fd59eb657743aa86fbc1895cb15872a317caa"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698158: prevent trying to reloc a freed object",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "961b10cdd71403072fb99401a45f3bef6ce53626": {
+      "rows": 13,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=961b10cdd71403072fb99401a45f3bef6ce53626"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698064: bounds check xps_encode/decode_font_char_imp",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "937ccd17ac65935633b2ebc06cb7089b91e17e6b": {
+      "rows": 38,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=937ccd17ac65935633b2ebc06cb7089b91e17e6b"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698056: make bounds check in gx_ttfReader__Read more robust",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "7755e67116e8973ee0e3b22d653df026a84fa01b": {
+      "rows": 3,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=7755e67116e8973ee0e3b22d653df026a84fa01b"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698055: bounds check zone pointer in Ins_MDRP",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "3ee55637480d5e319a5de0481b01c3346855cbc9": {
+      "rows": 1,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=3ee55637480d5e319a5de0481b01c3346855cbc9"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698050: xps: bounds check offset for requested cmap table",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "c53183d4e7103e87368b7cfa15367a47d559e323": {
+      "rows": 8,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=c53183d4e7103e87368b7cfa15367a47d559e323"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698042: xps: fix glyph index and index bounds check.",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "3c2aebbedd37fab054e80f2e315de07d7e9b5bdb": {
+      "rows": 5,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=3c2aebbedd37fab054e80f2e315de07d7e9b5bdb"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698044: restrict font name length to the buffer size.",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "39b1e54b2968620723bf32e96764c88797714879": {
+      "rows": 3,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=39b1e54b2968620723bf32e96764c88797714879"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "pdfwrite - Guard against trying to output an infinite number",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "5008105780c0b0182ea6eda83ad5598f225be3ee": {
+      "rows": 1,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=mujs.git;a=commit;h=5008105780c0b0182ea6eda83ad5598f225be3ee"
+      ],
+      "github_commit_http": 422,
+      "exact_commit_match": false,
+      "commit_message": null,
+      "copying_http": null,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "8abd22010eb4db0fb1b10e430d5f5d83e015ef70": {
+      "rows": 3,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commitdiff;h=8abd22010eb4db0fb1b10e430d5f5d83e015ef70"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 697169: Be rigorous with SAFER permissions",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "2fc463d0efbd044a8232611f0898eeb12b72a970": {
+      "rows": 4,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commitdiff;h=2fc463d0e"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698676: have filenameforall permission check use \"reduced\" path",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "e698d5c11d27212aa1098bc5b1673a3378563092": {
+      "rows": 93,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=jbig2dec.git;a=commit;h=e698d5c11d27212aa1098bc5b1673a3378563092"
+      ],
+      "github_commit_http": 422,
+      "exact_commit_match": false,
+      "commit_message": null,
+      "copying_http": null,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "c501a58f8d5650c8ba21d447c0d6f07eafcb0f15": {
+      "rows": 157,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=c501a58f8d5650c8ba21d447c0d6f07eafcb0f15"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698063: Bounds check Ins_JMPR",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "d2ab84732936b6e7e5a461dc94344902965e9a06": {
+      "rows": 7,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=d2ab84732936b6e7e5a461dc94344902965e9a06"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698025: validate offsets reading TTF name table in xps",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "77ab465f1c394bb77f00966cd950650f3f53cb24": {
+      "rows": 1,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=mujs.git;a=commit;h=77ab465f1c394bb77f00966cd950650f3f53cb24"
+      ],
+      "github_commit_http": 422,
+      "exact_commit_match": false,
+      "commit_message": null,
+      "copying_http": null,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "661e8d8fb8248c38d67958beda32f3a5876d0c3f": {
+      "rows": 19,
+      "source_commit_urls": [
+        "https://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=661e8d8fb8248c38d67958beda32f3a5876d0c3f"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 700176: check the *output* device for LockSafetyParams",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "ea735ba37dc0fd5f5622d031830b9a559dec1cc9": {
+      "rows": 1,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=ea735ba37dc0fd5f5622d031830b9a559dec1cc9"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Fix error condition for SC and CS",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "0d3901189f245232f0161addf215d7268c4d05a3": {
+      "rows": 19,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=0d3901189f245232f0161addf215d7268c4d05a3"
+      ],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 699657: properly apply file permissions to .tempfile",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "c7c55972758a93350882c32147801a3485b010fe": {
+      "rows": 1,
+      "source_commit_urls": [],
+      "github_commit_http": 200,
+      "exact_commit_match": true,
+      "commit_message": "Bug 698024: bounds check zone pointer in Ins_MIRP()",
+      "copying_http": 404,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "d621292fb2c8157d9899dcd83fd04dd250e30fe4": {
+      "rows": 81,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=d621292fb2c8157d9899dcd83fd04dd250e30fe4"
+      ],
+      "github_commit_http": 403,
+      "exact_commit_match": false,
+      "commit_message": null,
+      "copying_http": null,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    },
+    "f5c7555c30393e64ec1f5ab0dfae5b55b3b3fc78": {
+      "rows": 9,
+      "source_commit_urls": [
+        "http://git.ghostscript.com/?p=ghostpdl.git;a=commitdiff;h=f5c7555c303"
+      ],
+      "github_commit_http": 403,
+      "exact_commit_match": false,
+      "commit_message": null,
+      "copying_http": null,
+      "copying_sha256": null,
+      "copying_bytes": null,
+      "copying_excerpt": null
+    }
+  },
+  "method": "GitHub REST commit endpoint exact SHA lookup, then root COPYING fetched at exact SHA. Exact commit means repository identity is verified; COPYING only records repository-level evidence."
+}

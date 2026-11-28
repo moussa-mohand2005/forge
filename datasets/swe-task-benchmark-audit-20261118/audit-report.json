@@ -1,0 +1,139 @@
+{
+  "sources": {
+    "SWE-bench-test": {
+      "dataset": "princeton-nlp/SWE-bench",
+      "revision": "e48e2bd1e9fecd5bbd641e9414ac59da9f2e69f6",
+      "split": "test",
+      "rows_scanned": 2294,
+      "unique_instance_ids": 2294,
+      "unique_repositories": 12,
+      "candidate_intersection_ids": 0,
+      "candidate_matches_by_split": {
+        "train": {
+          "rows": 983,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 0
+        },
+        "validation": {
+          "rows": 133,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 0
+        },
+        "test": {
+          "rows": 113,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 0
+        }
+      },
+      "files": {
+        "data/test-00000-of-00001.parquet": {
+          "bytes": 12097227,
+          "sha256": "db4f70ef735b3162c74801ddcdf8d7bae8d704193788c6d844f898c20b571cbb",
+          "local_file": "datasets\\swe-task-benchmark-audit-20261118\\SWE-bench-test\\data\\test-00000-of-00001.parquet"
+        }
+      }
+    },
+    "SWE-bench-Verified": {
+      "dataset": "princeton-nlp/SWE-bench_Verified",
+      "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+      "split": "test",
+      "rows_scanned": 500,
+      "unique_instance_ids": 500,
+      "unique_repositories": 12,
+      "candidate_intersection_ids": 0,
+      "candidate_matches_by_split": {
+        "train": {
+          "rows": 983,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 0
+        },
+        "validation": {
+          "rows": 133,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 0
+        },
+        "test": {
+          "rows": 113,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 0
+        }
+      },
+      "files": {
+        "data/test-00000-of-00001.parquet": {
+          "bytes": 2096679,
+          "sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+          "local_file": "datasets\\swe-task-benchmark-audit-20261118\\SWE-bench-Verified\\data\\test-00000-of-00001.parquet"
+        }
+      }
+    },
+    "SWE-Gym-Lite": {
+      "dataset": "SWE-Gym/SWE-Gym-Lite",
+      "revision": "f70b1a29ab120eb0a0ee7a1deb029825e735b2b0",
+      "split": "train",
+      "rows_scanned": 230,
+      "unique_instance_ids": 230,
+      "unique_repositories": 11,
+      "candidate_intersection_ids": 0,
+      "candidate_matches_by_split": {
+        "train": {
+          "rows": 983,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 6
+        },
+        "validation": {
+          "rows": 133,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 2
+        },
+        "test": {
+          "rows": 113,
+          "exact_instance_id_matches": 0,
+          "shared_repositories": 3
+        }
+      },
+      "files": {
+        "data/train-00000-of-00001.parquet": {
+          "bytes": 931193,
+          "sha256": "f3a7cd934e8cc523b6053298d0abb2c82fd7db2b83f9f2ccba5944545aaa4eb1",
+          "local_file": "datasets\\swe-task-benchmark-audit-20261118\\SWE-Gym-Lite\\data\\train-00000-of-00001.parquet"
+        }
+      }
+    }
+  },
+  "heldout_instance_ids": 2524,
+  "heldout_ids_sha256": "a6165135f6f4c2d3ad6adcaecbee24ee2e0f29fa4dbd9c5b76361b934d90dd3e",
+  "candidate_exact_id_matches_by_split": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "candidate_repo_overlap": {
+    "train": {
+      "SWE-bench-test": 0,
+      "SWE-bench-Verified": 0,
+      "SWE-Gym-Lite": 6
+    },
+    "validation": {
+      "SWE-bench-test": 0,
+      "SWE-bench-Verified": 0,
+      "SWE-Gym-Lite": 2
+    },
+    "test": {
+      "SWE-bench-test": 0,
+      "SWE-bench-Verified": 0,
+      "SWE-Gym-Lite": 3
+    }
+  },
+  "audit_mutates_candidate": false,
+  "exclusion_applied": true,
+  "excluded_task_rows_by_split": {
+    "train": 159,
+    "validation": 22,
+    "test": 21
+  },
+  "remaining_exact_id_matches_by_split": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  }
+}

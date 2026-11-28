@@ -1,0 +1,375 @@
+{
+  "scope": "All current JSONL records; whitespace-normalized exact comparison only. No external benchmark or fuzzy clone clearance.",
+  "tokenizer_hashes": {
+    "config.json": "c0242402ad6a13b331ea320feea8c7e3776ffb7a4eff0757b9cd667e116d9a28",
+    "generation_config.json": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "elapsed_seconds": 475.24113488197327,
+  "files": [
+    {
+      "agent": "code-analysis",
+      "split": "train",
+      "records": 20146,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2047,
+      "token_total": 6433806,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 20146
+      },
+      "errors_sample": [],
+      "sha256": "ee0bd384612ac237360e30e58cdee826177495c4bb6773261921eb0bcf861a1a",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "code-analysis",
+      "split": "validation",
+      "records": 2518,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2028,
+      "token_total": 914101,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 2518
+      },
+      "errors_sample": [],
+      "sha256": "8c150d32937bcaf6147432b36e7af6712361e1f7d0e50be4e029d73caa4628e7",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "code-analysis",
+      "split": "test",
+      "records": 2518,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2036,
+      "token_total": 947651,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 2518
+      },
+      "errors_sample": [],
+      "sha256": "d9ad227b5a12599d19bb544a17242b54ecb83e45158c93852a21c414e0475fd7",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "code-review",
+      "split": "train",
+      "records": 186931,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2048,
+      "token_total": 72630582,
+      "missing_id": 186931,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 186931
+      },
+      "errors_sample": [],
+      "sha256": "40ee2c002762632152e133de5e613ba7a8a0a456f3878baa5e233661d1f8d3a0",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "code-review",
+      "split": "validation",
+      "records": 23367,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2045,
+      "token_total": 8516486,
+      "missing_id": 23367,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 23367
+      },
+      "errors_sample": [],
+      "sha256": "3cecd7c303c6dd7d394daefe9efe21bec402e7f81e086ee1dfc63144ae3f45d8",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "code-review",
+      "split": "test",
+      "records": 23366,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2048,
+      "token_total": 8714296,
+      "missing_id": 23366,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 23366
+      },
+      "errors_sample": [],
+      "sha256": "acd8d61ac448cc094d5f59bed5f225a04ce9a83dd9c39da6f9b6104f33c045f4",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "debugging",
+      "split": "train",
+      "records": 1142,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2045,
+      "token_total": 1393405,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 1142
+      },
+      "errors_sample": [],
+      "sha256": "311fccdf7b134c20d12d308797ed619c391e29c87d3e3d3e9670df339c85cb4d",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "debugging",
+      "split": "validation",
+      "records": 155,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2042,
+      "token_total": 161333,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 155
+      },
+      "errors_sample": [],
+      "sha256": "dae831b24d2680340a0de3383a5bbc4ad75425313d20d71651597f97c611c4b8",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "debugging",
+      "split": "test",
+      "records": 134,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2022,
+      "token_total": 152754,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 134
+      },
+      "errors_sample": [],
+      "sha256": "5c42b70ec504f060cb07ab12e2c50a9b7251177606c38bc651ff458c6ae8797a",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "devops",
+      "split": "train",
+      "records": 32427,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 436,
+      "token_total": 2362462,
+      "missing_id": 32427,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 32427
+      },
+      "errors_sample": [],
+      "sha256": "d58e0398e3da1b2980fb6cf9f3c2af588ec9358952c2fe5cfe5397a358c03ca1",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "devops",
+      "split": "validation",
+      "records": 4053,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 347,
+      "token_total": 276798,
+      "missing_id": 4053,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 4053
+      },
+      "errors_sample": [],
+      "sha256": "28428fb69cdb8be3e644f19d3cda0c836fb6ab4404147d74e91b4752b38a1c6e",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "devops",
+      "split": "test",
+      "records": 4053,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 341,
+      "token_total": 275497,
+      "missing_id": 4053,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 4053
+      },
+      "errors_sample": [],
+      "sha256": "39565c17119936d1871919241de77a2f4ef42311205456845e082d5dab0ba4e3",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "documentation",
+      "split": "train",
+      "records": 4776,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2048,
+      "token_total": 1240624,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 4776
+      },
+      "errors_sample": [],
+      "sha256": "de7de9f961443421a09d8df9ea030d074391687e9150eb20161d1e9822682630",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "documentation",
+      "split": "validation",
+      "records": 597,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 1912,
+      "token_total": 158667,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 597
+      },
+      "errors_sample": [],
+      "sha256": "b92baa1016dbfee6e039bb2f597547d7c91bd9bbbbf2c39d7420bec36405cb72",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "documentation",
+      "split": "test",
+      "records": 597,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 1332,
+      "token_total": 152889,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 597
+      },
+      "errors_sample": [],
+      "sha256": "9f72221adcda8f1a70ae0fb391ed22a7995005097bb9f8100a18d039bd195537",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "test-generation",
+      "split": "train",
+      "records": 1338,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2048,
+      "token_total": 1811096,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 1338
+      },
+      "errors_sample": [],
+      "sha256": "82c3fb4c3321b5e0badee5fa000f97e8a807d70258c42939e46b46d756db0132",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "test-generation",
+      "split": "validation",
+      "records": 167,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2040,
+      "token_total": 223165,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 167
+      },
+      "errors_sample": [],
+      "sha256": "8eff070e7b8b39bfd68029410b4287c2b1468ef3790b9ed930cc547432ba6dce",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    },
+    {
+      "agent": "test-generation",
+      "split": "test",
+      "records": 167,
+      "schema_errors": 0,
+      "metadata_errors": 0,
+      "over_limit": 0,
+      "max_tokens": 2037,
+      "token_total": 209777,
+      "missing_id": 0,
+      "explicit_repo_metadata": 0,
+      "license_flags": {
+        "pending": 167
+      },
+      "errors_sample": [],
+      "sha256": "1214cce1b8a35f955cb39422e7453eddd6acd4dc959e405c857c32afc10f5b07",
+      "hash_matches_manifest": true,
+      "count_matches_manifest": true
+    }
+  ],
+  "overlap": {
+    "conversation": {
+      "cross_split_groups": 0,
+      "record_memberships": 0,
+      "within_or_cross_duplicate_groups": 0
+    },
+    "user": {
+      "cross_split_groups": 1,
+      "record_memberships": 2,
+      "within_or_cross_duplicate_groups": 3712
+    }
+  },
+  "training_approved": false,
+  "snapshot_status": {
+    "status": "historical_superseded",
+    "description": "This snapshot covers the pre-assembled datasets tree and does not describe the current candidate after source restoration, quality filters, benchmark exclusions, and cross-agent repository quarantine.",
+    "current_authority": "datasets/training-candidate-assembled-20261118/candidate-status.json",
+    "current_structural_verifier": "scripts/verify_section1_candidate.py",
+    "current_semantic_sample": "docs/section1-audit-20261117/semantic-review-sample.jsonl"
+  }
+}

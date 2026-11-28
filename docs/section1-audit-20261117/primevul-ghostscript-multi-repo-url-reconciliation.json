@@ -1,0 +1,37 @@
+{
+  "candidate_project_url": "http://git.ghostscript.com/?p=mupdf",
+  "candidate_group": "ghostscript",
+  "active_candidate_rows": 188,
+  "finding": "One PrimeVul project_url aggregates records from multiple upstream repositories; use source_commit_url for source identity.",
+  "components": [
+    {
+      "repository": "MuPDF",
+      "repo_commit_pairs": 7,
+      "rows": 95,
+      "exact_commits_in_mirror": 7,
+      "root_COPYING_at_exact_commits": 7,
+      "license": "AGPL v3 indicated at exact refs",
+      "evidence": "primevul-mupdf-github-mirror-license-review.json",
+      "limitation": "root repository license does not establish sample-file license"
+    },
+    {
+      "repository": "jbig2dec",
+      "repo_commit_pairs": 1,
+      "rows": 93,
+      "exact_commit_in_mirror": 1,
+      "root_COPYING_at_exact_commit": true,
+      "license": "AGPL v3",
+      "evidence": "primevul-jbig2dec-github-mirror-review.json",
+      "limitation": "root COPYING is repository-level; source file notices may differ"
+    }
+  ],
+  "unresolved_active_records": 0,
+  "separately_quarantined_misattributed_rows": {
+    "count": 1,
+    "id": 14616,
+    "source_file_path": "ttinterp.c",
+    "resolved_repository": "ghostpdl",
+    "reason": "exact commit confirmed in held-out GhostPCL; see official-test alias audit"
+  },
+  "licensing_status": "pending per-file/source-time review; no training approval"
+}

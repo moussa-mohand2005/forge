@@ -1,0 +1,70 @@
+{
+  "server": "http://127.0.0.1:8085",
+  "lora_file": "forge-lora-v3-f16.gguf",
+  "server_adapters": [
+    {
+      "id": 0,
+      "file": "forge-lora-v3-f16.gguf",
+      "global_scale": 0.0
+    }
+  ],
+  "health": {
+    "status": "ok"
+  },
+  "results": [
+    {
+      "agent": "code-review",
+      "case_id": null,
+      "lora_sent": [
+        {
+          "id": 0,
+          "scale": 1.0
+        }
+      ],
+      "model_reported": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf + LoRA forge-lora-v3-f16",
+      "seconds": 17.5,
+      "usage": {
+        "prompt_tokens": 235,
+        "completion_tokens": 10
+      },
+      "answer": "```suggestion\r\n  state = {\r\n```",
+      "reference": "Can you move it outside of the component and use `ErrorBoundaryState` to add a type to it, as it's not dependent on component props or state?"
+    },
+    {
+      "agent": "devops",
+      "case_id": null,
+      "lora_sent": [
+        {
+          "id": 0,
+          "scale": 1.0
+        }
+      ],
+      "model_reported": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf + LoRA forge-lora-v3-f16",
+      "seconds": 19.2,
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 26
+      },
+      "answer": "```bash\necho \"1aA2bB\" | tr 'a-zA-Z' 'A-Za-z'\n```",
+      "reference": "```bash\necho $(echo {1..6}{a..z}{A..Z} | tr -dc 'a-zA-Z' | fold -w 8 | head -n1)\n```"
+    },
+    {
+      "agent": "code-analysis",
+      "case_id": "primevul-225552",
+      "lora_sent": [
+        {
+          "id": 0,
+          "scale": 0.0
+        }
+      ],
+      "model_reported": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+      "seconds": 53.8,
+      "usage": {
+        "prompt_tokens": 283,
+        "completion_tokens": 172
+      },
+      "answer": "Summary: The function `TfLiteIntArrayCreate` is designed to create an array of integers for use with TensorFlow Lite. It calculates the required allocation size and allocates memory accordingly. The function checks if the allocation size is positive before proceeding, which is a good practice to prevent potential issues with negative or zero sizes.\n\nFinding:\n- **Potential Memory Corruption**: If `TfLiteIntArrayGetSizeInBytes` returns a value that causes `malloc` to fail (i.e., `malloc` returns `NULL`), the function will return `NULL` without setting the `size` field of the `TfLiteIntArray`. Th",
+      "reference": "Summary: No security vulnerability identified in this function.\n- Finding: none.\nNext step: no security fix needed."
+    }
+  ]
+}

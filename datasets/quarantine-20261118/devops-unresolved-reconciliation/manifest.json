@@ -1,0 +1,8 @@
+{
+  "reason": "Preserved one row found in the previous DevOps candidate Train but absent from the active candidate and ambiguous-prompt quarantine. Cause of prior omission is unverified; do not treat as reviewed or training-approved.",
+  "source_candidate": "datasets/devops/train.jsonl",
+  "records": 1,
+  "sha256": "7dd4e2ad8b0d5964294baa9db08946e074d82e7b0858f2f058d6d8a5f21a837c",
+  "prompt": "find regular  file named foo.txt under root / directory.",
+  "assistant_target_sha256": "24013d6b1375ddac62033603aff17e55e4bc9ad964684234605e471199759305"
+}

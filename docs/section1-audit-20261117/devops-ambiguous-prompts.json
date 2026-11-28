@@ -1,0 +1,114 @@
+{
+  "dataset": "NL2SH-ALFA DevOps candidate",
+  "policy": "Quarantine every Train row from any normalized exact user-prompt group with multiple distinct assistant outputs. Keep unique prompts; do not choose one arbitrary target.",
+  "duplicate_prompt_groups": 671,
+  "removed_rows": 2306,
+  "active_train_rows": 30120,
+  "active_unique_group_count": 12736,
+  "quarantine_sha256": "fdc804e0e9697258e3dcb164e5ea1d2c737de35d627f195c3aba3f46d6e8d342",
+  "active_train_sha256": "3f6590b387a4d0dd6ad672eb057a080b1317639934f072a1d6f19859a2b2a858",
+  "largest_repeated_prompt_examples": [
+    {
+      "prompt": "Display help",
+      "records": 327,
+      "distinct_outputs": 327
+    },
+    {
+      "prompt": "Display version",
+      "records": 112,
+      "distinct_outputs": 112
+    },
+    {
+      "prompt": "View documentation for the original command",
+      "records": 85,
+      "distinct_outputs": 85
+    },
+    {
+      "prompt": "View documentation for the current command",
+      "records": 32,
+      "distinct_outputs": 32
+    },
+    {
+      "prompt": "Display help for a subcommand",
+      "records": 26,
+      "distinct_outputs": 26
+    },
+    {
+      "prompt": "Start a REPL (interactive shell)",
+      "records": 24,
+      "distinct_outputs": 24
+    },
+    {
+      "prompt": "Remove a package",
+      "records": 14,
+      "distinct_outputs": 14
+    },
+    {
+      "prompt": "Start an interactive shell session",
+      "records": 13,
+      "distinct_outputs": 13
+    },
+    {
+      "prompt": "Open a file",
+      "records": 13,
+      "distinct_outputs": 13
+    },
+    {
+      "prompt": "Install a package",
+      "records": 12,
+      "distinct_outputs": 12
+    },
+    {
+      "prompt": "Display help for a specific command",
+      "records": 11,
+      "distinct_outputs": 11
+    },
+    {
+      "prompt": "Execute a specific script",
+      "records": 11,
+      "distinct_outputs": 11
+    },
+    {
+      "prompt": "List installed packages",
+      "records": 11,
+      "distinct_outputs": 11
+    },
+    {
+      "prompt": "Display help for a specific subcommand",
+      "records": 10,
+      "distinct_outputs": 10
+    },
+    {
+      "prompt": "Install a new package",
+      "records": 9,
+      "distinct_outputs": 9
+    },
+    {
+      "prompt": "Only show a message for missing files or when verification fails",
+      "records": 9,
+      "distinct_outputs": 9
+    },
+    {
+      "prompt": "Create a new project",
+      "records": 9,
+      "distinct_outputs": 9
+    },
+    {
+      "prompt": "Display [h]elp",
+      "records": 8,
+      "distinct_outputs": 8
+    },
+    {
+      "prompt": "Render a PNG image with a filename based on the input filename and output format (uppercase -O)",
+      "records": 8,
+      "distinct_outputs": 8
+    },
+    {
+      "prompt": "Render a SVG image with the specified output filename (lowercase -o)",
+      "records": 8,
+      "distinct_outputs": 8
+    }
+  ],
+  "split_validation_test_exact_duplicate_prompt_groups": 0,
+  "reason": "Identical natural-language requests such as “Display help” map to distinct commands without naming a target program. Preserve the source rows but remove ambiguous multi-target prompts from active training."
+}

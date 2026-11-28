@@ -1,0 +1,750 @@
+{
+  "summary": {
+    "wall_ms": 15228.029,
+    "completed": 3,
+    "failed": 0,
+    "known_output_tokens": 41,
+    "output_tokens_per_second": 2.6924,
+    "scope": "aggregate workload throughput including prefill/queueing, not decode speed",
+    "queue_observed": true
+  },
+  "rows": [
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a software-engineering assistant."
+          },
+          {
+            "role": "user",
+            "content": "In one short sentence explain Python lists."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 64,
+        "cache_prompt": false,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "events": [
+        {
+          "elapsed_ms": 4865.405,
+          "event": {
+            "type": "delta",
+            "content": "Python"
+          }
+        },
+        {
+          "elapsed_ms": 5294.583,
+          "event": {
+            "type": "delta",
+            "content": " lists"
+          }
+        },
+        {
+          "elapsed_ms": 5617.059,
+          "event": {
+            "type": "delta",
+            "content": " are"
+          }
+        },
+        {
+          "elapsed_ms": 6010.242,
+          "event": {
+            "type": "delta",
+            "content": " ordered"
+          }
+        },
+        {
+          "elapsed_ms": 6408.898,
+          "event": {
+            "type": "delta",
+            "content": " collections"
+          }
+        },
+        {
+          "elapsed_ms": 6784.058,
+          "event": {
+            "type": "delta",
+            "content": " of"
+          }
+        },
+        {
+          "elapsed_ms": 7190.394,
+          "event": {
+            "type": "delta",
+            "content": " items"
+          }
+        },
+        {
+          "elapsed_ms": 7596.897,
+          "event": {
+            "type": "delta",
+            "content": " that"
+          }
+        },
+        {
+          "elapsed_ms": 8031.83,
+          "event": {
+            "type": "delta",
+            "content": " can"
+          }
+        },
+        {
+          "elapsed_ms": 8500.121,
+          "event": {
+            "type": "delta",
+            "content": " be"
+          }
+        },
+        {
+          "elapsed_ms": 11076.089,
+          "event": {
+            "type": "delta",
+            "content": " of"
+          }
+        },
+        {
+          "elapsed_ms": 11487.563,
+          "event": {
+            "type": "delta",
+            "content": " different"
+          }
+        },
+        {
+          "elapsed_ms": 11868.342,
+          "event": {
+            "type": "delta",
+            "content": " types"
+          }
+        },
+        {
+          "elapsed_ms": 12308.114,
+          "event": {
+            "type": "delta",
+            "content": " and"
+          }
+        },
+        {
+          "elapsed_ms": 12666.875,
+          "event": {
+            "type": "delta",
+            "content": " are"
+          }
+        },
+        {
+          "elapsed_ms": 13020.583,
+          "event": {
+            "type": "delta",
+            "content": " mutable"
+          }
+        },
+        {
+          "elapsed_ms": 13360.496,
+          "event": {
+            "type": "delta",
+            "content": "."
+          }
+        },
+        {
+          "elapsed_ms": 13726.401,
+          "event": {
+            "type": "done",
+            "answer": "Python lists are ordered collections of items that can be of different types and are mutable.",
+            "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+            "usage": {
+              "prompt_tokens": 29,
+              "completion_tokens": 18
+            }
+          }
+        }
+      ],
+      "answer": "Python lists are ordered collections of items that can be of different types and are mutable.",
+      "ttft_ms": 4865.405,
+      "status": "completed",
+      "scope": "client-received stream; automatic continuation enabled",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 18
+      },
+      "elapsed_ms": 13759.174,
+      "continuations": 0
+    },
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a software-engineering assistant."
+          },
+          {
+            "role": "user",
+            "content": "In one short sentence explain Python tuples."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 64,
+        "cache_prompt": false,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "events": [
+        {
+          "elapsed_ms": 4832.84,
+          "event": {
+            "type": "delta",
+            "content": "Python"
+          }
+        },
+        {
+          "elapsed_ms": 5261.285,
+          "event": {
+            "type": "delta",
+            "content": " tuples"
+          }
+        },
+        {
+          "elapsed_ms": 5583.966,
+          "event": {
+            "type": "delta",
+            "content": " are"
+          }
+        },
+        {
+          "elapsed_ms": 5978.88,
+          "event": {
+            "type": "delta",
+            "content": " immutable"
+          }
+        },
+        {
+          "elapsed_ms": 6375.918,
+          "event": {
+            "type": "delta",
+            "content": " ordered"
+          }
+        },
+        {
+          "elapsed_ms": 6751.035,
+          "event": {
+            "type": "delta",
+            "content": " collections"
+          }
+        },
+        {
+          "elapsed_ms": 7157.307,
+          "event": {
+            "type": "delta",
+            "content": " of"
+          }
+        },
+        {
+          "elapsed_ms": 7563.731,
+          "event": {
+            "type": "delta",
+            "content": " items"
+          }
+        },
+        {
+          "elapsed_ms": 7998.81,
+          "event": {
+            "type": "delta",
+            "content": "."
+          }
+        },
+        {
+          "elapsed_ms": 8472.511,
+          "event": {
+            "type": "done",
+            "answer": "Python tuples are immutable ordered collections of items.",
+            "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+            "usage": {
+              "prompt_tokens": 29,
+              "completion_tokens": 10
+            }
+          }
+        }
+      ],
+      "answer": "Python tuples are immutable ordered collections of items.",
+      "ttft_ms": 4832.84,
+      "status": "completed",
+      "scope": "client-received stream; automatic continuation enabled",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 10
+      },
+      "elapsed_ms": 8504.123,
+      "continuations": 0
+    },
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a software-engineering assistant."
+          },
+          {
+            "role": "user",
+            "content": "In one short sentence explain Python dictionaries."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 64,
+        "cache_prompt": false,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "events": [
+        {
+          "elapsed_ms": 11009.815,
+          "event": {
+            "type": "delta",
+            "content": "Python"
+          }
+        },
+        {
+          "elapsed_ms": 11421.272,
+          "event": {
+            "type": "delta",
+            "content": " dictionaries"
+          }
+        },
+        {
+          "elapsed_ms": 11801.303,
+          "event": {
+            "type": "delta",
+            "content": " are"
+          }
+        },
+        {
+          "elapsed_ms": 12240.921,
+          "event": {
+            "type": "delta",
+            "content": " mutable"
+          }
+        },
+        {
+          "elapsed_ms": 12599.777,
+          "event": {
+            "type": "delta",
+            "content": " data"
+          }
+        },
+        {
+          "elapsed_ms": 12962.531,
+          "event": {
+            "type": "delta",
+            "content": " structures"
+          }
+        },
+        {
+          "elapsed_ms": 13293.384,
+          "event": {
+            "type": "delta",
+            "content": " that"
+          }
+        },
+        {
+          "elapsed_ms": 13657.259,
+          "event": {
+            "type": "delta",
+            "content": " store"
+          }
+        },
+        {
+          "elapsed_ms": 13892.777,
+          "event": {
+            "type": "delta",
+            "content": " key"
+          }
+        },
+        {
+          "elapsed_ms": 14112.802,
+          "event": {
+            "type": "delta",
+            "content": "-value"
+          }
+        },
+        {
+          "elapsed_ms": 14317.368,
+          "event": {
+            "type": "delta",
+            "content": " pairs"
+          }
+        },
+        {
+          "elapsed_ms": 14529.745,
+          "event": {
+            "type": "delta",
+            "content": "."
+          }
+        },
+        {
+          "elapsed_ms": 14746.56,
+          "event": {
+            "type": "done",
+            "answer": "Python dictionaries are mutable data structures that store key-value pairs.",
+            "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+            "usage": {
+              "prompt_tokens": 29,
+              "completion_tokens": 13
+            }
+          }
+        }
+      ],
+      "answer": "Python dictionaries are mutable data structures that store key-value pairs.",
+      "ttft_ms": 11009.815,
+      "status": "completed",
+      "scope": "client-received stream; automatic continuation enabled",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 13
+      },
+      "elapsed_ms": 14772.338,
+      "continuations": 0
+    }
+  ],
+  "samples": [
+    {
+      "elapsed_ms": 361.805,
+      "processing": 0.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 615.342,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 954.827,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 1209.38,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 1551.644,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 1818.747,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 2140.162,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 2399.075,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 2676.952,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 2951.607,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 3345.369,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 3615.706,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 3901.87,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 4161.222,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 4450.009,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 4707.975,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 4999.739,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 5259.832,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 5552.823,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 5816.087,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 6099.241,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 6364.345,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 6655.011,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 6913.742,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 7220.112,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 7474.573,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 7816.169,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 8072.958,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 8380.467,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 8635.789,
+      "processing": 2.0,
+      "deferred": 1.0
+    },
+    {
+      "elapsed_ms": 8951.576,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 9208.102,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 9509.939,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 9772.767,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 10063.814,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 10322.206,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 10608.441,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 10873.753,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 11167.152,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 11424.271,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 11709.243,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 11964.051,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 12249.487,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 12505.405,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 12791.032,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 13058.384,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 13326.203,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 13593.961,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 13861.944,
+      "processing": 2.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 14124.09,
+      "processing": 1.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 14404.679,
+      "processing": 1.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 14670.986,
+      "processing": 1.0,
+      "deferred": 0.0
+    },
+    {
+      "elapsed_ms": 14939.661,
+      "processing": 1.0,
+      "deferred": 0.0
+    }
+  ],
+  "resources": {
+    "schema_version": 1,
+    "duration_seconds": 15.257816500001354,
+    "sample_count": 29,
+    "processes": [
+      {
+        "pid": 11552,
+        "create_time": 1792694504.2095332,
+        "role": "own",
+        "peak_rss_bytes": 57339904,
+        "cpu_percent": 21.2,
+        "peak_cpu_percent": 70.5,
+        "rss_bytes": 57282560
+      },
+      {
+        "pid": 25072,
+        "create_time": 1792694061.522463,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 4648886272,
+        "cpu_percent": 679.0,
+        "peak_cpu_percent": 714.5,
+        "rss_bytes": 4640239616
+      },
+      {
+        "pid": 12104,
+        "create_time": 1792694061.5507457,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 7503872,
+        "cpu_percent": 0.0,
+        "peak_cpu_percent": 0,
+        "rss_bytes": 7503872
+      }
+    ],
+    "system": {
+      "cpu_percent": 95.83333333333333,
+      "ram_used_bytes": 14484758528,
+      "ram_total_bytes": 17005649920,
+      "ram_available_bytes": 2520891392,
+      "peak_ram_used_bytes": 14587895808
+    },
+    "gpu": {
+      "available": false,
+      "source": "nvidia-smi",
+      "devices": [],
+      "process_vram_reason": "GPU query unavailable"
+    },
+    "torch": {
+      "available": false,
+      "reason": "Torch module not supplied",
+      "devices": []
+    },
+    "energy": {
+      "available": false,
+      "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+      "complete": false,
+      "kwh": null,
+      "reason": "No consecutive valid GPU power samples",
+      "coverage": [],
+      "missing_devices": [],
+      "missing_intervals": [],
+      "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+    },
+    "limitations": [
+      "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+    ]
+  }
+}

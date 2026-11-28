@@ -1,0 +1,39 @@
+{
+  "agent": "code-analysis",
+  "source": "DLVulDet/PrimeVul",
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "max_tokens": 2048,
+  "training_ready": false,
+  "license_review": "pending per underlying source project",
+  "semantic_review": "pending; source binary label expressed as triage label",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 46707,
+      "sha256": "74d0f74ce72b5eed693fa7a35747a8db7da833f74c23696a8229a6c85a499c14",
+      "excluded_over_2048_after_final_template": 91,
+      "max_tokens": 2048,
+      "label_counts": {
+        "1": 3949,
+        "0": 167129
+      },
+      "projects": 466,
+      "removed_overlapping_projects": 124371
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 23368,
+      "sha256": "0a362e7e29c134bc0cbea9769d88fe1dc46abd835e1459e9ed99f378b3143816",
+      "excluded_over_2048_after_final_template": 11,
+      "max_tokens": 2048,
+      "label_counts": {
+        "0": 22867,
+        "1": 501
+      },
+      "projects": 216,
+      "removed_overlapping_projects": 0
+    }
+  },
+  "group_separation": "Train projects intersect validation: zero (train rows from shared projects excluded)"
+}

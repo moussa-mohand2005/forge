@@ -1,0 +1,15 @@
+{
+  "reason": "The docstring says the function removes transformers. The implementation only collects matching modules and prints their NO_CONSOLE message; an inline comment explicitly says they are not removed.",
+  "source_candidate": "datasets/training-candidate-assembled-20261118/documentation/test.jsonl before filter",
+  "report": "docs/section1-audit-20261117/documentation-semantic-spotcheck.json",
+  "splits": {
+    "test": {
+      "file": "test.jsonl",
+      "records": 1,
+      "sha256": "f1483e37d690688964e4ea6692c0ef316d32acb35209b2c445b52c08c0a379a5",
+      "id": "experimental/core/transforms.py",
+      "row_sha256": "2b02d7a17987c0207514887896377c16227205eaeb05da54926b8d62aaa0eb07",
+      "repo_name": "aroberge/experimental"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "base-qwen25coder7b-q4": {
+    "tests_passed": 8,
+    "failed": [],
+    "total_lines": 71,
+    "total_decisions": 19,
+    "mean_max_nesting": 1.62,
+    "per_task": {
+      "clamp": {
+        "parses": true,
+        "lines": 7,
+        "decisions": 2,
+        "max_nesting": 2
+      },
+      "is_palindrome": {
+        "parses": true,
+        "lines": 3,
+        "decisions": 1,
+        "max_nesting": 0
+      },
+      "merge_intervals": {
+        "parses": true,
+        "lines": 11,
+        "decisions": 3,
+        "max_nesting": 2
+      },
+      "fib": {
+        "parses": true,
+        "lines": 9,
+        "decisions": 3,
+        "max_nesting": 1
+      },
+      "parse_kv": {
+        "parses": true,
+        "lines": 7,
+        "decisions": 2,
+        "max_nesting": 2
+      },
+      "rle_encode": {
+        "parses": true,
+        "lines": 15,
+        "decisions": 3,
+        "max_nesting": 2
+      },
+      "second_largest": {
+        "parses": true,
+        "lines": 6,
+        "decisions": 1,
+        "max_nesting": 1
+      },
+      "flatten": {
+        "parses": true,
+        "lines": 13,
+        "decisions": 4,
+        "max_nesting": 3
+      }
+    },
+    "explanations_on_topic": 8,
+    "explanations_rewrote_code": 0
+  },
+  "input-messy": {
+    "tests_passed": 8,
+    "failed": [],
+    "total_lines": 125,
+    "total_decisions": 39,
+    "mean_max_nesting": 2.75,
+    "per_task": {
+      "clamp": {
+        "parses": true,
+        "lines": 11,
+        "decisions": 4,
+        "max_nesting": 3
+      },
+      "is_palindrome": {
+        "parses": true,
+        "lines": 14,
+        "decisions": 5,
+        "max_nesting": 2
+      },
+      "merge_intervals": {
+        "parses": true,
+        "lines": 23,
+        "decisions": 5,
+        "max_nesting": 3
+      },
+      "fib": {
+        "parses": true,
+        "lines": 16,
+        "decisions": 4,
+        "max_nesting": 2
+      },
+      "parse_kv": {
+        "parses": true,
+        "lines": 13,
+        "decisions": 3,
+        "max_nesting": 3
+      },
+      "rle_encode": {
+        "parses": true,
+        "lines": 18,
+        "decisions": 4,
+        "max_nesting": 3
+      },
+      "second_largest": {
+        "parses": true,
+        "lines": 17,
+        "decisions": 10,
+        "max_nesting": 3
+      },
+      "flatten": {
+        "parses": true,
+        "lines": 13,
+        "decisions": 4,
+        "max_nesting": 3
+      }
+    }
+  }
+}

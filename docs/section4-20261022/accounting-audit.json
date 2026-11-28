@@ -1,0 +1,12 @@
+{
+  "scope": "Final accounted workload audit; old exploratory outputs preserved",
+  "load_blocks": 4,
+  "load_requests": 8,
+  "load_usage_complete": true,
+  "queue_requests": 3,
+  "queue_usage_complete": true,
+  "queue_observed": true,
+  "queue_max_deferred": 1.0,
+  "queue_max_processing": 2.0,
+  "all_completed": true
+}

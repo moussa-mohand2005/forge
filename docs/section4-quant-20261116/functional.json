@@ -1,0 +1,66 @@
+{
+  "q4_k_m": {
+    "sandbox_status": "completed",
+    "exit_code": 0,
+    "test_summary": {
+      "passed": 8
+    },
+    "passed_tasks": [
+      "clamp",
+      "fib",
+      "flatten",
+      "is_palindrome",
+      "merge_intervals",
+      "parse_kv",
+      "rle_encode",
+      "second_largest"
+    ],
+    "failed_tasks": [],
+    "unexecuted_tasks": [],
+    "pass_rate": 1.0,
+    "evaluation_complete": true,
+    "solution_sha256": {
+      "clamp": "80ccdff6924c5ec92318bbca2175b8a5c54c24e99fadf9c9ff9ab7261f72001c",
+      "is_palindrome": "37827b90408bc954b296f183904ffb0b29a10bf67c155a669f18c0aa2f505166",
+      "merge_intervals": "6ba2373de43372665dcb2eb2bd60502cedb2e88201d1ec0ca1b0762a4ea347bd",
+      "fib": "d9f509b94791231d6281ac920ac9b06f1d881f9b43298f59fb961e77beca4f9c",
+      "parse_kv": "0dbe4d130b96549ffe9f6b12de63a0c0b4bab924a8c367c2b09f33faaf9c4946",
+      "rle_encode": "69631046426400d39d0c8f185353a50cad7ee1e3740835f35d4cc256906a1192",
+      "second_largest": "1329b83a66a0277fc67717f37e522e5b62d417a6d70cd803be8e1229a470261a",
+      "flatten": "0863cb551106c30bae491e3a647fc7c5206f134f9a9ded5db3cd77e3e50d40d9"
+    },
+    "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python\nrootdir: /workspace\nplugins: cov-7.0.0, anyio-4.16.0\ncollecting ... collected 8 items\n\ntests/test_clamp.py::test_clamp PASSED                                   [ 12%]\ntests/test_fib.py::test_fib PASSED                                       [ 25%]\ntests/test_flatten.py::test_flatten PASSED                               [ 37%]\ntests/test_is_palindrome.py::test_is_palindrome PASSED                   [ 50%]\ntests/test_merge_intervals.py::test_merge_intervals PASSED               [ 62%]\ntests/test_parse_kv.py::test_parse_kv PASSED                             [ 75%]\ntests/test_rle_encode.py::test_rle_encode PASSED                         [ 87%]\ntests/test_second_largest.py::test_second_largest PASSED                 [100%]\n\n============================== 8 passed in 0.44s ===============================\n\n"
+  },
+  "q8_0": {
+    "sandbox_status": "completed",
+    "exit_code": 0,
+    "test_summary": {
+      "passed": 8
+    },
+    "passed_tasks": [
+      "clamp",
+      "fib",
+      "flatten",
+      "is_palindrome",
+      "merge_intervals",
+      "parse_kv",
+      "rle_encode",
+      "second_largest"
+    ],
+    "failed_tasks": [],
+    "unexecuted_tasks": [],
+    "pass_rate": 1.0,
+    "evaluation_complete": true,
+    "solution_sha256": {
+      "clamp": "80ccdff6924c5ec92318bbca2175b8a5c54c24e99fadf9c9ff9ab7261f72001c",
+      "is_palindrome": "4369de851ddcffe11603296497bb62d0c652a7edffca7928f05fb3cca036e43b",
+      "merge_intervals": "6ba2373de43372665dcb2eb2bd60502cedb2e88201d1ec0ca1b0762a4ea347bd",
+      "fib": "a98b6fb26df105b3ff39a9adfe18b43929ead8890526fac54742837c1e486b98",
+      "parse_kv": "0dbe4d130b96549ffe9f6b12de63a0c0b4bab924a8c367c2b09f33faaf9c4946",
+      "rle_encode": "c09b7b98142742c0124a6eedc736fa4c5ce71899359c7b0556a3648d6e0a6621",
+      "second_largest": "1329b83a66a0277fc67717f37e522e5b62d417a6d70cd803be8e1229a470261a",
+      "flatten": "0863cb551106c30bae491e3a647fc7c5206f134f9a9ded5db3cd77e3e50d40d9"
+    },
+    "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.13.18, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python\nrootdir: /workspace\nplugins: cov-7.0.0, anyio-4.16.0\ncollecting ... collected 8 items\n\ntests/test_clamp.py::test_clamp PASSED                                   [ 12%]\ntests/test_fib.py::test_fib PASSED                                       [ 25%]\ntests/test_flatten.py::test_flatten PASSED                               [ 37%]\ntests/test_is_palindrome.py::test_is_palindrome PASSED                   [ 50%]\ntests/test_merge_intervals.py::test_merge_intervals PASSED               [ 62%]\ntests/test_parse_kv.py::test_parse_kv PASSED                             [ 75%]\ntests/test_rle_encode.py::test_rle_encode PASSED                         [ 87%]\ntests/test_second_largest.py::test_second_largest PASSED                 [100%]\n\n============================== 8 passed in 0.32s ===============================\n\n"
+  }
+}

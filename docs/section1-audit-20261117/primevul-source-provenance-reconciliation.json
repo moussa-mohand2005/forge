@@ -1,0 +1,186 @@
+{
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "mapping_validation": {
+    "train": {
+      "candidate_rows": 37335,
+      "source_rows_matched": 37335,
+      "identity_or_commit_mismatches": 0,
+      "rows_with_source_commit_url": 36892,
+      "rows_with_source_file_path": 23736,
+      "rows_with_upstream_file_hash": 23736,
+      "updated_sha256": "bc3ac13432f12c25af49749ee16e30c6f009d03745c8dfcbc15ee06f683c0f3a"
+    },
+    "validation": {
+      "candidate_rows": 6279,
+      "source_rows_matched": 6279,
+      "identity_or_commit_mismatches": 0,
+      "rows_with_source_commit_url": 6207,
+      "rows_with_source_file_path": 5054,
+      "rows_with_upstream_file_hash": 5054,
+      "updated_sha256": "7f696b77c0106fb97ada48fd99d36f39d56cbd6323c9ce2cb7cd7ebccfadbbd8"
+    }
+  },
+  "recovered_missing_urls": {
+    "total_rows": 3545,
+    "source_project_groups": {
+      "Android": 3449,
+      "mjg59_linux": 96
+    },
+    "Android": {
+      "rows": 3449,
+      "canonical_repository_urls": 30,
+      "repo_commit_pairs": 144,
+      "commit_urls_match_commit_id": 3449,
+      "repository_urls": [
+        "https://android.googlesource.com/device/google/dragon",
+        "https://android.googlesource.com/kernel/common",
+        "https://android.googlesource.com/platform/dalvik",
+        "https://android.googlesource.com/platform/external/aac",
+        "https://android.googlesource.com/platform/external/dhcpcd",
+        "https://android.googlesource.com/platform/external/flac",
+        "https://android.googlesource.com/platform/external/jhead",
+        "https://android.googlesource.com/platform/external/libavc",
+        "https://android.googlesource.com/platform/external/libhevc",
+        "https://android.googlesource.com/platform/external/libmpeg2",
+        "https://android.googlesource.com/platform/external/libopus",
+        "https://android.googlesource.com/platform/external/libvpx",
+        "https://android.googlesource.com/platform/external/libxml2",
+        "https://android.googlesource.com/platform/external/skia",
+        "https://android.googlesource.com/platform/external/sonivox",
+        "https://android.googlesource.com/platform/external/tremolo",
+        "https://android.googlesource.com/platform/external/v8",
+        "https://android.googlesource.com/platform/frameworks/av",
+        "https://android.googlesource.com/platform/frameworks/base",
+        "https://android.googlesource.com/platform/frameworks/ex",
+        "https://android.googlesource.com/platform/frameworks/minikin",
+        "https://android.googlesource.com/platform/frameworks/native",
+        "https://android.googlesource.com/platform/frameworks/opt/net/wifi",
+        "https://android.googlesource.com/platform/hardware/broadcom/wlan",
+        "https://android.googlesource.com/platform/hardware/qcom/audio",
+        "https://android.googlesource.com/platform/hardware/ril",
+        "https://android.googlesource.com/platform/packages/apps/Bluetooth",
+        "https://android.googlesource.com/platform/system/bt",
+        "https://android.googlesource.com/platform/system/core",
+        "https://android.googlesource.com/platform/system/netd"
+      ]
+    },
+    "mjg59_linux": {
+      "rows": 96,
+      "repository": "https://github.com/mjg59/linux",
+      "commit": "a4a5ed2835e8ea042868b7401dced3f517cafa76",
+      "verification": "GitHub commit API returned this exact commit; https://github.com/mjg59/linux/commit/a4a5ed2835e8ea042868b7401dced3f517cafa76"
+    }
+  },
+  "metadata_fields_added": {
+    "source_commit_url": 43099,
+    "source_file_path": 28790,
+    "upstream_file_hash": 28790,
+    "all_license_review_states_remain_pending": true
+  },
+  "license_review": "pending for every row; URL recovery is provenance work, not license clearance",
+  "current_non_github_inventory": {
+    "urls": 134,
+    "rows": 11849,
+    "android_recovered_urls": 30,
+    "android_rows": 3449,
+    "other_unreviewed_urls": 83,
+    "other_unreviewed_rows": 6184,
+    "github_recovered_rows": 96,
+    "php_reviewed_urls": 1,
+    "php_rows": 1084,
+    "php_exact_commits_with_license": 40,
+    "php_rows_with_mirror_evidence": 1056,
+    "php_rows_without_mirror_evidence": 28
+  },
+  "android_root_tree_audit": {
+    "repositories": 30,
+    "repo_commit_pairs": 144,
+    "candidate_rows": 3449,
+    "root_trees_fetched": 144,
+    "root_trees_failed": 0,
+    "pairs_with_root_license_notice_or_module_markers": 130,
+    "pairs_without_root_markers": 14,
+    "rows_with_upstream_file_basename_only": 114,
+    "distinct_basenames": {
+      "parser.c": 1,
+      "NLSF_stabilize.c": 1,
+      "stream_decoder.c": 65,
+      "sys.c": 4,
+      "mkvparser.cc": 43
+    },
+    "limitation": "Root metadata does not establish coverage of the particular code sample. Source supplies only basenames for these 114 rows; the other 3,335 Android examples lack a source file path. Human/per-file review remains pending."
+  },
+  "active_after_official_test_alias_quarantine": {
+    "train_rows": 34097,
+    "validation_rows": 6279,
+    "non_github_urls": 129,
+    "non_github_rows": 8764,
+    "android_urls": 29,
+    "android_rows": 3414,
+    "other_non_github_urls": 36,
+    "other_non_github_rows": 901,
+    "quarantined_rows": 3238,
+    "quarantine": "datasets/quarantine-20261118/code-analysis-primevul-test-project-alias-overlap/",
+    "note": "Original recovered-missing-URL and Android root-audit counts above are historical source provenance totals; libxml2 and other held-out aliases were subsequently quarantined.",
+    "train_validation_source_url_identity_scan": {
+      "train_unique_source_url_host_path_identities": 475,
+      "validation_unique_source_url_host_path_identities": 139,
+      "direct_host_path_identity_intersections": 0,
+      "limitation": "This normalized host/path check does not detect cross-host forks/mirrors; project-group separation and official-test alias audit are separate checks."
+    },
+    "gnome_legacy_projects": {
+      "urls": 15,
+      "rows": 684,
+      "repo_commit_pairs": 26,
+      "exact_commit_pairs": 26,
+      "pairs_with_root_legal_markers": 26,
+      "report": "primevul-gnome-gitlab-commit-license-review.json"
+    },
+    "other_non_github_scope": "Outside GitLab 16/756, Bitbucket 4/376, Android 29/3414, GNOME 15/684, D-Bus 1/343, ConnMan 1/194, chrony 1/197, OpenSSH 1/186, kernel maintainer trees 7/494, and the partially audited Artifex URL 1/188, Claws Mail 1/158 (5 exact refs with root GPL-3 COPYING), GNU cpio 1/99 (exact ref and COPYING checked on a Savannah mirror; original host returned 502), and ELOG 1/269 (exact commit verified; no root license found). Avahi 1/86: all three exact commits and file bodies verified against upstream, root LGPL-2.1 LICENSE present; per-file legal review remains pending. SSSD 1/98: 98 examples tied to four exact commits/files, root GPL-3 COPYING at each ref; four vulnerable bodies match parent preimages; per-file legal review remains pending. LinuxTV media_tree 1/102 remains inaccessible for exact-ref verification; all per-file license review remains pending. Freedesktop cgit migration batch: 12 URLs / 321 rows, 23/23 exact commits verified with root legal markers for all 321 rows.",
+    "additional_exact_commit_audits": {
+      "dbus_and_dbus_glib": {
+        "urls": 1,
+        "rows": 343,
+        "repo_commit_pairs": 6,
+        "exact_pairs": 6,
+        "pairs_with_root_legal_markers": 6,
+        "report": "primevul-dbus-connman-commit-license-review.json"
+      },
+      "connman": {
+        "urls": 1,
+        "rows": 194,
+        "repo_commit_pairs": 2,
+        "exact_commits": 2,
+        "root_COPYING_files": 2,
+        "report": "primevul-dbus-connman-commit-license-review.json"
+      },
+      "chrony": {
+        "urls": 1,
+        "rows": 197,
+        "repo_commit_pairs": 2,
+        "exact_pairs": 2,
+        "pairs_with_GPL2_COPYING": 2,
+        "report": "primevul-chrony-gitlab-commit-license-review.json"
+      },
+      "openssh": {
+        "urls": 1,
+        "rows": 186,
+        "repo_commit_pairs": 3,
+        "exact_mirror_commits": 3,
+        "root_LICENCE_at_each_ref": true,
+        "source_file_paths_available": false,
+        "report": "primevul-openssh-github-mirror-license-review.json"
+      },
+      "linux_kernel_maintainer_trees": {
+        "urls": 7,
+        "rows": 494,
+        "repo_commit_pairs": 8,
+        "exact_commit_pages": 8,
+        "refs_with_root_COPYING": 8,
+        "lineage_review": "pending",
+        "report": "primevul-linux-kernel-branch-license-review.json"
+      }
+    }
+  },
+  "mixed_legacy_project_url_followup": "primevul-ghostscript-multi-repo-url-reconciliation.json"
+}

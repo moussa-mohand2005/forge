@@ -1,0 +1,23 @@
+{
+  "dataset": "SWE-Gym/SWE-Gym",
+  "reconstructed_data_revision": "26a6eae79ae9cb6d4307c3cc99c126fbf23cb3f0",
+  "source_file": "data/train-00000-of-00001.parquet",
+  "source_rows": 2438,
+  "source_file_bytes": 43644473,
+  "source_file_sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97",
+  "original_prepared_records": 1431,
+  "unique_source_instance_ids": 2438,
+  "candidate_ids_missing_from_source": 0,
+  "prompt_exact_matches": 1431,
+  "target_patch_exact_matches": 1431,
+  "system_prompt_match_failures": 0,
+  "mismatch_samples": {
+    "prompt": [],
+    "patch": [],
+    "missing_ids": [],
+    "system_prompt": []
+  },
+  "history": "HF history has five commits; the initial commit is followed by a single dataset-upload commit; the next three commits modify README only. Original notebook calls load_dataset without revision pin.",
+  "provenance_assessment": "Exact reconstructed prompt and target match for all prepared records supports the only data-bearing revision as source. The notebook did not lock a SHA at runtime.",
+  "source_match_verified": true
+}

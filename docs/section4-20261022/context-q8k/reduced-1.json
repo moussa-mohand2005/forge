@@ -1,0 +1,131 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a software-engineering assistant."
+      },
+      {
+        "role": "user",
+        "content": "Using the supplied project files, what integer does total(3) return? Reply only with the integer.\n\nProject files:\n# config.py\nFEE = 7\n# billing.py\nfrom config import FEE\ndef total(count):\n    return count * 11 + FEE\n"
+      }
+    ],
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 32,
+    "cache_prompt": false,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 6406.399,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 6640.131,
+      "event": {
+        "type": "delta",
+        "content": "0"
+      }
+    },
+    {
+      "elapsed_ms": 6900.64,
+      "event": {
+        "type": "done",
+        "answer": "40",
+        "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "usage": {
+          "prompt_tokens": 80,
+          "completion_tokens": 3
+        }
+      }
+    }
+  ],
+  "answer": "40",
+  "ttft_ms": 6406.399,
+  "status": "completed",
+  "scope": "client-received stream; automatic continuation enabled",
+  "usage": {
+    "prompt_tokens": 80,
+    "completion_tokens": 3
+  },
+  "elapsed_ms": 6924.468,
+  "continuations": 0,
+  "resources": {
+    "schema_version": 1,
+    "duration_seconds": 7.006787200007238,
+    "sample_count": 14,
+    "processes": [
+      {
+        "pid": 22768,
+        "create_time": 1792694845.8775527,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 6754496512,
+        "cpu_percent": 320.5,
+        "peak_cpu_percent": 672.5,
+        "rss_bytes": 6710013952
+      },
+      {
+        "pid": 21900,
+        "create_time": 1792694885.099566,
+        "role": "own",
+        "peak_rss_bytes": 56795136,
+        "cpu_percent": 96.2,
+        "peak_cpu_percent": 96.2,
+        "rss_bytes": 56696832
+      },
+      {
+        "pid": 3488,
+        "create_time": 1792694845.8896737,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 13312000,
+        "cpu_percent": 0.0,
+        "peak_cpu_percent": 0,
+        "rss_bytes": 13312000
+      }
+    ],
+    "system": {
+      "cpu_percent": 100.0,
+      "ram_used_bytes": 16547659776,
+      "ram_total_bytes": 17005649920,
+      "ram_available_bytes": 457990144,
+      "peak_ram_used_bytes": 16550998016
+    },
+    "gpu": {
+      "available": false,
+      "source": "nvidia-smi",
+      "devices": [],
+      "process_vram_reason": "GPU query unavailable"
+    },
+    "torch": {
+      "available": false,
+      "reason": "Torch module not supplied",
+      "devices": []
+    },
+    "energy": {
+      "available": false,
+      "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+      "complete": false,
+      "kwh": null,
+      "reason": "No consecutive valid GPU power samples",
+      "coverage": [],
+      "missing_devices": [],
+      "missing_intervals": [],
+      "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+    },
+    "limitations": [
+      "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+    ]
+  },
+  "repetition": 1,
+  "case": "reduced",
+  "quality": {
+    "complete": true
+  }
+}

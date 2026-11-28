@@ -1,0 +1,74 @@
+{
+  "policy": "No identity-bearing agent Train record may use a repository present in any identity-bearing agent Validation or Test split. DevOps has no source repository identity and cannot be evaluated under this policy.",
+  "heldout_repository_count": 563,
+  "heldout_repository_sha256": "b49902440d11d13cc55f845c6720cec79a43299c9603d08dd6cc122c3f91e96c",
+  "removed_by_agent": {
+    "code-review": {
+      "removed_rows": 2080,
+      "removed_repositories": [
+        "dask/dask",
+        "numpy/numpy",
+        "ray-project/ray",
+        "serenityos/serenity",
+        "tiangolo/fastapi"
+      ],
+      "active_train": {
+        "file": "train.jsonl",
+        "records": 117153,
+        "sha256": "26fb0ffc153c37787a10b6d55b627ef3e85470c991548e6e15ed09ed6ad83d05",
+        "repositories": 307
+      },
+      "quarantine_sha256": "60edb0c8caa3ebd39a18332203934d26fd11bb8333c6314132a3d274e2a866f6"
+    },
+    "test-generation": {
+      "removed_rows": 207,
+      "removed_repositories": [
+        "prefecthq/prefect"
+      ],
+      "active_train": {
+        "file": "train.jsonl",
+        "records": 1101,
+        "sha256": "c11ba4536c9aefe99a359831837b7fd1b42fef8cedcfeb7cf470ccda9edbc73e",
+        "repositories": 12
+      },
+      "quarantine_sha256": "fbace44312dbb3243434f2d3e0ff60b6eb36ae0ebe6cff31444f3eab91dda9fc"
+    }
+  },
+  "total_quarantined_rows": 2287,
+  "quarantine_manifest": "datasets\\quarantine-20261118\\cross-agent-eval-repositories",
+  "pre_exclusion_report": "docs/section1-audit-20261117/cross-agent-repository-overlap.json",
+  "post_exclusion": {
+    "heldout_repository_count": 563,
+    "training_rows_by_agent": {
+      "code-review": {
+        "rows": 117153,
+        "repo_overlap_rows": 0,
+        "repositories": []
+      },
+      "debugging": {
+        "rows": 983,
+        "repo_overlap_rows": 0,
+        "repositories": []
+      },
+      "documentation": {
+        "rows": 4776,
+        "repo_overlap_rows": 0,
+        "repositories": []
+      },
+      "test-generation": {
+        "rows": 1101,
+        "repo_overlap_rows": 0,
+        "repositories": []
+      },
+      "code-analysis": {
+        "rows": 37336,
+        "repo_overlap_rows": 0,
+        "repositories": []
+      }
+    },
+    "remaining_train_eval_repo_overlap_rows": 0,
+    "remaining_overlaps": [],
+    "verified": true
+  },
+  "heldout_repository_list_file": "docs\\section1-audit-20261117\\cross-agent-heldout-repositories.txt"
+}

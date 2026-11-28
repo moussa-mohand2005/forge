@@ -1,0 +1,19 @@
+{
+  "scope": "Advisory review of one Documentation sample record; exact docstring/code contradiction, not a population audit.",
+  "sample_records": 24,
+  "finding_count": 1,
+  "findings": [
+    {
+      "split": "test",
+      "line_before_quarantine": 7,
+      "id": "experimental/core/transforms.py",
+      "repo_name": "aroberge/experimental",
+      "row_sha256": "2b02d7a17987c0207514887896377c16227205eaeb05da54926b8d62aaa0eb07",
+      "contradiction": "The docstring claims transformers are removed, but the implementation only collects modules and prints their NO_CONSOLE messages; a source comment states they are not removed.",
+      "decision": "moved to reversible quarantine as documentation/code mismatch",
+      "quarantine": "datasets/quarantine-20261118/documentation-description-mismatch/"
+    }
+  ],
+  "requires_human_review": true,
+  "training_approval": "not granted"
+}

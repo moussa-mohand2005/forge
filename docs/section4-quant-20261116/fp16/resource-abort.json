@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-11-17T13:35:07.248762+00:00",
+  "reason": "Manual bounded experiment abort: sustained available RAM below 250MiB in separated observations while first short request remained incomplete. No user applications closed.",
+  "pid": 6604,
+  "command": [
+    "C:\\Users\\LENOVO\\Tools\\llama.cpp\\b10999\\llama-server.exe",
+    "-m",
+    "C:\\Users\\LENOVO\\Models\\Qwen2.5-Coder-7B-Instruct\\qwen2.5-coder-7b-instruct-fp16.gguf",
+    "-c",
+    "4096",
+    "-t",
+    "8",
+    "-np",
+    "1",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8084"
+  ],
+  "elapsed_process_seconds": 263.5603585243225,
+  "available_ram": 200306688,
+  "rss": 11379519488,
+  "load_succeeded": true,
+  "full_generation_completed": false,
+  "scope": "Resource-constrained attempt, not proof FP16 cannot run on this architecture. No FP16 quality/throughput value inferred."
+}

@@ -1,0 +1,30 @@
+{
+  "agent": "code-analysis",
+  "source": "Code-TREAT/PrimeVul_original",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "records": 20146,
+      "file": "train.jsonl",
+      "sha256": "ee0bd384612ac237360e30e58cdee826177495c4bb6773261921eb0bcf861a1a"
+    },
+    "validation": {
+      "records": 2518,
+      "file": "validation.jsonl",
+      "sha256": "8c150d32937bcaf6147432b36e7af6712361e1f7d0e50be4e029d73caa4628e7"
+    },
+    "test": {
+      "records": 2518,
+      "file": "test.jsonl",
+      "sha256": "d9ad227b5a12599d19bb544a17242b54ecb83e45158c93852a21c414e0475fd7"
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training."
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "scope": "Active PrimeVul Code Analysis rows in Linux kernel maintainer trees.",
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "method": "Fetched the source commit page for each recorded kernel.org repo/commit pair, checked for the exact SHA, then fetched root COPYING by the same commit ID. This is repository-level evidence only; sample source-file paths are not consistently present. These maintainer trees are recorded as distinct repositories; this does not certify fork/lineage separation from every Linux benchmark project.",
+  "summary": {
+    "candidate_rows": 494,
+    "repositories": 7,
+    "repo_commit_pairs": 8,
+    "exact_commit_pages": 8,
+    "exact_refs_with_COPYING": 8,
+    "rows_with_exact_COPYING": 494
+  },
+  "repositories": {
+    "linux-fbdev": {
+      "bd771cf5c4254511cc4abb88f3dab3bd58bdf8e8": {
+        "rows": 25,
+        "splits": {
+          "train": 25,
+          "validation": 0
+        },
+        "project_url": "https://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev",
+        "source_commit_url": "https://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git/commit/?h=for-next&id=bd771cf5c4254511cc4abb88f3dab3bd58bdf8e8",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "https://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git/plain/COPYING?id=bd771cf5c4254511cc4abb88f3dab3bd58bdf8e8",
+        "copying_http": 200,
+        "copying_bytes": 496,
+        "copying_sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0",
+        "copying_license_excerpt": "The Linux Kernel is provided under:\n\n\tSPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note\n\nBeing under the terms of the GNU General Public License version 2 only,\naccording with:\n\n\tLICENSES/preferred/GPL-2.0\n\nWith an explicit syscall exception, as stated at:\n\n\tLICENSES/exceptions/Linux-syscall-note\n\nIn addition, other licenses may also apply. Please see:\n\n\tDocumentation/process/license-rules.rst\n\nfor more details.\n\nAll contributions to the Linux Kernel are subject to this COPYING file.\n",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/COPYING?id=bd771cf5c4254511cc4abb88f3dab3bd58bdf8e8"
+      },
+      "15cf0b82271b1823fb02ab8c377badba614d95d5": {
+        "rows": 29,
+        "splits": {
+          "train": 29,
+          "validation": 0
+        },
+        "project_url": "https://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev",
+        "source_commit_url": "https://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git/commit/?id=15cf0b82271b1823fb02ab8c377badba614d95d5",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "https://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git/plain/COPYING?id=15cf0b82271b1823fb02ab8c377badba614d95d5",
+        "copying_http": 200,
+        "copying_bytes": 496,
+        "copying_sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0",
+        "copying_license_excerpt": "The Linux Kernel is provided under:\n\n\tSPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note\n\nBeing under the terms of the GNU General Public License version 2 only,\naccording with:\n\n\tLICENSES/preferred/GPL-2.0\n\nWith an explicit syscall exception, as stated at:\n\n\tLICENSES/exceptions/Linux-syscall-note\n\nIn addition, other licenses may also apply. Please see:\n\n\tDocumentation/process/license-rules.rst\n\nfor more details.\n\nAll contributions to the Linux Kernel are subject to this COPYING file.\n",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/COPYING?id=15cf0b82271b1823fb02ab8c377badba614d95d5"
+      }
+    },
+    "staging": {
+      "4c41aa24baa4ed338241d05494f2c595c885af8f": {
+        "rows": 62,
+        "splits": {
+          "train": 62,
+          "validation": 0
+        },
+        "project_url": "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging",
+        "source_commit_url": "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/commit/?id=4c41aa24baa4ed338241d05494f2c595c885af8f",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git/plain/COPYING?id=4c41aa24baa4ed338241d05494f2c595c885af8f",
+        "copying_http": 200,
+        "copying_bytes": 18693,
+        "copying_sha256": "af8067302947c01fd9eee72befa54c7e3ef8a48fecde7fd71277f2290b2bf0f7",
+        "copying_license_excerpt": "\n   NOTE! This copyright does *not* cover user programs that use kernel\n services by normal system calls - this is merely considered normal use\n of the kernel, and does *not* fall under the heading of \"derived work\".\n Also note that the GPL below is copyrighted by the Free Software\n Foundation, but the instance of code that it refers to (the Linux\n kernel) is copyrighted by me and others who actually wrote it.\n\n Also note that the only valid version of the GPL as far as the kernel\n is concerned ",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/COPYING?id=4c41aa24baa4ed338241d05494f2c595c885af8f"
+      }
+    },
+    "sparc": {
+      "80caf43549e7e41a695c6d1e11066286538b336f": {
+        "rows": 62,
+        "splits": {
+          "train": 62,
+          "validation": 0
+        },
+        "project_url": "https://git.kernel.org/pub/scm/linux/kernel/git/davem/sparc",
+        "source_commit_url": "https://git.kernel.org/pub/scm/linux/kernel/git/davem/sparc.git/commit/?id=80caf43549e7e41a695c6d1e11066286538b336f",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "https://git.kernel.org/pub/scm/linux/kernel/git/davem/sparc.git/plain/COPYING?id=80caf43549e7e41a695c6d1e11066286538b336f",
+        "copying_http": 200,
+        "copying_bytes": 423,
+        "copying_sha256": "ee5808b032a67f587d3541099d46de34f5bec8cd5976114ba07f1299ee6001ff",
+        "copying_license_excerpt": "The Linux Kernel is provided under:\n\n\tSPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note\n\nBeing under the terms of the GNU General Public License version 2 only,\naccording with:\n\n\tLICENSES/preferred/GPL-2.0\n\nWith an explicit syscall exception, as stated at:\n\n\tLICENSES/exceptions/Linux-syscall-note\n\nIn addition, other licenses may also apply. Please see:\n\n\tDocumentation/process/license-rules.rst\n\nfor more details.\n",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/COPYING?id=80caf43549e7e41a695c6d1e11066286538b336f"
+      }
+    },
+    "linux-fs": {
+      "62c9d2674b31d4c8a674bee86b7edc6da2803aea": {
+        "rows": 26,
+        "splits": {
+          "train": 26,
+          "validation": 0
+        },
+        "project_url": "https://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs",
+        "source_commit_url": "https://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs.git/commit/?h=fsnotify&id=62c9d2674b31d4c8a674bee86b7edc6da2803aea",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "https://git.kernel.org/pub/scm/linux/kernel/git/jack/linux-fs.git/plain/COPYING?id=62c9d2674b31d4c8a674bee86b7edc6da2803aea",
+        "copying_http": 200,
+        "copying_bytes": 423,
+        "copying_sha256": "ee5808b032a67f587d3541099d46de34f5bec8cd5976114ba07f1299ee6001ff",
+        "copying_license_excerpt": "The Linux Kernel is provided under:\n\n\tSPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note\n\nBeing under the terms of the GNU General Public License version 2 only,\naccording with:\n\n\tLICENSES/preferred/GPL-2.0\n\nWith an explicit syscall exception, as stated at:\n\n\tLICENSES/exceptions/Linux-syscall-note\n\nIn addition, other licenses may also apply. Please see:\n\n\tDocumentation/process/license-rules.rst\n\nfor more details.\n",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/COPYING?id=62c9d2674b31d4c8a674bee86b7edc6da2803aea"
+      }
+    },
+    "wireless": {
+      "9538cbaab6e8b8046039b4b2eb6c9d614dc782bd": {
+        "rows": 161,
+        "splits": {
+          "train": 161,
+          "validation": 0
+        },
+        "project_url": "http://git.kernel.org/cgit/linux/kernel/git/linville/wireless",
+        "source_commit_url": "http://git.kernel.org/cgit/linux/kernel/git/linville/wireless.git/commit/?id=9538cbaab6e8b8046039b4b2eb6c9d614dc782bd",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "http://git.kernel.org/cgit/linux/kernel/git/linville/wireless.git/plain/COPYING?id=9538cbaab6e8b8046039b4b2eb6c9d614dc782bd",
+        "copying_http": 200,
+        "copying_bytes": 18693,
+        "copying_sha256": "af8067302947c01fd9eee72befa54c7e3ef8a48fecde7fd71277f2290b2bf0f7",
+        "copying_license_excerpt": "\n   NOTE! This copyright does *not* cover user programs that use kernel\n services by normal system calls - this is merely considered normal use\n of the kernel, and does *not* fall under the heading of \"derived work\".\n Also note that the GPL below is copyrighted by the Free Software\n Foundation, but the instance of code that it refers to (the Linux\n kernel) is copyrighted by me and others who actually wrote it.\n\n Also note that the only valid version of the GPL as far as the kernel\n is concerned ",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/linville/wireless.git/plain/COPYING?id=9538cbaab6e8b8046039b4b2eb6c9d614dc782bd"
+      }
+    },
+    "tip": {
+      "511885d7061eda3eb1faf3f57dcc936ff75863f1": {
+        "rows": 7,
+        "splits": {
+          "train": 0,
+          "validation": 7
+        },
+        "project_url": "http://git.kernel.org/cgit/linux/kernel/git/tip/tip",
+        "source_commit_url": "https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/commit/?id=511885d7061eda3eb1faf3f57dcc936ff75863f1",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/plain/COPYING?id=511885d7061eda3eb1faf3f57dcc936ff75863f1",
+        "copying_http": 200,
+        "copying_bytes": 423,
+        "copying_sha256": "ee5808b032a67f587d3541099d46de34f5bec8cd5976114ba07f1299ee6001ff",
+        "copying_license_excerpt": "The Linux Kernel is provided under:\n\n\tSPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note\n\nBeing under the terms of the GNU General Public License version 2 only,\naccording with:\n\n\tLICENSES/preferred/GPL-2.0\n\nWith an explicit syscall exception, as stated at:\n\n\tLICENSES/exceptions/Linux-syscall-note\n\nIn addition, other licenses may also apply. Please see:\n\n\tDocumentation/process/license-rules.rst\n\nfor more details.\n",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/COPYING?id=511885d7061eda3eb1faf3f57dcc936ff75863f1"
+      }
+    },
+    "net-next": {
+      "fdf5af0daf8019cec2396cdef8fb042d80fe71fa": {
+        "rows": 122,
+        "splits": {
+          "train": 0,
+          "validation": 122
+        },
+        "project_url": "http://git.kernel.org/?p=linux/kernel/git/davem/net-next",
+        "source_commit_url": "http://git.kernel.org/?p=linux/kernel/git/davem/net-next.git;a=commitdiff;h=fdf5af0daf8019cec2396cdef8fb042d80fe71fa",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "copying_url": "https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git/plain/COPYING?id=fdf5af0daf8019cec2396cdef8fb042d80fe71fa",
+        "copying_http": 200,
+        "copying_bytes": 18693,
+        "copying_sha256": "af8067302947c01fd9eee72befa54c7e3ef8a48fecde7fd71277f2290b2bf0f7",
+        "copying_license_excerpt": "\n   NOTE! This copyright does *not* cover user programs that use kernel\n services by normal system calls - this is merely considered normal use\n of the kernel, and does *not* fall under the heading of \"derived work\".\n Also note that the GPL below is copyrighted by the Free Software\n Foundation, but the instance of code that it refers to (the Linux\n kernel) is copyrighted by me and others who actually wrote it.\n\n Also note that the only valid version of the GPL as far as the kernel\n is concerned ",
+        "copying_final_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/COPYING?id=fdf5af0daf8019cec2396cdef8fb042d80fe71fa"
+      }
+    }
+  }
+}

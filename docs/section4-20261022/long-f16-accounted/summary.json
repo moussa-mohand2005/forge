@@ -1,0 +1,16 @@
+[
+  {
+    "case": "long",
+    "repetition": 0,
+    "status": "completed",
+    "ttft_ms": 4241.786,
+    "elapsed_ms": 129560.792,
+    "continuations": 2,
+    "quality": {
+      "complete": true,
+      "missing": [],
+      "repeated": [],
+      "line_count": 120
+    }
+  }
+]

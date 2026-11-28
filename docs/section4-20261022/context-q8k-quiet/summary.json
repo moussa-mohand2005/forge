@@ -1,0 +1,46 @@
+[
+  {
+    "case": "full",
+    "repetition": 0,
+    "status": "completed",
+    "ttft_ms": 26609.188,
+    "elapsed_ms": 27132.972,
+    "continuations": 0,
+    "quality": {
+      "complete": false
+    }
+  },
+  {
+    "case": "reduced",
+    "repetition": 0,
+    "status": "completed",
+    "ttft_ms": 6971.415,
+    "elapsed_ms": 7475.113,
+    "continuations": 0,
+    "quality": {
+      "complete": true
+    }
+  },
+  {
+    "case": "reduced",
+    "repetition": 1,
+    "status": "completed",
+    "ttft_ms": 6374.391,
+    "elapsed_ms": 6787.961,
+    "continuations": 0,
+    "quality": {
+      "complete": true
+    }
+  },
+  {
+    "case": "full",
+    "repetition": 1,
+    "status": "completed",
+    "ttft_ms": 26366.579,
+    "elapsed_ms": 26935.745,
+    "continuations": 0,
+    "quality": {
+      "complete": false
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "scope": "Active PrimeVul candidate rows from legacy Bitbucket NaviServer project; upstream Bitbucket API had denied access, so the historical commit was checked on NaviServer project’s current GitHub repository.",
+  "candidate_project_url": "https://bitbucket.org/naviserver/naviserver",
+  "current_upstream_repository": "https://github.com/naviserver-project/naviserver",
+  "migration_evidence": "NaviServer documentation states that source is hosted on GitHub; the current GitHub repository describes the source project and licensing.",
+  "commit": {
+    "sha": "a5c3079f1d8996d5f34c9384a440acf3519ca3bb",
+    "url": "https://github.com/naviserver-project/naviserver/commit/a5c3079f1d8996d5f34c9384a440acf3519ca3bb",
+    "api_exact": true,
+    "commit_title": "fix for bug https://sourceforge.net/p/naviserver/bugs/89/",
+    "candidate_source_commit_url_exact": true
+  },
+  "summary": {
+    "candidate_rows": 86,
+    "train_rows": 86,
+    "validation_rows": 0,
+    "exact_commits_verified": 1,
+    "root_license_files_at_ref": 1,
+    "source_file_path_present": 0
+  },
+  "root_license_at_exact_ref": {
+    "path": "license.terms",
+    "url": "https://github.com/naviserver-project/naviserver/blob/a5c3079f1d8996d5f34c9384a440acf3519ca3bb/license.terms",
+    "bytes": 25853,
+    "sha256": "5c3c169065abc8f44b831f25a7e0c58e40b00474460bd6da137e16d7957bd871",
+    "opening": "MOZILLA PUBLIC LICENSE Version 1.1"
+  },
+  "limitations": [
+    "Candidate rows have no source_file_path, so license applicability cannot be checked per example.",
+    "MPL 1.1 repository notice is evidence only; per-file and legal review remain pending.",
+    "Semantic label review remains pending."
+  ]
+}

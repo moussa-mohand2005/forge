@@ -1,0 +1,50 @@
+{
+  "candidate_project_url": "https://anongit.mindrot.org/openssh",
+  "candidate_group": "mindrot",
+  "candidate_rows_train_validation": 186,
+  "rows_with_source_file_path": 0,
+  "canonical_source_repository": "https://anongit.mindrot.org/openssh.git",
+  "official_mirror": "https://github.com/openssh/openssh-portable",
+  "official_mirror_readme": "The official repository README documents cloning from either GitHub or anongit.mindrot.org.",
+  "commit_checks": {
+    "1bf477d3cdf1a864646d59820878783d42357a1d": {
+      "candidate_rows": 36,
+      "exact_commit_page": "https://github.com/openssh/openssh-portable/commit/1bf477d3cdf1a864646d59820878783d42357a1d",
+      "exact_sha_confirmed": true,
+      "root_LICENCE": {
+        "http_status": 200,
+        "bytes": 16040,
+        "sha256": "894e7b6ae112e9c71ab5a5d9190112826355588b2f1d246d87a3f82b625b332d",
+        "path": "LICENCE"
+      }
+    },
+    "85bdcd7c92fe7ff133bbc4e10a65c91810f88755": {
+      "candidate_rows": 62,
+      "exact_commit_page": "https://github.com/openssh/openssh-portable/commit/85bdcd7c92fe7ff133bbc4e10a65c91810f88755",
+      "exact_sha_confirmed": true,
+      "root_LICENCE": {
+        "http_status": 200,
+        "bytes": 16040,
+        "sha256": "894e7b6ae112e9c71ab5a5d9190112826355588b2f1d246d87a3f82b625b332d",
+        "path": "LICENCE"
+      }
+    },
+    "2fecfd486bdba9f51b3a789277bb0733ca36e1c0": {
+      "candidate_rows": 88,
+      "exact_commit_page": "https://github.com/openssh/openssh-portable/commit/2fecfd486bdba9f51b3a789277bb0733ca36e1c0",
+      "exact_sha_confirmed": true,
+      "root_LICENCE": {
+        "http_status": 200,
+        "bytes": 16040,
+        "sha256": "894e7b6ae112e9c71ab5a5d9190112826355588b2f1d246d87a3f82b625b332d",
+        "path": "LICENCE"
+      }
+    }
+  },
+  "summary": {
+    "repo_commit_pairs": 3,
+    "exact_mirror_commits": 3,
+    "commits_with_root_LICENCE": 3
+  },
+  "limitations": "All 186 candidate records lack source_file_path, so source-file-specific license notices cannot be tied to each sample. OpenSSH uses multiple component licenses; root LICENCE is an index/summary, not blanket clearance. Source-time per-file review remains pending."
+}

@@ -1,0 +1,175 @@
+{
+  "audit": "TestGenEval repository overlap with pinned SWE benchmark repositories",
+  "sources": {
+    "SWE-bench-test": {
+      "repositories": 12,
+      "task_ids": 2294
+    },
+    "SWE-bench-Verified": {
+      "repositories": 12,
+      "task_ids": 500
+    },
+    "SWE-Gym-Lite": {
+      "repositories": 11,
+      "task_ids": 230
+    }
+  },
+  "candidate_source_revision": null,
+  "pre_exclusion": {
+    "train": {
+      "rows": 1338,
+      "repositories": 16,
+      "benchmark_repository_overlap_rows": 30,
+      "benchmark_repository_overlap": {
+        "django/django": 20,
+        "mwaskom/seaborn": 2,
+        "sympy/sympy": 8
+      },
+      "exact_task_id_overlap_rows": 0
+    },
+    "validation": {
+      "rows": 167,
+      "repositories": 9,
+      "benchmark_repository_overlap_rows": 32,
+      "benchmark_repository_overlap": {
+        "pylint-dev/pylint": 2,
+        "sphinx-doc/sphinx": 4,
+        "pandas-dev/pandas": 26
+      },
+      "exact_task_id_overlap_rows": 0
+    },
+    "test": {
+      "rows": 167,
+      "repositories": 10,
+      "benchmark_repository_overlap_rows": 39,
+      "benchmark_repository_overlap": {
+        "astropy/astropy": 2,
+        "pytest-dev/pytest": 4,
+        "scikit-learn/scikit-learn": 5,
+        "conan-io/conan": 28
+      },
+      "exact_task_id_overlap_rows": 0
+    }
+  },
+  "exact_instance_id_matches": 0,
+  "excluded_repositories": [
+    "astropy/astropy",
+    "conan-io/conan",
+    "django/django",
+    "mwaskom/seaborn",
+    "pandas-dev/pandas",
+    "pylint-dev/pylint",
+    "pytest-dev/pytest",
+    "scikit-learn/scikit-learn",
+    "sphinx-doc/sphinx",
+    "sympy/sympy"
+  ],
+  "removed_by_split": {
+    "train": {
+      "rows": 30,
+      "repositories": [
+        "django/django",
+        "mwaskom/seaborn",
+        "sympy/sympy"
+      ]
+    },
+    "validation": {
+      "rows": 32,
+      "repositories": [
+        "pandas-dev/pandas",
+        "pylint-dev/pylint",
+        "sphinx-doc/sphinx"
+      ]
+    },
+    "test": {
+      "rows": 39,
+      "repositories": [
+        "astropy/astropy",
+        "conan-io/conan",
+        "pytest-dev/pytest",
+        "scikit-learn/scikit-learn"
+      ]
+    }
+  },
+  "remaining_by_split": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 1308,
+      "sha256": "7484c03f9021c9469a899930f1964a1bc1d6b6f26ecfcada58d8f9fab3db0526",
+      "repositories": 13
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 135,
+      "sha256": "b689774df3a49eda046d45bec6a19a38f550ff98cd8b40b1f365066f75cb0eb9",
+      "repositories": 6
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 128,
+      "sha256": "0517f042ac8d60aaffa4988f6bc8e955e6cd29590eb2a6baeff146414dab6529",
+      "repositories": 6
+    }
+  },
+  "excluded_repository_count": 10,
+  "exclusion_repository_list_sha256": "c674e4ce35187e1982870582d2f7000b7871a9251c2521a7f3498572010b3276",
+  "quarantine": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 30,
+      "sha256": "679abaef55eb2599a1821ca4aa53a287cd77efdb79e5f9ddf721fad0bc540474",
+      "repositories": [
+        "django/django",
+        "mwaskom/seaborn",
+        "sympy/sympy"
+      ]
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 32,
+      "sha256": "c5e33221117eb8e2d23e5f6b135c094216974cfeefae40d38d179a7a1dfb3d6b",
+      "repositories": [
+        "pandas-dev/pandas",
+        "pylint-dev/pylint",
+        "sphinx-doc/sphinx"
+      ]
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 39,
+      "sha256": "468bd09def370cd2bc2b37ad8c6c9e3a5c541b5c4b68d148d3f92cfcfedc7084",
+      "repositories": [
+        "astropy/astropy",
+        "conan-io/conan",
+        "pytest-dev/pytest",
+        "scikit-learn/scikit-learn"
+      ]
+    }
+  },
+  "post_exclusion": {
+    "train": {
+      "rows": 1308,
+      "repositories": 13,
+      "repository_overlap_count": 0,
+      "repository_overlap": [],
+      "exact_task_id_overlap_count": 0
+    },
+    "validation": {
+      "rows": 135,
+      "repositories": 6,
+      "repository_overlap_count": 0,
+      "repository_overlap": [],
+      "exact_task_id_overlap_count": 0
+    },
+    "test": {
+      "rows": 128,
+      "repositories": 6,
+      "repository_overlap_count": 0,
+      "repository_overlap": [],
+      "exact_task_id_overlap_count": 0
+    }
+  },
+  "post_exclusion_verified": true,
+  "candidate_source_revision_reconstructed": "b1d85082bcedf9cc3bfde4191f912c20bd2ab428",
+  "source_revision_caveat": "Original preparation notebook loaded main without pinning; this is the sole data-bearing upstream commit identified in repository history, not a captured run-time lock."
+}

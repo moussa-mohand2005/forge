@@ -104,3 +104,15 @@ def test_saved_stream_delivers_and_caches_created_file_result(monkeypatch, tmp_p
         assert (tmp_path / 'new.py').read_text() == 'print(1)'
         assert client.post(url, json=body).text == first.text
         assert len(stored) == 1
+
+
+def test_generated_file_with_security_finding_is_not_auto_created(monkeypatch, tmp_path):
+    install_decision(monkeypatch, tmp_path, {
+        'tool': 'file_changes', 'summary': 'Expression runner',
+        'changes': [{'path': 'runner.py', 'content': 'def run(expr):\n    return eval(expr)\n'}],
+    })
+    result = asyncio.run(workspace_api.workspace_file_reply(CONVERSATION, ChatRequest(message='create runner.py')))
+    assert not (tmp_path / 'runner.py').exists()
+    assert result['proposal'].get('applied') is not True
+    assert result['proposal']['safety_findings'][0]['title'] == 'Dynamic eval execution'
+    assert 'approval' in result['answer'].lower()

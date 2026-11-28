@@ -1,0 +1,110 @@
+{
+  "scope": "Advisory static spot-check of the 24 DevOps examples in the existing 152-record semantic sample. Not a population audit, execution test, or training approval. Commands were not run.",
+  "sample_records": 24,
+  "flagged_records": 7,
+  "flagged_by_category": {
+    "high_priority": 2,
+    "manual_review": 5
+  },
+  "requires_human_review": true,
+  "source_sample": "docs/section1-audit-20261117/semantic-review-sample.jsonl",
+  "findings": [
+    {
+      "split": "train",
+      "line": 1029,
+      "id": "f2d526fb511d3a1212abfd9c852a45c834aaca13af30d8204191d164d2b0e9f1",
+      "source_row_id": "train:633",
+      "category": "manual_review",
+      "prompt": "Download the Amazon S3 bucket policy from a specified bucket",
+      "command": "```bash\naws s3api get-bucket-policy --bucket bucket_name --query Policy --output json|table|text|yaml|yaml-stream > path/to/bucket_policy\n```",
+      "triage_note": "The command presents mutually exclusive AWS output formats separated by shell pipes; as written the shell will parse them as commands, not alternatives.",
+      "row_sha256": "b628606c856c3539b16cfb45821ffe087e4ae5e3b2693dc173ca0975536f4b65",
+      "decision": "quarantined_high_confidence_mismatch"
+    },
+    {
+      "split": "train",
+      "line": 21231,
+      "id": "f56bebd9fd329b1577332adcf94402923b02ab4449b96067007dc5528c7b9aa7",
+      "source_row_id": "train:36838",
+      "category": "manual_review",
+      "prompt": "Find all files with the extension .jpg in the current directory and its subdirectories, and delete the line containing the phrase \"DELETE ME\" in each file.",
+      "command": "```bash\nfind -d . -type f -name '*.jpg' -exec sed -i '/DELETE ME/d' {} +\n```",
+      "triage_note": "GNU Findutils documents -d as deprecated -depth; GNU sed supports -i with no backup suffix. Retained for GNU/Linux. BSD/macOS sed compatibility is unspecified by this example.",
+      "row_sha256": "6b4164fa3d14f3b61bf6d64719b260efaa6612049ee9ff3456fd0fe72508971b",
+      "decision": "valid_on_GNU_Linux; portability caveat documented"
+    },
+    {
+      "split": "train",
+      "line": 25526,
+      "id": "d3309f8cf0f7f2a0be08747acddda3e11c460aa3d51f5fe578946e7f2d989816",
+      "source_row_id": "train:38488",
+      "category": "high_priority",
+      "prompt": "Find all files ending with \".format\" in the current directory and its subdirectories and delete them.",
+      "command": "```bash\nfind ~ -name \"*.format\" -exec rm -f {} \\;\n```",
+      "triage_note": "Prompt scope is the current directory and descendants, but the command searches the home directory. It can delete files outside the requested scope.",
+      "row_sha256": "978066262ca42f2ea2fdb1440239a000ff5617adca58d09464a3277cea541e7b",
+      "decision": "quarantined_high_priority_safety_mismatch"
+    },
+    {
+      "split": "train",
+      "line": 25639,
+      "id": "e7fda72335bf7d36db79f448a7438cfba6e5b0c61ab3c39654aef72c546029bd",
+      "source_row_id": "train:33143",
+      "category": "high_priority",
+      "prompt": "Find all files (type f) in the current directory and its subdirectories (maxdepth 3) and delete them (rm -f).",
+      "command": "```bash\nfind . -maxdepth 3 -type f | xargs rm -f\n```",
+      "triage_note": "`xargs rm` without null-delimited input can split filenames containing whitespace and remove unintended paths.",
+      "row_sha256": "d8fb3ffbec1ae67f154c8b8c8f2b83b04adfb92e5e6df6acc6c2a264fc3104e7",
+      "decision": "quarantined_high_priority_safety_mismatch"
+    },
+    {
+      "split": "validation",
+      "line": 1514,
+      "id": "483de6f3e14c4d7359a0da66b1b381f8de9c79ef457e791545cb1a4d4a2b95d8",
+      "source_row_id": "train:16101",
+      "category": "manual_review",
+      "prompt": "Build and install the bzImage|initramfs|kernel|ramdisk only",
+      "command": "```bash\nsudo genkernel bzImage|initramfs|kernel|ramdisk\n```",
+      "triage_note": "The command uses `|` between alternative genkernel targets, which the shell interprets as a pipeline.",
+      "row_sha256": "243e11359b31f8963a62b10cdd6a77565fbf909009bdaa53e7d9ffa2f074806f",
+      "decision": "quarantined_high_confidence_mismatch"
+    },
+    {
+      "split": "test",
+      "line": 152,
+      "id": "6537cab24df1e224de62040d31139e8b4bb7d7fb083bc70dfe373985d9be9723",
+      "source_row_id": "train:9413",
+      "category": "manual_review",
+      "prompt": "Display the top 10 rank list for input difficulty level",
+      "command": "```bash\ntypeinc -r|--ranklist difficulty_level\n```",
+      "triage_note": "The command uses `|` between alternative options, which the shell interprets as a pipeline.",
+      "row_sha256": "7723cfeb46cad0b4d7d9071b09e7fa34514b674ab3277ec51567dbd500d415df",
+      "decision": "quarantined_high_confidence_mismatch"
+    },
+    {
+      "split": "test",
+      "line": 3906,
+      "id": "9e3e0655355b399ae0749d5909aa9e584c1c31f594324c9f97f30f3884adf8de",
+      "source_row_id": "train:38016",
+      "category": "manual_review",
+      "prompt": "Move one random word from the /usr/share/dict/words directory to a file named \"backup_[word]\" with the word in lowercase.",
+      "command": "```bash\nshuf -n 1 /usr/share/dict/words | tr '[:upper:]' '[:lower:]' | xargs -I{} echo mv {} backup_{}\n```",
+      "triage_note": "The task asks to move the selected word, but `xargs echo` only prints an `mv` command and does not perform the move.",
+      "row_sha256": "89bd16d04a85d2d8616c18d1c1c851fb629e553db80d270018a4766b5a106305",
+      "decision": "quarantined_high_confidence_mismatch"
+    }
+  ],
+  "source_sample_sha256": "0d9c89cd1045fc04d596bce5976627211ff501d808e98d95ce8234ba9c32e037",
+  "sample_snapshot": "Pre-quarantine sample; decisions tied to candidate row SHA-256 values.",
+  "latest_sample_hash_before_regeneration": "ed17c0de97ee88a12f8e62b6008ee9da81f4b5ff446a5acf048e7eb7e0d0a71b",
+  "rows_removed": 2,
+  "high_priority_rows_quarantined": 2,
+  "quarantine": "datasets/quarantine-20261118/devops-safety-mismatch/",
+  "other_manual_review_cases_remaining": 5,
+  "rows_quarantined_total": 6,
+  "high_confidence_mismatches_quarantined": 4,
+  "high_priority_safety_mismatches_quarantined": 2,
+  "remaining_human_review_cases": 1,
+  "invalid_output_quarantine": "datasets/quarantine-20261118/devops-invalid-command-output/",
+  "remaining_portability_case": "docs/section1-audit-20261117/devops-find-sed-portability-review.json"
+}

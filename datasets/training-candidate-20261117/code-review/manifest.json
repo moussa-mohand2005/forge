@@ -1,0 +1,37 @@
+{
+  "agent": "code-review",
+  "source": "ronantakizawa/github-codereview",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 186931,
+      "sha256": "40ee2c002762632152e133de5e613ba7a8a0a456f3878baa5e233661d1f8d3a0",
+      "parent_sha256": "40ee2c002762632152e133de5e613ba7a8a0a456f3878baa5e233661d1f8d3a0"
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 23367,
+      "sha256": "3cecd7c303c6dd7d394daefe9efe21bec402e7f81e086ee1dfc63144ae3f45d8",
+      "parent_sha256": "3cecd7c303c6dd7d394daefe9efe21bec402e7f81e086ee1dfc63144ae3f45d8"
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 23366,
+      "sha256": "acd8d61ac448cc094d5f59bed5f225a04ce9a83dd9c39da6f9b6104f33c045f4",
+      "parent_sha256": "acd8d61ac448cc094d5f59bed5f225a04ce9a83dd9c39da6f9b6104f33c045f4"
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training.",
+    "Reversible quarantine candidate. Not approved for training: source and license reviews remain pending.",
+    "Exact duplicate handling: lower-priority Train copy removed; Validation copy retained."
+  ],
+  "status": "blocked_not_training_ready",
+  "source_manifest_sha256": "d387ee3099d4453f4118fcbddf01d6c3f4f9fdfe0f45d4273c648b031251c9db"
+}

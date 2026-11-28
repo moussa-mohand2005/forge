@@ -38,6 +38,8 @@ from app.workflow import run_inspection_workflow  # noqa: E402
 from app.schemas import AnalysisRequest, TestGenerationRequest  # noqa: E402
 from app.llm_client import LLMUnavailableError, analyze_file, generate_tests  # noqa: E402
 from app.model_status import model_status  # noqa: E402
+from app.docker_sandbox import docker_readiness  # noqa: E402
+from app.generated_tests import GeneratedTestRequest, run_generated_test  # noqa: E402
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -104,18 +106,24 @@ def run(workspace: str) -> dict:
     stages.append(_summary("deploy.plan", build_deploy_plan(DeployPlanRequest(workspace_path=workspace))))
 
     # --- model- and Docker-backed stages (run only when their service is up) ---
-    calc = f"{workspace}/calc.py".replace("\\", "/")
+    calc = "calc.py"   # path as seen from the opened project, so imports are not mis-derived
     calc_content = (Path(sandbox.PROJECT_ROOT) / workspace / "calc.py").read_text(encoding="utf-8")
     probe = model_status()
-    model_up = bool(getattr(probe, "reachable", False) or (isinstance(probe, dict) and probe.get("reachable")))
+    model_up = getattr(probe, "status", None) == "connected"
     if model_up:
         stages.append(asyncio.run(_model_stage(
             "review.analyze", analyze_file(AnalysisRequest(file_path=calc, file_content=calc_content)))))
         stages.append(asyncio.run(_model_stage(
             "tests.generate", generate_tests(TestGenerationRequest(
                 file_path=calc, file_content=calc_content, test_kind="unit")))))
+        from app.agents import AgentRequest
+        from app.agent_service import run_agent
+        stages.append(asyncio.run(_model_stage(
+            "docs.generate", run_agent(AgentRequest(
+                agent_id="documentation", task="Write concise developer documentation for this module.",
+                file_path=calc, code=calc_content, language="python")))))
     else:
-        for name in ("review.analyze", "tests.generate"):
+        for name in ("review.analyze", "tests.generate", "docs.generate"):
             stages.append({"stage": name, "status": "pending",
                            "reason": "local model server (llama-server) is not running"})
     stages.append({"stage": "tests.validate", "status": "pending",
@@ -123,10 +131,45 @@ def run(workspace: str) -> dict:
     return {"workspace": workspace, "stages": stages}
 
 
+def validate_generated(report: dict, workspace: str, approved: bool) -> dict:
+    """Docker phase: run the test the model generated earlier, inside the sandbox."""
+    generated = next((s for s in report["stages"] if s["stage"] == "tests.generate"), None)
+    stage = {"stage": "tests.validate"}
+    if not generated or generated.get("status") != "ran":
+        return {**stage, "status": "pending", "reason": "no generated test in the supplied report"}
+    if not approved:
+        return {**stage, "status": "pending", "reason": "human approval flag not given"}
+    readiness = docker_readiness()
+    if not readiness.get("ready"):
+        return {**stage, "status": "pending", "reason": "Docker sandbox not ready", "readiness": readiness}
+    request = GeneratedTestRequest(workspace_path=workspace, test_path="tests/test_generated.py",
+                                   test_code=generated["result"]["test_code"], runner="pytest", approved=True)
+    result = asyncio.run(run_generated_test(request))
+    return {**stage, "status": "ran", "result": result.model_dump()}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="write the JSON report here")
+    parser.add_argument("--validate-from", type=Path,
+                        help="second phase: run the generated test from this earlier report in Docker")
+    parser.add_argument("--approve-generated-test", action="store_true",
+                        help="operator approval to execute the model-generated test in the Docker sandbox")
     args = parser.parse_args()
+
+    if args.validate_from:
+        report = json.loads(args.validate_from.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory(prefix="forge-pr-flow-") as raw:
+            root = Path(raw)
+            repo = build_pr_repo(root)
+            git_ci.PROJECT_ROOT = root
+            sandbox.PROJECT_ROOT = root
+            stage = validate_generated(report, repo.relative_to(root).as_posix(), args.approve_generated_test)
+        report["stages"] = [s for s in report["stages"] if s["stage"] != "tests.validate"] + [stage]
+        print("tests.validate:", stage["status"], stage.get("reason", ""))
+        (args.output or args.validate_from).write_text(
+            json.dumps(report, indent=2, default=str), encoding="utf-8")
+        return 0
 
     with tempfile.TemporaryDirectory(prefix="forge-pr-flow-") as raw:
         root = Path(raw)

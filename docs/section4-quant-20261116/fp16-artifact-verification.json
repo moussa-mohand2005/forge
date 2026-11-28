@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-11-17T13:30:24.280647+00:00",
+  "path": "C:\\Users\\LENOVO\\Models\\Qwen2.5-Coder-7B-Instruct\\qwen2.5-coder-7b-instruct-fp16.gguf",
+  "bytes": 15237853184,
+  "sha256": "688cb5d19a53f91843be63eacca134c3d7dfe9364c4263c67bbeb8c56bd16554",
+  "matches_official_revision": true,
+  "memory_before": {
+    "total": 17005649920,
+    "available": 6147231744,
+    "percent": 63.9,
+    "used": 10858418176,
+    "free": 6147231744
+  },
+  "disk_before": {
+    "total": 255366057984,
+    "used": 233938206720,
+    "free": 21427851264,
+    "percent": 91.6
+  }
+}

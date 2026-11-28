@@ -1,0 +1,93 @@
+{
+  "source_scope": "Current active candidate after quality/quarantine/global holdout filters",
+  "caveat": "Current GitHub default-branch license endpoint is triage only; PrimeVul/SWE-Gym commit-specific reports are separate.",
+  "per_source": {
+    "code-review": {
+      "active_unique_repositories": 606,
+      "current_license_states": {
+        "AGPL-3.0": 1,
+        "Apache-2.0": 197,
+        "BSD-2-Clause": 1,
+        "BSD-3-Clause": 21,
+        "CC0-1.0": 1,
+        "ISC": 2,
+        "LGPL-2.1": 1,
+        "LGPL-3.0": 1,
+        "MIT": 257,
+        "MPL-2.0": 12,
+        "NOASSERTION": 83,
+        "Unlicense": 4,
+        "WTFPL": 1,
+        "Zlib": 2,
+        "no_license_endpoint_or_repo_unavailable": 22
+      }
+    },
+    "debugging": {
+      "active_unique_repositories": 11,
+      "current_license_states": {
+        "Apache-2.0": 4,
+        "BSD-3-Clause": 3,
+        "MIT": 3,
+        "NOASSERTION": 1
+      }
+    },
+    "documentation": {
+      "active_unique_repositories": 231,
+      "current_license_states": {
+        "AGPL-3.0": 3,
+        "Apache-2.0": 26,
+        "BSD-2-Clause": 4,
+        "BSD-3-Clause": 27,
+        "GPL-2.0": 3,
+        "GPL-3.0": 15,
+        "ISC": 3,
+        "LGPL-2.1": 1,
+        "LGPL-3.0": 6,
+        "MIT": 128,
+        "MPL-2.0": 2,
+        "NOASSERTION": 2,
+        "Unlicense": 1,
+        "no_license_endpoint_or_repo_unavailable": 10
+      }
+    },
+    "test-generation": {
+      "active_unique_repositories": 24,
+      "current_license_states": {
+        "Apache-2.0": 9,
+        "BSD-3-Clause": 4,
+        "LGPL-2.1": 1,
+        "MIT": 5,
+        "NOASSERTION": 5
+      }
+    },
+    "code-analysis": {
+      "active_unique_repositories": 426,
+      "current_license_states": {
+        "AGPL-3.0": 2,
+        "Apache-2.0": 32,
+        "BSD-2-Clause": 6,
+        "BSD-3-Clause": 20,
+        "BSL-1.0": 1,
+        "EPL-1.0": 1,
+        "GFDL-1.3": 1,
+        "GPL-2.0": 54,
+        "GPL-3.0": 34,
+        "ISC": 5,
+        "LGPL-2.1": 38,
+        "LGPL-3.0": 6,
+        "MIT": 26,
+        "MPL-2.0": 1,
+        "NOASSERTION": 160,
+        "Unlicense": 1,
+        "WTFPL": 1,
+        "Zlib": 1,
+        "no_license_endpoint_or_repo_unavailable": 36
+      }
+    }
+  },
+  "primevul_non_github": {
+    "distinct_project_urls": 129,
+    "candidate_train_validation_rows": 8764,
+    "list": "primevul-non-github-projects.csv"
+  }
+}

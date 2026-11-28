@@ -1,0 +1,74 @@
+[
+  {
+    "id": "clamp",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function clamps a value `x` between a lower bound `lo` and an upper bound `hi`, returning `x` if it is within the bounds, or the nearest bound if it is outside.",
+    "seconds": 14.2,
+    "prompt_tokens_per_second": 13.680438791222178,
+    "output_tokens_per_second": 5.405628289890521
+  },
+  {
+    "id": "is_palindrome",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function checks if a given string is a palindrome, ignoring non-alphanumeric characters and case sensitivity. It first filters out non-alphanumeric characters and converts the remaining characters to lowercase. Then, it checks if the filtered string reads the same forwards and backwards.",
+    "seconds": 15.4,
+    "prompt_tokens_per_second": 17.55752261617517,
+    "output_tokens_per_second": 5.3138046497457765
+  },
+  {
+    "id": "merge_intervals",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function takes a list of intervals (each represented as a list of two integers) and merges overlapping intervals into a single interval. The result is a list of non-overlapping intervals sorted by their start times.",
+    "seconds": 19.4,
+    "prompt_tokens_per_second": 17.481340176373806,
+    "output_tokens_per_second": 5.440590692703779
+  },
+  {
+    "id": "fib",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function calculates the nth Fibonacci number using an iterative approach. It initializes two variables, `a` and `b`, to represent the first two Fibonacci numbers, and then iteratively updates them to calculate subsequent Fibonacci numbers until it reaches the nth number.",
+    "seconds": 15.4,
+    "prompt_tokens_per_second": 17.6472499025497,
+    "output_tokens_per_second": 5.547634765917551
+  },
+  {
+    "id": "parse_kv",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function takes a string of key-value pairs separated by semicolons and returns a dictionary where each key is associated with its corresponding value. It handles leading and trailing whitespace and ignores empty parts.",
+    "seconds": 13.4,
+    "prompt_tokens_per_second": 16.98197593384203,
+    "output_tokens_per_second": 5.515659735839498
+  },
+  {
+    "id": "rle_encode",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function implements run-length encoding on a string `s`, which compresses the string by replacing sequences of repeated characters with a single character followed by the count of repetitions. The function iterates through the string, tracking the current character and its count, and constructs the encoded output string accordingly.",
+    "seconds": 17.8,
+    "prompt_tokens_per_second": 17.556879867525858,
+    "output_tokens_per_second": 5.568740776173009
+  },
+  {
+    "id": "second_largest",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function finds the second largest unique number in a list of numbers. If there is no second largest number (because the list is too short or all numbers are the same), it returns `None`.",
+    "seconds": 14.8,
+    "prompt_tokens_per_second": 17.23135877545683,
+    "output_tokens_per_second": 5.524406343841537
+  },
+  {
+    "id": "flatten",
+    "status": "completed",
+    "finish_reason": "stop",
+    "raw_content": "This function takes a nested list of items and returns a flat list containing all the elements in the same order. It uses a stack to iteratively traverse the nested lists and collect the elements.",
+    "seconds": 15.6,
+    "prompt_tokens_per_second": 14.742533294847563,
+    "output_tokens_per_second": 4.170769752875307
+  }
+]

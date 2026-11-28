@@ -1,0 +1,44 @@
+{
+  "scope": "Active PrimeVul candidate rows for GNOME Bluetooth with source file and exact source commit.",
+  "project": "https://gitlab.gnome.org/GNOME/gnome-bluetooth",
+  "project_id": 1617,
+  "commit": {
+    "sha": "6b5086d42ea64d46277f3c93b43984f331d12f89",
+    "api_exact": true,
+    "commit_url": "https://gitlab.gnome.org/GNOME/gnome-bluetooth/commit/6b5086d42ea64d46277f3c93b43984f331d12f89",
+    "source_file_path_basename": "bluetooth-client.c",
+    "resolved_unique_full_path": "lib/bluetooth-client.c",
+    "full_path_resolution": "Exact-ref recursive tree search found one file with this basename.",
+    "file_bytes": 50412,
+    "file_sha256": "706b06a7622fe54c63659f9446587f21b0625a551552aab2f5ba495a9892e49c",
+    "file_license_header": "/*\n *\n *  BlueZ - Bluetooth protocol stack for Linux\n *\n *  Copyright (C) 2005-2008  Marcel Holtmann <m***@holtmann.org>\n *  Copyright (C) 2010       Giovanni Campagna <s***@gmail.com>\n *  Copyright (C) 2013       Intel Corporation.\n *\n *\n *  This library is free software; you can redistribute it and/or\n *  modify it under the terms of the GNU Lesser General Public\n *  License as published by the Free Software Foundation; either\n *  version 2.1 of the License, or (at your option) any later version.\n *\n *  This library is distributed in the hope that it will be useful,\n *  but WITHOUT ANY WARRANTY; without even the implied warranty of\n *  MERCHANTABILITY or FITNESS FOR A PARTICUL",
+    "commit_diff_for_file": "@@ -1005,10 +1005,20 @@ _bluetooth_client_set_discoverable (BluetoothClient *client,\n \tif (adapter == NULL)\n \t\treturn FALSE;\n \n-\tg_object_set (adapter,\n-\t\t      \"discoverable\", discoverable,\n-\t\t      \"discoverable-timeout\", timeout,\n-\t\t      NULL);\n+\tif (discoverable) {\n+\t\tg_object_set (adapter,\n+\t\t\t      \"discoverable\", discoverable,\n+\t\t\t      \"discoverable-timeout\", timeout,\n+\t\t\t      NULL);\n+\t} else {\n+\t\t/* Work-around race in bluetoothd which would reset the discoverable\n+\t\t * flag if a timeout change was requested before discoverable finished\n+\t\t * being set to off:\n+\t\t * https://bugzilla.redhat.com/show_bug.cgi?id=1602985 */\n+\t\tg_object_set (adapter,\n+\t\t\t      \"discoverable\", FALSE,\n+\t\t\t      NULL);\n+\t}\n \tg_object_unref (adapter);\n \n \treturn TRUE;\n"
+  },
+  "root_legal_files_at_ref": {
+    "COPYING": {
+      "bytes": 18011,
+      "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4",
+      "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n                       51 Franklin St, Fifth Floor, Boston,"
+    },
+    "COPYING.LIB": {
+      "bytes": 26432,
+      "sha256": "6095e9ffa777dd22839f7801aa845b31c9ed07f3d6bf8a26dc5d2dec8ccc0ef3",
+      "excerpt": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE\n\t\t       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Foundation, Inc.\n     51 Franklin St, Fifth Floor, Boston, MA  02"
+    }
+  },
+  "summary": {
+    "candidate_rows": 54,
+    "train_rows": 54,
+    "validation_rows": 0,
+    "unique_commits": 1,
+    "unique_files": 1,
+    "exact_function_body_matches": 54,
+    "fix_diff_preimage_matches": 0,
+    "unresolved_rows": 0
+  },
+  "limitations": [
+    "No per-file license clearance beyond the file header and exact-ref root markers.",
+    "Semantic/label correctness review remains pending."
+  ],
+  "unresolved_rows": []
+}

@@ -1,0 +1,8 @@
+{
+  "reason": "Reversible quarantine of ambiguous repeated NL2SH Train prompts; source rows retained.",
+  "source_candidate": "training-candidate-assembled-20261118/devops/train.jsonl",
+  "groups": 671,
+  "records": 2306,
+  "sha256": "fdc804e0e9697258e3dcb164e5ea1d2c737de35d627f195c3aba3f46d6e8d342",
+  "report": "docs/section1-audit-20261117/devops-ambiguous-prompts.json"
+}

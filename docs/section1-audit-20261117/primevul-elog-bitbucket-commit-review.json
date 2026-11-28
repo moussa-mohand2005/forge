@@ -1,0 +1,39 @@
+{
+  "scope": "PrimeVul active candidate records for Bitbucket project ritt/elog.",
+  "repository": "https://bitbucket.org/ritt/elog",
+  "repo_commit_pairs": 1,
+  "rows": 269,
+  "splits": {
+    "train": 269
+  },
+  "source_commit_url": "https://bitbucket.org/ritt/elog/commits/993bed4923c88593cc6b1186e0d1b9564994a25a",
+  "commit_sha": "993bed4923c88593cc6b1186e0d1b9564994a25a",
+  "commit_api": {
+    "url": "https://api.bitbucket.org/2.0/repositories/ritt/elog/commit/993bed4923c88593cc6b1186e0d1b9564994a25a",
+    "http": 200,
+    "returned_hash": "993bed4923c88593cc6b1186e0d1b9564994a25a"
+  },
+  "source_file_path_present": 0,
+  "tree_review": {
+    "ref": "993bed4923c88593cc6b1186e0d1b9564994a25a",
+    "directories_fetched": 56,
+    "root_entries": [
+      "NT/",
+      "cmake/",
+      "contrib/",
+      "doc/",
+      "logbooks/",
+      "man/",
+      "resources/",
+      "scripts/",
+      "src/",
+      "ssl/"
+    ],
+    "root_license_markers": [],
+    "discovered_license_files": [
+      "scripts/ckeditor/LICENSE.md"
+    ],
+    "limitations": "Bitbucket source API returned HTTP 429 while walking several vendored CKEditor subdirectories. No root COPYING/LICENSE/LICENCE was found in root listing. CKEditor license file is scoped to vendored component and does not establish ELOG core licensing. Candidate records lack source_file_path, so no row can be associated with a specific file."
+  },
+  "conclusion": "Exact candidate commit verified; repository and per-file license coverage remain unresolved for these 269 rows. Keep license review pending."
+}

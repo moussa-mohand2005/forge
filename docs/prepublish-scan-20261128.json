@@ -1,0 +1,85 @@
+{
+  "files_scanned": 753,
+  "secrets": [],
+  "synthetic_secret_like": [
+    {
+      "file": "backend/tests/test_section9_hardening.py",
+      "line": 42,
+      "type": "literal credential",
+      "value": "API_\u20263\""
+    },
+    {
+      "file": "backend/tests/test_section9_hardening.py",
+      "line": 69,
+      "type": "literal credential",
+      "value": "pass\u20263\""
+    },
+    {
+      "file": "backend/tests/test_section9_hardening.py",
+      "line": 71,
+      "type": "literal credential",
+      "value": "pass\u20263\""
+    },
+    {
+      "file": "scripts/verify_section9_logs.py",
+      "line": 44,
+      "type": "literal credential",
+      "value": "pass\u2026}\""
+    },
+    {
+      "file": "backend/tests/test_database_connector.py",
+      "line": 126,
+      "type": "private key",
+      "value": "----\u2026--"
+    },
+    {
+      "file": "backend/tests/test_database_connector.py",
+      "line": 128,
+      "type": "private key",
+      "value": "----\u2026--"
+    },
+    {
+      "file": "backend/tests/test_quality.py",
+      "line": 54,
+      "type": "literal credential",
+      "value": "API_\u20269\""
+    },
+    {
+      "file": "backend/tests/test_quality.py",
+      "line": 73,
+      "type": "literal credential",
+      "value": "API_\u2026r\""
+    },
+    {
+      "file": "backend/tests/test_security.py",
+      "line": 16,
+      "type": "private key",
+      "value": "----\u2026--"
+    },
+    {
+      "file": "backend/tests/test_source_connectors.py",
+      "line": 160,
+      "type": "private key",
+      "value": "----\u2026--"
+    }
+  ],
+  "emails": [],
+  "heavy_or_large": [
+    {
+      "file": "training/train.jsonl",
+      "bytes": 3236
+    },
+    {
+      "file": "training/validation.jsonl",
+      "bytes": 890
+    }
+  ],
+  "env_files": [],
+  "summary": {
+    "secrets": 0,
+    "synthetic_secret_like": 10,
+    "emails": 0,
+    "heavy_or_large": 2,
+    "env_files": 0
+  }
+}

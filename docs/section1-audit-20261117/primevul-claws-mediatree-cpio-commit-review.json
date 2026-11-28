@@ -1,0 +1,213 @@
+{
+  "scope": "Active PrimeVul candidate source URLs for Claws Mail, LinuxTV media_tree and GNU cpio.",
+  "method": "Fetched the exact source commit URL and checked that the requested SHA is in the response; then fetched root COPYING/LICENSE/LICENCE by the same exact revision. Repositories use their official source hosting. Repository-level legal files do not establish per-file license clearance. GNU cpio was verified using a GitHub repository that identifies itself as a mirror of Savannah; exact SHA and COPYING at that ref were visible. The original Savannah host returned HTTP 502.",
+  "summary": {
+    "rows": 359,
+    "repositories": 3,
+    "repo_commit_pairs": 9,
+    "exact_commit_pages": 6,
+    "pairs_with_root_license_files": 6,
+    "rows_with_exact_root_license": 257
+  },
+  "repositories": {
+    "claws": {
+      "e3ffcb455e0376053451ce968e6c71ef37708222": {
+        "rows": 47,
+        "splits": {
+          "train": 47,
+          "validation": 0
+        },
+        "project_url": "http://git.claws-mail.org/?p=claws",
+        "source_commit_url": "http://git.claws-mail.org/?p=claws.git;a=commitdiff;h=e3ffcb455e0376053451ce968e6c71ef37708222",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "legal_files_at_ref": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 35327,
+            "sha256": "1ba095bb9357b0236bca615d7fbe199155a662ffedb4be98e591501f338bb05a",
+            "excerpt": "The code in this distribution is Copyright 1999-2007 by Hiroyuki Yamamoto\nand the Claws Mail team.\n\n-------------------------------------------------------------------------------\n                    GNU GENERAL PUBLIC LICENSE\n                       Version 3,"
+          },
+          "LICENSE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          },
+          "LICENCE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          }
+        }
+      },
+      "d390fa07f5548f3173dd9cc13b233db5ce934c82": {
+        "rows": 3,
+        "splits": {
+          "train": 3,
+          "validation": 0
+        },
+        "project_url": "http://git.claws-mail.org/?p=claws",
+        "source_commit_url": "http://git.claws-mail.org/?p=claws.git;a=commit;h=d390fa07f5548f3173dd9cc13b233db5ce934c82",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "legal_files_at_ref": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 35327,
+            "sha256": "1ba095bb9357b0236bca615d7fbe199155a662ffedb4be98e591501f338bb05a",
+            "excerpt": "The code in this distribution is Copyright 1999-2007 by Hiroyuki Yamamoto\nand the Claws Mail team.\n\n-------------------------------------------------------------------------------\n                    GNU GENERAL PUBLIC LICENSE\n                       Version 3,"
+          },
+          "LICENSE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          },
+          "LICENCE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          }
+        }
+      },
+      "ac286a71ed78429e16c612161251b9ea90ccd431": {
+        "rows": 65,
+        "splits": {
+          "train": 65,
+          "validation": 0
+        },
+        "project_url": "http://git.claws-mail.org/?p=claws",
+        "source_commit_url": "https://git.claws-mail.org/?p=claws.git;a=commit;h=ac286a71ed78429e16c612161251b9ea90ccd431",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "legal_files_at_ref": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 35327,
+            "sha256": "1ba095bb9357b0236bca615d7fbe199155a662ffedb4be98e591501f338bb05a",
+            "excerpt": "The code in this distribution is Copyright 1999-2007 by Hiroyuki Yamamoto\nand the Claws Mail team.\n\n-------------------------------------------------------------------------------\n                    GNU GENERAL PUBLIC LICENSE\n                       Version 3,"
+          },
+          "LICENSE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          },
+          "LICENCE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          }
+        }
+      },
+      "5f52f113ac9fd054f10752febbfac340c38cddbe": {
+        "rows": 13,
+        "splits": {
+          "train": 13,
+          "validation": 0
+        },
+        "project_url": "http://git.claws-mail.org/?p=claws",
+        "source_commit_url": "http://git.claws-mail.org/?p=claws.git;a=commitdiff;h=5f52f113ac9fd054f10752febbfac340c38cddbe",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "legal_files_at_ref": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 35327,
+            "sha256": "1ba095bb9357b0236bca615d7fbe199155a662ffedb4be98e591501f338bb05a",
+            "excerpt": "The code in this distribution is Copyright 1999-2007 by Hiroyuki Yamamoto\nand the Claws Mail team.\n\n-------------------------------------------------------------------------------\n                    GNU GENERAL PUBLIC LICENSE\n                       Version 3,"
+          },
+          "LICENSE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          },
+          "LICENCE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          }
+        }
+      },
+      "fcc25329049b6f9bd8d890f1197ed61eb12e14d5": {
+        "rows": 30,
+        "splits": {
+          "train": 30,
+          "validation": 0
+        },
+        "project_url": "http://git.claws-mail.org/?p=claws",
+        "source_commit_url": "https://git.claws-mail.org/?p=claws.git;a=commit;h=fcc25329049b6f9bd8d890f1197ed61eb12e14d5",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "legal_files_at_ref": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 35327,
+            "sha256": "1ba095bb9357b0236bca615d7fbe199155a662ffedb4be98e591501f338bb05a",
+            "excerpt": "The code in this distribution is Copyright 1999-2007 by Hiroyuki Yamamoto\nand the Claws Mail team.\n\n-------------------------------------------------------------------------------\n                    GNU GENERAL PUBLIC LICENSE\n                       Version 3,"
+          },
+          "LICENSE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          },
+          "LICENCE": {
+            "http": 404,
+            "detail": "HTTP Error 404: Not Found"
+          }
+        }
+      }
+    },
+    "media_tree": {
+      "fa52bd506f274b7619955917abfde355e3d19ffe": {
+        "rows": 53,
+        "splits": {
+          "train": 53,
+          "validation": 0
+        },
+        "project_url": "http://git.linuxtv.org/cgit.cgi/media_tree",
+        "source_commit_url": "http://git.linuxtv.org/cgit.cgi/media_tree.git/commit/?id=fa52bd506f274b7619955917abfde355e3d19ffe",
+        "commit_page_http": null,
+        "exact_sha_visible": false,
+        "legal_files_at_ref": {}
+      },
+      "eca2d34b9d2ce70165a50510659838e28ca22742": {
+        "rows": 29,
+        "splits": {
+          "train": 29,
+          "validation": 0
+        },
+        "project_url": "http://git.linuxtv.org/cgit.cgi/media_tree",
+        "source_commit_url": "https://git.linuxtv.org/media_tree.git/commit/?id=eca2d34b9d2ce70165a50510659838e28ca22742",
+        "commit_page_http": null,
+        "exact_sha_visible": false,
+        "legal_files_at_ref": {}
+      },
+      "0c4df39e504bf925ab666132ac3c98d6cbbe380b": {
+        "rows": 20,
+        "splits": {
+          "train": 20,
+          "validation": 0
+        },
+        "project_url": "http://git.linuxtv.org/cgit.cgi/media_tree",
+        "source_commit_url": "https://git.linuxtv.org/media_tree.git/commit/?id=0c4df39e504bf925ab666132ac3c98d6cbbe380b",
+        "commit_page_http": null,
+        "exact_sha_visible": false,
+        "legal_files_at_ref": {}
+      }
+    },
+    "cpio": {
+      "dd96882877721703e19272fe25034560b794061b": {
+        "rows": 99,
+        "splits": {
+          "train": 0,
+          "validation": 99
+        },
+        "project_url": "http://git.savannah.gnu.org/cgit/cpio",
+        "source_commit_url": "https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=dd96882877721703e19272fe25034560b794061b",
+        "commit_page_http": 200,
+        "exact_sha_visible": true,
+        "legal_files_at_ref": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 34900,
+            "license": "GNU General Public License; exact-ref mirror page verified",
+            "url": "https://github.com/sshedi/cpio/blob/dd96882877721703e19272fe25034560b794061b/COPYING"
+          }
+        },
+        "verification_source": "GitHub mirror explicitly identifies itself as a mirror of GNU Savannah cpio; exact commit page matches SHA.",
+        "mirror_repository": "https://github.com/sshedi/cpio",
+        "caveat": "Mirror evidence is secondary to Savannah; original Savannah page returned HTTP 502 during this audit. Per-file review remains pending."
+      }
+    }
+  }
+}

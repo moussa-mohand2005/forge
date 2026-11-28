@@ -1,0 +1,18 @@
+{
+  "variant": "original",
+  "repetition": 0,
+  "case": {
+    "id": "explain",
+    "task": "Explain what Python len does in one short sentence. Do not create files.",
+    "expected": "reply"
+  },
+  "status": "completed",
+  "actual": "reply",
+  "correct": true,
+  "decision": {
+    "tool": "reply",
+    "content": "The Python `len()` function returns the number of items in an object."
+  },
+  "metrics": null,
+  "elapsed_ms": 35554.656
+}

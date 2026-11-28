@@ -1,0 +1,138 @@
+{
+  "label": "phi4mini-q4",
+  "url": "http://127.0.0.1:8086",
+  "n_per_agent": 10,
+  "max_tokens": 256,
+  "decoding": {
+    "temperature": 0,
+    "seed": 17
+  },
+  "agents": {
+    "debugging": {
+      "n": 10,
+      "token_f1": 0.0739,
+      "exact_match": 0.0,
+      "truncated": 7,
+      "errors": 0,
+      "mean_seconds": 56.4,
+      "static": {
+        "has_diff": 0,
+        "touches_reference_file": 0,
+        "n": 10
+      }
+    },
+    "code-review": {
+      "n": 10,
+      "token_f1": 0.0529,
+      "exact_match": 0.0,
+      "truncated": 5,
+      "errors": 0,
+      "mean_seconds": 39.8,
+      "static": {}
+    },
+    "code-analysis": {
+      "n": 10,
+      "token_f1": 0.0768,
+      "exact_match": 0.0,
+      "truncated": 10,
+      "errors": 0,
+      "mean_seconds": 54.7,
+      "static": {},
+      "vulnerability_detection": {
+        "tp": 5,
+        "fn": 0,
+        "fp": 5,
+        "tn": 0
+      }
+    },
+    "test-generation": {
+      "n": 10,
+      "token_f1": 0.0807,
+      "exact_match": 0.0,
+      "truncated": 8,
+      "errors": 0,
+      "mean_seconds": 61.4,
+      "static": {
+        "valid_python": 1,
+        "has_tests": 1,
+        "imports_reference_module": 0,
+        "n": 10
+      }
+    },
+    "documentation": {
+      "n": 10,
+      "token_f1": 0.1371,
+      "exact_match": 0.0,
+      "truncated": 10,
+      "errors": 0,
+      "mean_seconds": 37.5,
+      "static": {}
+    },
+    "devops": {
+      "n": 10,
+      "token_f1": 0.183,
+      "exact_match": 0.0,
+      "truncated": 0,
+      "errors": 0,
+      "mean_seconds": 8.3,
+      "static": {
+        "bash_syntax_ok": 8,
+        "same_main_command": 2,
+        "n": 10
+      }
+    }
+  },
+  "server_models": {
+    "models": [
+      {
+        "name": "C:/Users/LENOVO/Models/Phi-4-mini-instruct/Phi-4-mini-instruct-Q4_K_M.gguf",
+        "model": "C:/Users/LENOVO/Models/Phi-4-mini-instruct/Phi-4-mini-instruct-Q4_K_M.gguf",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "C:/Users/LENOVO/Models/Phi-4-mini-instruct/Phi-4-mini-instruct-Q4_K_M.gguf",
+        "aliases": [
+          "C:/Users/LENOVO/Models/Phi-4-mini-instruct/Phi-4-mini-instruct-Q4_K_M.gguf"
+        ],
+        "tags": [],
+        "object": "model",
+        "created": 1795547758,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": true,
+          "n_vocab": 200064,
+          "n_ctx": 4096,
+          "n_ctx_train": 131072,
+          "n_embd": 3072,
+          "n_params": 3836021856,
+          "size": 2483623296,
+          "ftype": "Q4_K - Medium"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+- strong: forge
+- generic: LOCAL STUDIO
+- button "forge-ui-demo Open folder":
+  - generic: forge-ui-demo
+  - generic: Open folder
+- generic: LOCAL QWEN
+- generic "Forge navigation":
+  - button "Explorer":
+  - button "Search files":
+  - button "Conversations":
+  - button "Agents":
+  - button "Settings":
+- complementary:
+  - separator "Resize left sidebar"
+  - generic: EXPLORER
+  - button "Open project"
+  - button "Import copy"
+  - text: PROJECT
+  - combobox "Saved projects":
+    - option "Select project" [disabled]
+    - option "forge-ui-demo" [selected]
+    - option "test"
+    - option "sample-frontend-app"
+    - option "project Pr lotfi"
+  - generic: forge-ui-demo
+  - button "New file":
+  - button "New folder":
+  - generic "c:\\users\\lenovo\\downloads\\forge-ui-demo":
+    - strong: c:\users\lenovo\downloads\forge-ui-demo
+    - generic: "5"
+  - tree "Project files":
+    - button "py cart.py":
+      - generic: py
+      - generic: cart.py
+    - button "txt requirements.txt":
+      - generic: txt
+      - generic: requirements.txt
+    - button "py tax.py":
+      - generic: py
+      - generic: tax.py
+    - button "tests":
+      - generic: tests
+- main:
+  - generic "cart.py":
+    - button "py cart.py":
+      - generic: py
+      - generic: cart.py
+    - button "Close cart.py":
+  - generic "tax.py":
+    - button "py tax.py":
+      - generic: py
+      - generic: tax.py
+    - button "Close tax.py":
+  - generic: cart.py
+  - status: Saved
+  - generic: "1"
+  - generic: "2"
+  - generic: "3"
+  - generic: "4"
+  - generic: "5"
+  - generic: "6"
+  - generic: "7"
+  - generic: "8"
+  - generic: "9"
+  - generic: "10"
+  - generic: "11"
+  - generic: "12"
+  - textbox "Edit cart.py":
+    - /placeholder: ""
+    - text: "\"\"\"Tiny shopping cart used to try Forge's UI.\"\"\" def total(prices, discount=0.0): \"\"\"Sum of prices minus a percentage discount (0.0-1.0).\"\"\" subtotal = sum(prices) return subtotal - subtotal * discount def average(prices): return sum(prices) / len(prices)"
+  - separator "Resize terminal panel"
+  - button "Output"
+  - button "Terminal"
+  - button "Hide bottom panel":
+  - paragraph: "[forge] Local workspace ready."
+  - paragraph: "[model] Qwen answers stay on this computer."
+  - paragraph: "[context] cart.py"
+  - generic "GitHub CI — remote results"
+  - complementary:
+    - separator "Resize right sidebar"
+    - strong: Forge
+    - generic "Tools":
+      - generic: Tools
+    - option "Auto · Orchestrator"
+    - option "Code Analysis"
+    - option "Code Review"
+    - option "Debugging"
+    - option "Test Generation"
+    - option "Documentation" [selected]
+    - option "DevOps"
+    - button "New conversation":
+    - combobox "Choose conversation":
+      - option "Write a docstring for average() in cart.py." [selected]
+      - option "Create a file named cart.py that contains only a function hello() returning \"hi\""
+      - option "شرح ليا شنو كيدير هاد الملف، بلا ما تبدّل والو و بلا ما تشغّل حتى حاجة."
+      - option "صايب ليا ملف جديد سميتو tax.py فيه دالة add_vat(price, rate=0.2) كترجع الثمن مع"
+      - 'option "Explain cart.py in detail: what each function does, every edge case (empty list,"'
+    - generic "Read-only sources · 0 attached"
+    - option "Local document" [selected]
+    - option "GitHub issues"
+    - option "Database rows"
+    - paragraph: Write a docstring for average() in cart.py.
+    - generic: python
+    - button "Copy":
+      - text: Copy
+    - code: "def average(prices): \"\"\" Calculate the average price from a list of prices. Args: prices (list of float): A list of prices. Returns: float: The average price. \"\"\" return sum(prices) / len(prices)"
+    - textbox "Message Forge":
+      - /placeholder: Ask Forge anything…
+    - generic "Include cart.py in this conversation":
+      - checkbox "Include selected file"
+      - generic: Attach file
+    - button "Send to Forge" [disabled]:
+    - generic: Qwen 2.5 Coder
+    - generic: ·
+    - generic: Local & private
+- generic: Live
+- generic: c:\users\lenovo\downloads\forge-ui-demo
+- generic: UTF-8
+- generic: PostgreSQL · forg

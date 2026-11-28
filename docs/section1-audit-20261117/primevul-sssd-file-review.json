@@ -1,0 +1,168 @@
+{
+  "scope": "Active PrimeVul SSSD source examples; candidate commit IDs verified in current SSSD upstream and exact file contents fetched from those refs.",
+  "repository": "https://github.com/SSSD/sssd",
+  "summary": {
+    "rows": 98,
+    "train": 98,
+    "validation": 0,
+    "commits": 4,
+    "unique_files": 4,
+    "exact_body_matches": 94,
+    "rows_requiring_patch_preimage_check": 4,
+    "rows_unresolved": 0,
+    "parent_preimage_matches": 4,
+    "rows_provenance_resolved": 98
+  },
+  "commits": {
+    "ed90a20a0f0e936eb00d268080716c0384ffb01d": {
+      "rows": 4,
+      "source_commit_urls": [
+        "https://github.com/SSSD/sssd/commit/ed90a20a0f0e936eb00d268080716c0384ffb01d"
+      ],
+      "exact_commit_verified": true,
+      "files": {
+        "sudosrv.c": {
+          "rows": 4,
+          "full_path": "src/responder/sudo/sudosrv.c",
+          "file_sha256": "36b7adc6ae4651b0f415c2113c0464590bf52516f2ef057d4f3abd9a1c0fc334",
+          "file_bytes": 7598,
+          "header": "/*\n    Authors:\n        Pavel Březina <p***@redhat.com>\n\n    Copyright (C) 2011 Red Hat\n\n    This program is free software; you can redistribute it and/or modify\n    it under the terms of the GNU General Public License as published by\n    the Free Software Foundation; either version 3 of the License, or\n    (at your option) any later version.\n\n    This program is distributed in the hope that it will be useful,\n    but WITHOUT ANY WARRANTY; without even the implied warranty of\n    MERCHANTABI",
+          "exact_body_matches": 3,
+          "requires_patch_preimage_check": [
+            {
+              "id": 202225,
+              "function": "int sudo_process_init(TALLOC_CTX *mem_ctx,"
+            }
+          ],
+          "parent_file_sha256": "2f84310755042ce2a3a1f97f027851ba00edeb380a974e71683359b53f7bd408",
+          "parent_file_bytes": 7502,
+          "parent_preimage_matches": 1,
+          "unmatched_after_parent_check": 0
+        }
+      },
+      "root_COPYING": {
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "bytes": 35147,
+        "opening": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.or"
+      },
+      "source_commit_url_missing_rows": 0,
+      "parent_sha": "a2cc554f438c220b3cc73eb93879dd87795a86cd",
+      "parent_url": "https://github.com/SSSD/sssd/commit/a2cc554f438c220b3cc73eb93879dd87795a86cd",
+      "all_source_rows_provenance_checked": true
+    },
+    "4da27d52078497c5c095f4a4cd9975fe5c83c330": {
+      "rows": 45,
+      "source_commit_urls": [
+        "https://git.fedorahosted.org/cgit/sssd.git/commit/?id=4da27d52078497c5c095f4a4cd9975fe5c83c330"
+      ],
+      "exact_commit_verified": true,
+      "files": {
+        "sdap_async_initgroups.c": {
+          "rows": 45,
+          "full_path": "src/providers/ldap/sdap_async_initgroups.c",
+          "file_sha256": "bab96bf9693e07b72c49bfc3b21c120485d8081de5a3d863a3cac2b2a5f4cbb3",
+          "file_bytes": 104338,
+          "header": "/*\n    SSSD\n\n    Async LDAP Helper routines - initgroups operation\n\n    Copyright (C) Simo Sorce <s***@redhat.com> - 2009\n    Copyright (C) 2010, Ralf Haferkamp <r***@suse.de>, Novell Inc.\n    Copyright (C) Jan Zeleny <j***@redhat.com> - 2011\n\n    This program is free software; you can redistribute it and/or modify\n    it under the terms of the GNU General Public License as published by\n    the Free Software Foundation; either version 3 of the License, or\n    (at your option) any later ve",
+          "exact_body_matches": 44,
+          "requires_patch_preimage_check": [
+            {
+              "id": 204447,
+              "function": "static struct tevent_req *sdap_initgr_rfc2307bis_send("
+            }
+          ],
+          "parent_file_sha256": "9b376c89688a7e7182f279f6610d2dc837c818192c0914a644e2fb56d52d19a3",
+          "parent_file_bytes": 104627,
+          "parent_preimage_matches": 1,
+          "unmatched_after_parent_check": 0
+        }
+      },
+      "root_COPYING": {
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "bytes": 35147,
+        "opening": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.or"
+      },
+      "source_commit_url_missing_rows": 0,
+      "parent_sha": "0b6b4b7669b46d3d0b0ebefbc0e1621965444717",
+      "parent_url": "https://github.com/SSSD/sssd/commit/0b6b4b7669b46d3d0b0ebefbc0e1621965444717",
+      "all_source_rows_provenance_checked": true
+    },
+    "191d7f7ce3de10d9e19eaa0a6ab3319bcd4ca95d": {
+      "rows": 28,
+      "source_commit_urls": [
+        "https://git.fedorahosted.org/cgit/sssd.git/commit/?id=191d7f7ce3de10d9e19eaa0a6ab3319bcd4ca95d"
+      ],
+      "exact_commit_verified": true,
+      "files": {
+        "sdap_async_initgroups_ad.c": {
+          "rows": 28,
+          "full_path": "src/providers/ldap/sdap_async_initgroups_ad.c",
+          "file_sha256": "a27faeed82a171d68148f5485b5d2115d7c5b5a0c193d38a355eb0cb2a55f9a9",
+          "file_bytes": 49049,
+          "header": "/*\n    SSSD\n\n    Authors:\n        Stephen Gallagher <s***@redhat.com>\n\n    Copyright (C) 2012 Red Hat\n\n    This program is free software; you can redistribute it and/or modify\n    it under the terms of the GNU General Public License as published by\n    the Free Software Foundation; either version 3 of the License, or\n    (at your option) any later version.\n\n    This program is distributed in the hope that it will be useful,\n    but WITHOUT ANY WARRANTY; without even the implied warranty of\n ",
+          "exact_body_matches": 27,
+          "requires_patch_preimage_check": [
+            {
+              "id": 210921,
+              "function": "sdap_ad_tokengroups_get_posix_members(TALLOC_CTX *mem_ctx,"
+            }
+          ],
+          "parent_file_sha256": "f6d09a1fabc35a2e70e0224460519d8bf1a96604cf21a6c6466183c9f49d9a15",
+          "parent_file_bytes": 49325,
+          "parent_preimage_matches": 1,
+          "unmatched_after_parent_check": 0
+        }
+      },
+      "root_COPYING": {
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "bytes": 35147,
+        "opening": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.or"
+      },
+      "source_commit_url_missing_rows": 0,
+      "parent_sha": "4da27d52078497c5c095f4a4cd9975fe5c83c330",
+      "parent_url": "https://github.com/SSSD/sssd/commit/4da27d52078497c5c095f4a4cd9975fe5c83c330",
+      "all_source_rows_provenance_checked": true
+    },
+    "fffdae81651b460f3d2c119c56d5caa09b4de42a": {
+      "rows": 21,
+      "source_commit_urls": [
+        "http://git.fedorahosted.org/git/?p=sssd.git;a=commitdiff;h=fffdae81651b460f3d2c119c56d5caa09b4de42a"
+      ],
+      "exact_commit_verified": true,
+      "files": {
+        "krb5_auth.c": {
+          "rows": 21,
+          "full_path": "src/providers/krb5/krb5_auth.c",
+          "file_sha256": "303f90ac5823a033c84438b523155008696a92b49c0fcee3c8c7bc6831b3dd24",
+          "file_bytes": 38837,
+          "header": "/*\n    SSSD\n\n    Kerberos 5 Backend Module\n\n    Authors:\n        Sumit Bose <s***@redhat.com>\n\n    Copyright (C) 2009-2010 Red Hat\n\n    This program is free software; you can redistribute it and/or modify\n    it under the terms of the GNU General Public License as published by\n    the Free Software Foundation; either version 3 of the License, or\n    (at your option) any later version.\n\n    This program is distributed in the hope that it will be useful,\n    but WITHOUT ANY WARRANTY; without even",
+          "exact_body_matches": 20,
+          "requires_patch_preimage_check": [
+            {
+              "id": 210923,
+              "function": "static void krb5_save_ccname_done(struct tevent_req *req)"
+            }
+          ],
+          "parent_file_sha256": "277909b40f6e05ac496c62400546e2879714d90ba721ca0bbbc4798fffdc10b7",
+          "parent_file_bytes": 38484,
+          "parent_preimage_matches": 1,
+          "unmatched_after_parent_check": 0
+        }
+      },
+      "root_COPYING": {
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "bytes": 35147,
+        "opening": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.or"
+      },
+      "source_commit_url_missing_rows": 0,
+      "parent_sha": "5f0838ccee6c27e784cc9ac80b2dc153769fbe10",
+      "parent_url": "https://github.com/SSSD/sssd/commit/5f0838ccee6c27e784cc9ac80b2dc153769fbe10",
+      "all_source_rows_provenance_checked": true
+    }
+  },
+  "limitations": [
+    "Three historical Fedora-hosted source URLs were resolved using exact commit IDs in the current SSSD upstream.",
+    "Four source basenames resolve to canonical paths in the SSSD repository; exact-ref file bodies were checked and four divergent examples match their exact parent files.",
+    "COPYING and file header notices are recorded, but final per-file legal clearance and semantic review remain pending."
+  ],
+  "unresolved": []
+}

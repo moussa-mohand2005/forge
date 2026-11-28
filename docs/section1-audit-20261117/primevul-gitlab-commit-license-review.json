@@ -1,0 +1,639 @@
+[
+  {
+    "url": "https://gitlab.com/cryptsetup/cryptsetup",
+    "commit": "52f5cb8cedf22fb3e14c744814ec8af7614146c7",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                    GNU GENERAL PUBLIC LICENSE                        Version 2, June 1991   Copyright (C) 1989, 1991 Free Software Foundation, Inc.,  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA",
+        "lines": 354,
+        "response_text_sha256_utf8_reencoded": "3b01a7ffa1a0fd84398b1db92273e745765408feb001d775453be5abc806c240"
+      },
+      {
+        "path": "COPYING.LGPL",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 517,
+        "response_text_sha256_utf8_reencoded": "83bbab9049a3a1c25b990ef2f530ee596acdb986207b566b892bac4a3bf0e602"
+      },
+      {
+        "path": "lib/crypto_backend/argon2/LICENSE",
+        "spdx": "",
+        "opening": "     CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS INFORMATION ON AN \"AS",
+        "lines": 30,
+        "response_text_sha256_utf8_reencoded": "3be2b044aa2bc0a37409ca20232de7a380a176f246294b9849618d735f3e4580"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.com/federicomenaquintero/bzip2",
+    "commit": "74de1e2e6ffc9d51ef9824db71a8ffee5962cdbc",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": " --------------------------------------------------------------------------  This program, \"bzip2\", the associated library \"libbzip2\", and all documentation, are copyright (C) 1996-2010 Julian R Seward.  All",
+        "lines": 42,
+        "response_text_sha256_utf8_reencoded": "d2bc470d642465ff579dd1bc325e89c954b72b1ba0677fedaf56e6ea3eb40c39"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.com/graphviz/graphviz",
+    "commit": "839085f8026afd6f6920a0c31ad2a9d880d97932",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "epl-v10.txt",
+        "lines": 1,
+        "response_text_sha256_utf8_reencoded": "2ab3d95db12b219307688f163e8488a78c07566a52092c598e17fefcac97a225"
+      },
+      {
+        "path": "LICENSE",
+        "spdx": "",
+        "opening": "Eclipse Public License - v 1.0  THE ACCOMPANYING PROGRAM IS PROVIDED UNDER THE TERMS OF THIS ECLIPSE PUBLIC LICENSE (\"AGREEMENT\"). ANY USE, REPRODUCTION OR DISTRIBUTION OF THE PROGRAM CONSTITUTES RECIPIENT'S ACCEPTANCE O",
+        "lines": 198,
+        "response_text_sha256_utf8_reencoded": "43e2acf2ad5c929baeb4f09b40281bfa4b4944e787839e85843935388f1baf19"
+      },
+      {
+        "path": "contrib/java-dot/license.txt",
+        "spdx": "",
+        "opening": "Copyright 2003 Universit�t Karlsruhe (TH), Germany. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "lines": 31,
+        "response_text_sha256_utf8_reencoded": "9713f6666121393d28f56ee68b099279fcb1bf899624f4936342568bc05f4ff4"
+      },
+      {
+        "path": "debian/copyright",
+        "spdx": "",
+        "opening": "This package was originally debianized by Stephen M Moraco <s***@debian.org>  on Fri, 31 Dec 1999 15:37:17 -0700.  It was downloaded from http://www.graphviz.org/ ",
+        "lines": 120,
+        "response_text_sha256_utf8_reencoded": "e54c0185cea3c3e5f4d4d08961c7210fa7cd46245a3e176ddf1177fc88dbe827"
+      },
+      {
+        "path": "lib/rbtree/LICENSE",
+        "spdx": "",
+        "opening": " Redistribution and use in source and binary forms, with or without modification, are permitted provided that neither the name of Emin Martinian nor the names of any contributors are be used to endorse or promote product",
+        "lines": 18,
+        "response_text_sha256_utf8_reencoded": "c95fee6c59efc3868e04ba45284a6adf12bb4f32da4591c885783d40db8f74e0"
+      },
+      {
+        "path": "macosx/build/English.lproj/License.rtf",
+        "spdx": "",
+        "opening": "{\\rtf1\\ansi\\ansicpg1252\\cocoartf1038\\cocoasubrtf350 {\\fonttbl\\f0\\fnil\\fcharset0 LucidaGrande;\\f1\\fswiss\\fcharset0 ArialMT;} {\\colortbl;\\red255\\green255\\blue255;\\red255\\green0\\blue0;\\red0\\green110\\blue0;} \\paperw11900\\pap",
+        "lines": 70,
+        "response_text_sha256_utf8_reencoded": "d6e672a484ae914cd52018a82e572883b5b5e29ff45f7847e317fd210110d65f"
+      },
+      {
+        "path": "plugin.demo/xgtk/COPYING",
+        "spdx": "",
+        "opening": "Common Public License Version 1.0  THE ACCOMPANYING PROGRAM IS PROVIDED UNDER THE TERMS OF THIS COMMON PUBLIC LICENSE (\"AGREEMENT\"). ANY USE, REPRODUCTION OR DISTRIBUTION OF THE PROGRAM CONSTITUTES RECIPIENT'S ACCEPTANCE",
+        "lines": 213,
+        "response_text_sha256_utf8_reencoded": "fe6affe4849c103e68723ff6c2939aed0151ff5a89ca8d0c91d861c90bdc5265"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.com/gsasl/gsasl",
+    "commit": "796e4197f696261c1f872d7576371232330bcc30",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                    GNU GENERAL PUBLIC LICENSE                        Version 3, 29 June 2007   Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>  Everyone is permitted to copy and distribute verbatim ",
+        "lines": 674,
+        "response_text_sha256_utf8_reencoded": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+      },
+      {
+        "path": "COPYING.LIB",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.com/libssh/libssh-mirror",
+    "commit": "10b3ebbe61a7031a3dae97f05834442220447181",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE \t\t       Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.      59 Temple Place, Suite 330, Boston, MA  02111-1307  USA",
+        "lines": 469,
+        "response_text_sha256_utf8_reencoded": "afde2b6cbbebf5d8c89cf005f82c27520609ec86a8b2797a22050ad3ef3d0849"
+      },
+      {
+        "path": "cmake/Modules/COPYING-CMAKE-SCRIPTS",
+        "spdx": "",
+        "opening": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:  1. Redistributions of source code must retain the copyright",
+        "lines": 22,
+        "response_text_sha256_utf8_reencoded": "8c33ed647ccfaa4e682ffe56b677f4d5d0dc51e2ccc40038015df784c7be51dd"
+      },
+      {
+        "path": "doc/that_style/LICENSE",
+        "spdx": "",
+        "opening": "MIT License  Copyright (c) 2017 Jan-Lukas Wynen  Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "lines": 21,
+        "response_text_sha256_utf8_reencoded": "c83f9938710b9697130e1a5274fffcffa4cae5892d92acbee9e085b7eef488a4"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.com/libssh/libssh-mirror",
+    "commit": "2782cb0495b7450bd8fe43ce4af886b66fea6c40",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE \t\t       Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.      59 Temple Place, Suite 330, Boston, MA  02111-1307  USA",
+        "lines": 469,
+        "response_text_sha256_utf8_reencoded": "afde2b6cbbebf5d8c89cf005f82c27520609ec86a8b2797a22050ad3ef3d0849"
+      },
+      {
+        "path": "cmake/Modules/COPYING-CMAKE-SCRIPTS",
+        "spdx": "",
+        "opening": "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:  1. Redistributions of source code must retain the copyright",
+        "lines": 22,
+        "response_text_sha256_utf8_reencoded": "8c33ed647ccfaa4e682ffe56b677f4d5d0dc51e2ccc40038015df784c7be51dd"
+      },
+      {
+        "path": "doc/that_style/LICENSE",
+        "spdx": "",
+        "opening": "MIT License  Copyright (c) 2017 Jan-Lukas Wynen  Permission is hereby granted, free of charge, to any person obtaining a copy",
+        "lines": 21,
+        "response_text_sha256_utf8_reencoded": "c83f9938710b9697130e1a5274fffcffa4cae5892d92acbee9e085b7eef488a4"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.com/soundtouch/soundtouch",
+    "commit": "a1c400eb2cff849c0e5f9d6916d69ffea3ad2c85",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING.TXT",
+        "spdx": "",
+        "opening": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE \t\t       Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.      59 Temple Place, Suite 330, Boston, MA  02111-1307  USA",
+        "lines": 458,
+        "response_text_sha256_utf8_reencoded": "6b73f6327136a924821ec044bbd9f17cf8677faf2f2a2b1366a9fff6188c9688"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/libbsd/libbsd",
+    "commit": "9d917aad37778a9f4a96ba358415f077f3f36f3b",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/  Files:  * Copyright:",
+        "lines": 623,
+        "response_text_sha256_utf8_reencoded": "883e0350158c2dae4c0865038d5005ef8b7445e318d318a888f6881ba310b0eb"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/libbsd/libbsd",
+    "commit": "c8f0723d2b4520bdd6b9eb7c3e7976de726d7ff7",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/  Files:  * Copyright:",
+        "lines": 553,
+        "response_text_sha256_utf8_reencoded": "97172c9731189eaaccfc26733f559ec02c7b9d4956e3953d5c9e9c2be2e90d2f"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager",
+    "commit": "420784e342da4883f6debdfe10cde68507b10d27",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                    GNU GENERAL PUBLIC LICENSE                        Version 2, June 1991   Copyright (C) 1989, 1991 Free Software Foundation, Inc.,  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA",
+        "lines": 339,
+        "response_text_sha256_utf8_reencoded": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+      },
+      {
+        "path": "COPYING.GFDL",
+        "spdx": "",
+        "opening": "                GNU Free Documentation License                    Version 1.1, March 2000   Copyright (C) 2000  Free Software Foundation, Inc.      51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA",
+        "lines": 355,
+        "response_text_sha256_utf8_reencoded": "024b307195388b09b0e36ca4ffca2515d8b8fe6bbfe6d34b399adcbae46829e7"
+      },
+      {
+        "path": "COPYING.LGPL",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager",
+    "commit": "78ce088843d59d4494965bfc40b30a2e63d065f6",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "Unless a COPYING file in a subdirectory or file-specific license headers specify a different license, the following applies to all files in this directory and all subdirectories.  This program is free software; you can r",
+        "lines": 351,
+        "response_text_sha256_utf8_reencoded": "af4c77711459d454b764912f199794cccee1e2174f5de3404357ae978b5f969b"
+      },
+      {
+        "path": "libnm-util/COPYING",
+        "spdx": "",
+        "opening": "This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your ",
+        "lines": 488,
+        "response_text_sha256_utf8_reencoded": "0086f452cbba0c7a8dea087d942ffd9610ea1bbc4bf6770606d0edfb815b7206"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/polkit/polkit",
+    "commit": "a04d13affe0fa53ff618e07aa8f57f4c0e3b9b81",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                  GNU LIBRARY GENERAL PUBLIC LICENSE                        Version 2, June 1991   Copyright (C) 1991 Free Software Foundation, Inc.                     59 Temple Place, Suite 330, Boston, MA  02111-1307 ",
+        "lines": 482,
+        "response_text_sha256_utf8_reencoded": "81863d549823ddb5a8a2043483624e686e5cf43c1ed5019edc375d029885db1f"
+      },
+      {
+        "path": "test/mocklibc/COPYING",
+        "spdx": "",
+        "opening": "                                  Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "lines": 202,
+        "response_text_sha256_utf8_reencoded": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/polkit/polkit",
+    "commit": "bc7ffad53643a9c80231fc41f5582d6a8931c32c",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                  GNU LIBRARY GENERAL PUBLIC LICENSE                        Version 2, June 1991   Copyright (C) 1991 Free Software Foundation, Inc.                     59 Temple Place, Suite 330, Boston, MA  02111-1307 ",
+        "lines": 482,
+        "response_text_sha256_utf8_reencoded": "81863d549823ddb5a8a2043483624e686e5cf43c1ed5019edc375d029885db1f"
+      },
+      {
+        "path": "test/mocklibc/COPYING",
+        "spdx": "",
+        "opening": "                                  Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "lines": 202,
+        "response_text_sha256_utf8_reencoded": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/spice-common",
+    "commit": "404d74782c8b5e57d146c5bf3118bb41bf3378e4",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "d9c904abd0ead61b3fbaef0a609285548076ff9c3f814cc1cf019c5d7150736d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/spice-common",
+    "commit": "762e0abae36033ccde658fd52d3235887b60862d",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "d9c904abd0ead61b3fbaef0a609285548076ff9c3f814cc1cf019c5d7150736d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/spice-common",
+    "commit": "b24fe6b66b86e601c725d30f00c37e684b6395b6",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "d9c904abd0ead61b3fbaef0a609285548076ff9c3f814cc1cf019c5d7150736d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/spice-common",
+    "commit": "bb15d4815ab586b4c4a20f4a565970a44824c42c",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "d9c904abd0ead61b3fbaef0a609285548076ff9c3f814cc1cf019c5d7150736d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/spice-common",
+    "commit": "ef1b6ff7b82e15d759e5415b8e35b92bb1a4c206",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "d9c904abd0ead61b3fbaef0a609285548076ff9c3f814cc1cf019c5d7150736d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/usbredir",
+    "commit": "03c519ff5831ba75120e00ebebbf1d5a1f7220ab",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "                    GNU GENERAL PUBLIC LICENSE                        Version 2, June 1991   Copyright (C) 1989, 1991 Free Software Foundation, Inc.,  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA",
+        "lines": 339,
+        "response_text_sha256_utf8_reencoded": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+      },
+      {
+        "path": "COPYING.LIB",
+        "spdx": "",
+        "opening": "                  GNU LESSER GENERAL PUBLIC LICENSE                        Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  US",
+        "lines": 502,
+        "response_text_sha256_utf8_reencoded": "d9c904abd0ead61b3fbaef0a609285548076ff9c3f814cc1cf019c5d7150736d"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "1703b9f3435079d3c6021e1ee2ec34fd4978103d",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "2fcfcc49f3b1be854bb9085993a01d17c62acf60",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "388b303c62aa35a245f1704211a023440ad2c488",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "8c29f1607a31dac0911e45a0dd3d74173822b3c9",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "8d2e02ae650f00c4a53deb625211a0527126c605",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "acdaaadcb3d85c61fd43669fc5dddf0f8c3f911d",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "b469da1430cdcee06e31c6251b83aede072a1ff0",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "commit": "dbf72805fd9d7b1846fe9a11b46f3994bfc27fea",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "The following is the 'standard copyright' agreed upon by most contributors, and is currently the canonical license preferred by the X.Org Foundation. This is a slight variant of the common MIT license form published by t",
+        "lines": 942,
+        "response_text_sha256_utf8_reencoded": "ebd542b775e774a0975160fd5b743ebbcc5fcd77bda2850c503f227cea4f6b51"
+      },
+      {
+        "path": "src/xlibi18n/lcUniConv/COPYRIGHT",
+        "spdx": "",
+        "opening": "This notice applies to the files in this directory. They are taken from the libiconv-1.1 package, which is covered by the LGPL license. The files in this directory have been placed under the following copyright, with per",
+        "lines": 39,
+        "response_text_sha256_utf8_reencoded": "728ac3013080e002b679a9ff9239b2d7357b4f4a7485b56112bfda9d80a0e95a"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.gnome.org/GNOME/gnome-bluetooth",
+    "commit": "6b5086d42ea64d46277f3c93b43984f331d12f89",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "\t\t    GNU GENERAL PUBLIC LICENSE \t\t       Version 2, June 1991   Copyright (C) 1989, 1991 Free Software Foundation, Inc.                        51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA",
+        "lines": 340,
+        "response_text_sha256_utf8_reencoded": "b6babac7d1a5ba50e2896fe989ee2f8f83823909bee8a010a4ca0ff76a316501"
+      },
+      {
+        "path": "COPYING.LIB",
+        "spdx": "",
+        "opening": "\t\t  GNU LESSER GENERAL PUBLIC LICENSE \t\t       Version 2.1, February 1999   Copyright (C) 1991, 1999 Free Software Foundation, Inc.      51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA",
+        "lines": 504,
+        "response_text_sha256_utf8_reencoded": "ad2eec519ebd4b5df86ea84dff24ae3bfa2edea846a703b58902dd221ae375db"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.gnome.org/GNOME/gthumb",
+    "commit": "14860321ce3235d420498c4f81f21003d1fb78f4",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "\t\t    GNU GENERAL PUBLIC LICENSE \t\t       Version 2, June 1991   Copyright (C) 1989, 1991 Free Software Foundation, Inc.      51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA",
+        "lines": 340,
+        "response_text_sha256_utf8_reencoded": "87a64d0d4e4bd58966a61692360ac5eb0a0db1d3fcae4995a1a940e6377afb95"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.gnome.org/GNOME/NetworkManager-vpnc",
+    "commit": "07ac18a32b4e361a27ef48ac757d36cbb46e8e12",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option)",
+        "lines": 347,
+        "response_text_sha256_utf8_reencoded": "20d7f8094adfb1bf5a1e30c71ca1da6d62c36150645871cae85620dc75f211f2"
+      }
+    ]
+  },
+  {
+    "url": "https://gitlab.matrix.org/matrix-org/olm",
+    "commit": "ccc0d122ee1b4d5e5ca4ec1432086be17d5f901b",
+    "state": "fetched",
+    "license_files": [
+      {
+        "path": "LICENSE",
+        "spdx": "",
+        "opening": "                                  Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "lines": 177,
+        "response_text_sha256_utf8_reencoded": "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9"
+      },
+      {
+        "path": "lib/curve25519-donna/LICENSE.md",
+        "spdx": "",
+        "opening": "Copyright 2008, Google Inc. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "lines": 46,
+        "response_text_sha256_utf8_reencoded": "43d1d8ed2c5c64e84b6fabc8d3c24a29247427b6d1865fdfd4ff056a1fdeba78"
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "benchmark": "ronantakizawa/codereview-bench",
+  "revision": "a3f489693c9a5adce3487956d2bbfb49db4f5db6",
+  "benchmark_test_rows_scanned": 6126,
+  "benchmark_test_unique_review_keys": 3063,
+  "benchmark_test_unique_repositories": 115,
+  "candidate_unique_repositories": {
+    "train": 315,
+    "validation": 149,
+    "test": 153
+  },
+  "shared_repositories_with_benchmark_test": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "candidate_rows_from_benchmark_test_repositories": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "exact_content_matches_with_benchmark_test": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "benchmark_files": {
+    "data/code-editing/test/test-00000-of-00001.parquet": {
+      "local_file": "datasets\\codereview-bench-test-source-20261118\\data\\code-editing\\test\\test-00000-of-00001.parquet",
+      "bytes": 5111295,
+      "sha256": "0f38acb903a5b733acd641031089c6f1aadf237d5d8a517c02b154563cc096b9"
+    },
+    "data/comment-generation/test/test-00000-of-00001.parquet": {
+      "local_file": "datasets\\codereview-bench-test-source-20261118\\data\\comment-generation\\test\\test-00000-of-00001.parquet",
+      "bytes": 5111295,
+      "sha256": "42f61d3acef476d8d7e9c9b82b13d5a902b00331621427b2b4cf88c496774771"
+    }
+  },
+  "matching_policy": "normalized exact repo_name + file_path + diff_context + reviewer_comment",
+  "interpretation": "Exact key matches identify reused examples; shared repo counts identify project-level overlap.",
+  "audit_mutates_candidate": false,
+  "exclusion_applied": true,
+  "exclusion_repository_list_sha256": "7371c2e3653b70b2c149f83ee8077d7a953615f8ed5bfeb7b8f55739fe0ef8be"
+}

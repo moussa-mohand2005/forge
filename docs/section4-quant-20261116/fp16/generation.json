@@ -1,0 +1,66 @@
+{
+  "label": "fp16",
+  "model": "qwen2.5-coder-7b-instruct-fp16.gguf",
+  "model_bytes": 15237853184,
+  "threads": 8,
+  "context": 4096,
+  "temperature": 0,
+  "seed": 17,
+  "tasks": [
+    {
+      "id": "clamp",
+      "status": "failed",
+      "error": "ReadError",
+      "seconds": 216.13
+    },
+    {
+      "id": "is_palindrome",
+      "status": "failed",
+      "error": "ConnectError",
+      "seconds": 2.06
+    },
+    {
+      "id": "merge_intervals",
+      "status": "failed",
+      "error": "ConnectError",
+      "seconds": 2.05
+    },
+    {
+      "id": "fib",
+      "status": "failed",
+      "error": "ConnectError",
+      "seconds": 2.06
+    },
+    {
+      "id": "parse_kv",
+      "status": "failed",
+      "error": "ConnectError",
+      "seconds": 2.07
+    },
+    {
+      "id": "rle_encode",
+      "status": "failed",
+      "error": "ConnectError",
+      "seconds": 2.04
+    },
+    {
+      "id": "second_largest",
+      "status": "failed",
+      "error": "ConnectError",
+      "seconds": 2.1
+    },
+    {
+      "id": "flatten",
+      "status": "failed",
+      "error": "ConnectError",
+      "seconds": 2.04
+    }
+  ],
+  "load_seconds": 47.6,
+  "rss_after_load_bytes": 12231958528,
+  "generation_complete": false,
+  "peak_rss_bytes": 12840411136,
+  "mean_output_tokens_per_second": null,
+  "mean_prompt_tokens_per_second": null,
+  "total_generation_seconds": 230.5
+}

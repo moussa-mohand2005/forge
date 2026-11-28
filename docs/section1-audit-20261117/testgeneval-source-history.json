@@ -1,0 +1,11 @@
+{
+  "dataset": "kjain14/testgeneval",
+  "data_bearing_revision": "b1d85082bcedf9cc3bfde4191f912c20bd2ab428",
+  "data_bearing_revision_url": "https://huggingface.co/datasets/kjain14/testgeneval/commit/b1d85082bcedf9cc3bfde4191f912c20bd2ab428",
+  "initial_revision": "831b739e653ddc5d6faf501f93cd983b6f6620ab",
+  "initial_revision_url": "https://huggingface.co/datasets/kjain14/testgeneval/commit/831b739e653ddc5d6faf501f93cd983b6f6620ab",
+  "source_history_observation": "HF history shows two commits dated 2024-10-01. Initial commit contains only .gitattributes; the later commit adds the README and all parquet files. No later commits are shown on main.",
+  "preparation_notebook": "datasets/test-generation/prepare-test-generation.ipynb calls load_dataset(SOURCE) without a revision argument.",
+  "conclusion": "The data-bearing revision is reconstructed with high confidence as the only revision containing the dataset files, but the original preparation did not record a resolved commit SHA; this is source-history evidence, not a run-time lock. Dataset and embedded repository licenses remain unresolved.",
+  "checked_on": "2026-11-18"
+}

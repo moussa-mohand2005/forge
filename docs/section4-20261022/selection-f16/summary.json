@@ -1,0 +1,110 @@
+[
+  {
+    "variant": "original",
+    "repetition": 0,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 35554.656,
+    "case": "explain"
+  },
+  {
+    "variant": "original",
+    "repetition": 0,
+    "actual": "file_changes",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 16652.723,
+    "case": "darija-create"
+  },
+  {
+    "variant": "original",
+    "repetition": 0,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 16445.847,
+    "case": "quoted"
+  },
+  {
+    "variant": "candidate",
+    "repetition": 0,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 35437.203,
+    "case": "explain"
+  },
+  {
+    "variant": "candidate",
+    "repetition": 0,
+    "actual": "file_changes",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 19130.396,
+    "case": "darija-create"
+  },
+  {
+    "variant": "candidate",
+    "repetition": 0,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 18742.446,
+    "case": "quoted"
+  },
+  {
+    "variant": "candidate",
+    "repetition": 1,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 9922.938,
+    "case": "explain"
+  },
+  {
+    "variant": "candidate",
+    "repetition": 1,
+    "actual": "file_changes",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 18293.654,
+    "case": "darija-create"
+  },
+  {
+    "variant": "candidate",
+    "repetition": 1,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 17191.212,
+    "case": "quoted"
+  },
+  {
+    "variant": "original",
+    "repetition": 1,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 9827.391,
+    "case": "explain"
+  },
+  {
+    "variant": "original",
+    "repetition": 1,
+    "actual": "file_changes",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 19554.845,
+    "case": "darija-create"
+  },
+  {
+    "variant": "original",
+    "repetition": 1,
+    "actual": "reply",
+    "correct": true,
+    "status": "completed",
+    "elapsed_ms": 15347.69,
+    "case": "quoted"
+  }
+]

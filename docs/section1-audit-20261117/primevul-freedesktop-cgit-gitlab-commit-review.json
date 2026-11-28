@@ -1,0 +1,663 @@
+{
+  "scope": "Active PrimeVul records whose source project URLs use cgit.freedesktop.org, checked against GitLab freedesktop API.",
+  "repositories": {
+    "https://cgit.freedesktop.org/xorg/lib/libXfont/commit/?id=d11ee5886e9d9ec610051a206b135a4cdc1e09a0": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libXfont/commit/?id=d11ee5886e9d9ec610051a206b135a4cdc1e09a0",
+      "gitlab_path_attempted": "xorg/lib/libxfont",
+      "rows": 46,
+      "commits": {
+        "d11ee5886e9d9ec610051a206b135a4cdc1e09a0": {
+          "rows": 7,
+          "splits": {
+            "train": 7
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXfont/commit/?id=d11ee5886e9d9ec610051a206b135a4cdc1e09a0",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 12,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 13424,
+              "sha256": "97e413bb4962bbb5773085cd5405502bf1d4eadeaf98ff5be015eacacc840462",
+              "excerpt": "Copyright © 2007 Red Hat, Inc\nCopyright (c) 2008, 2009, Oracle and/or its affiliates. All rights reserved.\n\nPermission is hereby granted, f"
+            }
+          }
+        },
+        "d1e670a4a8704b8708e493ab6155589bcd570608": {
+          "rows": 13,
+          "splits": {
+            "train": 13
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXfont/commit/?id=d1e670a4a8704b8708e493ab6155589bcd570608",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 12,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 13424,
+              "sha256": "97e413bb4962bbb5773085cd5405502bf1d4eadeaf98ff5be015eacacc840462",
+              "excerpt": "Copyright © 2007 Red Hat, Inc\nCopyright (c) 2008, 2009, Oracle and/or its affiliates. All rights reserved.\n\nPermission is hereby granted, f"
+            }
+          }
+        },
+        "5bf703700ee4a5d6eae20da07cb7a29369667aef": {
+          "rows": 18,
+          "splits": {
+            "train": 18
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXfont/commit/?id=5bf703700ee4a5d6eae20da07cb7a29369667aef",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 9,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 11953,
+              "sha256": "aa1003ed711b30ee41b9ac8752556fc19a8a8144c70d89277703ce0d75a40518",
+              "excerpt": "Copyright (c) 1997 by Mark Leisher\nCopyright (c) 1998-2003 by Juliusz Chroboczek\n\nPermission is hereby granted, free of charge, to any perso"
+            }
+          }
+        },
+        "4d024ac10f964f6bd372ae0dd14f02772a6e5f63": {
+          "rows": 8,
+          "splits": {
+            "train": 8
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXfont/commit/?id=4d024ac10f964f6bd372ae0dd14f02772a6e5f63",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 12,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 13424,
+              "sha256": "97e413bb4962bbb5773085cd5405502bf1d4eadeaf98ff5be015eacacc840462",
+              "excerpt": "Copyright © 2007 Red Hat, Inc\nCopyright (c) 2008, 2009, Oracle and/or its affiliates. All rights reserved.\n\nPermission is hereby granted, f"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libxfont",
+      "gitlab_project_id": 716
+    },
+    "https://cgit.freedesktop.org/drm/drm-misc/commit/?id=9f1f1a2dab38d4ce87a13565cf4dc1b73bef3a5f": {
+      "project_url": "https://cgit.freedesktop.org/drm/drm-misc/commit/?id=9f1f1a2dab38d4ce87a13565cf4dc1b73bef3a5f",
+      "gitlab_path_attempted": "drm/drm-misc",
+      "rows": 6,
+      "commits": {
+        "9f1f1a2dab38d4ce87a13565cf4dc1b73bef3a5f": {
+          "rows": 6,
+          "splits": {
+            "train": 6
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/drm/drm-misc/commit/?id=9f1f1a2dab38d4ce87a13565cf4dc1b73bef3a5f",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 423,
+              "sha256": "ee5808b032a67f587d3541099d46de34f5bec8cd5976114ba07f1299ee6001ff",
+              "excerpt": "The Linux Kernel is provided under:\n\n\tSPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note\n\nBeing under the terms of the GNU General Public Licens"
+            }
+          },
+          "error": "project lookup failed",
+          "root_entries_checked": 35,
+          "root_legal_files": [
+            "COPYING"
+          ]
+        }
+      },
+      "gitlab_project_id": 4520,
+      "gitlab_path": "drm/misc/kernel"
+    },
+    "https://cgit.freedesktop.org/accountsservice/commit/?id=f9abd359f71a5bce421b9ae23432f539a067847a": {
+      "project_url": "https://cgit.freedesktop.org/accountsservice/commit/?id=f9abd359f71a5bce421b9ae23432f539a067847a",
+      "gitlab_path_attempted": "accountsservice",
+      "rows": 79,
+      "commits": {
+        "f9abd359f71a5bce421b9ae23432f539a067847a": {
+          "rows": 52,
+          "splits": {
+            "train": 52
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/accountsservice/commit/?id=f9abd359f71a5bce421b9ae23432f539a067847a",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 16,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 35147,
+              "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+              "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation,"
+            }
+          }
+        },
+        "bd51aa4cdac380f55d607f4ffdf2ab3c00d08721": {
+          "rows": 19,
+          "splits": {
+            "train": 19
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/accountsservice/commit/?id=bd51aa4cdac380f55d607f4ffdf2ab3c00d08721",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 15,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 35147,
+              "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+              "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation,"
+            }
+          }
+        },
+        "26213aa0e0d8dca5f36cc23f6942525224cbe9f5": {
+          "rows": 8,
+          "splits": {
+            "train": 8
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/accountsservice/commit/?id=26213aa0e0d8dca5f36cc23f6942525224cbe9f5",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 15,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 35147,
+              "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+              "excerpt": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation,"
+            }
+          }
+        }
+      },
+      "gitlab_path": "accountsservice/accountsservice",
+      "gitlab_project_id": 838
+    },
+    "https://cgit.freedesktop.org/xorg/lib/libXvMC/commit/?id=2cd95e7da8367cccdcdd5c9b160012d1dec5cbdb": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libXvMC/commit/?id=2cd95e7da8367cccdcdd5c9b160012d1dec5cbdb",
+      "gitlab_path_attempted": "xorg/lib/libxvmc",
+      "rows": 11,
+      "commits": {
+        "2cd95e7da8367cccdcdd5c9b160012d1dec5cbdb": {
+          "rows": 11,
+          "splits": {
+            "train": 11
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXvMC/commit/?id=2cd95e7da8367cccdcdd5c9b160012d1dec5cbdb",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 11,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 1092,
+              "sha256": "b7c709df281675a07eb60a71c5fa2599d1ef538eb79ae7ad6e774b10e4a804c4",
+              "excerpt": "Copyright (c) 2004 The Unichrome project. All rights reserved.\n\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncop"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libxvmc",
+      "gitlab_project_id": 734
+    },
+    "https://cgit.freedesktop.org/xorg/lib/libXfixes/commit/?id=61c1039ee23a2d1de712843bed3480654d7ef42e": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libXfixes/commit/?id=61c1039ee23a2d1de712843bed3480654d7ef42e",
+      "gitlab_path_attempted": "xorg/lib/libxfixes",
+      "rows": 20,
+      "commits": {
+        "61c1039ee23a2d1de712843bed3480654d7ef42e": {
+          "rows": 20,
+          "splits": {
+            "train": 20
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXfixes/commit/?id=61c1039ee23a2d1de712843bed3480654d7ef42e",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 11,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 2232,
+              "sha256": "d64e671ffeb483d4543f98c842788ab34c77427e27d83d6b082065a4438d4885",
+              "excerpt": "\nCopyright © 2001,2003 Keith Packard\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any pur"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libxfixes",
+      "gitlab_project_id": 715
+    },
+    "https://cgit.freedesktop.org/xorg/lib/libXv/commit/?id=d9da580b46a28ab497de2e94fdc7b9ff953dab17": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libXv/commit/?id=d9da580b46a28ab497de2e94fdc7b9ff953dab17",
+      "gitlab_path_attempted": "xorg/lib/libxv",
+      "rows": 3,
+      "commits": {
+        "d9da580b46a28ab497de2e94fdc7b9ff953dab17": {
+          "rows": 3,
+          "splits": {
+            "train": 3
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXv/commit/?id=d9da580b46a28ab497de2e94fdc7b9ff953dab17",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 11,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 2240,
+              "sha256": "4fac4d581d00f11c459d68b7cb970f3d4e5a5bbfb53784d85f59a90076280301",
+              "excerpt": "Copyright 1991 by Digital Equipment Corporation, Maynard, Massachusetts,\nand the Massachusetts Institute of Technology, Cambridge, Massachus"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libxv",
+      "gitlab_project_id": 733
+    },
+    "https://cgit.freedesktop.org/xorg/lib/libXpm/commit/?id=d1167418f0fd02a27f617ec5afd6db053afbe185": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libXpm/commit/?id=d1167418f0fd02a27f617ec5afd6db053afbe185",
+      "gitlab_path_attempted": "xorg/lib/libxpm",
+      "rows": 5,
+      "commits": {
+        "d1167418f0fd02a27f617ec5afd6db053afbe185": {
+          "rows": 5,
+          "splits": {
+            "train": 5
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXpm/commit/?id=d1167418f0fd02a27f617ec5afd6db053afbe185",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 17,
+          "root_legal_files": [
+            "COPYING",
+            "COPYRIGHT"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 3792,
+              "sha256": "ed3b06bb3b75a0954bd6837a96b41a4676f60dfeee647271613aadecc0fd596e",
+              "excerpt": "Copyright (C) 1989-95 GROUPE BULL\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associa"
+            },
+            "COPYRIGHT": {
+              "http": 200,
+              "bytes": 1705,
+              "sha256": "cbe4ced0abc8a32bea471204ae01038c202758ce4e772d3d329a341ffa761e71",
+              "excerpt": "/*\n * Copyright (C) 1989-95 GROUPE BULL\n *\n * Permission is hereby granted, free of charge, to any person obtaining a copy\n * of this softwa"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libxpm",
+      "gitlab_project_id": 724
+    },
+    "https://cgit.freedesktop.org/xorg/lib/libICE/commit/?id=ff5e59f32255913bb1cdf51441b98c9107ae165b": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libICE/commit/?id=ff5e59f32255913bb1cdf51441b98c9107ae165b",
+      "gitlab_path_attempted": "xorg/lib/libice",
+      "rows": 2,
+      "commits": {
+        "ff5e59f32255913bb1cdf51441b98c9107ae165b": {
+          "rows": 2,
+          "splits": {
+            "train": 2
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libICE/commit/?id=ff5e59f32255913bb1cdf51441b98c9107ae165b",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 13,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 1169,
+              "sha256": "60105b7ea93cb07a67fee8443b092b727e3db7f0dff4fbe05bc6cd7747fb53c8",
+              "excerpt": "Copyright 1993, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purp"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libice",
+      "gitlab_project_id": 698
+    },
+    "https://cgit.freedesktop.org/xorg/lib/libXdmcp/commit/?id=0554324ec6bbc2071f5d1f8ad211a1643e29eb1f": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libXdmcp/commit/?id=0554324ec6bbc2071f5d1f8ad211a1643e29eb1f",
+      "gitlab_path_attempted": "xorg/lib/libxdmcp",
+      "rows": 4,
+      "commits": {
+        "0554324ec6bbc2071f5d1f8ad211a1643e29eb1f": {
+          "rows": 4,
+          "splits": {
+            "train": 4
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXdmcp/commit/?id=0554324ec6bbc2071f5d1f8ad211a1643e29eb1f",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 23,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 1178,
+              "sha256": "8a3c3f35b0dbcb60a4e242b9e4394a352a65bb27deb2938ea1e2e62a626e16e9",
+              "excerpt": "Copyright 1989, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purp"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libxdmcp",
+      "gitlab_project_id": 712
+    },
+    "https://cgit.freedesktop.org/exempi/commit/?id=aabedb5e749dd59112a3fe1e8e08f2d934f56666": {
+      "project_url": "https://cgit.freedesktop.org/exempi/commit/?id=aabedb5e749dd59112a3fe1e8e08f2d934f56666",
+      "gitlab_path_attempted": "exempi",
+      "rows": 84,
+      "commits": {
+        "aabedb5e749dd59112a3fe1e8e08f2d934f56666": {
+          "rows": 9,
+          "splits": {
+            "train": 9
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/exempi/commit/?id=aabedb5e749dd59112a3fe1e8e08f2d934f56666",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "legal_files_at_ref": {
+            "BSD-License.txt": {
+              "http": 200,
+              "bytes": 1535,
+              "sha256": "e8680a9056dc30501198947f665770f149f3ec1b577e0f75e14ff19627e822d0",
+              "excerpt": "The BSD License\n\nCopyright (c) 1999 - 2014, Adobe Systems Incorporated\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with o"
+            },
+            "COPYING": {
+              "http": 200,
+              "bytes": 1730,
+              "sha256": "3d3c3593c15e0d35bdae0df7c642106250f6be3adc61477419413900f23ae607",
+              "excerpt": "This package is based off Adobe XMP SDK CD6, distributed\nunder the BSD license reproduced thereafter for convenience\nand available in BSD-License.txt\n"
+            }
+          },
+          "error": "project lookup failed",
+          "root_entries_checked": 34,
+          "root_legal_files": [
+            "BSD-License.txt",
+            "COPYING"
+          ]
+        },
+        "6cbd34025e5fd3ba47b29b602096e456507ce83b": {
+          "rows": 9,
+          "splits": {
+            "train": 9
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/exempi/commit/?id=6cbd34025e5fd3ba47b29b602096e456507ce83b",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "legal_files_at_ref": {
+            "BSD-License.txt": {
+              "http": 200,
+              "bytes": 1535,
+              "sha256": "e8680a9056dc30501198947f665770f149f3ec1b577e0f75e14ff19627e822d0",
+              "excerpt": "The BSD License\n\nCopyright (c) 1999 - 2014, Adobe Systems Incorporated\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with o"
+            },
+            "COPYING": {
+              "http": 200,
+              "bytes": 1730,
+              "sha256": "3d3c3593c15e0d35bdae0df7c642106250f6be3adc61477419413900f23ae607",
+              "excerpt": "This package is based off Adobe XMP SDK CD6, distributed\nunder the BSD license reproduced thereafter for convenience\nand available in BSD-License.txt\n"
+            }
+          },
+          "error": "project lookup failed",
+          "root_entries_checked": 34,
+          "root_legal_files": [
+            "BSD-License.txt",
+            "COPYING"
+          ]
+        },
+        "e163667a06a9b656a047b0ec660b871f29a83c9f": {
+          "rows": 9,
+          "splits": {
+            "train": 9
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/exempi/commit/?id=e163667a06a9b656a047b0ec660b871f29a83c9f",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "legal_files_at_ref": {
+            "BSD-License.txt": {
+              "http": 200,
+              "bytes": 1535,
+              "sha256": "e8680a9056dc30501198947f665770f149f3ec1b577e0f75e14ff19627e822d0",
+              "excerpt": "The BSD License\n\nCopyright (c) 1999 - 2014, Adobe Systems Incorporated\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with o"
+            },
+            "COPYING": {
+              "http": 200,
+              "bytes": 1730,
+              "sha256": "3d3c3593c15e0d35bdae0df7c642106250f6be3adc61477419413900f23ae607",
+              "excerpt": "This package is based off Adobe XMP SDK CD6, distributed\nunder the BSD license reproduced thereafter for convenience\nand available in BSD-License.txt\n"
+            }
+          },
+          "error": "project lookup failed",
+          "root_entries_checked": 34,
+          "root_legal_files": [
+            "BSD-License.txt",
+            "COPYING"
+          ]
+        },
+        "886cd1d2314755adb1f4cdb99c16ff00830f0331": {
+          "rows": 16,
+          "splits": {
+            "train": 16
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/exempi/commit/?id=886cd1d2314755adb1f4cdb99c16ff00830f0331",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "legal_files_at_ref": {
+            "BSD-License.txt": {
+              "http": 200,
+              "bytes": 1535,
+              "sha256": "e8680a9056dc30501198947f665770f149f3ec1b577e0f75e14ff19627e822d0",
+              "excerpt": "The BSD License\n\nCopyright (c) 1999 - 2014, Adobe Systems Incorporated\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with o"
+            },
+            "COPYING": {
+              "http": 200,
+              "bytes": 1730,
+              "sha256": "3d3c3593c15e0d35bdae0df7c642106250f6be3adc61477419413900f23ae607",
+              "excerpt": "This package is based off Adobe XMP SDK CD6, distributed\nunder the BSD license reproduced thereafter for convenience\nand available in BSD-License.txt\n"
+            }
+          },
+          "error": "project lookup failed",
+          "root_entries_checked": 34,
+          "root_legal_files": [
+            "BSD-License.txt",
+            "COPYING"
+          ]
+        },
+        "65a8492832b7335ffabd01f5f64d89dec757c260": {
+          "rows": 29,
+          "splits": {
+            "train": 29
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/exempi/commit/?id=65a8492832b7335ffabd01f5f64d89dec757c260",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "legal_files_at_ref": {
+            "BSD-License.txt": {
+              "http": 200,
+              "bytes": 1535,
+              "sha256": "e8680a9056dc30501198947f665770f149f3ec1b577e0f75e14ff19627e822d0",
+              "excerpt": "The BSD License\n\nCopyright (c) 1999 - 2014, Adobe Systems Incorporated\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with o"
+            },
+            "COPYING": {
+              "http": 200,
+              "bytes": 1730,
+              "sha256": "3d3c3593c15e0d35bdae0df7c642106250f6be3adc61477419413900f23ae607",
+              "excerpt": "This package is based off Adobe XMP SDK CD6, distributed\nunder the BSD license reproduced thereafter for convenience\nand available in BSD-License.txt\n"
+            }
+          },
+          "error": "project lookup failed",
+          "root_entries_checked": 34,
+          "root_legal_files": [
+            "BSD-License.txt",
+            "COPYING"
+          ]
+        },
+        "baa4b8a02c1ffab9645d13f0bfb1c0d10d311a0c": {
+          "rows": 12,
+          "splits": {
+            "train": 12
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/exempi/commit/?id=baa4b8a02c1ffab9645d13f0bfb1c0d10d311a0c",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "legal_files_at_ref": {
+            "BSD-License.txt": {
+              "http": 200,
+              "bytes": 1535,
+              "sha256": "e8680a9056dc30501198947f665770f149f3ec1b577e0f75e14ff19627e822d0",
+              "excerpt": "The BSD License\n\nCopyright (c) 1999 - 2014, Adobe Systems Incorporated\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with o"
+            },
+            "COPYING": {
+              "http": 200,
+              "bytes": 1730,
+              "sha256": "3d3c3593c15e0d35bdae0df7c642106250f6be3adc61477419413900f23ae607",
+              "excerpt": "This package is based off Adobe XMP SDK CD6, distributed\nunder the BSD license reproduced thereafter for convenience\nand available in BSD-License.txt\n"
+            }
+          },
+          "error": "project lookup failed",
+          "root_entries_checked": 34,
+          "root_legal_files": [
+            "BSD-License.txt",
+            "COPYING"
+          ]
+        }
+      },
+      "gitlab_project_id": 886,
+      "gitlab_path": "libopenraw/exempi"
+    },
+    "https://cgit.freedesktop.org/pixman/commit/?id=857e40f3d2bc2cfb714913e0cd7e6184cf69aca3": {
+      "project_url": "https://cgit.freedesktop.org/pixman/commit/?id=857e40f3d2bc2cfb714913e0cd7e6184cf69aca3",
+      "gitlab_path_attempted": "pixman",
+      "rows": 28,
+      "commits": {
+        "857e40f3d2bc2cfb714913e0cd7e6184cf69aca3": {
+          "rows": 28,
+          "splits": {
+            "train": 28
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/pixman/commit/?id=857e40f3d2bc2cfb714913e0cd7e6184cf69aca3",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 19,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 2087,
+              "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793",
+              "excerpt": "The following is the MIT license, agreed upon by most contributors.\nCopyright holders of new code should use this license statement where\npo"
+            }
+          }
+        }
+      },
+      "gitlab_path": "pixman/pixman",
+      "gitlab_project_id": 158
+    },
+    "https://cgit.freedesktop.org/xorg/lib/libXcursor/commit/?id=4794b5dd34688158fb51a2943032569d3780c4b8": {
+      "project_url": "https://cgit.freedesktop.org/xorg/lib/libXcursor/commit/?id=4794b5dd34688158fb51a2943032569d3780c4b8",
+      "gitlab_path_attempted": "xorg/lib/libxcursor",
+      "rows": 33,
+      "commits": {
+        "897213f36baf6926daf6d192c709cf627aa5fd05": {
+          "rows": 12,
+          "splits": {
+            "train": 12
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXcursor/commit/?id=897213f36baf6926daf6d192c709cf627aa5fd05",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 11,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 1098,
+              "sha256": "ad2e9d279088c5d612fb0e506ea8bb7d9f01b411e7f4b97b64589c3cd48a68f1",
+              "excerpt": "Copyright © 2002 Keith Packard\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose i"
+            }
+          }
+        },
+        "4794b5dd34688158fb51a2943032569d3780c4b8": {
+          "rows": 21,
+          "splits": {
+            "train": 21
+          },
+          "source_commit_url": "https://cgit.freedesktop.org/xorg/lib/libXcursor/commit/?id=4794b5dd34688158fb51a2943032569d3780c4b8",
+          "commit_api_http": 200,
+          "exact_sha_verified": true,
+          "root_entries_checked": 11,
+          "root_legal_files": [
+            "COPYING"
+          ],
+          "legal_files_at_ref": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 1098,
+              "sha256": "ad2e9d279088c5d612fb0e506ea8bb7d9f01b411e7f4b97b64589c3cd48a68f1",
+              "excerpt": "Copyright © 2002 Keith Packard\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose i"
+            }
+          }
+        }
+      },
+      "gitlab_path": "xorg/lib/libxcursor",
+      "gitlab_project_id": 710
+    }
+  },
+  "limitations": "All 23 repository-commit pairs were matched to exact SHAs and root legal marker files via the corresponding freedesktop GitLab projects (including migrated paths libopenraw/exempi and drm/misc/kernel). Repository-level findings do not establish per-file license coverage; source_file_path is absent for these candidate rows.",
+  "summary": {
+    "repositories": 12,
+    "candidate_rows": 321,
+    "repo_commit_pairs": 23,
+    "exact_commits_verified": 23,
+    "pairs_with_root_legal_markers": 23,
+    "rows_with_exact_root_legal_marker": 321,
+    "unresolved_repositories": [],
+    "unresolved_rows": 0
+  }
+}

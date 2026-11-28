@@ -1,0 +1,660 @@
+{
+  "summary": {
+    "wall_ms": 13540.731,
+    "completed": 2,
+    "failed": 0,
+    "known_output_tokens": 38,
+    "output_tokens_per_second": 2.8063,
+    "scope": "aggregate workload throughput including prefill/queueing, not decode speed",
+    "parallel": 1,
+    "repetition": 0
+  },
+  "rows": [
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a software-engineering assistant."
+          },
+          {
+            "role": "user",
+            "content": "In one short sentence explain what Python len returns. No code."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 64,
+        "cache_prompt": false,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "events": [
+        {
+          "elapsed_ms": 2375.354,
+          "event": {
+            "type": "delta",
+            "content": "Python"
+          }
+        },
+        {
+          "elapsed_ms": 2728.155,
+          "event": {
+            "type": "delta",
+            "content": "'s"
+          }
+        },
+        {
+          "elapsed_ms": 3012.265,
+          "event": {
+            "type": "delta",
+            "content": " `"
+          }
+        },
+        {
+          "elapsed_ms": 3229.914,
+          "event": {
+            "type": "delta",
+            "content": "len"
+          }
+        },
+        {
+          "elapsed_ms": 3718.211,
+          "event": {
+            "type": "delta",
+            "content": "()`"
+          }
+        },
+        {
+          "elapsed_ms": 3932.869,
+          "event": {
+            "type": "delta",
+            "content": " function"
+          }
+        },
+        {
+          "elapsed_ms": 4122.598,
+          "event": {
+            "type": "delta",
+            "content": " returns"
+          }
+        },
+        {
+          "elapsed_ms": 4381.227,
+          "event": {
+            "type": "delta",
+            "content": " the"
+          }
+        },
+        {
+          "elapsed_ms": 4556.491,
+          "event": {
+            "type": "delta",
+            "content": " number"
+          }
+        },
+        {
+          "elapsed_ms": 4733.878,
+          "event": {
+            "type": "delta",
+            "content": " of"
+          }
+        },
+        {
+          "elapsed_ms": 4948.395,
+          "event": {
+            "type": "delta",
+            "content": " items"
+          }
+        },
+        {
+          "elapsed_ms": 5133.493,
+          "event": {
+            "type": "delta",
+            "content": " in"
+          }
+        },
+        {
+          "elapsed_ms": 5312.638,
+          "event": {
+            "type": "delta",
+            "content": " an"
+          }
+        },
+        {
+          "elapsed_ms": 5536.125,
+          "event": {
+            "type": "delta",
+            "content": " object"
+          }
+        },
+        {
+          "elapsed_ms": 5718.912,
+          "event": {
+            "type": "delta",
+            "content": "."
+          }
+        },
+        {
+          "elapsed_ms": 5900.845,
+          "event": {
+            "type": "done",
+            "answer": "Python's `len()` function returns the number of items in an object.",
+            "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+            "usage": {
+              "prompt_tokens": 34,
+              "completion_tokens": 16
+            }
+          }
+        }
+      ],
+      "answer": "Python's `len()` function returns the number of items in an object.",
+      "ttft_ms": 2375.354,
+      "status": "completed",
+      "scope": "client-received stream; automatic continuation enabled",
+      "usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 16
+      },
+      "metrics": {
+        "trace_id": "0b510f2e83d24697bda7e9a33e45feaf",
+        "round_count": 1,
+        "rounds": [
+          {
+            "round": 1,
+            "server": {
+              "prompt_ms": 2286.179,
+              "predicted_ms": 3522.535,
+              "predicted_n": 16.0
+            },
+            "stream_first_content_ms": 2315.457,
+            "finish_reason": "stop",
+            "budget_ms": 25.692,
+            "usage": {
+              "prompt_tokens": 34,
+              "completion_tokens": 16
+            },
+            "usage_reported": true,
+            "wall_ms": 5839.734,
+            "effective_completion_tokens_per_second": 2.7399
+          }
+        ],
+        "request_ms": 5890.076,
+        "ttft_ms": 2342.565,
+        "ttft_scope": "first_nonempty_model_stream_content_including_budget_and_transport",
+        "prefill_ms": 2286.179,
+        "prefill_source": "server_timings",
+        "decode_ms": 3522.535,
+        "tokens_per_second": 4.5422,
+        "tokens_per_second_scope": "server_predicted_tokens_over_decode_time",
+        "budget_ms": 25.692,
+        "status": "completed",
+        "settings": {
+          "temperature": 0,
+          "max_tokens": 64,
+          "stream": true,
+          "seed": 42
+        },
+        "prompt_sha256": "8dfc56c91a885c1feb27d0871201cad084d78be1e47a3bd4c3c24312515bb331",
+        "resources": {
+          "schema_version": 1,
+          "duration_seconds": 5.922772900012205,
+          "sample_count": 12,
+          "processes": [
+            {
+              "pid": 15504,
+              "create_time": 1792695942.416786,
+              "role": "own",
+              "peak_rss_bytes": 56807424,
+              "cpu_percent": 13.4,
+              "peak_cpu_percent": 14.2,
+              "rss_bytes": 56799232
+            },
+            {
+              "pid": 24648,
+              "create_time": 1792695688.8221767,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 5883371520,
+              "cpu_percent": 745.7,
+              "peak_cpu_percent": 745.7,
+              "rss_bytes": 5883371520
+            },
+            {
+              "pid": 21336,
+              "create_time": 1792695688.873638,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 13320192,
+              "cpu_percent": 0.0,
+              "peak_cpu_percent": 0,
+              "rss_bytes": 13320192
+            }
+          ],
+          "system": {
+            "cpu_percent": 100.0,
+            "ram_used_bytes": 16032104448,
+            "ram_total_bytes": 17005649920,
+            "ram_available_bytes": 973545472,
+            "peak_ram_used_bytes": 16047673344
+          },
+          "gpu": {
+            "available": false,
+            "source": "nvidia-smi",
+            "devices": [],
+            "process_vram_reason": "GPU query unavailable"
+          },
+          "torch": {
+            "available": false,
+            "reason": "Torch module not supplied",
+            "devices": []
+          },
+          "energy": {
+            "available": false,
+            "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+            "complete": false,
+            "kwh": null,
+            "reason": "No consecutive valid GPU power samples",
+            "coverage": [],
+            "missing_devices": [],
+            "missing_intervals": [],
+            "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+          },
+          "limitations": [
+            "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+          ]
+        },
+        "known_usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 16
+        },
+        "usage_complete": true,
+        "usage_scope": "server_reported_counts_only; unknown_or_unfinished_rounds_not_estimated"
+      },
+      "known_usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 16
+      },
+      "usage_complete": true,
+      "elapsed_ms": 5925.387,
+      "continuations": 0
+    },
+    {
+      "request": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a software-engineering assistant."
+          },
+          {
+            "role": "user",
+            "content": "In one short sentence explain what Python sorted returns. No code."
+          }
+        ],
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 64,
+        "cache_prompt": false,
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "events": [
+        {
+          "elapsed_ms": 2383.851,
+          "event": {
+            "type": "delta",
+            "content": "Python"
+          }
+        },
+        {
+          "elapsed_ms": 2613.758,
+          "event": {
+            "type": "delta",
+            "content": "'s"
+          }
+        },
+        {
+          "elapsed_ms": 2836.952,
+          "event": {
+            "type": "delta",
+            "content": " `"
+          }
+        },
+        {
+          "elapsed_ms": 3059.719,
+          "event": {
+            "type": "delta",
+            "content": "sorted"
+          }
+        },
+        {
+          "elapsed_ms": 3287.971,
+          "event": {
+            "type": "delta",
+            "content": "`"
+          }
+        },
+        {
+          "elapsed_ms": 3550.128,
+          "event": {
+            "type": "delta",
+            "content": " function"
+          }
+        },
+        {
+          "elapsed_ms": 3740.28,
+          "event": {
+            "type": "delta",
+            "content": " returns"
+          }
+        },
+        {
+          "elapsed_ms": 3953.266,
+          "event": {
+            "type": "delta",
+            "content": " a"
+          }
+        },
+        {
+          "elapsed_ms": 4186.502,
+          "event": {
+            "type": "delta",
+            "content": " new"
+          }
+        },
+        {
+          "elapsed_ms": 4384.671,
+          "event": {
+            "type": "delta",
+            "content": " list"
+          }
+        },
+        {
+          "elapsed_ms": 4611.45,
+          "event": {
+            "type": "delta",
+            "content": " containing"
+          }
+        },
+        {
+          "elapsed_ms": 4818.488,
+          "event": {
+            "type": "delta",
+            "content": " all"
+          }
+        },
+        {
+          "elapsed_ms": 5056.092,
+          "event": {
+            "type": "delta",
+            "content": " items"
+          }
+        },
+        {
+          "elapsed_ms": 5255.522,
+          "event": {
+            "type": "delta",
+            "content": " from"
+          }
+        },
+        {
+          "elapsed_ms": 5534.706,
+          "event": {
+            "type": "delta",
+            "content": " the"
+          }
+        },
+        {
+          "elapsed_ms": 5815.73,
+          "event": {
+            "type": "delta",
+            "content": " original"
+          }
+        },
+        {
+          "elapsed_ms": 6079.948,
+          "event": {
+            "type": "delta",
+            "content": " iterable"
+          }
+        },
+        {
+          "elapsed_ms": 6300.519,
+          "event": {
+            "type": "delta",
+            "content": " in"
+          }
+        },
+        {
+          "elapsed_ms": 6563.614,
+          "event": {
+            "type": "delta",
+            "content": " ascending"
+          }
+        },
+        {
+          "elapsed_ms": 6842.056,
+          "event": {
+            "type": "delta",
+            "content": " order"
+          }
+        },
+        {
+          "elapsed_ms": 7057.148,
+          "event": {
+            "type": "delta",
+            "content": "."
+          }
+        },
+        {
+          "elapsed_ms": 7310.374,
+          "event": {
+            "type": "done",
+            "answer": "Python's `sorted` function returns a new list containing all items from the original iterable in ascending order.",
+            "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+            "usage": {
+              "prompt_tokens": 34,
+              "completion_tokens": 22
+            }
+          }
+        }
+      ],
+      "answer": "Python's `sorted` function returns a new list containing all items from the original iterable in ascending order.",
+      "ttft_ms": 2383.851,
+      "status": "completed",
+      "scope": "client-received stream; automatic continuation enabled",
+      "usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 22
+      },
+      "metrics": {
+        "trace_id": "13430ac1f2a74523a3b920fc01f1d1a4",
+        "round_count": 1,
+        "rounds": [
+          {
+            "round": 1,
+            "server": {
+              "prompt_ms": 2264.597,
+              "predicted_ms": 4924.253,
+              "predicted_n": 22.0
+            },
+            "stream_first_content_ms": 2289.493,
+            "finish_reason": "stop",
+            "budget_ms": 31.886,
+            "usage": {
+              "prompt_tokens": 34,
+              "completion_tokens": 22
+            },
+            "usage_reported": true,
+            "wall_ms": 7214.778,
+            "effective_completion_tokens_per_second": 3.0493
+          }
+        ],
+        "request_ms": 7272.135,
+        "ttft_ms": 2322.531,
+        "ttft_scope": "first_nonempty_model_stream_content_including_budget_and_transport",
+        "prefill_ms": 2264.597,
+        "prefill_source": "server_timings",
+        "decode_ms": 4924.253,
+        "tokens_per_second": 4.4677,
+        "tokens_per_second_scope": "server_predicted_tokens_over_decode_time",
+        "budget_ms": 31.886,
+        "status": "completed",
+        "settings": {
+          "temperature": 0,
+          "max_tokens": 64,
+          "stream": true,
+          "seed": 42
+        },
+        "prompt_sha256": "8dfc56c91a885c1feb27d0871201cad084d78be1e47a3bd4c3c24312515bb331",
+        "resources": {
+          "schema_version": 1,
+          "duration_seconds": 7.333357799987425,
+          "sample_count": 15,
+          "processes": [
+            {
+              "pid": 15504,
+              "create_time": 1792695942.416786,
+              "role": "own",
+              "peak_rss_bytes": 56958976,
+              "cpu_percent": 35.3,
+              "peak_cpu_percent": 35.3,
+              "rss_bytes": 56938496
+            },
+            {
+              "pid": 24648,
+              "create_time": 1792695688.8221767,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 5886386176,
+              "cpu_percent": 494.4,
+              "peak_cpu_percent": 733.1,
+              "rss_bytes": 5886386176
+            },
+            {
+              "pid": 21336,
+              "create_time": 1792695688.873638,
+              "role": "model_server_or_child",
+              "peak_rss_bytes": 13320192,
+              "cpu_percent": 0.0,
+              "peak_cpu_percent": 0,
+              "rss_bytes": 13320192
+            }
+          ],
+          "system": {
+            "cpu_percent": 100.0,
+            "ram_used_bytes": 15983177728,
+            "ram_total_bytes": 17005649920,
+            "ram_available_bytes": 1022472192,
+            "peak_ram_used_bytes": 16034979840
+          },
+          "gpu": {
+            "available": false,
+            "source": "nvidia-smi",
+            "devices": [],
+            "process_vram_reason": "GPU query unavailable"
+          },
+          "torch": {
+            "available": false,
+            "reason": "Torch module not supplied",
+            "devices": []
+          },
+          "energy": {
+            "available": false,
+            "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+            "complete": false,
+            "kwh": null,
+            "reason": "No consecutive valid GPU power samples",
+            "coverage": [],
+            "missing_devices": [],
+            "missing_intervals": [],
+            "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+          },
+          "limitations": [
+            "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+          ]
+        },
+        "known_usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 22
+        },
+        "usage_complete": true,
+        "usage_scope": "server_reported_counts_only; unknown_or_unfinished_rounds_not_estimated"
+      },
+      "known_usage": {
+        "prompt_tokens": 34,
+        "completion_tokens": 22
+      },
+      "usage_complete": true,
+      "elapsed_ms": 7335.364,
+      "continuations": 0
+    }
+  ],
+  "resources": {
+    "schema_version": 1,
+    "duration_seconds": 13.572506099997554,
+    "sample_count": 27,
+    "processes": [
+      {
+        "pid": 15504,
+        "create_time": 1792695942.416786,
+        "role": "own",
+        "peak_rss_bytes": 56958976,
+        "cpu_percent": 82.1,
+        "peak_cpu_percent": 82.1,
+        "rss_bytes": 56918016
+      },
+      {
+        "pid": 24648,
+        "create_time": 1792695688.8221767,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 5886386176,
+        "cpu_percent": 355.9,
+        "peak_cpu_percent": 747.8,
+        "rss_bytes": 5886386176
+      },
+      {
+        "pid": 21336,
+        "create_time": 1792695688.873638,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 13320192,
+        "cpu_percent": 0.0,
+        "peak_cpu_percent": 0,
+        "rss_bytes": 13320192
+      }
+    ],
+    "system": {
+      "cpu_percent": 100.0,
+      "ram_used_bytes": 15982489600,
+      "ram_total_bytes": 17005649920,
+      "ram_available_bytes": 1023160320,
+      "peak_ram_used_bytes": 16049246208
+    },
+    "gpu": {
+      "available": false,
+      "source": "nvidia-smi",
+      "devices": [],
+      "process_vram_reason": "GPU query unavailable"
+    },
+    "torch": {
+      "available": false,
+      "reason": "Torch module not supplied",
+      "devices": []
+    },
+    "energy": {
+      "available": false,
+      "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+      "complete": false,
+      "kwh": null,
+      "reason": "No consecutive valid GPU power samples",
+      "coverage": [],
+      "missing_devices": [],
+      "missing_intervals": [],
+      "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+    },
+    "limitations": [
+      "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "dataset": "code-search-net/code_search_net",
+  "revision": "bd0cf261e357a3eb5c8fba490d23ec1a1cd59555",
+  "source_file": "python/train-00000-of-00001.parquet",
+  "source_rows_total": 412178,
+  "rows_read": 6000,
+  "matched_rows": 5970,
+  "full_parquet_downloaded": false,
+  "repository_split_overlap_counts": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  }
+}

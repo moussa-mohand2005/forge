@@ -1,0 +1,412 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a software-engineering assistant."
+      },
+      {
+        "role": "user",
+        "content": "Write Python code for a function clamp(value, low, high) that returns value limited to the inclusive interval. Raise ValueError if low > high. Give only one Python function, no explanation."
+      }
+    ],
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 256,
+    "cache_prompt": false,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 5104.145,
+      "event": {
+        "type": "delta",
+        "content": "```"
+      }
+    },
+    {
+      "elapsed_ms": 5389.224,
+      "event": {
+        "type": "delta",
+        "content": "python"
+      }
+    },
+    {
+      "elapsed_ms": 5583.334,
+      "event": {
+        "type": "delta",
+        "content": "\n"
+      }
+    },
+    {
+      "elapsed_ms": 5793.113,
+      "event": {
+        "type": "delta",
+        "content": "def"
+      }
+    },
+    {
+      "elapsed_ms": 6016.716,
+      "event": {
+        "type": "delta",
+        "content": " clamp"
+      }
+    },
+    {
+      "elapsed_ms": 6236.525,
+      "event": {
+        "type": "delta",
+        "content": "(value"
+      }
+    },
+    {
+      "elapsed_ms": 6391.55,
+      "event": {
+        "type": "delta",
+        "content": ","
+      }
+    },
+    {
+      "elapsed_ms": 6576.462,
+      "event": {
+        "type": "delta",
+        "content": " low"
+      }
+    },
+    {
+      "elapsed_ms": 6764.812,
+      "event": {
+        "type": "delta",
+        "content": ","
+      }
+    },
+    {
+      "elapsed_ms": 6937.072,
+      "event": {
+        "type": "delta",
+        "content": " high"
+      }
+    },
+    {
+      "elapsed_ms": 7119.825,
+      "event": {
+        "type": "delta",
+        "content": "):\n"
+      }
+    },
+    {
+      "elapsed_ms": 7325.04,
+      "event": {
+        "type": "delta",
+        "content": "   "
+      }
+    },
+    {
+      "elapsed_ms": 7504.082,
+      "event": {
+        "type": "delta",
+        "content": " if"
+      }
+    },
+    {
+      "elapsed_ms": 7688.594,
+      "event": {
+        "type": "delta",
+        "content": " low"
+      }
+    },
+    {
+      "elapsed_ms": 7875.638,
+      "event": {
+        "type": "delta",
+        "content": " >"
+      }
+    },
+    {
+      "elapsed_ms": 8078.076,
+      "event": {
+        "type": "delta",
+        "content": " high"
+      }
+    },
+    {
+      "elapsed_ms": 8245.608,
+      "event": {
+        "type": "delta",
+        "content": ":\n"
+      }
+    },
+    {
+      "elapsed_ms": 8498.79,
+      "event": {
+        "type": "delta",
+        "content": "       "
+      }
+    },
+    {
+      "elapsed_ms": 8703.518,
+      "event": {
+        "type": "delta",
+        "content": " raise"
+      }
+    },
+    {
+      "elapsed_ms": 8913.584,
+      "event": {
+        "type": "delta",
+        "content": " ValueError"
+      }
+    },
+    {
+      "elapsed_ms": 9111.335,
+      "event": {
+        "type": "delta",
+        "content": "(\""
+      }
+    },
+    {
+      "elapsed_ms": 9301.08,
+      "event": {
+        "type": "delta",
+        "content": "low"
+      }
+    },
+    {
+      "elapsed_ms": 9525.009,
+      "event": {
+        "type": "delta",
+        "content": " must"
+      }
+    },
+    {
+      "elapsed_ms": 9786.227,
+      "event": {
+        "type": "delta",
+        "content": " be"
+      }
+    },
+    {
+      "elapsed_ms": 10011.12,
+      "event": {
+        "type": "delta",
+        "content": " less"
+      }
+    },
+    {
+      "elapsed_ms": 10233.634,
+      "event": {
+        "type": "delta",
+        "content": " than"
+      }
+    },
+    {
+      "elapsed_ms": 10416.049,
+      "event": {
+        "type": "delta",
+        "content": " or"
+      }
+    },
+    {
+      "elapsed_ms": 10613.502,
+      "event": {
+        "type": "delta",
+        "content": " equal"
+      }
+    },
+    {
+      "elapsed_ms": 10806.282,
+      "event": {
+        "type": "delta",
+        "content": " to"
+      }
+    },
+    {
+      "elapsed_ms": 10988.389,
+      "event": {
+        "type": "delta",
+        "content": " high"
+      }
+    },
+    {
+      "elapsed_ms": 11186.652,
+      "event": {
+        "type": "delta",
+        "content": "\")\n"
+      }
+    },
+    {
+      "elapsed_ms": 11391.022,
+      "event": {
+        "type": "delta",
+        "content": "   "
+      }
+    },
+    {
+      "elapsed_ms": 11762.36,
+      "event": {
+        "type": "delta",
+        "content": " return"
+      }
+    },
+    {
+      "elapsed_ms": 11952.933,
+      "event": {
+        "type": "delta",
+        "content": " max"
+      }
+    },
+    {
+      "elapsed_ms": 12139.946,
+      "event": {
+        "type": "delta",
+        "content": "(low"
+      }
+    },
+    {
+      "elapsed_ms": 12324.42,
+      "event": {
+        "type": "delta",
+        "content": ","
+      }
+    },
+    {
+      "elapsed_ms": 12506.571,
+      "event": {
+        "type": "delta",
+        "content": " min"
+      }
+    },
+    {
+      "elapsed_ms": 12731.304,
+      "event": {
+        "type": "delta",
+        "content": "(value"
+      }
+    },
+    {
+      "elapsed_ms": 12925.41,
+      "event": {
+        "type": "delta",
+        "content": ","
+      }
+    },
+    {
+      "elapsed_ms": 13108.143,
+      "event": {
+        "type": "delta",
+        "content": " high"
+      }
+    },
+    {
+      "elapsed_ms": 13301.793,
+      "event": {
+        "type": "delta",
+        "content": "))\n"
+      }
+    },
+    {
+      "elapsed_ms": 13488.674,
+      "event": {
+        "type": "delta",
+        "content": "```"
+      }
+    },
+    {
+      "elapsed_ms": 13683.671,
+      "event": {
+        "type": "done",
+        "answer": "```python\ndef clamp(value, low, high):\n    if low > high:\n        raise ValueError(\"low must be less than or equal to high\")\n    return max(low, min(value, high))\n```",
+        "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "usage": {
+          "prompt_tokens": 59,
+          "completion_tokens": 43
+        }
+      }
+    }
+  ],
+  "answer": "```python\ndef clamp(value, low, high):\n    if low > high:\n        raise ValueError(\"low must be less than or equal to high\")\n    return max(low, min(value, high))\n```",
+  "ttft_ms": 5104.145,
+  "status": "completed",
+  "scope": "client-received stream; automatic continuation enabled",
+  "usage": {
+    "prompt_tokens": 59,
+    "completion_tokens": 43
+  },
+  "elapsed_ms": 13707.835,
+  "continuations": 0,
+  "resources": {
+    "schema_version": 1,
+    "duration_seconds": 14.008004100003745,
+    "sample_count": 27,
+    "processes": [
+      {
+        "pid": 25072,
+        "create_time": 1792694061.522463,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 4633280512,
+        "cpu_percent": 766.1,
+        "peak_cpu_percent": 775.3,
+        "rss_bytes": 4633280512
+      },
+      {
+        "pid": 12104,
+        "create_time": 1792694061.5507457,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 7503872,
+        "cpu_percent": 0.0,
+        "peak_cpu_percent": 0,
+        "rss_bytes": 7503872
+      },
+      {
+        "pid": 11036,
+        "create_time": 1792694572.358384,
+        "role": "own",
+        "peak_rss_bytes": 56348672,
+        "cpu_percent": 15.9,
+        "peak_cpu_percent": 50.9,
+        "rss_bytes": 56324096
+      }
+    ],
+    "system": {
+      "cpu_percent": 99.34210526315789,
+      "ram_used_bytes": 14658019328,
+      "ram_total_bytes": 17005649920,
+      "ram_available_bytes": 2347630592,
+      "peak_ram_used_bytes": 14667567104
+    },
+    "gpu": {
+      "available": false,
+      "source": "nvidia-smi",
+      "devices": [],
+      "process_vram_reason": "GPU query unavailable"
+    },
+    "torch": {
+      "available": false,
+      "reason": "Torch module not supplied",
+      "devices": []
+    },
+    "energy": {
+      "available": false,
+      "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+      "complete": false,
+      "kwh": null,
+      "reason": "No consecutive valid GPU power samples",
+      "coverage": [],
+      "missing_devices": [],
+      "missing_intervals": [],
+      "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+    },
+    "limitations": [
+      "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+    ]
+  },
+  "repetition": 0,
+  "case": "python-boundary-standard",
+  "quality": {
+    "complete": null,
+    "reason": "needs functional/manual review; generated code not executed"
+  }
+}

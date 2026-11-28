@@ -1,0 +1,131 @@
+{
+  "request": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a software-engineering assistant."
+      },
+      {
+        "role": "user",
+        "content": "Using the supplied project files, what integer does total(3) return? Reply only with the integer.\n\nProject files:\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# unrelated_health.py\ndef health():\n    return 'healthy'\n# config.py\nFEE = 7\n# billing.py\nfrom config import FEE\ndef total(count):\n    return count * 11 + FEE\n"
+      }
+    ],
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 32,
+    "cache_prompt": false,
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "events": [
+    {
+      "elapsed_ms": 27411.227,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 27646.267,
+      "event": {
+        "type": "delta",
+        "content": "4"
+      }
+    },
+    {
+      "elapsed_ms": 27871.116,
+      "event": {
+        "type": "done",
+        "answer": "44",
+        "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "usage": {
+          "prompt_tokens": 392,
+          "completion_tokens": 3
+        }
+      }
+    }
+  ],
+  "answer": "44",
+  "ttft_ms": 27411.227,
+  "status": "completed",
+  "scope": "client-received stream; automatic continuation enabled",
+  "usage": {
+    "prompt_tokens": 392,
+    "completion_tokens": 3
+  },
+  "elapsed_ms": 27894.502,
+  "continuations": 0,
+  "resources": {
+    "schema_version": 1,
+    "duration_seconds": 28.203972799994517,
+    "sample_count": 48,
+    "processes": [
+      {
+        "pid": 19992,
+        "create_time": 1792693386.4926631,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 12681216,
+        "cpu_percent": 0.0,
+        "peak_cpu_percent": 0,
+        "rss_bytes": 9129984
+      },
+      {
+        "pid": 2228,
+        "create_time": 1792693540.471439,
+        "role": "own",
+        "peak_rss_bytes": 56086528,
+        "cpu_percent": 22.1,
+        "peak_cpu_percent": 41.7,
+        "rss_bytes": 56070144
+      },
+      {
+        "pid": 15860,
+        "create_time": 1792693386.4736552,
+        "role": "model_server_or_child",
+        "peak_rss_bytes": 5558624256,
+        "cpu_percent": 607.9,
+        "peak_cpu_percent": 740.1,
+        "rss_bytes": 5554122752
+      }
+    ],
+    "system": {
+      "cpu_percent": 100.0,
+      "ram_used_bytes": 15927762944,
+      "ram_total_bytes": 17005649920,
+      "ram_available_bytes": 1077886976,
+      "peak_ram_used_bytes": 16125284352
+    },
+    "gpu": {
+      "available": false,
+      "source": "nvidia-smi",
+      "devices": [],
+      "process_vram_reason": "GPU query unavailable"
+    },
+    "torch": {
+      "available": false,
+      "reason": "Torch module not supplied",
+      "devices": []
+    },
+    "energy": {
+      "available": false,
+      "scope": "observed whole GPU devices, including other workloads; excludes CPU/RAM/host",
+      "complete": false,
+      "kwh": null,
+      "reason": "No consecutive valid GPU power samples",
+      "coverage": [],
+      "missing_devices": [],
+      "missing_intervals": [],
+      "device_scope": "observed GPU inventory only; undiscovered devices cannot be enumerated"
+    },
+    "limitations": [
+      "GPU unavailable: nvidia-smi executable not found; AMD/Apple GPU unsupported"
+    ]
+  },
+  "repetition": 0,
+  "case": "full",
+  "quality": {
+    "complete": false
+  }
+}

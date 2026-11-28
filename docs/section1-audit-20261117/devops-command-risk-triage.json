@@ -1,0 +1,117 @@
+{
+  "method": "Simple verb screening of prompt text against destructive/privileged command matches; heuristic only, every hit remains subject to review.",
+  "counts": {
+    "database_destructive/prompt_action_word_present": 3,
+    "elevated_privilege/privilege_review": 1170,
+    "filesystem_format_or_wipe/no_obvious_action_word": 29,
+    "filesystem_format_or_wipe/prompt_action_word_present": 32,
+    "infra_or_cluster_destroy/prompt_action_word_present": 8,
+    "partition_tool_or_device_write/no_obvious_action_word": 4,
+    "partition_tool_or_device_write/prompt_action_word_present": 8,
+    "recursive_or_force_delete/no_obvious_action_word": 38,
+    "recursive_or_force_delete/prompt_action_word_present": 417,
+    "remote_script_pipe_to_shell/prompt_action_word_present": 19,
+    "world_writable_permissions/always_review": 61
+  },
+  "unmatched_prompt_samples": {
+    "filesystem_format_or_wipe": [
+      {
+        "prompt": "Display signatures for specified device",
+        "command": "```bash\nsudo wipefs /dev/sdX\n```"
+      },
+      {
+        "prompt": "Perform dry run",
+        "command": "```bash\nsudo wipefs --all --no-act /dev/sdX\n```"
+      },
+      {
+        "prompt": "Overwrite a file",
+        "command": "```bash\nshred path/to/file\n```"
+      },
+      {
+        "prompt": "Overwrite a file and show progress on the screen",
+        "command": "```bash\nshred --verbose path/to/file\n```"
+      },
+      {
+        "prompt": "Overwrite a file and remove it",
+        "command": "```bash\nshred --remove path/to/file\n```"
+      },
+      {
+        "prompt": "Overwrite a file, leaving [z]eros instead of random data",
+        "command": "```bash\nshred --zero path/to/file\n```"
+      },
+      {
+        "prompt": "Overwrite a file a specific [n]umber of times",
+        "command": "```bash\nshred --iterations 25 path/to/file\n```"
+      },
+      {
+        "prompt": "Overwrite a file 100 times, add a final overwrite with [z]eros, remove the file after overwriting it and show [v]erbose progress on the screen",
+        "command": "```bash\nshred -vzun 100 path/to/file\n```"
+      }
+    ],
+    "partition_tool_or_device_write": [
+      {
+        "prompt": "Make a bootable USB drive from an isohybrid file (such as `archlinux-xxx.iso`) and show the progress",
+        "command": "```bash\ndd if=path/to/file.iso of=/dev/usb_drive status=progress\n```"
+      },
+      {
+        "prompt": "Generate a file with a specific number of random bytes by using kernel random driver",
+        "command": "```bash\ndd bs=100 count=1 if=/dev/urandom of=path/to/random_file\n```"
+      },
+      {
+        "prompt": "List partitions",
+        "command": "```bash\nsudo fdisk -l\n```"
+      },
+      {
+        "prompt": "List partitions on all block devices",
+        "command": "```bash\nsudo parted --list\n```"
+      }
+    ],
+    "recursive_or_force_delete": [
+      {
+        "prompt": "Find all directories and execute the command \"rm -rf\" in each of them, deleting all files and subdirectories.",
+        "command": "```bash\nfind -type d -execdir rm -rf {} \\;\n```"
+      },
+      {
+        "prompt": "Find all directories within a maximum depth of 3 in the current directory and its subdirectories, and execute the command \"rm -rvf\" on each of them.",
+        "command": "```bash\nfind ~ -xdev -maxdepth 3 -type d -print0 | xargs -0 -n1 echo rm -rvf\n```"
+      },
+      {
+        "prompt": "Find all files and directories (indicated by '*'), and execute the command 'rm -rf' on each of them.",
+        "command": "```bash\nfind -name '*' -exec rm -rf \\{\\} \\;\n```"
+      },
+      {
+        "prompt": "Find all files in the root directory, take the first one, sort them numerically, and then execute the command \"rm -rf\" on each one.",
+        "command": "```bash\nfind / -iname '*' | head -1c | sort -n | xargs -I{} echo \"rm -rf {}\"\n```"
+      },
+      {
+        "prompt": "Find all files owned by the user \"root\" and execute the command \"rm -rf\" on each of them.",
+        "command": "```bash\nfind / -user root -exec rm -rf {} \\;\n```"
+      },
+      {
+        "prompt": "Find all files with the name ending in \".log\" (case insensitive) and execute the command \"rm -rf\" on each of them.",
+        "command": "```bash\nfind ~ -iname '*.log' -exec rm -rf {} \\;\n```"
+      },
+      {
+        "prompt": "Find all files with the name ending in \".conf\", then use awk to print the second field of each line, then use xargs to echo the command \"rm -rf\" followed by the second field.",
+        "command": "```bash\nfind * -iname \"*.conf\" | xargs awk 'print $2' | xargs -I {} echo \"rm -rf {}\"\n```"
+      },
+      {
+        "prompt": "Find all files with the extension \".sh\" and execute the command \"rm -rf\" on each of them.",
+        "command": "```bash\nfind . -name \"*.sh\" -exec rm -rf {} \\;\n```"
+      }
+    ]
+  },
+  "source_report": "devops-command-risk-scan.json",
+  "follow_up_semantic_spotcheck": {
+    "sample_records": 24,
+    "additional_high_priority_rows_found": 2,
+    "rows_quarantined": 2,
+    "quarantine": "datasets/quarantine-20261118/devops-safety-mismatch/",
+    "report": "docs/section1-audit-20261117/devops-semantic-spotcheck.json",
+    "finding": "The lexical action-word heuristic missed two prompt/command scope or argument-safety mismatches.",
+    "additional_invalid_command_outputs_quarantined": 4,
+    "total_spotcheck_rows_quarantined": 6,
+    "remaining_human_review_cases": 1,
+    "additional_quarantine": "datasets/quarantine-20261118/devops-invalid-command-output/"
+  }
+}

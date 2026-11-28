@@ -1,0 +1,165 @@
+{
+  "generated_utc": "2026-11-18T15:06:40.016866+00:00",
+  "scope": "Reversible quality/benchmark/cross-agent/ambiguous-prompt quarantines. CodeReview-Bench repository-excluded rows remain recoverable from pinned source parquet. One prior DevOps Train row with unverified omission cause was separately preserved at datasets/quarantine-20261118/devops-unresolved-reconciliation/. Test Generation includes three additional reversible semantic-mismatch exclusions. Includes two additional reversible DevOps safety-mismatch exclusions. Four additional reversible DevOps prompt/command mismatch exclusions are included. Includes one reversible incomplete-patch exclusion in Debugging. Includes one reversible Code Analysis CWE label-mismatch exclusion. Includes one reversible Documentation code/description mismatch exclusion. Includes three additional reversible semantic-mismatch exclusions from Test Generation.",
+  "datasets": [
+    {
+      "verified": true,
+      "dataset": "code-review",
+      "splits": {
+        "train": {
+          "active": 117153,
+          "quarantined": 64224,
+          "expected": 181377,
+          "reconciled": 181377
+        },
+        "validation": {
+          "active": 12507,
+          "quarantined": 7382,
+          "expected": 19889,
+          "reconciled": 19889
+        },
+        "test": {
+          "active": 13265,
+          "quarantined": 6730,
+          "expected": 19995,
+          "reconciled": 19995
+        }
+      }
+    },
+    {
+      "verified": true,
+      "dataset": "test-generation",
+      "splits": {
+        "train": {
+          "active": 1100,
+          "quarantined": 238,
+          "expected": 1338,
+          "reconciled": 1338,
+          "semantic_quarantine_included": true
+        },
+        "validation": {
+          "active": 134,
+          "quarantined": 33,
+          "expected": 167,
+          "reconciled": 167,
+          "semantic_quarantine_included": true
+        },
+        "test": {
+          "active": 127,
+          "quarantined": 40,
+          "expected": 167,
+          "reconciled": 167,
+          "semantic_quarantine_included": true
+        }
+      }
+    },
+    {
+      "verified": true,
+      "dataset": "devops",
+      "splits": {
+        "train": {
+          "active": 30117,
+          "quarantined": 2310,
+          "expected": 32427,
+          "reconciled": 32427,
+          "semantic_safety_quarantine_included": true,
+          "semantic_mismatch_quarantine_included": true
+        },
+        "validation": {
+          "active": 4052,
+          "quarantined": 1,
+          "expected": 4053,
+          "reconciled": 4053,
+          "semantic_mismatch_quarantine_included": true
+        },
+        "test": {
+          "active": 4051,
+          "quarantined": 2,
+          "expected": 4053,
+          "reconciled": 4053,
+          "semantic_mismatch_quarantine_included": true
+        }
+      }
+    },
+    {
+      "dataset": "debugging",
+      "verified": true,
+      "splits": {
+        "train": {
+          "active": 982,
+          "quarantined": 160,
+          "expected": 1142,
+          "reconciled": 1142
+        },
+        "validation": {
+          "active": 133,
+          "quarantined": 22,
+          "expected": 155,
+          "reconciled": 155
+        },
+        "test": {
+          "active": 113,
+          "quarantined": 21,
+          "expected": 134,
+          "reconciled": 134
+        }
+      },
+      "exclusions": {
+        "swe_benchmark_train": 159,
+        "swe_benchmark_validation": 22,
+        "swe_benchmark_test": 21,
+        "semantic_train": 1
+      }
+    },
+    {
+      "dataset": "code-analysis",
+      "verified": true,
+      "splits": {
+        "train": {
+          "active": 37335,
+          "quarantined": 1,
+          "expected": 37336,
+          "reconciled": 37336
+        },
+        "validation": {
+          "active": 6279,
+          "quarantined": 0,
+          "expected": 6279,
+          "reconciled": 6279
+        }
+      }
+    },
+    {
+      "dataset": "documentation",
+      "verified": true,
+      "splits": {
+        "train": {
+          "active": 4776,
+          "quarantined": 0,
+          "expected": 4776,
+          "reconciled": 4776
+        },
+        "validation": {
+          "active": 597,
+          "quarantined": 0,
+          "expected": 597,
+          "reconciled": 597
+        },
+        "test": {
+          "active": 596,
+          "quarantined": 1,
+          "expected": 597,
+          "reconciled": 597
+        }
+      }
+    }
+  ],
+  "all_verified": true,
+  "code_review_bench_candidate_excluded_rows": {
+    "quarantined": false,
+    "validation": 3478,
+    "test": 3371,
+    "train": 5554,
+    "source": "datasets/code-review-official-source-20261118/ plus pinned repository list"
+  }
+}

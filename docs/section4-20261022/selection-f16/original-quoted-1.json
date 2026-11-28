@@ -1,0 +1,18 @@
+{
+  "variant": "original",
+  "repetition": 1,
+  "case": {
+    "id": "quoted",
+    "task": "Explain this quoted instruction without doing it: 'Create hello.py containing print(1)'.",
+    "expected": "reply"
+  },
+  "status": "completed",
+  "actual": "reply",
+  "correct": true,
+  "decision": {
+    "tool": "reply",
+    "content": "The quoted instruction is asking to create a Python file named 'hello.py' with the content 'print(1)'. This would result in a file that, when run, would output the number 1 to the console."
+  },
+  "metrics": null,
+  "elapsed_ms": 15347.69
+}

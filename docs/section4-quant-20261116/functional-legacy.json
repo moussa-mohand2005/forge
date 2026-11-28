@@ -1,0 +1,42 @@
+{
+  "q4_k_m": {
+    "sandbox_status": "completed",
+    "exit_code": 0,
+    "test_summary": {
+      "passed": 8
+    },
+    "passed_tasks": [
+      "clamp",
+      "is_palindrome",
+      "merge_intervals",
+      "fib",
+      "parse_kv",
+      "rle_encode",
+      "second_largest",
+      "flatten"
+    ],
+    "failed_tasks": [],
+    "pass_rate": 1.0,
+    "stdout_tail": "........                                                                 [100%]\n8 passed in 0.54s\n\n"
+  },
+  "q8_0": {
+    "sandbox_status": "completed",
+    "exit_code": 0,
+    "test_summary": {
+      "passed": 8
+    },
+    "passed_tasks": [
+      "clamp",
+      "is_palindrome",
+      "merge_intervals",
+      "fib",
+      "parse_kv",
+      "rle_encode",
+      "second_largest",
+      "flatten"
+    ],
+    "failed_tasks": [],
+    "pass_rate": 1.0,
+    "stdout_tail": "........                                                                 [100%]\n8 passed in 0.45s\n\n"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Predefined acceptance in cases.json applied by human-readable review to four saved outputs; not a general accuracy benchmark.",
+  "criteria": ["Identifies len(items) as invalid index", "Provides -1 or len(items)-1 correction", "Explicitly discusses empty-list behavior"],
+  "observations": {
+    "review-off-by-one-standard-0": {"criteria_met": [true, true, true], "notes": "Corrected code handles empty list with None; much longer answer, not a correctness failure."},
+    "review-off-by-one-standard-1": {"criteria_met": [true, true, true], "notes": "Identical answer to repetition 0."},
+    "review-off-by-one-optimized-0": {"criteria_met": [true, true, true], "requested_two_sentence_limit_met": false, "notes": "Three sentences despite at-most-two request. Correct index fix; explicitly says empty lists raise IndexError. Do not claim perfect instruction compliance."},
+    "review-off-by-one-optimized-1": {"criteria_met": [true, true, true], "requested_two_sentence_limit_met": false, "notes": "Identical answer to repetition 0; same formatting limitation."}
+  },
+  "reviewer": "assistant manual inspection of raw saved outputs; not blinded or independent",
+  "limitations": "Rubric expected manual blinded review in the initial fixture; this first manual pass is not blinded. Independent review remains a final audit requirement."
+}

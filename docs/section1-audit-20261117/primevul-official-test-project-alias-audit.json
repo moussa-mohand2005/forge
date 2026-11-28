@@ -1,0 +1,139 @@
+{
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "official_test_project_list_sha256": "98f1b6d767e003e8a38d24594ae022e0a677734240b250d818716067211f5379",
+  "finding": "Original external test exclusion matched group/project names only. Candidate rows whose project_url named a held-out repository under an alias remained in Train.",
+  "quarantine": {
+    "path": "datasets/quarantine-20261118/code-analysis-primevul-test-project-alias-overlap/",
+    "rows": 3238,
+    "sha256": "c9c5c8bd5c2dcabff863ee2656a9eaeab8edc085a42e180af66061d73289329c"
+  },
+  "excluded_repositories": [
+    {
+      "candidate_project_url": "https://git.savannah.gnu.org/gitweb/?p=gnutls",
+      "official_test_project": "gnutls",
+      "candidate_rows": 1262,
+      "candidate_groups": [
+        "savannah"
+      ],
+      "commit_pairs": 63,
+      "basis": "official test repository; candidate group alias savannah"
+    },
+    {
+      "candidate_project_url": "https://git.php.net/?p=php-src",
+      "official_test_project": "php-src",
+      "candidate_rows": 1084,
+      "candidate_groups": [
+        "php"
+      ],
+      "commit_pairs": 41,
+      "basis": "official test repository php/php-src; exact commit aliases confirmed"
+    },
+    {
+      "candidate_project_url": "http://git.ghostscript.com/?p=ghostpdl",
+      "official_test_project": "ghostpdl",
+      "candidate_rows": 1,
+      "candidate_groups": [
+        "moodle"
+      ],
+      "commit_pairs": 1,
+      "basis": "official test repository; exact commit shared"
+    },
+    {
+      "candidate_project_url": "https://android.googlesource.com/platform/external/libxml2",
+      "official_test_project": "libxml2",
+      "candidate_rows": 35,
+      "candidate_groups": [
+        "Android"
+      ],
+      "commit_pairs": 2,
+      "basis": "same upstream project as official test GNOME/libxml2; conservative fork/copy exclusion"
+    },
+    {
+      "candidate_project_url": "https://github.com/mjg59/linux",
+      "official_test_project": "torvalds/linux",
+      "candidate_rows": 96,
+      "candidate_groups": [
+        "mjg59_linux"
+      ],
+      "commit_pairs": 1,
+      "basis": "verified GitHub fork of official test Linux repository"
+    }
+  ],
+  "false_positive_reviewed_and_retained": {
+    "candidate_project_url": "https://android.googlesource.com/platform/system/core",
+    "candidate_group": "Android",
+    "official_test_project": "core",
+    "official_test_repository": "https://github.com/LibreOffice/core",
+    "basis": "Different canonical repositories; no shared commit observed."
+  },
+  "post_exclusion": {
+    "train_rows": 34097,
+    "train_projects": 393,
+    "validation_rows": 6279,
+    "reviewed_alias_rows_remaining": 0,
+    "training_approval": false,
+    "status": "blocked_not_training_ready",
+    "active_non_github_inventory": {
+      "urls": 129,
+      "rows": 8764
+    }
+  },
+  "method": "Exact candidate project_url inventory cross-checked against official test project identities, host/path aliases, exact commit intersections, and known fork/copy relationship. Generic project slug alone was not treated as sufficient; core false positive retained.",
+  "independent_post_scan": {
+    "splits": [
+      "train.jsonl",
+      "validation.jsonl"
+    ],
+    "candidate_commit_repo_slugs_compared_to_official_test_project_list": true,
+    "remaining_heldout_slug_hits": {
+      "core": 131
+    },
+    "retained_false_positive": {
+      "slug": "core",
+      "candidate": "https://android.googlesource.com/platform/system/core",
+      "official_test": "https://github.com/LibreOffice/core",
+      "basis": "Distinct repositories; no shared commit observed."
+    },
+    "confirmed_unhandled_alias_rows": 0,
+    "result": "PASS",
+    "missing_source_commit_url_commit_forensics_checked": 1
+  },
+  "source_commit_url_aliases": {
+    "matched_heldout_repository_slugs": {
+      "ghostpdl": 646,
+      "mujs": 2,
+      "barebox": 54,
+      "gst-plugins-good": 57
+    },
+    "rows_added_to_quarantine": 759,
+    "repo_commit_pairs": {
+      "ghostpdl": 23,
+      "mujs": 2,
+      "gst-plugins-good": 1,
+      "barebox": 2
+    },
+    "candidate_project_url": "http://git.ghostscript.com/?p=mupdf",
+    "evidence": "primevul-ghostpdl-alias-commit-review.json and primevul-mupdf-github-mirror-license-review.json",
+    "verified_fork_or_mirror_evidence": {
+      "gst-plugins-good": "Exact source commit is in official test project mirror.",
+      "barebox": "Official test GitHub repo page states forked from barebox/barebox."
+    }
+  },
+  "source_commit_url_missing_but_commit_verified": [
+    {
+      "candidate_id": 14616,
+      "source_project_url": "http://git.ghostscript.com/?p=mupdf",
+      "candidate_group": "ghostscript",
+      "source_commit_id": "c7c55972758a93350882c32147801a3485b010fe",
+      "source_file_path": "ttinterp.c",
+      "upstream_commit_url": "https://github.com/ArtifexSoftware/ghostpdl/commit/c7c55972758a93350882c32147801a3485b010fe",
+      "basis": "Official GitHub commit page identifies exact SHA in ghostpdl and shows base/ttinterp.c; the source URL had string None. This is an official held-out project."
+    }
+  ],
+  "train_validation_source_url_identity_scan": {
+    "train_unique_source_url_host_path_identities": 475,
+    "validation_unique_source_url_host_path_identities": 139,
+    "direct_host_path_identity_intersections": 0,
+    "limitation": "This normalized host/path check does not detect cross-host forks/mirrors; project-group separation and official-test alias audit are separate checks."
+  }
+}

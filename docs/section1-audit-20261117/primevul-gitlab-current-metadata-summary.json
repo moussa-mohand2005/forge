@@ -1,0 +1,114 @@
+[
+  {
+    "url": "https://gitlab.com/cryptsetup/cryptsetup",
+    "rows": 89,
+    "currentMetadata": "license_key_returned",
+    "license_key": "gpl-2.0+",
+    "license_url": "https://gitlab.com/cryptsetup/cryptsetup/-/blob/main/COPYING"
+  },
+  {
+    "url": "https://gitlab.com/federicomenaquintero/bzip2",
+    "rows": 1,
+    "currentMetadata": "license_key_returned",
+    "license_key": "bzip2-1.0.6",
+    "license_url": "https://gitlab.com/federicomenaquintero/bzip2/-/blob/master/COPYING"
+  },
+  {
+    "url": "https://gitlab.com/graphviz/graphviz",
+    "rows": 50,
+    "currentMetadata": "license_key_returned",
+    "license_key": "epl-2.0",
+    "license_url": "https://gitlab.com/graphviz/graphviz/-/blob/main/COPYING"
+  },
+  {
+    "url": "https://gitlab.com/gsasl/gsasl",
+    "rows": 4,
+    "currentMetadata": "license_key_returned",
+    "license_key": "gpl-3.0+",
+    "license_url": "https://gitlab.com/gsasl/gsasl/-/blob/master/COPYING"
+  },
+  {
+    "url": "https://gitlab.com/libssh/libssh-mirror",
+    "rows": 34,
+    "currentMetadata": "license_key_returned",
+    "license_key": "lgpl-2.1",
+    "license_url": "https://gitlab.com/libssh/libssh-mirror/-/blob/master/COPYING"
+  },
+  {
+    "url": "https://gitlab.com/soundtouch/soundtouch",
+    "rows": 16,
+    "currentMetadata": "no_license_key_returned",
+    "license_key": null,
+    "license_url": null
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/libbsd/libbsd",
+    "rows": 7,
+    "currentMetadata": "unavailable_bot_challenge",
+    "license_key": null,
+    "license_url": null
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager",
+    "rows": 134,
+    "currentMetadata": "unavailable_bot_challenge",
+    "license_key": null,
+    "license_url": null
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/polkit/polkit",
+    "rows": 57,
+    "currentMetadata": "unavailable_bot_challenge",
+    "license_key": null,
+    "license_url": null
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/spice-common",
+    "rows": 57,
+    "currentMetadata": "unavailable_bot_challenge",
+    "license_key": null,
+    "license_url": null
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/spice/usbredir",
+    "rows": 63,
+    "currentMetadata": "unavailable_bot_challenge",
+    "license_key": null,
+    "license_url": null
+  },
+  {
+    "url": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+    "rows": 115,
+    "currentMetadata": "unavailable_bot_challenge",
+    "license_key": null,
+    "license_url": null
+  },
+  {
+    "url": "https://gitlab.gnome.org/GNOME/gnome-bluetooth",
+    "rows": 54,
+    "currentMetadata": "license_key_returned",
+    "license_key": "gpl-2.0+",
+    "license_url": "https://gitlab.gnome.org/GNOME/gnome-bluetooth/-/blob/master/COPYING"
+  },
+  {
+    "url": "https://gitlab.gnome.org/GNOME/gthumb",
+    "rows": 4,
+    "currentMetadata": "license_key_returned",
+    "license_key": "gpl-2.0+",
+    "license_url": "https://gitlab.gnome.org/GNOME/gthumb/-/blob/master/COPYING"
+  },
+  {
+    "url": "https://gitlab.gnome.org/GNOME/NetworkManager-vpnc",
+    "rows": 34,
+    "currentMetadata": "license_key_returned",
+    "license_key": "gpl-2.0+",
+    "license_url": "https://gitlab.gnome.org/Archive/NetworkManager-vpnc/-/blob/main/COPYING"
+  },
+  {
+    "url": "https://gitlab.matrix.org/matrix-org/olm",
+    "rows": 37,
+    "currentMetadata": "license_key_returned",
+    "license_key": "apache-2.0",
+    "license_url": "https://gitlab.matrix.org/matrix-org/olm/-/blob/master/LICENSE"
+  }
+]

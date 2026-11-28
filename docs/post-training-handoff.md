@@ -17,6 +17,20 @@ Hugging Face checkpoint is not directly loadable by `llama-server`.
 The command must report `artifact_type: gguf` and
 `ready_for_llama_server: true`.
 
+## 2b. LoRA adapter (current setup, 23/11/2026)
+
+The selected fine-tune is a LoRA adapter, kept separate from the base model:
+`C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf` (converted with llama.cpp `convert_lora_to_gguf.py`, see
+docs/section3-training-2026-11-23.md §7). The inspector reports it as `gguf_lora_adapter`;
+it is loaded with `--lora`, never with `-m`:
+
+```powershell
+.\scripts\start-forge.ps1 -LoraPath 'C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf'
+```
+
+The backend applies it to debugging, code-review, test-generation, documentation and devops only;
+code-analysis and all other requests stay on the base model (backend/app/model_adapters.py).
+
 ## 3. Start Forge with the selected model
 
 ```powershell

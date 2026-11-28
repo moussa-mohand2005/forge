@@ -1,0 +1,24 @@
+{
+  "case": "python-boundary-standard-1",
+  "format_valid": true,
+  "execution": {
+    "run_id": "docker-1792695107016490100",
+    "status": "completed",
+    "exit_code": 0,
+    "stdout": "..............                                                           [100%]\n14 passed in 0.07s\n",
+    "stderr": "",
+    "duration_ms": 2748,
+    "command": [
+      "pytest",
+      "-q",
+      "clamp_checks.py"
+    ],
+    "workspace_path": "docs\\section4-20261022\\functional-f16\\python-boundary-standard-1",
+    "test_summary": {
+      "passed": 14
+    },
+    "failure_details": []
+  },
+  "passed": true,
+  "binding": "7edff7994628f1b73cdb5fb3855aa45d82cb4a83369b49f1495883bc2569d27f"
+}

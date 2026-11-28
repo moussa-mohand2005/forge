@@ -1,0 +1,138 @@
+{
+  "label": "qwen25coder7b-q4",
+  "url": "http://127.0.0.1:8086",
+  "n_per_agent": 10,
+  "max_tokens": 256,
+  "decoding": {
+    "temperature": 0,
+    "seed": 17
+  },
+  "agents": {
+    "debugging": {
+      "n": 10,
+      "token_f1": 0.088,
+      "exact_match": 0.0,
+      "truncated": 9,
+      "errors": 0,
+      "mean_seconds": 97.6,
+      "static": {
+        "has_diff": 0,
+        "touches_reference_file": 0,
+        "n": 10
+      }
+    },
+    "code-review": {
+      "n": 10,
+      "token_f1": 0.0587,
+      "exact_match": 0.0,
+      "truncated": 6,
+      "errors": 0,
+      "mean_seconds": 67.5,
+      "static": {}
+    },
+    "code-analysis": {
+      "n": 10,
+      "token_f1": 0.0885,
+      "exact_match": 0.0,
+      "truncated": 7,
+      "errors": 0,
+      "mean_seconds": 97.0,
+      "static": {},
+      "vulnerability_detection": {
+        "tp": 3,
+        "fn": 2,
+        "fp": 4,
+        "tn": 1
+      }
+    },
+    "test-generation": {
+      "n": 10,
+      "token_f1": 0.1656,
+      "exact_match": 0.0,
+      "truncated": 10,
+      "errors": 0,
+      "mean_seconds": 124.9,
+      "static": {
+        "valid_python": 0,
+        "has_tests": 4,
+        "imports_reference_module": 0,
+        "n": 10
+      }
+    },
+    "documentation": {
+      "n": 10,
+      "token_f1": 0.1606,
+      "exact_match": 0.0,
+      "truncated": 8,
+      "errors": 0,
+      "mean_seconds": 73.9,
+      "static": {}
+    },
+    "devops": {
+      "n": 10,
+      "token_f1": 0.216,
+      "exact_match": 0.0,
+      "truncated": 1,
+      "errors": 0,
+      "mean_seconds": 13.3,
+      "static": {
+        "bash_syntax_ok": 9,
+        "same_main_command": 2,
+        "n": 10
+      }
+    }
+  },
+  "server_models": {
+    "models": [
+      {
+        "name": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "model": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+        "aliases": [
+          "C:/Users/LENOVO/Models/Qwen2.5-Coder-7B-Instruct/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
+        ],
+        "tags": [],
+        "object": "model",
+        "created": 1795544651,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": true,
+          "n_vocab": 152064,
+          "n_ctx": 4096,
+          "n_ctx_train": 131072,
+          "n_embd": 3584,
+          "n_params": 7615616512,
+          "size": 4677120000,
+          "ftype": "Q4_K - Medium"
+        }
+      }
+    ]
+  }
+}

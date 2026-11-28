@@ -1,0 +1,80 @@
+[
+  {
+    "url": "https://bitbucket.org/jeromerobert/k4dirstat",
+    "commit": "1ad2e96d73fa06cd9be0f3749b337c03575016aa",
+    "state": "tree_fetched",
+    "pages": 1,
+    "tree_entries": 73,
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "\t\t    GNU GENERAL PUBLIC LICENSE \t\t       Version 2, June 1991   Copyright (C) 1989, 1991 Free Software Foundation, Inc.                           675 Mass Ave, Cambridge, MA 02139",
+        "response_text_sha256_utf8_reencoded": "67f82e045cf7acfef853ea0f426575a8359161a0a325e19f02b529a87c4b6c34"
+      },
+      {
+        "path": "COPYING.LIB",
+        "spdx": "",
+        "opening": "\t\t  GNU LIBRARY GENERAL PUBLIC LICENSE \t\t       Version 2, June 1991   Copyright (C) 1991 Free Software Foundation, Inc.  59 Temple Place - Suite 330, Boston, MA 02111-1307, USA",
+        "response_text_sha256_utf8_reencoded": "d7bf9d064ac3e5840f9dd02422b7eeec4f1fd03f37fadbd043602be5e882304f"
+      }
+    ]
+  },
+  {
+    "url": "https://bitbucket.org/libgd/gd-libgd",
+    "commit": "47eb44b2e90ca88a08dca9f9a1aa9041e9587f43",
+    "state": "api_failed",
+    "detail": "\r\n{\r\n  \"type\": \"error\",\r\n  \"error\": {\r\n    \"message\": \"You may not have access to this repository or it no longer exists in this workspace. If you think this repository exists and you have access, make sure you are authenticated.\"\r\n  }\r\n}"
+  },
+  {
+    "url": "https://bitbucket.org/naviserver/naviserver",
+    "commit": "a5c3079f1d8996d5f34c9384a440acf3519ca3bb",
+    "state": "api_failed",
+    "detail": "\r\n{\r\n  \"type\": \"error\",\r\n  \"error\": {\r\n    \"message\": \"You may not have access to this repository or it no longer exists in this workspace. If you think this repository exists and you have access, make sure you are authenticated.\"\r\n  }\r\n}"
+  },
+  {
+    "url": "https://bitbucket.org/ritt/elog",
+    "commit": "993bed4923c88593cc6b1186e0d1b9564994a25a",
+    "state": "tree_fetched",
+    "pages": 10,
+    "tree_entries": 908,
+    "license_files": [
+      {
+        "path": "COPYING",
+        "spdx": "",
+        "opening": "\t\t    GNU GENERAL PUBLIC LICENSE \t\t       Version 2, June 1991   Copyright (C) 1989, 1991 Free Software Foundation, Inc.  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA",
+        "response_text_sha256_utf8_reencoded": "86cab8b54eaebe732d137042ca2a1acaa0e29f79d47f0e3c78191024ffccf203"
+      },
+      {
+        "path": "scripts/ckeditor/LICENSE.md",
+        "spdx": "",
+        "opening": "Software License Agreement\r ==========================\r \r CKEditor - The text editor for Internet - http://ckeditor.com\r Copyright (c) 2003-2015, CKSource - Frederico Knabben. All ",
+        "response_text_sha256_utf8_reencoded": "0ea03ec3119a4b5e368bf5fc9dd06df82516491b840a59f3792604b8f8320fef"
+      },
+      {
+        "path": "scripts/ckeditor/plugins/scayt/LICENSE.md",
+        "spdx": "",
+        "opening": "Software License Agreement\r ==========================\r \r **CKEditor SCAYT Plugin**\r Copyright &copy; 2012, [CKSource](http://cksource.com) - Frederico Knabben. All rights reserved",
+        "response_text_sha256_utf8_reencoded": "ef34372534ee3d7cf9b4abb942cc6ea317be53b4c6c247c78ac18642c97d6dcf"
+      },
+      {
+        "path": "scripts/ckeditor/plugins/wsc/LICENSE.md",
+        "spdx": "",
+        "opening": "Software License Agreement\r ==========================\r \r **CKEditor WSC Plugin**\r Copyright &copy; 2012, [CKSource](http://cksource.com) - Frederico Knabben. All rights reserved.\r",
+        "response_text_sha256_utf8_reencoded": "9e1fdf0d96f9abb6b3dbec0f7163134e01c845fa488638913f45ec52f600b277"
+      },
+      {
+        "path": "scripts/ckeditor/samples/toolbarconfigurator/font/LICENSE.txt",
+        "spdx": "",
+        "opening": "Font license info\r \r \r ## Font Awesome\r \r",
+        "response_text_sha256_utf8_reencoded": "1483a496c2e204937fc5b6afd2e396582daef5a36abb545b7c1546287a6b93fc"
+      },
+      {
+        "path": "scripts/ckeditor/samples/toolbarconfigurator/lib/codemirror/LICENSE",
+        "spdx": "",
+        "opening": "Copyright (C) 2014 by Marijn Haverbeke <m***@gmail.com> and others  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated ",
+        "response_text_sha256_utf8_reencoded": "c7bae4ff453a099c61e5906014d3644319181834a47db839696dca0a85a76378"
+      }
+    ]
+  }
+]

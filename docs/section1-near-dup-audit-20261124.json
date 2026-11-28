@@ -1,0 +1,575 @@
+{
+  "method": "MinHash 128 perms, word 5-gram shingles of the user prompt, LSH 32x4, estimated Jaccard >= 0.8",
+  "agents": {
+    "debugging": {
+      "validation": {
+        "records": 155,
+        "near_dup_same_agent": 0,
+        "near_dup_other_agent": 0,
+        "rate": 0.0,
+        "examples": []
+      },
+      "test": {
+        "records": 134,
+        "near_dup_same_agent": 0,
+        "near_dup_other_agent": 0,
+        "rate": 0.0,
+        "examples": []
+      }
+    },
+    "code-review": {
+      "validation": {
+        "records": 23367,
+        "near_dup_same_agent": 12,
+        "near_dup_other_agent": 0,
+        "rate": 0.0005,
+        "ids": [
+          "validation#2157",
+          "validation#7163",
+          "validation#7169",
+          "validation#8570",
+          "validation#10236",
+          "validation#10896",
+          "validation#10897",
+          "validation#17545",
+          "validation#17575",
+          "validation#17576",
+          "validation#21414",
+          "validation#21491"
+        ],
+        "examples": [
+          {
+            "id": "validation#2157",
+            "jaccard": 0.828,
+            "train_agent": "code-review",
+            "train_id": "train#127578"
+          },
+          {
+            "id": "validation#7163",
+            "jaccard": 0.867,
+            "train_agent": "code-review",
+            "train_id": "train#3876"
+          },
+          {
+            "id": "validation#7169",
+            "jaccard": 0.844,
+            "train_agent": "code-review",
+            "train_id": "train#3876"
+          },
+          {
+            "id": "validation#8570",
+            "jaccard": 0.844,
+            "train_agent": "code-review",
+            "train_id": "train#174339"
+          },
+          {
+            "id": "validation#10236",
+            "jaccard": 0.836,
+            "train_agent": "code-review",
+            "train_id": "train#147647"
+          },
+          {
+            "id": "validation#10896",
+            "jaccard": 0.812,
+            "train_agent": "code-review",
+            "train_id": "train#149515"
+          },
+          {
+            "id": "validation#10897",
+            "jaccard": 0.812,
+            "train_agent": "code-review",
+            "train_id": "train#149515"
+          },
+          {
+            "id": "validation#17545",
+            "jaccard": 0.93,
+            "train_agent": "code-review",
+            "train_id": "train#46302"
+          },
+          {
+            "id": "validation#17575",
+            "jaccard": 0.969,
+            "train_agent": "code-review",
+            "train_id": "train#46370"
+          },
+          {
+            "id": "validation#17576",
+            "jaccard": 0.969,
+            "train_agent": "code-review",
+            "train_id": "train#46371"
+          },
+          {
+            "id": "validation#21414",
+            "jaccard": 0.828,
+            "train_agent": "code-review",
+            "train_id": "train#184672"
+          },
+          {
+            "id": "validation#21491",
+            "jaccard": 0.898,
+            "train_agent": "code-review",
+            "train_id": "train#184672"
+          }
+        ]
+      },
+      "test": {
+        "records": 23366,
+        "near_dup_same_agent": 11,
+        "near_dup_other_agent": 0,
+        "rate": 0.0005,
+        "ids": [
+          "test#9391",
+          "test#10224",
+          "test#10408",
+          "test#10534",
+          "test#11843",
+          "test#16364",
+          "test#17487",
+          "test#20519",
+          "test#20520",
+          "test#21856",
+          "test#21891"
+        ],
+        "examples": [
+          {
+            "id": "test#9391",
+            "jaccard": 0.844,
+            "train_agent": "code-review",
+            "train_id": "train#127578"
+          },
+          {
+            "id": "test#10224",
+            "jaccard": 0.922,
+            "train_agent": "code-review",
+            "train_id": "train#9052"
+          },
+          {
+            "id": "test#10408",
+            "jaccard": 0.875,
+            "train_agent": "code-review",
+            "train_id": "train#107286"
+          },
+          {
+            "id": "test#10534",
+            "jaccard": 0.906,
+            "train_agent": "code-review",
+            "train_id": "train#151571"
+          },
+          {
+            "id": "test#11843",
+            "jaccard": 0.922,
+            "train_agent": "code-review",
+            "train_id": "train#6860"
+          },
+          {
+            "id": "test#16364",
+            "jaccard": 0.828,
+            "train_agent": "code-review",
+            "train_id": "train#127578"
+          },
+          {
+            "id": "test#17487",
+            "jaccard": 0.844,
+            "train_agent": "code-review",
+            "train_id": "train#127578"
+          },
+          {
+            "id": "test#20519",
+            "jaccard": 0.805,
+            "train_agent": "code-review",
+            "train_id": "train#19465"
+          },
+          {
+            "id": "test#20520",
+            "jaccard": 0.805,
+            "train_agent": "code-review",
+            "train_id": "train#19465"
+          },
+          {
+            "id": "test#21856",
+            "jaccard": 0.852,
+            "train_agent": "code-review",
+            "train_id": "train#184672"
+          },
+          {
+            "id": "test#21891",
+            "jaccard": 0.883,
+            "train_agent": "code-review",
+            "train_id": "train#184672"
+          }
+        ]
+      }
+    },
+    "code-analysis": {
+      "validation": {
+        "records": 572,
+        "near_dup_same_agent": 37,
+        "near_dup_other_agent": 0,
+        "rate": 0.0647,
+        "examples": [
+          {
+            "id": "primevul-263040",
+            "jaccard": 0.969,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-72382"
+          },
+          {
+            "id": "primevul-230105",
+            "jaccard": 0.914,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-471690"
+          },
+          {
+            "id": "primevul-204411",
+            "jaccard": 0.828,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-159940"
+          },
+          {
+            "id": "primevul-215994",
+            "jaccard": 0.961,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-215993"
+          },
+          {
+            "id": "primevul-406417",
+            "jaccard": 0.922,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-207828"
+          },
+          {
+            "id": "primevul-203893",
+            "jaccard": 0.953,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-208054"
+          },
+          {
+            "id": "primevul-448723",
+            "jaccard": 0.828,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-249520"
+          },
+          {
+            "id": "primevul-383660",
+            "jaccard": 0.938,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-1239"
+          },
+          {
+            "id": "primevul-213483",
+            "jaccard": 0.984,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-206908"
+          },
+          {
+            "id": "primevul-371767",
+            "jaccard": 0.891,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-334539"
+          },
+          {
+            "id": "primevul-498970",
+            "jaccard": 0.867,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-184272"
+          },
+          {
+            "id": "primevul-279661",
+            "jaccard": 0.812,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-366882"
+          },
+          {
+            "id": "primevul-196871",
+            "jaccard": 0.914,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-197790"
+          },
+          {
+            "id": "primevul-198208",
+            "jaccard": 0.844,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-242099"
+          },
+          {
+            "id": "primevul-316677",
+            "jaccard": 0.961,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-261159"
+          },
+          {
+            "id": "primevul-213544",
+            "jaccard": 0.945,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-334539"
+          },
+          {
+            "id": "primevul-211493",
+            "jaccard": 0.859,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-249520"
+          },
+          {
+            "id": "primevul-204216",
+            "jaccard": 0.945,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-199987"
+          },
+          {
+            "id": "primevul-197613",
+            "jaccard": 0.953,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-196845"
+          },
+          {
+            "id": "primevul-416805",
+            "jaccard": 0.875,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-440743"
+          }
+        ]
+      },
+      "test": {
+        "records": 874,
+        "near_dup_same_agent": 11,
+        "near_dup_other_agent": 0,
+        "rate": 0.0126,
+        "examples": [
+          {
+            "id": "primevul-497809",
+            "jaccard": 0.914,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-184277"
+          },
+          {
+            "id": "primevul-211181",
+            "jaccard": 0.977,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-10308"
+          },
+          {
+            "id": "primevul-212829",
+            "jaccard": 0.914,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-194730"
+          },
+          {
+            "id": "primevul-215992",
+            "jaccard": 0.93,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-215993"
+          },
+          {
+            "id": "primevul-198703",
+            "jaccard": 0.914,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-1477"
+          },
+          {
+            "id": "primevul-206815",
+            "jaccard": 0.945,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-201003"
+          },
+          {
+            "id": "primevul-498918",
+            "jaccard": 0.891,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-157994"
+          },
+          {
+            "id": "primevul-207755",
+            "jaccard": 0.922,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-10299"
+          },
+          {
+            "id": "primevul-216027",
+            "jaccard": 0.883,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-132"
+          },
+          {
+            "id": "primevul-215921",
+            "jaccard": 0.922,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-9122"
+          },
+          {
+            "id": "primevul-447231",
+            "jaccard": 0.977,
+            "train_agent": "code-analysis",
+            "train_id": "primevul-194641"
+          }
+        ]
+      }
+    },
+    "test-generation": {
+      "validation": {
+        "records": 167,
+        "near_dup_same_agent": 0,
+        "near_dup_other_agent": 0,
+        "rate": 0.0,
+        "examples": []
+      },
+      "test": {
+        "records": 167,
+        "near_dup_same_agent": 0,
+        "near_dup_other_agent": 0,
+        "rate": 0.0,
+        "examples": []
+      }
+    },
+    "documentation": {
+      "validation": {
+        "records": 597,
+        "near_dup_same_agent": 0,
+        "near_dup_other_agent": 0,
+        "rate": 0.0,
+        "examples": []
+      },
+      "test": {
+        "records": 597,
+        "near_dup_same_agent": 0,
+        "near_dup_other_agent": 0,
+        "rate": 0.0,
+        "examples": []
+      }
+    },
+    "devops": {
+      "validation": {
+        "records": 4053,
+        "near_dup_same_agent": 7,
+        "near_dup_other_agent": 0,
+        "rate": 0.0017,
+        "ids": [
+          "validation#218",
+          "validation#824",
+          "validation#2577",
+          "validation#2754",
+          "validation#2867",
+          "validation#3990",
+          "validation#4002"
+        ],
+        "examples": [
+          {
+            "id": "validation#218",
+            "jaccard": 0.852,
+            "train_agent": "devops",
+            "train_id": "train#2299"
+          },
+          {
+            "id": "validation#824",
+            "jaccard": 0.938,
+            "train_agent": "devops",
+            "train_id": "train#13264"
+          },
+          {
+            "id": "validation#2577",
+            "jaccard": 0.875,
+            "train_agent": "devops",
+            "train_id": "train#24718"
+          },
+          {
+            "id": "validation#2754",
+            "jaccard": 1.0,
+            "train_agent": "devops",
+            "train_id": "train#24950"
+          },
+          {
+            "id": "validation#2867",
+            "jaccard": 0.898,
+            "train_agent": "devops",
+            "train_id": "train#25935"
+          },
+          {
+            "id": "validation#3990",
+            "jaccard": 0.922,
+            "train_agent": "devops",
+            "train_id": "train#30566"
+          },
+          {
+            "id": "validation#4002",
+            "jaccard": 0.961,
+            "train_agent": "devops",
+            "train_id": "train#30929"
+          }
+        ]
+      },
+      "test": {
+        "records": 4053,
+        "near_dup_same_agent": 9,
+        "near_dup_other_agent": 0,
+        "rate": 0.0022,
+        "ids": [
+          "test#399",
+          "test#2655",
+          "test#2674",
+          "test#2807",
+          "test#2808",
+          "test#3198",
+          "test#3668",
+          "test#3689",
+          "test#3841"
+        ],
+        "examples": [
+          {
+            "id": "test#399",
+            "jaccard": 0.82,
+            "train_agent": "devops",
+            "train_id": "train#6244"
+          },
+          {
+            "id": "test#2655",
+            "jaccard": 0.953,
+            "train_agent": "devops",
+            "train_id": "train#26000"
+          },
+          {
+            "id": "test#2674",
+            "jaccard": 1.0,
+            "train_agent": "devops",
+            "train_id": "train#18515"
+          },
+          {
+            "id": "test#2807",
+            "jaccard": 0.984,
+            "train_agent": "devops",
+            "train_id": "train#21128"
+          },
+          {
+            "id": "test#2808",
+            "jaccard": 0.805,
+            "train_agent": "devops",
+            "train_id": "train#26021"
+          },
+          {
+            "id": "test#3198",
+            "jaccard": 0.82,
+            "train_agent": "devops",
+            "train_id": "train#17217"
+          },
+          {
+            "id": "test#3668",
+            "jaccard": 1.0,
+            "train_agent": "devops",
+            "train_id": "train#31375"
+          },
+          {
+            "id": "test#3689",
+            "jaccard": 0.875,
+            "train_agent": "devops",
+            "train_id": "train#27501"
+          },
+          {
+            "id": "test#3841",
+            "jaccard": 0.93,
+            "train_agent": "devops",
+            "train_id": "train#32041"
+          }
+        ]
+      }
+    }
+  },
+  "note": "code-review and devops rows have no id; they are identified as <split>#<position> (second pass, 24/11/2026)"
+}

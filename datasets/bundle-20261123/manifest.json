@@ -1,0 +1,131 @@
+{
+  "name": "forge-datasets-v3",
+  "created": "2026-11-23",
+  "status": "trained_v3",
+  "training_policy": {
+    "license_review_required": false,
+    "max_tokens": 2048,
+    "training_max_len": 1024,
+    "max_per_agent": 6000,
+    "note": "Project policy: licence review documents publication risk and is not a precondition for training."
+  },
+  "archive_sha256": "3a316a1de64ef699ac6334834e3a1232ff63c1920f3521a5b2c64cfa2ed2b982",
+  "datasets": {
+    "debugging": {
+      "source": "SWE-Gym/SWE-Gym",
+      "records": 1431,
+      "token_count": {
+        "maximum": 2045,
+        "over_2048": 0,
+        "missing_records": 0
+      },
+      "license": {
+        "status": "documented",
+        "declared": "MIT",
+        "card": "docs/dataset-cards-2026-11-23.md"
+      },
+      "license_evidence_present": true,
+      "agent_manifest_sha256": "b068dbc501e78360b94e08472ede09c897b1c58bea44f87d935f685ffdfc4677"
+    },
+    "code-review": {
+      "source": "ronantakizawa/github-codereview",
+      "records": 233664,
+      "token_count": {
+        "maximum": 2048,
+        "over_2048": 0,
+        "missing_records": 0
+      },
+      "license": {
+        "status": "documented",
+        "declared": "other (terms not stated)",
+        "card": "docs/dataset-cards-2026-11-23.md"
+      },
+      "license_evidence_present": true,
+      "agent_manifest_sha256": "d387ee3099d4453f4118fcbddf01d6c3f4f9fdfe0f45d4273c648b031251c9db"
+    },
+    "code-analysis": {
+      "source": "colin/PrimeVul (mirror of DLVulDet/PrimeVul)",
+      "records": 6382,
+      "token_count": {
+        "maximum": 2046,
+        "over_2048": 0,
+        "missing_records": 0
+      },
+      "license": {
+        "status": "documented",
+        "declared": "MIT",
+        "card": "docs/dataset-cards-2026-11-23.md"
+      },
+      "license_evidence_present": true,
+      "agent_manifest_sha256": "a599149fe9c8be9c761335a04f0292b85fe9175b808f3e2efa6d0c54d575c142"
+    },
+    "test-generation": {
+      "source": "kjain14/testgeneval",
+      "records": 1672,
+      "token_count": {
+        "maximum": 2048,
+        "over_2048": 0,
+        "missing_records": 0
+      },
+      "license": {
+        "status": "documented",
+        "declared": "CC-BY-NC (repo code; no HF licence)",
+        "card": "docs/dataset-cards-2026-11-23.md"
+      },
+      "license_evidence_present": true,
+      "agent_manifest_sha256": "c3e39d780e6839da5590849884bddc2c2713cddd097296e8d22bd2221e6b2188"
+    },
+    "documentation": {
+      "source": "code-search-net/code_search_net",
+      "records": 5970,
+      "token_count": {
+        "maximum": 2048,
+        "over_2048": 0,
+        "missing_records": 0
+      },
+      "license": {
+        "status": "documented",
+        "declared": "other",
+        "card": "docs/dataset-cards-2026-11-23.md"
+      },
+      "license_evidence_present": true,
+      "agent_manifest_sha256": "f83d00a641cd3961ed3b127e807bceb09dd6864238c8c478dfdd228643037cdf"
+    },
+    "devops": {
+      "source": "westenfelder/NL2SH-ALFA",
+      "records": 40533,
+      "token_count": {
+        "maximum": 436,
+        "over_2048": 0,
+        "missing_records": 0
+      },
+      "license": {
+        "status": "documented",
+        "declared": "MIT",
+        "card": "docs/dataset-cards-2026-11-23.md"
+      },
+      "license_evidence_present": true,
+      "agent_manifest_sha256": "6bcf45abd0083ee3522e4aaff36adac0a81a0553e9eac5fecb9fefd9f327a7ee"
+    }
+  },
+  "build_stats": {
+    "debugging": {
+      "archive": "../forge-datasets-v3.zip"
+    },
+    "code-review": {
+      "archive": "../forge-datasets-v3.zip"
+    },
+    "code-analysis": {
+      "archive": "../forge-datasets-v3.zip"
+    },
+    "test-generation": {
+      "archive": "../forge-datasets-v3.zip"
+    },
+    "documentation": {
+      "archive": "../forge-datasets-v3.zip"
+    },
+    "devops": {
+      "archive": "../forge-datasets-v3.zip"
+    }
+  }
+}

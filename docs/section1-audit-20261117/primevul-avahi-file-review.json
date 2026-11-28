@@ -1,0 +1,122 @@
+{
+  "scope": "Active PrimeVul Avahi examples across legacy 0pointer URL and GitHub fork URL. Exact commit refs checked against the current avahi/avahi upstream.",
+  "official_repository": "https://github.com/avahi/avahi",
+  "summary": {
+    "rows": 86,
+    "train": 86,
+    "validation": 0,
+    "commits": 3,
+    "files": 1,
+    "body_exact_matches": 83,
+    "parent_preimage_matches": 3,
+    "unresolved_rows": 0,
+    "body_exact_matches_at_fix_commit": 83,
+    "body_exact_matches_at_parent_preimage": 3,
+    "rows_provenance_resolved": 86,
+    "commit_file_refs": 3
+  },
+  "commits": {
+    "e111def44a7df4624a4aa3f85fe98054bffb6b4f": {
+      "rows": 65,
+      "source_commit_urls": [
+        "https://github.com/lathiat/avahi/commit/e111def44a7df4624a4aa3f85fe98054bffb6b4f"
+      ],
+      "commit_message": "Drop legacy unicast queries from address not on local link",
+      "exact_commit": true,
+      "server_basename_paths": [
+        "avahi-core/server.c"
+      ],
+      "files": {
+        "avahi-core/server.c": {
+          "candidate_rows": 65,
+          "body_matches": 64,
+          "bytes": 58567,
+          "sha256": "d27e5485a1aaf90b727d543ce16fc441c24d36b812a5a2d0a33a68a0ba883573",
+          "header": "/***\n  This file is part of avahi.\n\n  avahi is free software; you can redistribute it and/or modify it\n  under the terms of the GNU Lesser General Public License as\n  published by the Free Software Foundation; either version 2.1 of the\n  License, or (at your option) any later version.\n\n  avahi is distributed in the hope that it will be useful, but WITHOUT\n  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY\n  or FITNESS FOR A PART",
+          "parent_file_path": "avahi-core/server.c",
+          "parent_file_sha256": "6d86f1861ce8084ed1181fd939ef60c982546d42aae8b38cab58293a0bc237ba",
+          "parent_preimage_rows": 1
+        }
+      },
+      "root_legal_files": {
+        "LICENSE": {
+          "bytes": 26527,
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "excerpt": "\n                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Founda"
+        }
+      },
+      "parent_commit_sha": "a81407c67d9d9b3bc656920760fb425c0d79466b",
+      "parent_commit_url": "https://github.com/avahi/avahi/commit/a81407c67d9d9b3bc656920760fb425c0d79466b"
+    },
+    "3093047f1aa36bed8a37fa79004bf0ee287929f4": {
+      "rows": 18,
+      "source_commit_urls": [
+        "http://git.0pointer.de/?p=avahi.git;a=commitdiff;h=3093047f1aa36bed8a37fa79004bf0ee287929f4"
+      ],
+      "commit_message": "Don't get confused by UDP packets with a source port that is zero",
+      "exact_commit": true,
+      "server_basename_paths": [
+        "avahi-core/server.c"
+      ],
+      "files": {
+        "avahi-core/server.c": {
+          "candidate_rows": 18,
+          "body_matches": 17,
+          "bytes": 56883,
+          "sha256": "3bde3b47162def9937336f56d2f8ccfa77240ddbc516a255013459298e79ca48",
+          "header": "/* $Id$ */\n\n/***\n  This file is part of avahi.\n\n  avahi is free software; you can redistribute it and/or modify it\n  under the terms of the GNU Lesser General Public License as\n  published by the Free Software Foundation; either version 2.1 of the\n  License, or (at your option) any later version.\n\n  avahi is distributed in the hope that it will be useful, but WITHOUT\n  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY\n  or FITNES",
+          "parent_file_path": "avahi-core/server.c",
+          "parent_file_sha256": "a47f74ee26ca348028c584c790a88edd940ad63d518c59a9e2920524d82e963a",
+          "parent_preimage_rows": 1
+        }
+      },
+      "root_legal_files": {
+        "LICENSE": {
+          "bytes": 26527,
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "excerpt": "\n                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Founda"
+        }
+      },
+      "parent_commit_sha": "5cdcc2b1e250ba5b701d4094f9561ca957d08fc9",
+      "parent_commit_url": "https://github.com/avahi/avahi/commit/5cdcc2b1e250ba5b701d4094f9561ca957d08fc9"
+    },
+    "6fabf9d5189cf0efb86af1cd57e5399f8e31112a": {
+      "rows": 3,
+      "source_commit_urls": [
+        "http://git.0pointer.de/?p=avahi.git;a=commit;h=6fabf9d5189cf0efb86af1cd57e5399f8e31112a"
+      ],
+      "commit_message": "CVE-2009-0758: Reflector creates packet storm on legacy unicast traffic",
+      "exact_commit": true,
+      "server_basename_paths": [
+        "avahi-core/server.c"
+      ],
+      "files": {
+        "avahi-core/server.c": {
+          "candidate_rows": 3,
+          "body_matches": 2,
+          "bytes": 57690,
+          "sha256": "336365303fb39953644b228cb6ee8933196a28826477aba3d74c1ffff8a433f4",
+          "header": "/* $Id$ */\n\n/***\n  This file is part of avahi.\n\n  avahi is free software; you can redistribute it and/or modify it\n  under the terms of the GNU Lesser General Public License as\n  published by the Free Software Foundation; either version 2.1 of the\n  License, or (at your option) any later version.\n\n  avahi is distributed in the hope that it will be useful, but WITHOUT\n  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY\n  or FITNES",
+          "parent_file_path": "avahi-core/server.c",
+          "parent_file_sha256": "48cde6bb7e7a55a4ccb19ddc692fe2a1f8edeafd69af08ddc6a71a709e88b511",
+          "parent_preimage_rows": 1
+        }
+      },
+      "root_legal_files": {
+        "LICENSE": {
+          "bytes": 26527,
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "excerpt": "\n                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, February 1999\n\n Copyright (C) 1991, 1999 Free Software Founda"
+        }
+      },
+      "parent_commit_sha": "c9acf48b993f5d49e57da1fda301350146acc630",
+      "parent_commit_url": "https://github.com/avahi/avahi/commit/c9acf48b993f5d49e57da1fda301350146acc630"
+    }
+  },
+  "limitations": [
+    "Candidate source_file_path contains only a basename; all three exact-ref trees resolve it uniquely to avahi-core/server.c.",
+    "Three vulnerable code examples match the exact parent file immediately before the associated fix commits.",
+    "The LGPL-2.1 root notice is repository evidence; per-file legal scope and semantic labels still require review."
+  ],
+  "unresolved": []
+}

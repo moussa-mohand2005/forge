@@ -1,0 +1,193 @@
+{
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "method": "D-Bus projects were checked using official freedesktop GitLab API for exact commit IDs, root trees, and legal marker contents. ConnMan commits and COPYING were fetched from its canonical kernel.org Git repository at exact refs. Repository-level license markers do not establish per-source-file clearance.",
+  "dbus_gitlab_projects": {
+    "dbus": {
+      "project_http": 200,
+      "project_id": 1187,
+      "path": "dbus/dbus",
+      "web_url": "https://gitlab.freedesktop.org/dbus/dbus",
+      "current_license": null,
+      "candidate_rows": 312,
+      "commits": {
+        "c3223ba6c401ba81df1305851312a47c485e6cd7": {
+          "rows": 31,
+          "candidate_splits": {
+            "train": 31,
+            "validation": 0
+          },
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "title": "_dbus_header_byteswap: change the first byte of the message, not just the struct member",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 29176,
+              "sha256": "0e46f54efb12d04ab5c33713bacd0e140c9a35b57ae29e03c853203266e8f3a1",
+              "excerpt": "D-Bus is licensed to you under your choice of the Academic Free\nLicense version 2.1, or the GNU General Public License version 2\n(or, at your option any later version).\n\nBoth licen"
+            }
+          }
+        },
+        "954d75b2b64e4799f360d2a6bf9cff6d9fee37e7": {
+          "rows": 124,
+          "candidate_splits": {
+            "train": 124,
+            "validation": 0
+          },
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "title": "CVE-2013-2168: _dbus_printf_string_upper_bound: copy the va_list for each use",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 29176,
+              "sha256": "0e46f54efb12d04ab5c33713bacd0e140c9a35b57ae29e03c853203266e8f3a1",
+              "excerpt": "D-Bus is licensed to you under your choice of the Academic Free\nLicense version 2.1, or the GNU General Public License version 2\n(or, at your option any later version).\n\nBoth licen"
+            }
+          }
+        },
+        "7d65a3a6ed8815e34a99c680ac3869fde49dbbd4": {
+          "rows": 18,
+          "candidate_splits": {
+            "train": 18,
+            "validation": 0
+          },
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "title": "CVE 2010-4352: Reject deeply nested variants",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 29176,
+              "sha256": "0e46f54efb12d04ab5c33713bacd0e140c9a35b57ae29e03c853203266e8f3a1",
+              "excerpt": "D-Bus is licensed to you under your choice of the Academic Free\nLicense version 2.1, or the GNU General Public License version 2\n(or, at your option any later version).\n\nBoth licen"
+            }
+          }
+        },
+        "47b1a4c41004bf494b87370987b222c934b19016": {
+          "rows": 71,
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "title": "auth: Reject DBUS_COOKIE_SHA1 for users other than the server owner",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 29176,
+              "sha256": "0e46f54efb12d04ab5c33713bacd0e140c9a35b57ae29e03c853203266e8f3a1",
+              "excerpt": "D-Bus is licensed to you under your choice of the Academic Free\nLicense version 2.1, or the GNU General Public License version 2\n(or, at your option any later version).\n\nBoth licen"
+            }
+          }
+        },
+        "872b085f12f56da25a2dbd9bd0b2dff31d5aea63": {
+          "rows": 68,
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "title": "sysdeps-unix: On MSG_CTRUNC, close the fds we did receive",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 29176,
+              "sha256": "0e46f54efb12d04ab5c33713bacd0e140c9a35b57ae29e03c853203266e8f3a1",
+              "excerpt": "D-Bus is licensed to you under your choice of the Academic Free\nLicense version 2.1, or the GNU General Public License version 2\n(or, at your option any later version).\n\nBoth licen"
+            }
+          }
+        }
+      }
+    },
+    "dbus-glib": {
+      "project_http": 200,
+      "project_id": 945,
+      "path": "dbus/dbus-glib",
+      "web_url": "https://gitlab.freedesktop.org/dbus/dbus-glib",
+      "current_license": null,
+      "candidate_rows": 31,
+      "commits": {
+        "166978a09cf5edff4028e670b6074215a4c75eca": {
+          "rows": 31,
+          "candidate_splits": {
+            "train": 31,
+            "validation": 0
+          },
+          "commit_http": 200,
+          "exact_commit_match": true,
+          "title": "CVE-2013-0292: dbus-gproxy: Verify sender of NameOwnerChanged signals to be o.f.DBus",
+          "root_tree_http": 200,
+          "root_legal_markers": [
+            "COPYING"
+          ],
+          "files": {
+            "COPYING": {
+              "http": 200,
+              "bytes": 29053,
+              "sha256": "ef1634fc21d9112dca08f2557313584719d534d05213cf14f3c77938506266b4",
+              "excerpt": "The D-Bus glib bindings are licensed to you under your choice of the Academic\nFree License version 2.1, or the GNU General Public License version 2.  Both\nlicenses are included her"
+            }
+          }
+        }
+      }
+    }
+  },
+  "connman_kernel_org": {
+    "canonical_repository": "https://git.kernel.org/pub/scm/network/connman/connman.git",
+    "candidate_project_url": "https://git.kernel.org/pub/scm/network/connman/connman",
+    "rows": 194,
+    "repo_commit_pairs": 2,
+    "commits": {
+      "e4079a20f617a4b076af503f6e4e8b0304c9f2cb": {
+        "rows": 85,
+        "splits": {
+          "train": 85,
+          "validation": 0
+        },
+        "commit_page_http": 200,
+        "exact_sha_present_in_commit_page": true,
+        "copying_http": 200,
+        "copying_sha256": "b499eddebda05a8859e32b820a64577d91f1de2b52efa2a1575a2cb4000bc259",
+        "copying_bytes": 18006,
+        "copying_excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and dist"
+      },
+      "a74524b3e3fad81b0fd1084ffdf9f2ea469cd9b1": {
+        "rows": 109,
+        "splits": {
+          "train": 109,
+          "validation": 0
+        },
+        "commit_page_http": 200,
+        "exact_sha_present_in_commit_page": true,
+        "copying_http": 200,
+        "copying_sha256": "b499eddebda05a8859e32b820a64577d91f1de2b52efa2a1575a2cb4000bc259",
+        "copying_bytes": 18006,
+        "copying_excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n                       51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA\n Everyone is permitted to copy and dist"
+      }
+    }
+  },
+  "summary": {
+    "dbus_candidate_rows": 343,
+    "dbus_exact_pairs": 6,
+    "dbus_pairs_with_root_legal_markers": 6,
+    "connman_candidate_rows": 194,
+    "connman_exact_commits": 2,
+    "connman_copying_files": 2
+  },
+  "dbus_method_note": "The D-Bus source rows use both cgit.freedesktop.org and direct gitlab.freedesktop.org commit URLs; the direct GitLab pairs were included in the follow-up."
+}

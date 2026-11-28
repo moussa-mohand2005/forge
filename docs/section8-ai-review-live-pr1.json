@@ -1,0 +1,5 @@
+{
+  "mode": "live",
+  "status": "rejected",
+  "reason": "ValueError: Review limited to 10 files; split PR rather than silently truncating"
+}

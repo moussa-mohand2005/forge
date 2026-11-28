@@ -83,6 +83,7 @@ export type AgentResponse = {
   result: string;
   model: string;
   usage: ChatResponse['usage'];
+  safety_flags?: string[];
 };
 
 export type AgentTeamResponse = {
@@ -200,6 +201,8 @@ export type ModelStatus = {
   provider: string;
   configured_url: string;
   models: string[];
+  lora_adapters?: { id: number; file: string; global_scale: number | null }[];
+  adapter_agents?: string[];
   error: string | null;
   local_only: boolean;
 };

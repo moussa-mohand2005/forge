@@ -1,0 +1,31 @@
+{
+  "candidate_project_url": "http://git.ghostscript.com/?p=mupdf",
+  "candidate_group": "ghostscript",
+  "resolved_source_repository": "ArtifexSoftware/jbig2dec mirror; canonical source git.ghostscript.com/jbig2dec.git",
+  "source_revision": "PrimeVul commit e698d5c11d27212aa1098bc5b1673a3378563092",
+  "source_commit_url": "http://git.ghostscript.com/?p=jbig2dec.git;a=commit;h=e698d5c11d27212aa1098bc5b1673a3378563092",
+  "candidate_rows": 93,
+  "splits": {
+    "train": 93,
+    "validation": 0
+  },
+  "github_commit_evidence": "https://github.com/ArtifexSoftware/jbig2dec/commit/e698d5c11d27212aa1098bc5b1673a3378563092",
+  "mirror_identity_evidence": "The ArtifexSoftware/jbig2dec repository page identifies itself as a mirror of git.ghostscript.com/jbig2dec.git.",
+  "exact_commit_match": true,
+  "license_files_at_exact_commit": {
+    "COPYING": {
+      "http_status": 200,
+      "bytes": 34520,
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6",
+      "license": "GNU AGPL v3",
+      "source": "https://raw.githubusercontent.com/ArtifexSoftware/jbig2dec/e698d5c11d27212aa1098bc5b1673a3378563092/COPYING"
+    },
+    "LICENSE": {
+      "http_status": 200,
+      "bytes": 1170,
+      "sha256": "1bf5258afe453934484fd0cea97508b72301633a6a78b0ae8a9ee44ac78f26d9",
+      "notes": "Root LICENSE states portability/third-party files may carry different notices."
+    }
+  },
+  "limitations": "Repository-level COPYING evidence only. Source files may carry distinct copyright/license notices; verify file-level licensing for each sampled function before training approval. Candidate project_url points to MuPDF despite source commit identifying jbig2dec; this provenance mismatch is disclosed and remains a data metadata issue."
+}

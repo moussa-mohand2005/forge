@@ -1,0 +1,47 @@
+{
+  "reason": "Exact instance-ID audit had zero matches, but repositories overlapped pinned SWE benchmark data. Reversible quarantine pending benchmark policy review.",
+  "source_candidate": "training-candidate-assembled-20261118/test-generation",
+  "benchmark_repository_exclusion": {
+    "sources": [
+      "SWE-bench-test",
+      "SWE-bench-Verified",
+      "SWE-Gym-Lite"
+    ],
+    "repository_count": 10,
+    "repository_sha256": "c674e4ce35187e1982870582d2f7000b7871a9251c2521a7f3498572010b3276",
+    "task_level_and_project_level_exclusion": true
+  },
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 30,
+      "sha256": "679abaef55eb2599a1821ca4aa53a287cd77efdb79e5f9ddf721fad0bc540474",
+      "repositories": [
+        "django/django",
+        "mwaskom/seaborn",
+        "sympy/sympy"
+      ]
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 32,
+      "sha256": "c5e33221117eb8e2d23e5f6b135c094216974cfeefae40d38d179a7a1dfb3d6b",
+      "repositories": [
+        "pandas-dev/pandas",
+        "pylint-dev/pylint",
+        "sphinx-doc/sphinx"
+      ]
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 39,
+      "sha256": "468bd09def370cd2bc2b37ad8c6c9e3a5c541b5c4b68d148d3f92cfcfedc7084",
+      "repositories": [
+        "astropy/astropy",
+        "conan-io/conan",
+        "pytest-dev/pytest",
+        "scikit-learn/scikit-learn"
+      ]
+    }
+  }
+}

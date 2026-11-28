@@ -1,0 +1,36 @@
+{
+  "agent": "code-analysis",
+  "source": "DLVulDet/PrimeVul",
+  "source_revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "max_tokens": 2048,
+  "training_ready": false,
+  "license_review": "pending per underlying source project",
+  "semantic_review": "pending; source binary label expressed as triage label",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 171078,
+      "sha256": "4a11ecbcee2dc3c9458711b7fdd01dc0452629ebcf48e92d3b1f466a78293509",
+      "excluded_over_2048_after_final_template": 91,
+      "max_tokens": 2048,
+      "label_counts": {
+        "1": 3949,
+        "0": 167129
+      },
+      "projects": 627
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 23368,
+      "sha256": "0a362e7e29c134bc0cbea9769d88fe1dc46abd835e1459e9ed99f378b3143816",
+      "excluded_over_2048_after_final_template": 11,
+      "max_tokens": 2048,
+      "label_counts": {
+        "0": 22867,
+        "1": 501
+      },
+      "projects": 216
+    }
+  }
+}

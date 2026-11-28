@@ -1,0 +1,31 @@
+{
+  "scope": "Active PrimeVul candidate rows from legacy Bitbucket libgd source. Bitbucket API did not expose the repository; the historical commit was verified in the current libgd upstream repository.",
+  "candidate_project_url": "https://bitbucket.org/libgd/gd-libgd",
+  "current_upstream_repository": "https://github.com/libgd/libgd",
+  "commit": {
+    "sha": "47eb44b2e90ca88a08dca9f9a1aa9041e9587f43",
+    "url": "https://github.com/libgd/libgd/commit/47eb44b2e90ca88a08dca9f9a1aa9041e9587f43",
+    "api_exact": true,
+    "title": "Fix possible buffer read overflow detected by -fsanitize=address"
+  },
+  "summary": {
+    "candidate_rows": 4,
+    "train_rows": 4,
+    "validation_rows": 0,
+    "unique_commits": 1,
+    "source_file_path_present": 0,
+    "root_legal_files_at_ref": 1
+  },
+  "root_license_at_exact_ref": {
+    "path": "COPYING",
+    "url": "https://github.com/libgd/libgd/blob/47eb44b2e90ca88a08dca9f9a1aa9041e9587f43/COPYING",
+    "bytes": 2299,
+    "sha256": "d0b4f3b79a18af6f83c83feb9c0b8c44176da97128c8a3b0ee7697d869fe4756",
+    "terms_summary": "Multi-author notice permits copying, distribution, and modification in any context, including commercial applications, provided the notice is present in user-accessible supporting documentation; contains component-specific copyright notices and warranty disclaimer."
+  },
+  "limitations": [
+    "No source_file_path exists for candidate rows, so individual code components and notices cannot be mapped.",
+    "The project contains multiple code components with their own copyright notices; review of exact sampled files remains required.",
+    "Legal and semantic sign-off remain pending."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "repository": "mjg59/linux",
+  "rows": 96,
+  "source_commit": "a4a5ed2835e8ea042868b7401dced3f517cafa76",
+  "commit_url": "https://github.com/mjg59/linux/commit/a4a5ed2835e8ea042868b7401dced3f517cafa76",
+  "current_default_branch_license": "NOASSERTION",
+  "current_license_path": "COPYING",
+  "commit_license_file": {
+    "path": "COPYING",
+    "git_blob_sha": "ca442d313d86dc67e0a2e5d584b465bd382cbf5c",
+    "sha256_bytes": "af8067302947c01fd9eee72befa54c7e3ef8a48fecde7fd71277f2290b2bf0f7",
+    "size": 18693
+  },
+  "status": "file found at exact commit; API license classifier returns NOASSERTION on current default branch; per-file/code rights pending"
+}

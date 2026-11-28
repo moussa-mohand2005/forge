@@ -1,0 +1,61 @@
+{
+  "agent": "code-analysis",
+  "source": "colin/PrimeVul (mirror of DLVulDet/PrimeVul)",
+  "revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "tokenizer": "../training/tokenizers/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "builder": "datasets/code-analysis/build_from_primevul.py",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 4936,
+      "vulnerable": 1786,
+      "build_stats": {
+        "pos": 1786,
+        "neg_length_matched": 1717,
+        "neg_fixed_version": 1433,
+        "pos_over_2048": 564
+      },
+      "records_le_1024_tokens": 3634,
+      "vulnerable_le_1024_tokens": 1270,
+      "sha256": "57aa45252d25f6c2c5c1179ee5b43da5e26b5235a53e2c089f2c74706a23587b"
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 572,
+      "vulnerable": 204,
+      "build_stats": {
+        "pos": 204,
+        "neg_fixed_version": 169,
+        "neg_length_matched": 199,
+        "pos_over_2048": 43
+      },
+      "records_le_1024_tokens": 426,
+      "vulnerable_le_1024_tokens": 148,
+      "sha256": "ee65e377bb6fe93d51f9b13291e25e8858f4c4b9fcff82a47e2a54b58b0a1388"
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 874,
+      "vulnerable": 442,
+      "build_stats": {
+        "pos": 442,
+        "neg_fixed_version": 173,
+        "pos_over_2048": 107,
+        "neg_length_matched": 259
+      },
+      "records_le_1024_tokens": 656,
+      "vulnerable_le_1024_tokens": 319,
+      "sha256": "817acfa5a548e634d9326818f09123979804480c0b9e45cb0dd4714c87de727a"
+    }
+  },
+  "notes": [
+    "train/validation exclude every project in primevul-test-projects.txt",
+    "test = official PrimeVul test split, evaluation only (1:1, half fixed-version, half length-matched negatives)",
+    "train/validation: each vulnerable function + its fixed version + one length-matched safe function",
+    "answers: CWE (+name), first sentence of the NVD CVE description, subject of the fix commit",
+    "records over 2,048 tokens dropped, never truncated",
+    "license_review=pending"
+  ]
+}

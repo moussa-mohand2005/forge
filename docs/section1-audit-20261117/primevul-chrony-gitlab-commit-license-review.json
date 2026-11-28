@@ -1,0 +1,50 @@
+{
+  "scope": "Active legacy chrony PrimeVul URL rows",
+  "canonical_source": "GitLab chrony/chrony; GitHub mirror identifies the same upstream at https://gitlab.com/chrony/chrony",
+  "method": "GitLab project API exact commit lookup, then exact-ref root tree and legal marker file inspection. Repository-level only, not per-source-file clearance.",
+  "result": {
+    "project_http": 200,
+    "project_id": 39973492,
+    "path": "chrony/chrony",
+    "candidate_rows": 197,
+    "candidate_repo_commit_pairs": 2,
+    "commits": {
+      "7712455d9aa33d0db0945effaa07e900b85987b1": {
+        "rows": 156,
+        "commit_http": 200,
+        "exact_commit_match": true,
+        "title": "Fix buffer overflow when processing crafted command packets",
+        "root_tree_http": 200,
+        "root_legal_markers": [
+          "COPYING"
+        ],
+        "files": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 17987,
+            "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+            "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.,\n 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA\n Everyone is permitted to copy and distribute verbatim cop"
+          }
+        }
+      },
+      "a78bf9725a7b481ebff0e0c321294ba767f2c1d8": {
+        "rows": 41,
+        "commit_http": 200,
+        "exact_commit_match": true,
+        "title": "ntp: restrict authentication of server/peer to specified key",
+        "root_tree_http": 200,
+        "root_legal_markers": [
+          "COPYING"
+        ],
+        "files": {
+          "COPYING": {
+            "http": 200,
+            "bytes": 17987,
+            "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6",
+            "excerpt": "\t\t    GNU GENERAL PUBLIC LICENSE\n\t\t       Version 2, June 1991\n\n Copyright (C) 1989, 1991 Free Software Foundation, Inc.,\n 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA\n Everyone is permitted to copy and distribute verbatim cop"
+          }
+        }
+      }
+    }
+  }
+}

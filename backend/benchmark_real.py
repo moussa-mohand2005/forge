@@ -16,33 +16,40 @@ import httpx
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FINAL_DATASETS = ROOT / 'datasets/final-clean-2'
-DATASETS = {
-    "code-analysis": FINAL_DATASETS / 'code-analysis-final.zip',
-    "code-review": [
-        FINAL_DATASETS / 'code-review-comment-generation-final.zip',
-        FINAL_DATASETS / 'code-review-code-refinement-final.zip',
-        FINAL_DATASETS / 'code-review-diff-quality-final.zip',
-    ],
-    "debugging": FINAL_DATASETS / 'debugging-final.zip',
-    "test-generation": FINAL_DATASETS / 'test-generation-final.zip',
-    "documentation": FINAL_DATASETS / 'documentation-final.zip',
-    "devops": FINAL_DATASETS / 'devops-final.zip',
-}
+REQUEST_TIMEOUT = 180.0
+AGENT_IDS = ("code-analysis", "code-review", "debugging", "test-generation", "documentation", "devops")
+# Current data (rebuilt 07–22/11/2026): one held-out test split per agent.
+DATASETS = {agent: ROOT / 'datasets' / agent / 'test.jsonl' for agent in AGENT_IDS}
+
+
+def _iter_test_lines(path: Path, agent_id: str):
+    """Yield raw lines of the held-out test split only, never train/validation.
+
+    Accepts the per-agent ``test.jsonl`` or a ZIP holding ``test.jsonl`` /
+    ``<agent>/test.jsonl`` (e.g. datasets/forge-datasets-v3.zip); member order is irrelevant.
+    """
+    if path.suffix == '.zip':
+        with zipfile.ZipFile(path) as archive:
+            wanted = {'test.jsonl', f'{agent_id}/test.jsonl'}
+            member = next((name for name in archive.namelist() if name in wanted), None)
+            if member is None:
+                raise ValueError(f'{path.name} has no test.jsonl for {agent_id}')
+            with archive.open(member) as stream:
+                yield from stream
+        return
+    if path.name != 'test.jsonl':
+        raise ValueError(f'benchmark reads only test.jsonl, got {path.name}')
+    with path.open('rb') as stream:
+        yield from stream
 
 
 def read_test_rows(agent_id: str, limit: int) -> list[dict[str, Any]]:
-    paths = DATASETS[agent_id] if isinstance(DATASETS[agent_id], list) else [DATASETS[agent_id]]
     rows = []
-    for path in paths:
-        with zipfile.ZipFile(path) as archive:
-            member = next(name for name in archive.namelist() if name == 'test.jsonl')
-            with archive.open(member) as stream:
-                for raw in stream:
-                    if raw.strip():
-                        rows.append(json.loads(raw))
-                        if len(rows) >= limit:
-                            return rows
+    for raw in _iter_test_lines(DATASETS[agent_id], agent_id):
+        if raw.strip():
+            rows.append(json.loads(raw))
+            if len(rows) >= limit:
+                break
     return rows
 
 
@@ -163,17 +170,21 @@ def run_real(
         for attempt in range(3):
             try:
                 endpoint = "/api/agents/team" if mode == "team" else "/api/agents/run"
-                response = httpx.post(f"{base_url}{endpoint}", json=request, timeout=180.0)
+                response = httpx.post(f"{base_url}{endpoint}", json=request, timeout=REQUEST_TIMEOUT)
                 response.raise_for_status()
                 payload = response.json()
                 result = aggregate_team_result(payload) if mode == "team" else payload.get("result", "")
                 if not result.strip():
                     return {"error": "empty_result", "seconds": time.perf_counter() - started}
+                usage = payload.get("total_usage") if mode == "team" else payload.get("usage")
                 return {
                     "score": lexical_overlap(result, reference),
                     "task_score": task_signal_score(agent_id, result),
                     "truncated": payload.get("status") in {"truncated", "partial"},
                     "seconds": time.perf_counter() - started,
+                    "usage": usage if isinstance(usage, dict) else {},
+                    "answer": result[:3000],
+                    "reference": reference[:1000],
                 }
             except httpx.HTTPStatusError as error:
                 if error.response.status_code == 503 and attempt < 2:
@@ -202,8 +213,16 @@ def run_real(
             "mean_reference_lexical_overlap": round(sum(scores) / len(scores), 4) if scores else 0.0,
             "mean_task_signal_score": round(sum(task_scores) / len(task_scores), 4) if task_scores else 0.0,
             "mean_seconds": round(sum(durations) / len(durations), 3) if durations else 0.0,
+            "mean_prompt_tokens": _mean_usage(results, "prompt_tokens"),
+            "mean_completion_tokens": _mean_usage(results, "completion_tokens"),
+            "items": results,
         }
     return report
+
+
+def _mean_usage(results: list[dict[str, Any]], key: str) -> float:
+    values = [item["usage"][key] for item in results if isinstance(item.get("usage"), dict) and key in item["usage"]]
+    return round(sum(values) / len(values), 1) if values else 0.0
 
 
 def main() -> None:
@@ -217,7 +236,11 @@ def main() -> None:
     parser.add_argument("--team-agents", help="Comma-separated team ids; requires two or three agents")
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--output", default="benchmark-pre-finetuning.json")
+    parser.add_argument("--timeout", type=float, default=180.0,
+                        help="Seconds per API request; a 3-agent team on CPU needs several minutes")
     args = parser.parse_args()
+    global REQUEST_TIMEOUT
+    REQUEST_TIMEOUT = args.timeout
     agents = selected_agents(args.agents)
     report = (
         run_real(

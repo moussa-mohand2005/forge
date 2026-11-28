@@ -157,6 +157,22 @@ def _javascript_findings(path: Path, content: str) -> list[QualityFinding]:
     return findings
 
 
+def generated_content_findings(path: str, content: str) -> list[QualityFinding]:
+    """High-severity security findings in model-generated file content, checked
+    before that content is used. Static patterns only; nothing is executed."""
+    probe = sandbox.PROJECT_ROOT / Path(path).name
+    suffix = probe.suffix.lower()
+    findings = _secret_findings(probe, content)
+    if suffix == ".py":
+        findings += _python_findings(probe, content)
+    elif suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}:
+        findings += _javascript_findings(probe, content)
+    kept = [item for item in findings if item.severity == "high" and item.category == "security"]
+    for item in kept:
+        item.path = path
+    return kept
+
+
 def _source_paths(workspace: Path, skipped: list[dict]):
     """Prune dependency directories before descending, and yield lazily."""
     def onerror(error):

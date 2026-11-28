@@ -1,0 +1,14 @@
+{
+  "scope": "Advisory review of one Debugging sample record; static comparison of issue requirements against proposed patch. No test was run.",
+  "sample_record_id": "getmoto__moto-5154",
+  "split": "train",
+  "sample_line_before_quarantine": 10,
+  "repo_name": "getmoto/moto",
+  "row_sha256": "86b2e9623affd794b6c44250c37950c58e6c5642c0f7b5e2039a39f30efd7354",
+  "finding": "The issue requests OutOfService both when the EC2 instance is stopped and when it fails ELB health checks. The patch checks only instance.is_running(); no ELB health-check condition appears in the patch.",
+  "decision": "quarantined_as_incomplete_patch",
+  "rows_removed": 1,
+  "quarantine": "datasets/quarantine-20261118/debugging-incomplete-healthcheck-patch/",
+  "requires_human_review": true,
+  "training_approval": "not granted"
+}

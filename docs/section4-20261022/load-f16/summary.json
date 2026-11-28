@@ -1,0 +1,42 @@
+[
+  {
+    "wall_ms": 13792.403,
+    "completed": 2,
+    "failed": 0,
+    "known_output_tokens": 38,
+    "output_tokens_per_second": 2.7551,
+    "scope": "aggregate workload throughput including prefill/queueing, not decode speed",
+    "parallel": 1,
+    "repetition": 0
+  },
+  {
+    "wall_ms": 11735.004,
+    "completed": 2,
+    "failed": 0,
+    "known_output_tokens": 38,
+    "output_tokens_per_second": 3.2382,
+    "scope": "aggregate workload throughput including prefill/queueing, not decode speed",
+    "parallel": 2,
+    "repetition": 0
+  },
+  {
+    "wall_ms": 12964.543,
+    "completed": 2,
+    "failed": 0,
+    "known_output_tokens": 38,
+    "output_tokens_per_second": 2.9311,
+    "scope": "aggregate workload throughput including prefill/queueing, not decode speed",
+    "parallel": 2,
+    "repetition": 1
+  },
+  {
+    "wall_ms": 21684.795,
+    "completed": 2,
+    "failed": 0,
+    "known_output_tokens": 38,
+    "output_tokens_per_second": 1.7524,
+    "scope": "aggregate workload throughput including prefill/queueing, not decode speed",
+    "parallel": 1,
+    "repetition": 1
+  }
+]

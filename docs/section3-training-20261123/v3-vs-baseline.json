@@ -1,0 +1,117 @@
+{
+  "baseline": "datasets\\baseline-results.zip",
+  "tuned": "datasets\\tuned-results-v3.zip",
+  "agents": {
+    "debugging": {
+      "n": 50,
+      "tuned_token_f1": 0.2563,
+      "tuned_exact_match": 0.0,
+      "tuned_static": {
+        "has_diff": 50,
+        "touches_reference_file": 21,
+        "n": 50
+      },
+      "base_token_f1": 0.1168,
+      "base_exact_match": 0.0,
+      "wins_ties_losses_vs_base": [
+        46,
+        0,
+        4
+      ],
+      "base_static": {
+        "has_diff": 1,
+        "touches_reference_file": 0,
+        "n": 50
+      }
+    },
+    "code-review": {
+      "n": 50,
+      "tuned_token_f1": 0.3536,
+      "tuned_exact_match": 0.24,
+      "tuned_static": {},
+      "base_token_f1": 0.047,
+      "base_exact_match": 0.0,
+      "wins_ties_losses_vs_base": [
+        31,
+        1,
+        18
+      ],
+      "base_static": {}
+    },
+    "code-analysis": {
+      "n": 50,
+      "tuned_token_f1": 0.6762,
+      "tuned_exact_match": 0.56,
+      "tuned_static": {},
+      "note": "baseline sample differs (test set changed); no paired comparison",
+      "vulnerability_detection": {
+        "tp": 1,
+        "fn": 20,
+        "fp": 1,
+        "tn": 28,
+        "recall": 0.0476,
+        "false_positive_rate": 0.0345
+      }
+    },
+    "test-generation": {
+      "n": 50,
+      "tuned_token_f1": 0.1706,
+      "tuned_exact_match": 0.0,
+      "tuned_static": {
+        "valid_python": 41,
+        "has_tests": 49,
+        "imports_reference_module": 26,
+        "n": 50
+      },
+      "base_token_f1": 0.1344,
+      "base_exact_match": 0.0,
+      "wins_ties_losses_vs_base": [
+        29,
+        0,
+        21
+      ],
+      "base_static": {
+        "valid_python": 14,
+        "has_tests": 45,
+        "imports_reference_module": 3,
+        "n": 50
+      }
+    },
+    "documentation": {
+      "n": 50,
+      "tuned_token_f1": 0.2423,
+      "tuned_exact_match": 0.0,
+      "tuned_static": {},
+      "base_token_f1": 0.0864,
+      "base_exact_match": 0.0,
+      "wins_ties_losses_vs_base": [
+        43,
+        2,
+        5
+      ],
+      "base_static": {}
+    },
+    "devops": {
+      "n": 50,
+      "tuned_token_f1": 0.5708,
+      "tuned_exact_match": 0.16,
+      "tuned_static": {
+        "bash_syntax_ok": 50,
+        "same_main_command": 17,
+        "n": 50
+      },
+      "base_token_f1": 0.2595,
+      "base_exact_match": 0.02,
+      "wins_ties_losses_vs_base": [
+        46,
+        2,
+        2
+      ],
+      "base_static": {
+        "bash_syntax_ok": 41,
+        "same_main_command": 13,
+        "n": 50
+      }
+    }
+  }
+}

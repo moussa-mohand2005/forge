@@ -1,0 +1,13 @@
+{
+  "manifest_sha256": "bae52444d2ed52a2dd9d8ffa44586e0cb11300168e0debc2e6b282a373baf956",
+  "training_approved": false,
+  "status": "user-accepted for experimental training on 21/11/2026 without a semantic sign-off",
+  "evidence": [
+    "docs/section3-training-2026-11-23.md",
+    "docs/dataset-cards-2026-11-23.md"
+  ],
+  "open_items": [
+    "near-duplicate decontamination",
+    "semantic review of a sample per agent"
+  ]
+}

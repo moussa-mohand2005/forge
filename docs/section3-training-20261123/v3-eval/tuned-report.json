@@ -1,0 +1,39 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct + QLoRA adapter",
+  "adapter": "/kaggle/input/notebooks/moussamouhandomar/notebook6ebe1a20ce/forge-qlora-unsloth/adapter",
+  "n_eval": 50,
+  "seed": 20261107,
+  "max_new_tokens": 512,
+  "agents": {
+    "debugging": {
+      "n": 50,
+      "exact_match": 0.0,
+      "token_f1": 0.2564
+    },
+    "code-review": {
+      "n": 50,
+      "exact_match": 0.24,
+      "token_f1": 0.3536
+    },
+    "code-analysis": {
+      "n": 50,
+      "exact_match": 0.56,
+      "token_f1": 0.6762
+    },
+    "test-generation": {
+      "n": 50,
+      "exact_match": 0.0,
+      "token_f1": 0.1706
+    },
+    "documentation": {
+      "n": 50,
+      "exact_match": 0.0,
+      "token_f1": 0.2423
+    },
+    "devops": {
+      "n": 50,
+      "exact_match": 0.16,
+      "token_f1": 0.5708
+    }
+  }
+}

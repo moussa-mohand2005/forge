@@ -1,0 +1,490 @@
+{
+  "scope": "Active PrimeVul libX11 candidate rows mapped to changed files at each exact commit; root legal markers and sample function bodies checked at exact and parent refs.",
+  "project": "https://gitlab.freedesktop.org/xorg/lib/libx11",
+  "project_id": 701,
+  "summary": {
+    "rows": 115,
+    "train": 115,
+    "validation": 0,
+    "exact_commits": 8,
+    "linked_rows": 110,
+    "exact_ref_body_matches": 103,
+    "parent_preimage_matches": 7,
+    "unresolved_rows": 5,
+    "candidate_rows_without_source_file_path": 5,
+    "rows_linked_to_file": 115,
+    "unique_file_links": 18,
+    "rows_exact_ref_body_matches": 103,
+    "rows_parent_preimage_matches": 7,
+    "rows_symbol_inferred_unique_changed_file": 5,
+    "rows_requiring_manual_body_version_review": 5,
+    "rows_unresolved": 0
+  },
+  "commits": {
+    "dbf72805fd9d7b1846fe9a11b46f3994bfc27fea": {
+      "rows": 5,
+      "parent_sha": "b469da1430cdcee06e31c6251b83aede072a1ff0",
+      "commit_title": "Fixed out of boundary write (CVE-2018-14600).",
+      "source_commit_urls": [
+        "https://cgit.freedesktop.org/xorg/lib/libX11/commit/?id=dbf72805fd9d7b1846fe9a11b46f3994bfc27fea"
+      ],
+      "changed_files": [
+        "src/GetFPath.c",
+        "src/ListExt.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "src/ListExt.c": {
+          "rows": 3,
+          "exact_ref_matches": 2,
+          "parent_preimage_matches": 1,
+          "basename": "ListExt.c",
+          "file_sha256": "01989e31ccf7fbf17002d47123f0aa520650c4909789e0223cf2023602ffdc75",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/GetFPath.c": {
+          "rows": 2,
+          "exact_ref_matches": 2,
+          "parent_preimage_matches": 0,
+          "basename": "GetFPath.c",
+          "file_sha256": "9cface0abb7f102e420e4e39497918ef42d772d78e2b65a9a4599d5f4bd4582e",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        }
+      },
+      "unresolved_rows": []
+    },
+    "8c29f1607a31dac0911e45a0dd3d74173822b3c9": {
+      "rows": 8,
+      "parent_sha": "78851f6a03130e3c720b60c3cbf96f8eb216d741",
+      "commit_title": "The validation of server responses avoids out of boundary accesses.",
+      "source_commit_urls": [
+        "https://cgit.freedesktop.org/xorg/lib/libX11/commit/?id=8c29f1607a31dac0911e45a0dd3d74173822b3c9"
+      ],
+      "changed_files": [
+        "src/FontNames.c",
+        "src/ListExt.c",
+        "src/ModMap.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "src/ModMap.c": {
+          "rows": 6,
+          "exact_ref_matches": 5,
+          "parent_preimage_matches": 0,
+          "basename": "ModMap.c",
+          "file_sha256": "16d43443b5cf065f00c39381d88c38aab7e26b5270a6eb6af60c40c1c78c6433",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall",
+          "symbol_inferred_rows": 1
+        },
+        "src/FontNames.c": {
+          "rows": 2,
+          "exact_ref_matches": 0,
+          "parent_preimage_matches": 0,
+          "basename": "FontNames.c",
+          "symbol_inferred_rows": 2
+        }
+      },
+      "unresolved_rows": [
+        {
+          "id": 10320,
+          "commit": "8c29f1607a31dac0911e45a0dd3d74173822b3c9",
+          "basename": null,
+          "changed_files_considered": [
+            "src/FontNames.c",
+            "src/ListExt.c",
+            "src/ModMap.c"
+          ]
+        },
+        {
+          "id": 194658,
+          "commit": "8c29f1607a31dac0911e45a0dd3d74173822b3c9",
+          "basename": null,
+          "changed_files_considered": [
+            "src/FontNames.c",
+            "src/ListExt.c",
+            "src/ModMap.c"
+          ]
+        },
+        {
+          "id": 194659,
+          "commit": "8c29f1607a31dac0911e45a0dd3d74173822b3c9",
+          "basename": null,
+          "changed_files_considered": [
+            "src/FontNames.c",
+            "src/ListExt.c",
+            "src/ModMap.c"
+          ]
+        }
+      ]
+    },
+    "b469da1430cdcee06e31c6251b83aede072a1ff0": {
+      "rows": 3,
+      "parent_sha": "d81da209fd4d0c2c9ad0596a8078e58864479d0d",
+      "commit_title": "Fixed off-by-one writes (CVE-2018-14599).",
+      "source_commit_urls": [
+        "https://cgit.freedesktop.org/xorg/lib/libX11/commit/?id=b469da1430cdcee06e31c6251b83aede072a1ff0"
+      ],
+      "changed_files": [
+        "src/FontNames.c",
+        "src/GetFPath.c",
+        "src/ListExt.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "src/ListExt.c": {
+          "rows": 2,
+          "exact_ref_matches": 0,
+          "parent_preimage_matches": 1,
+          "basename": "ListExt.c",
+          "file_sha256": "41d908ab84135dc01be73162e696fa43f020adc442d92846ff340b0b91a145c1",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall",
+          "symbol_inferred_rows": 1
+        },
+        "src/FontNames.c": {
+          "rows": 1,
+          "exact_ref_matches": 0,
+          "parent_preimage_matches": 0,
+          "basename": "FontNames.c",
+          "symbol_inferred_rows": 1
+        }
+      },
+      "unresolved_rows": [
+        {
+          "id": 194612,
+          "commit": "b469da1430cdcee06e31c6251b83aede072a1ff0",
+          "basename": null,
+          "changed_files_considered": [
+            "src/FontNames.c",
+            "src/GetFPath.c",
+            "src/ListExt.c"
+          ]
+        },
+        {
+          "id": 194613,
+          "commit": "b469da1430cdcee06e31c6251b83aede072a1ff0",
+          "basename": null,
+          "changed_files_considered": [
+            "src/FontNames.c",
+            "src/GetFPath.c",
+            "src/ListExt.c"
+          ]
+        }
+      ]
+    },
+    "8d2e02ae650f00c4a53deb625211a0527126c605": {
+      "rows": 32,
+      "parent_sha": "838ea5a5a0267c25b20c095c9a70684edeeefba4",
+      "commit_title": "Reject string longer than USHRT_MAX before sending them on the wire",
+      "source_commit_urls": [
+        "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/8d2e02ae650f00c4a53deb625211a0527126c605"
+      ],
+      "changed_files": [
+        "src/Font.c",
+        "src/FontInfo.c",
+        "src/FontNames.c",
+        "src/GetColor.c",
+        "src/LoadFont.c",
+        "src/LookupCol.c",
+        "src/ParseCol.c",
+        "src/QuExt.c",
+        "src/SetFPath.c",
+        "src/SetHints.c",
+        "src/StNColor.c",
+        "src/StName.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "src/LookupCol.c": {
+          "rows": 2,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 1,
+          "basename": "LookupCol.c",
+          "file_sha256": "58eabd264e7ca13dec3c8015a8581ac05bbfb244c048a1fefb7f41096a8b3677",
+          "file_header": "/*\n\nCopyright 1985, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/LoadFont.c": {
+          "rows": 1,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 0,
+          "basename": "LoadFont.c",
+          "file_sha256": "5c2b6da36268f5a85bb413ead3cc1c1ea4baf7aa3baa15f1098adc074dbddb63",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/SetHints.c": {
+          "rows": 9,
+          "exact_ref_matches": 9,
+          "parent_preimage_matches": 0,
+          "basename": "SetHints.c",
+          "file_sha256": "6cbe7acb12b7aa4178159928b1378e62ab5b7b9387c5ea34ab45b08d7316861c",
+          "file_header": "\n/***********************************************************\n\nCopyright 1987, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\n"
+        },
+        "src/Font.c": {
+          "rows": 9,
+          "exact_ref_matches": 9,
+          "parent_preimage_matches": 0,
+          "basename": "Font.c",
+          "file_sha256": "44efef7207c9b067f70c3ffc0f0892cef8776f421ba3abf49baeef111dd79ca6",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\nCopyright (c) 2000  The XFree86 Project, Inc.\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above cop"
+        },
+        "src/FontNames.c": {
+          "rows": 2,
+          "exact_ref_matches": 2,
+          "parent_preimage_matches": 0,
+          "basename": "FontNames.c",
+          "file_sha256": "dae200660701593ccc34d3be102864f5bbee94e166be64974fcd8f7229e04633",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/StName.c": {
+          "rows": 2,
+          "exact_ref_matches": 2,
+          "parent_preimage_matches": 0,
+          "basename": "StName.c",
+          "file_sha256": "1d8137a6d2b00e1e2019c296c116a470227e406a349e4db91656706686d71d7a",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/SetFPath.c": {
+          "rows": 1,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 0,
+          "basename": "SetFPath.c",
+          "file_sha256": "b7c017653b53e9ec43faf11b15d11491e905dc04230a696afbf312eee930233a",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/GetColor.c": {
+          "rows": 1,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 0,
+          "basename": "GetColor.c",
+          "file_sha256": "c62544acd3614d68911e27060b0425d4c83c319cb4862e4639c4bd2b0e642523",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/StNColor.c": {
+          "rows": 1,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 0,
+          "basename": "StNColor.c",
+          "file_sha256": "6a2a47e506a2b26f38a0bad60c707cdac70b1f5747af08bac2a276fa2a0276b8",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/ParseCol.c": {
+          "rows": 1,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 0,
+          "basename": "ParseCol.c",
+          "file_sha256": "3ee93d660a41e53c7c114a2bfc93c3bb61eceacecf383531d98a292e855eee85",
+          "file_header": "/*\n\nCopyright 1985, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/FontInfo.c": {
+          "rows": 2,
+          "exact_ref_matches": 2,
+          "parent_preimage_matches": 0,
+          "basename": "FontInfo.c",
+          "file_sha256": "ca5ac778b0deef863897f77c5dfef9e1869ad31ec3d12cb20dfef8a397c8f9b0",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        },
+        "src/QuExt.c": {
+          "rows": 1,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 0,
+          "basename": "QuExt.c",
+          "file_sha256": "d66e38979ca01ecc0cb791f14bc85881468564bcd401ec248b7d6f84bc98aaa1",
+          "file_header": "/*\n\nCopyright 1986, 1998  The Open Group\n\nPermission to use, copy, modify, distribute, and sell this software and its\ndocumentation for any purpose is hereby granted without fee, provided that\nthe above copyright notice appear in all copies and that both that\ncopyright notice and this permission notice appear in supporting\ndocumentation.\n\nThe above copyright notice and this permission notice shall"
+        }
+      },
+      "unresolved_rows": []
+    },
+    "2fcfcc49f3b1be854bb9085993a01d17c62acf60": {
+      "rows": 24,
+      "parent_sha": "388b303c62aa35a245f1704211a023440ad2c488",
+      "commit_title": "Fix more unchecked lengths",
+      "source_commit_urls": [
+        "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/2fcfcc49f3b1be854bb9085993a01d17c62acf60"
+      ],
+      "changed_files": [
+        "modules/im/ximcp/imRmAttr.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "modules/im/ximcp/imRmAttr.c": {
+          "rows": 24,
+          "exact_ref_matches": 23,
+          "parent_preimage_matches": 1,
+          "basename": "imRmAttr.c",
+          "file_sha256": "db0be389634e89ef804fe0deaa04cfaa26ae9c37b5f37314816f6cf43ae1ce81",
+          "file_header": "/******************************************************************\n\n           Copyright 1992, 1993, 1994 by FUJITSU LIMITED\n\nPermission to use, copy, modify, distribute, and sell this software\nand its documentation for any purpose is hereby granted without fee,\nprovided that the above copyright notice appear in all copies and\nthat both that copyright notice and this permission notice appear\nin s"
+        }
+      },
+      "unresolved_rows": []
+    },
+    "388b303c62aa35a245f1704211a023440ad2c488": {
+      "rows": 1,
+      "parent_sha": "0e6561efcfaa0ae7b5c74eac7e064b76d687544e",
+      "commit_title": "fix integer overflows in _XimAttributeToValue()",
+      "source_commit_urls": [
+        "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/388b303c62aa35a245f1704211a023440ad2c488"
+      ],
+      "changed_files": [
+        "modules/im/ximcp/imRmAttr.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "modules/im/ximcp/imRmAttr.c": {
+          "rows": 1,
+          "exact_ref_matches": 0,
+          "parent_preimage_matches": 1,
+          "basename": "imRmAttr.c",
+          "file_sha256": "853b823b4eb95af8cc7f39132fbf0448f73f463144513a805b3e4801475efecc",
+          "file_header": "/******************************************************************\n\n           Copyright 1992, 1993, 1994 by FUJITSU LIMITED\n\nPermission to use, copy, modify, distribute, and sell this software\nand its documentation for any purpose is hereby granted without fee,\nprovided that the above copyright notice appear in all copies and\nthat both that copyright notice and this permission notice appear\nin s"
+        }
+      },
+      "unresolved_rows": []
+    },
+    "acdaaadcb3d85c61fd43669fc5dddf0f8c3f911d": {
+      "rows": 40,
+      "parent_sha": "d15c24c8b44be5e4054c8ecd0ff9dcf2c8e18e5b",
+      "commit_title": "Fix an integer overflow in init_om()",
+      "source_commit_urls": [
+        "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/acdaaadcb3d85c61fd43669fc5dddf0f8c3f911d"
+      ],
+      "changed_files": [
+        "modules/om/generic/omGeneric.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "modules/om/generic/omGeneric.c": {
+          "rows": 40,
+          "exact_ref_matches": 39,
+          "parent_preimage_matches": 1,
+          "basename": "omGeneric.c",
+          "file_sha256": "18d029c8763a4fdd445c79c9302be3b08686c28bc9195a181bc9201e8076ab2b",
+          "file_header": "/*  #define FONTDEBUG */\n/*\n * Copyright 1992, 1993 by TOSHIBA Corp.\n *\n * Permission to use, copy, modify, and distribute this software and its\n * documentation for any purpose and without fee is hereby granted, provided\n * that the above copyright notice appear in all copies and that both that\n * copyright notice and this permission notice appear in supporting\n * documentation, and that the name"
+        }
+      },
+      "unresolved_rows": []
+    },
+    "1703b9f3435079d3c6021e1ee2ec34fd4978103d": {
+      "rows": 2,
+      "parent_sha": "1a566c9e00e5f35c1f9e7f3d741a02e5170852b2",
+      "commit_title": "Change the data_len parameter of _XimAttributeToValue() to CARD16",
+      "source_commit_urls": [
+        "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/1703b9f3435079d3c6021e1ee2ec34fd4978103d"
+      ],
+      "changed_files": [
+        "modules/im/ximcp/imRmAttr.c"
+      ],
+      "root_legal_files": {
+        "COPYING": {
+          "bytes": 47018,
+          "sha256": "2daec087a88e7c9b8082557cdeebad5bbb8155a4137472f0b22e269cd99d0c1e",
+          "excerpt": "The following is the 'standard copyright' agreed upon by most contributors,\nand is currently the canonical license preferred by the X.Org Foundation.\n"
+        }
+      },
+      "matched_files": {
+        "modules/im/ximcp/imRmAttr.c": {
+          "rows": 2,
+          "exact_ref_matches": 1,
+          "parent_preimage_matches": 1,
+          "basename": "imRmAttr.c",
+          "file_sha256": "d407d107939ac2373999d0a037b3013f117105792b0a485a4cc892cb0b124be8",
+          "file_header": "/******************************************************************\n\n           Copyright 1992, 1993, 1994 by FUJITSU LIMITED\n\nPermission to use, copy, modify, distribute, and sell this software\nand its documentation for any purpose is hereby granted without fee,\nprovided that the above copyright notice appear in all copies and\nthat both that copyright notice and this permission notice appear\nin s"
+        }
+      },
+      "unresolved_rows": []
+    }
+  },
+  "unresolved": [],
+  "limitations": [
+    "Five candidate rows lack source_file_path; they were linked by a unique function symbol in a commit-changed file and high body similarity (0.928–0.975), but need manual version review.",
+    "For the other 110 rows, path and body linkage used explicit basename plus exact-ref or parent preimage checks.",
+    "Root COPYING at each exact commit is repository evidence; file-specific legal and semantic sign-off remain pending."
+  ],
+  "symbol_inferred_rows": [
+    {
+      "id": 10320,
+      "commit": "8c29f1607a31dac0911e45a0dd3d74173822b3c9",
+      "function": "XListFonts",
+      "path": "src/FontNames.c",
+      "similarity_exact_ref": 0.92808,
+      "similarity_parent": 0.9696,
+      "linked_by": "unique function symbol in one changed commit file; parent-version code is substantially closer"
+    },
+    {
+      "id": 194658,
+      "commit": "8c29f1607a31dac0911e45a0dd3d74173822b3c9",
+      "function": "XListFonts",
+      "path": "src/FontNames.c",
+      "similarity_exact_ref": 0.97182,
+      "similarity_parent": 0.91256,
+      "linked_by": "unique function symbol in one changed commit file; exact-ref code is substantially closer"
+    },
+    {
+      "id": 194659,
+      "commit": "8c29f1607a31dac0911e45a0dd3d74173822b3c9",
+      "function": "XGetModifierMapping",
+      "path": "src/ModMap.c",
+      "similarity_exact_ref": 0.97471,
+      "similarity_parent": 0.94143,
+      "linked_by": "unique function symbol in one changed commit file; exact-ref code is substantially closer"
+    },
+    {
+      "id": 194612,
+      "commit": "b469da1430cdcee06e31c6251b83aede072a1ff0",
+      "function": "XListFonts",
+      "path": "src/FontNames.c",
+      "similarity_exact_ref": 0.95517,
+      "similarity_parent": 0.96554,
+      "linked_by": "unique function symbol in one changed commit file; parent-version code is somewhat closer"
+    },
+    {
+      "id": 194613,
+      "commit": "b469da1430cdcee06e31c6251b83aede072a1ff0",
+      "function": "XListExtensions",
+      "path": "src/ListExt.c",
+      "similarity_exact_ref": 0.96514,
+      "similarity_parent": 0.94205,
+      "linked_by": "unique function symbol in one changed commit file; exact-ref code is somewhat closer"
+    }
+  ]
+}

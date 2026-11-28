@@ -1,0 +1,60 @@
+{
+  "criteria": {
+    "positive": "quality_score >= 0.5, reviewer_comment length >= 50 chars, comment_type in ['bug', 'performance', 'refactor', 'security', 'suggestion']",
+    "negative": "retain is_negative=true with the source target No issues found."
+  },
+  "reference": "https://huggingface.co/datasets/ronantakizawa/codereview-bench",
+  "splits": {
+    "train": {
+      "before_records": 181377,
+      "retained_records": 119233,
+      "retained_positive": 81445,
+      "retained_negative": 37788,
+      "quarantined_records": 62144,
+      "quarantined_reasons": {
+        "quality_score_below_0_5_or_missing": 47298,
+        "comment_type_outside_benchmark_set": 13528,
+        "comment_under_50_characters": 1318
+      },
+      "repositories_before": 315,
+      "repositories_retained": 312,
+      "quarantine_file": "train.jsonl",
+      "quarantine_sha256": "7f0aa7a4f00622bb46727d54cbcd0bb9514868e2130c03c4d3499ab3605f31c3",
+      "active_file_sha256": "3c7e993cf5a679ada80f44c19a5b516008ab57792831a398ea979207cab5b511"
+    },
+    "validation": {
+      "before_records": 19889,
+      "retained_records": 12507,
+      "retained_positive": 6852,
+      "retained_negative": 5655,
+      "quarantined_records": 7382,
+      "quarantined_reasons": {
+        "quality_score_below_0_5_or_missing": 5930,
+        "comment_type_outside_benchmark_set": 1333,
+        "comment_under_50_characters": 119
+      },
+      "repositories_before": 149,
+      "repositories_retained": 146,
+      "quarantine_file": "validation.jsonl",
+      "quarantine_sha256": "776d9077938043c1985ab8f0e61898a9fa75856afd931e153d09dde5fd2c0b68",
+      "active_file_sha256": "72083b2dabeb5ee1b80cefd287404d26ae29cee79019c94c774d256fda565cd4"
+    },
+    "test": {
+      "before_records": 19995,
+      "retained_records": 13265,
+      "retained_positive": 7500,
+      "retained_negative": 5765,
+      "quarantined_records": 6730,
+      "quarantined_reasons": {
+        "comment_type_outside_benchmark_set": 1303,
+        "quality_score_below_0_5_or_missing": 5305,
+        "comment_under_50_characters": 122
+      },
+      "repositories_before": 153,
+      "repositories_retained": 153,
+      "quarantine_file": "test.jsonl",
+      "quarantine_sha256": "bd9acd7497c17c20dc62d431168ee5180d4b3eb38d740c6d6f8a276d60a4125e",
+      "active_file_sha256": "4d3e6689702296688c3ba897ad7bf560d3e62f184505d779cc3b35820caa1031"
+    }
+  }
+}
