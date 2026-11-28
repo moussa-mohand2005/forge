@@ -22,15 +22,4 @@ _DATASETS_PRESENT = (PROJECT_ROOT / "datasets").is_dir()
 if not (_TRAINING_STACK_READY and _DATASETS_PRESENT):
     collect_ignore = [
         "test_benchmark_real.py",
-        "test_debugging_context_pilot.py",
-        "test_debugging_kaggle_data.py",
-        "test_debugging_notebook.py",
-        "test_devops_kit.py",
-        "test_frozen_baseline_runner.py",
-        "test_pretraining_overlap.py",
-        "test_repair_training_overlap.py",
-        "test_store_trainer.py",
-        "test_training_format.py",
-        "test_training_input_store.py",
-        "test_verify_overlap_repair.py",
     ]

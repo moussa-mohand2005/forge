@@ -1,0 +1,38 @@
+{
+  "dataset": "westenfelder/NL2SH-ALFA",
+  "revision": "a99cb5784cf5c2a42b1cc26c1903d9c3b35206ba",
+  "train_csv": {
+    "bytes": 4913406,
+    "sha256": "f45ada6ba1f0f78c26a5859e827b27c12f17dd1fb131c783dd43ebc580a3afc0",
+    "rows": 40639
+  },
+  "verified_test_csv": {
+    "bytes": 49523,
+    "sha256": "65a94a14db655c4a695bde38653b7e8884b071cded604ee05e62d7a61ea44c35",
+    "rows": 300,
+    "unique_pairs": 300
+  },
+  "candidate_matches": {
+    "train": {
+      "prepared_rows_before": 32426,
+      "matched_source_train_pairs": 32426,
+      "official_verified_test_matches_removed": 0
+    },
+    "validation": {
+      "prepared_rows_before": 4053,
+      "matched_source_train_pairs": 4053,
+      "official_verified_test_matches_removed": 0
+    },
+    "test": {
+      "prepared_rows_before": 4053,
+      "matched_source_train_pairs": 4053,
+      "official_verified_test_matches_removed": 0
+    }
+  },
+  "candidate_group_overlap_counts": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "license_note": "Dataset card declares MIT; source says train pairs are unverified."
+}

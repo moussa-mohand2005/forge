@@ -5,6 +5,7 @@ import math
 import time
 from contextlib import aclosing
 
+from app.model_adapters import ensure_explicit_lora
 from app.model_output import LLMUnavailableError, complete_output
 from app.token_budget import check_budget
 from app.observability import trace_run, trace_event, set_generation_metrics, current_trace_id
@@ -35,6 +36,7 @@ def _server_timing(data):
 
 
 async def generation_events(client, base_url, payload, default_model):
+    ensure_explicit_lora(payload)
     configured_pid = os.getenv('FORGE_MODEL_SERVER_PID', '')
     monitor = None
     try:
@@ -44,7 +46,7 @@ async def generation_events(client, base_url, payload, default_model):
         monitor = None
     measurement = {'started': time.perf_counter(), 'rounds': [], 'first_content_at': None,
                    'stream': bool(payload.get('stream')), 'settings': {key: payload[key] for key in (
-                       'temperature', 'max_tokens', 'stream', 'top_p', 'top_k', 'seed') if key in payload},
+                       'temperature', 'max_tokens', 'stream', 'top_p', 'top_k', 'seed', 'lora') if key in payload},
                    'prompt_sha256': hashlib.sha256(json.dumps([message['content'] for message in payload['messages']
                        if message.get('role') == 'system'], ensure_ascii=False).encode()).hexdigest()}
     with trace_run('inference') as state:

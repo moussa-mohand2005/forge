@@ -1,0 +1,15 @@
+{
+  "status": "blocked_not_training_ready",
+  "reason": "five source/license reviews remain pending; Code Analysis source quarantined",
+  "required_before_training": [
+    "replace Code Analysis PrimeVul original-test source with a verified training source",
+    "resolve per-source/per-record license provenance",
+    "semantic review and fuzzy/external benchmark contamination checks",
+    "restore repository/group provenance or substantiate split separation",
+    "correct trainer sampling/mix implementation"
+  ],
+  "automatic_training_approval": false,
+  "code_analysis_candidate": "code-analysis-primevul-strict3/manifest.json",
+  "code_analysis_excluded_over_budget": 102,
+  "code_analysis_removed_for_group_overlap": 124371
+}

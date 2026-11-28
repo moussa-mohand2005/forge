@@ -1,0 +1,46 @@
+{
+  "source": "colin/PrimeVul",
+  "revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "file": "primevul_test.jsonl",
+  "file_bytes": 66064689,
+  "file_sha256": "c9dcab5ee897da36eccf0dbb3b510de2dab66a7dec681af29a7a28c8a53331c4",
+  "official_test_rows": 24788,
+  "official_test_projects": 219,
+  "official_test_project_list_sha256": "98f1b6d767e003e8a38d24594ae022e0a677734240b250d818716067211f5379",
+  "candidate": {
+    "train": {
+      "records": 37336,
+      "projects": 398,
+      "shared_official_test_projects": 0,
+      "rows_from_official_test_projects": 0,
+      "exact_function_matches": 0
+    },
+    "validation": {
+      "records": 6279,
+      "projects": 134,
+      "shared_official_test_projects": 0,
+      "rows_from_official_test_projects": 0,
+      "exact_function_matches": 0
+    }
+  },
+  "matching": "project exact (PrimeVul project); exact function after whitespace normalization",
+  "audit_mutates_candidate": false,
+  "exclusion_applied": true,
+  "excluded_rows_by_split": {
+    "train": 9371,
+    "validation": 17089
+  },
+  "exclusion_project_list_sha256": "98f1b6d767e003e8a38d24594ae022e0a677734240b250d818716067211f5379",
+  "followup_url_alias_exclusion": {
+    "removed_train_rows": 3238,
+    "quarantine_sha256": "c9c5c8bd5c2dcabff863ee2656a9eaeab8edc085a42e180af66061d73289329c",
+    "reviewed_alias_rows_remaining": 0,
+    "candidate_train_rows_after_followup": 34097,
+    "candidate_validation_rows_after_followup": 6279,
+    "audit": "docs/section1-audit-20261117/primevul-official-test-project-alias-audit.json",
+    "reviewed_slug_hits_remaining": {
+      "core": 131,
+      "other": 0
+    }
+  }
+}

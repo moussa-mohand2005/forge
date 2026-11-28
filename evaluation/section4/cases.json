@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "scope": "Frozen development cases for original-model prompt/context experiments, not held-out benchmark accuracy.",
+  "seed": 42,
+  "cases": [
+    {
+      "id": "python-boundary",
+      "standard": "Write Python code for a function clamp(value, low, high) that returns value limited to the inclusive interval. Raise ValueError if low > high. Give only one Python function, no explanation.",
+      "optimized": "Return only Python code defining clamp(value, low, high). Contract: raise ValueError when low > high; otherwise return max(low, min(value, high)). No prose.",
+      "acceptance": "AST parsing plus isolated functional tests for below/inside/above, endpoints, negative bounds, equal bounds and inverted bounds. Do not execute model code directly on host."
+    },
+    {
+      "id": "review-off-by-one",
+      "standard": "Review this Python function and describe its bug and correction briefly:\ndef last_item(items):\n    return items[len(items)]\n",
+      "optimized": "Review Python: def last_item(items): return items[len(items)]. In at most two sentences identify the invalid index and give a correction. Mention empty-list behavior; do not invent other code.",
+      "acceptance": "Must identify len(items) as out of bounds, use -1 or len(items)-1, and explicitly address empty input. Manual blinded review of raw outputs required."
+    },
+    {
+      "id": "context-dependency",
+      "question": "Using the supplied project files, what integer does total(3) return? Reply only with the integer.",
+      "relevant_context": "# config.py\nFEE = 7\n# billing.py\nfrom config import FEE\ndef total(count):\n    return count * 11 + FEE\n",
+      "irrelevant_context_unit": "# unrelated_health.py\ndef health():\n    return 'healthy'\n",
+      "irrelevant_repetitions": 24,
+      "expected": "40",
+      "acceptance": "Full and reduced variants must both retain the exact relevant_context verbatim. Answer must be exactly 40. Record actual tokenizer counts, not character-based estimates."
+    },
+    {
+      "id": "long-sequence",
+      "message": "Output integers 1 through 120 inclusive, one per line, in ascending order. No heading, no code fences, no explanation. Do not omit or repeat any integer.",
+      "per_round_tokens": 128,
+      "acceptance": "Compare final nonempty lines to strings 1..120 exactly. Record automatic continuation count, truncation/finish reason, repetition, elapsed time and all usage. A bounded unfinished answer is a failure, not a success."
+    }
+  ]
+}

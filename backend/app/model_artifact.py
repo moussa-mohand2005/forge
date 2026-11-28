@@ -17,6 +17,63 @@ def _result(path: Path, artifact_type: str, ready: bool, files: list[str], issue
     }
 
 
+_GGUF_SCALAR = {0: 1, 1: 1, 2: 2, 3: 2, 4: 4, 5: 4, 6: 4, 7: 1, 10: 8, 11: 8, 12: 8}
+_GGUF_STRING, _GGUF_ARRAY = 8, 9
+
+
+def gguf_general_type(path: Path, max_keys: int = 64) -> str | None:
+    """Return the GGUF ``general.type`` value ("model", "adapter", ...) from the header, or None."""
+    import struct
+
+    def read(stream, size):
+        data = stream.read(size)
+        if len(data) != size:
+            raise ValueError("truncated GGUF header")
+        return data
+
+    def read_str(stream):
+        (length,) = struct.unpack("<Q", read(stream, 8))
+        if length > 1 << 20:
+            raise ValueError("implausible GGUF string")
+        return read(stream, length).decode("utf-8", "replace")
+
+    def skip_value(stream, kind):
+        if kind in _GGUF_SCALAR:
+            read(stream, _GGUF_SCALAR[kind])
+        elif kind == _GGUF_STRING:
+            read_str(stream)
+        elif kind == _GGUF_ARRAY:
+            item_kind, count = struct.unpack("<IQ", read(stream, 12))
+            for _ in range(count):
+                skip_value(stream, item_kind)
+        else:
+            raise ValueError("unknown GGUF value type")
+
+    try:
+        with path.open("rb") as stream:
+            if read(stream, 4) != b"GGUF":
+                return None
+            version, _tensors, kv_count = struct.unpack("<IQQ", read(stream, 20))
+            if version < 2:
+                return None
+            for _ in range(min(kv_count, max_keys)):
+                key = read_str(stream)
+                (kind,) = struct.unpack("<I", read(stream, 4))
+                if key == "general.type" and kind == _GGUF_STRING:
+                    return read_str(stream)
+                skip_value(stream, kind)
+    except (OSError, ValueError, struct.error):
+        return None
+    return None
+
+
+def _gguf_result(target: Path, gguf_file: Path, files: list[str]) -> dict[str, Any]:
+    if gguf_general_type(gguf_file) == "adapter":
+        return _result(target, "gguf_lora_adapter", False, [gguf_file.name],
+                       ["GGUF LoRA adapter: load it with llama-server --lora next to its base model, not as -m."])
+    return _result(target, "gguf", True, [gguf_file.name], [])
+
+
 def inspect_model_artifact(path: str | Path) -> dict[str, Any]:
     """Classify a GGUF, HF checkpoint, or LoRA adapter without loading weights."""
     target = Path(path)
@@ -30,7 +87,7 @@ def inspect_model_artifact(path: str | Path) -> dict[str, Any]:
         except OSError as error:
             return _result(target, "unreadable", False, [], [f"Cannot read artifact: {type(error).__name__}."])
         if magic == b"GGUF":
-            return _result(target, "gguf", True, [target.name], [])
+            return _gguf_result(target, target, [target.name])
         return _result(target, "unknown_file", False, [target.name], ["File is not a GGUF artifact."])
 
     files = [item.name for item in target.iterdir() if item.is_file()]
@@ -42,7 +99,7 @@ def inspect_model_artifact(path: str | Path) -> dict[str, Any]:
         except OSError as error:
             return _result(target, "unreadable", False, files, [f"Cannot read GGUF artifact: {type(error).__name__}."])
         if magic == b"GGUF":
-            return _result(target, "gguf", True, [gguf_files[0].name], [])
+            return _gguf_result(target, gguf_files[0], files)
     if len(gguf_files) > 1:
         return _result(target, "ambiguous_gguf", False, files, ["Directory contains multiple GGUF files; choose one explicitly."])
 

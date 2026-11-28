@@ -92,3 +92,18 @@ def test_api_requires_approval_and_applies_approved_edit(tmp_path: Path, monkeyp
     })
     assert applied.status_code == 200
     assert applied.json()["status"] == "applied"
+
+
+def test_lf_proposal_applies_to_a_crlf_file_and_keeps_crlf(tmp_path: Path, monkeypatch):
+    # found by the end-to-end run of 26/11/2026: model diffs use "\n", Windows files use "\r\n"
+    configure_root(tmp_path, monkeypatch)
+    (tmp_path / "calc.py").write_bytes(b"def divide(a, b):\r\n    return a / b\r\n")
+    result = apply_file_edit(FileEditRequest(
+        workspace_path=".", file_path="calc.py",
+        expected_text="def divide(a, b):\n    return a / b",
+        replacement_text="def divide(a, b):\n    if b == 0:\n        raise ValueError('division by zero')\n    return a / b",
+        approved=True,
+    ))
+    assert result.status == "applied"
+    assert (tmp_path / "calc.py").read_bytes() == (
+        b"def divide(a, b):\r\n    if b == 0:\r\n        raise ValueError('division by zero')\r\n    return a / b\r\n")

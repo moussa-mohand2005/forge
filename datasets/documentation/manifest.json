@@ -1,0 +1,30 @@
+{
+  "agent": "documentation",
+  "source": "code-search-net/code_search_net",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "records": 4776,
+      "file": "train.jsonl",
+      "sha256": "de7de9f961443421a09d8df9ea030d074391687e9150eb20161d1e9822682630"
+    },
+    "validation": {
+      "records": 597,
+      "file": "validation.jsonl",
+      "sha256": "b92baa1016dbfee6e039bb2f597547d7c91bd9bbbbf2c39d7420bec36405cb72"
+    },
+    "test": {
+      "records": 597,
+      "file": "test.jsonl",
+      "sha256": "9f72221adcda8f1a70ae0fb391ed22a7995005097bb9f8100a18d039bd195537"
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training."
+  ]
+}

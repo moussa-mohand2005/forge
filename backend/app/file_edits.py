@@ -93,7 +93,13 @@ def apply_file_edit(request: FileEditRequest) -> FileEditResult:
         _audit(result)
         return result
 
-    occurrence_count = content.count(request.expected_text)
+    expected_text, replacement_text = request.expected_text, request.replacement_text
+    occurrence_count = content.count(expected_text)
+    if occurrence_count == 0 and "\r\n" in content and "\r" not in expected_text and "\n" in expected_text:
+        # Model and UI proposals use "\n"; a Windows file uses "\r\n". Match and write in the file's own style.
+        expected_text = expected_text.replace("\n", "\r\n")
+        replacement_text = replacement_text.replace("\r\n", "\n").replace("\n", "\r\n")
+        occurrence_count = content.count(expected_text)
     if occurrence_count != 1:
         result = FileEditResult(
             run_id=run_id,
@@ -107,7 +113,7 @@ def apply_file_edit(request: FileEditRequest) -> FileEditResult:
         return result
 
     backup_id = _backup(original, run_id)
-    updated = content.replace(request.expected_text, request.replacement_text, 1).encode("utf-8")
+    updated = content.replace(expected_text, replacement_text, 1).encode("utf-8")
     temporary_name: str | None = None
     try:
         with tempfile.NamedTemporaryFile("wb", dir=target.parent, prefix=".forge-edit-", delete=False) as temporary:

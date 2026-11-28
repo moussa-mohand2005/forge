@@ -4,6 +4,8 @@ import time
 
 from app.agents import AgentRequest, build_agent_prompt
 from app.llm_client import DEFAULT_MODEL_NAME, LLAMA_SERVER_URL, inference_http_error
+from app.command_safety import destructive_command_findings, with_safety_notice
+from app.model_adapters import lora_fields, model_label
 from app.model_output import LLMUnavailableError
 from app.security import redact_sensitive_text
 from app.telemetry import record_inference
@@ -20,6 +22,7 @@ async def run_agent(request: AgentRequest) -> dict[str, object]:
         "temperature": 0.1,
         "max_tokens": generation_budget,
         "stream": False,
+        **lora_fields(request.agent_id),
     }
     try:
         async with httpx.AsyncClient(timeout=300.0) as client:
@@ -51,8 +54,12 @@ async def run_agent(request: AgentRequest) -> dict[str, object]:
         "agent_id": request.agent_id,
         "status": "completed",
         "result": redact_sensitive_text(answer.strip()),
-        "model": data.get("model", DEFAULT_MODEL_NAME),
+        "model": model_label(data.get("model", DEFAULT_MODEL_NAME), request.agent_id),
         "usage": counts,
     }
+    safety = destructive_command_findings(result["result"])
+    if safety:
+        result["result"] = with_safety_notice(result["result"], safety)
+        result["safety_flags"] = safety
     record_inference("agent", result["model"], result["usage"], round((time.perf_counter() - started) * 1000), result["status"])
     return result

@@ -66,7 +66,9 @@ function agentErrorMessage(reason: unknown) {
     model_timeout: 'Qwen response timed out',
     api_unavailable: 'Forge API unavailable',
   };
-  return code && labels[code] ? `${labels[code]}: ${message}` : message;
+  if (!code || !labels[code]) return message;
+  // the backend message often already starts with the same words ("Qwen is unavailable. …")
+  return message.toLowerCase().startsWith(labels[code].toLowerCase()) ? message : `${labels[code]}: ${message}`;
 }
 
 export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorReady, saveStatus, onCodeChange, onSave, openedFiles, onCloseFile, code, selectedFile, files, openFile, model, readProjectFile, workspacePath, projectId, conversationId, conversationTitle, conversations, onSelectConversation, onNewConversation, onMessagesChanged, focusAgent }: Props) {
@@ -606,6 +608,7 @@ function AgentRunChatMessage({ run, onPrepareChanges }: { run: AgentWorkflowResp
   return <div className="agent-run-message">
     <div className="analysis-chat-header"><span><Sparkles size={12} /> {run.selected_agent}</span><small>{run.result.status}</small></div>
     <p className="agent-run-steps">{run.steps.join(' → ')}</p>
+    <SafetyFlags flags={run.result.safety_flags} />
     <pre>{run.result.result}</pre>
     <small className="agent-run-usage">{run.result.model} · {run.result.usage.prompt_tokens} input / {run.result.usage.completion_tokens} output tokens</small>
     {run.result.status === 'truncated' ? <p className="chat-error" role="alert">The response was incomplete. Request the agent again before preparing changes.</p> : <button type="button" className="copy-tests-button" onClick={onPrepareChanges}>Prepare file proposal</button>}
@@ -615,7 +618,7 @@ function AgentRunChatMessage({ run, onPrepareChanges }: { run: AgentWorkflowResp
 function AgentTeamChatMessage({ team, onPrepareChanges }: { team: AgentTeamResponse; onPrepareChanges: () => void }) {
   return <div className="agent-run-message">
     <div className="analysis-chat-header"><span><Sparkles size={12} /> Coordinated team</span><small>{team.status}</small></div>
-    {team.results.map((result) => <details key={result.agent_id} open><summary>{result.agent_id} · {result.status}</summary><pre>{result.result}</pre></details>)}
+    {team.results.map((result) => <details key={result.agent_id} open><summary>{result.agent_id} · {result.status} · {result.model}</summary><SafetyFlags flags={result.safety_flags} /><pre>{result.result}</pre></details>)}
     <small className="agent-run-usage">{team.total_usage.prompt_tokens} input / {team.total_usage.completion_tokens} output tokens</small>
     {team.status === 'completed' && team.results.every(result => result.status === 'completed') ? <button type="button" className="copy-tests-button" onClick={onPrepareChanges}>Prepare file proposal</button> : <p className="chat-error" role="alert">The team response is incomplete. Run the review again before preparing changes.</p>}
   </div>;
@@ -642,8 +645,16 @@ function DeployPlanSummary({ result }: { result: DeployPlanResult }) {
   return <div className="workflow-output"><p><span>[deploy]</span> targets={result.targets.join(', ') || 'none'} · approval required</p><p><span>[checks]</span> {result.checks.map((check) => check.join(' ')).join(', ') || 'none'}</p>{result.proposed_commands.slice(0, 6).map((command) => <p key={command.join(' ')}><span>[proposed]</span> {command.join(' ')}</p>)}{result.warnings.slice(0, 6).map((warning) => <p key={warning}><span>[warning]</span> {warning}</p>)}</div>;
 }
 
+function SafetyFlags({ flags }: { flags?: string[] }) {
+  if (!flags?.length) return null;
+  return <p className="chat-error" role="alert">Destructive command detected ({flags.join(', ')}). Forge does not run it; check the paths before using it.</p>;
+}
+
 function ModelStatusSummary({ result }: { result: ModelStatus }) {
-  return <div className="workflow-output"><p><span>[model]</span> {result.status} · {result.provider} · {result.local_only ? 'local only' : 'remote'}</p><p><span>[models]</span> {result.models.join(', ') || 'none'}</p>{result.error && <p><span>[error]</span> {result.error}</p>}</div>;
+  const adapters = result.lora_adapters ?? [];
+  return <div className="workflow-output"><p><span>[model]</span> {result.status} · {result.provider} · {result.local_only ? 'local only' : 'remote'}</p><p><span>[models]</span> {result.models.join(', ') || 'none'}</p>
+    <p><span>[lora]</span> {adapters.length ? adapters.map((adapter) => adapter.file).join(', ') + ' · applied to: ' + ((result.adapter_agents ?? []).join(', ') || 'no agent') : 'none (base model only)'}</p>
+    {result.error && <p><span>[error]</span> {result.error}</p>}</div>;
 }
 
 function ProjectManifestSummary({ result }: { result: ProjectManifest }) {

@@ -34,7 +34,12 @@ def build_messages(request: ChatRequest) -> list[dict[str, str]]:
     messages = [
         {
             "role": "system",
-            "content": "You are Forge, a concise local software-engineering assistant. Answer using the supplied code context when it is relevant." + CONTEXT_RULE,
+            "content": "You are Forge, a concise local software-engineering assistant. Answer using the supplied code context when it is relevant."
+                       + ("" if request.file_content else
+                          " No file content is attached to this message. If the user refers to a file (for example"
+                          " 'this file' or a file name), do not say you cannot access files: ask them to attach it with"
+                          " the paperclip 'Attach file' button next to the message box, in the user's language.")
+                       + CONTEXT_RULE,
         },
         *[item.model_dump() for item in request.history],
         {"role": "user", "content": f"{request.message}{context}{related_context(request)}"},
@@ -54,7 +59,8 @@ def inference_http_error(error: httpx.HTTPStatusError) -> LLMUnavailableError:
     return LLMUnavailableError('Qwen rejected the request. Check llama-server and retry.', code='model_request_failed', status_code=502)
 
 
-async def complete_chat(request: ChatRequest, max_tokens: int = 2048, *, system_instruction: str | None = None) -> dict[str, object]:
+async def complete_chat(request: ChatRequest, max_tokens: int = 2048, *, system_instruction: str | None = None,
+                        json_object: bool = False) -> dict[str, object]:
     started = time.perf_counter()
     messages = build_messages(request)
     if system_instruction:
@@ -65,6 +71,9 @@ async def complete_chat(request: ChatRequest, max_tokens: int = 2048, *, system_
         "max_tokens": max_tokens,
         "stream": False,
     }
+    if json_object:
+        # llama-server constrains decoding to valid JSON (grammar), so code inside strings is escaped
+        payload["response_format"] = {"type": "json_object"}
 
     try:
         async with httpx.AsyncClient(timeout=300.0) as client:

@@ -30,9 +30,15 @@ benchmarks/results/
 docs/section5-20261020/
 docs/section6-20261017/
 docs/section8-*/
+docs/section9-*/
 docs/semantic-*/
 *.jsonl
 !training/train.jsonl
 !training/validation.jsonl
 ai-review.json
 *.tsbuildinfo
+
+# Raw dataset sources and data tables stay out of Git (download/rebuild them; see docs/obtaining-artifacts.md)
+datasets/**/*.parquet
+datasets/**/*.csv
+datasets/**/.cache/

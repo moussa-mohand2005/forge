@@ -1,0 +1,21 @@
+{
+  "reason": "Reversible quarantine of two high-priority DevOps command/prompt safety mismatches identified in a static semantic spot-check. Commands were not executed.",
+  "policy": "Only rows whose candidate content hash matched the spot-check record were moved.",
+  "source_candidate": "datasets/training-candidate-assembled-20261118/devops/train.jsonl before this filter",
+  "report": "docs/section1-audit-20261117/devops-semantic-spotcheck.json",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 2,
+      "sha256": "8e27727d7c356cd9930e3e8a7c4eeeafd371fb79e104499b63805707ff8c6bd5",
+      "source_row_sha256": [
+        "978066262ca42f2ea2fdb1440239a000ff5617adca58d09464a3277cea541e7b",
+        "d8fb3ffbec1ae67f154c8b8c8f2b83b04adfb92e5e6df6acc6c2a264fc3104e7"
+      ],
+      "prompts": [
+        "Find all files ending with \".format\" in the current directory and its subdirectories and delete them.",
+        "Find all files (type f) in the current directory and its subdirectories (maxdepth 3) and delete them (rm -f)."
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "debugging",
+  "source": "SWE-Gym/SWE-Gym",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "records": 1142,
+      "file": "train.jsonl",
+      "sha256": "311fccdf7b134c20d12d308797ed619c391e29c87d3e3d3e9670df339c85cb4d"
+    },
+    "validation": {
+      "records": 155,
+      "file": "validation.jsonl",
+      "sha256": "dae831b24d2680340a0de3383a5bbc4ad75425313d20d71651597f97c611c4b8"
+    },
+    "test": {
+      "records": 134,
+      "file": "test.jsonl",
+      "sha256": "5c42b70ec504f060cb07ab12e2c50a9b7251177606c38bc651ff458c6ae8797a"
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training."
+  ],
+  "reconstructed_source_revision": "26a6eae79ae9cb6d4307c3cc99c126fbf23cb3f0",
+  "source_revision_reconstruction": "docs/section1-audit-20261117/swegym-source-history-and-match.json",
+  "source_revision_note": "Data-bearing HF commit is reconstructed from upstream history and exact match of all 1,431 original prepared prompts/patches; original preparation itself used unpinned load_dataset."
+}

@@ -1,0 +1,21 @@
+{
+  "repo": "colin/PrimeVul",
+  "revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "mirror_of": "DLVulDet/PrimeVul",
+  "license_metadata": "MIT (upstream repository declares MIT; underlying source project licenses still need independent review)",
+  "files": {
+    "primevul_train.jsonl": {
+      "bytes": 470918175,
+      "sha256": "5cadee7f3383124cc26ef6e67c8dd76c321e5461c94bef399a2f03a28767e6f5"
+    },
+    "primevul_valid.jsonl": {
+      "bytes": 63564497,
+      "sha256": "7f0b4d05b063c20d5cf57478128538b8c0c36354e8def7f2d4febe6773b9dc7c"
+    },
+    "primevul_test.jsonl": {
+      "bytes": 66064689,
+      "sha256": "c9dcab5ee897da36eccf0dbb3b510de2dab66a7dec681af29a7a28c8a53331c4",
+      "role": "audit-only official benchmark test; excluded from candidate"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "section1-candidate-sampling-plan",
+  "basis": "assembled candidate manifest counts; Train only",
+  "seed": 20261118,
+  "method": "cap per agent, then mix proportional to sqrt(effective Train count)",
+  "agents": {
+    "code-review": {
+      "train_total": 117153,
+      "cap": 25000,
+      "effective": 25000,
+      "sqrt_weight": 158.114,
+      "mix_fraction": 0.303744
+    },
+    "debugging": {
+      "train_total": 982,
+      "cap": null,
+      "effective": 982,
+      "sqrt_weight": 31.337,
+      "mix_fraction": 0.0602
+    },
+    "devops": {
+      "train_total": 30117,
+      "cap": 25000,
+      "effective": 25000,
+      "sqrt_weight": 158.114,
+      "mix_fraction": 0.303744
+    },
+    "documentation": {
+      "train_total": 4776,
+      "cap": null,
+      "effective": 4776,
+      "sqrt_weight": 69.109,
+      "mix_fraction": 0.132761
+    },
+    "test-generation": {
+      "train_total": 1100,
+      "cap": null,
+      "effective": 1100,
+      "sqrt_weight": 33.166,
+      "mix_fraction": 0.063713
+    },
+    "code-analysis": {
+      "train_total": 34097,
+      "cap": 5000,
+      "effective": 5000,
+      "sqrt_weight": 70.711,
+      "mix_fraction": 0.135839
+    }
+  },
+  "training_approved": false,
+  "status": "planning_only_blocked",
+  "notes": [
+    "This plan does not approve any row for training.",
+    "Do not train until source-time licensing, semantic review, contamination and split-provenance approvals, plus trainer runtime validation are complete.",
+    "Validation and test splits are not sampled by this plan.",
+    "Test Generation rows are updated after SWE benchmark repository-level exclusion; excluded rows are quarantined for traceability.",
+    "Code Review positive examples use the recorded official quality/type/length thresholds; negative No issues found examples are retained.",
+    "DevOps Train excludes repeated generic prompts with multiple command targets; quarantined records remain available for audit.",
+    "Training rows were quarantined when their repository appears in any identity-bearing agent validation/test split; DevOps has no source repo identity and is excluded from this global repo check.",
+    "Three high-confidence Test Generation prompt/target mismatches were moved to reversible semantic quarantine; fractions recomputed from current active Train counts.",
+    "Two high-priority DevOps command/prompt safety mismatches were moved to reversible quarantine; Train counts and mixture were recalculated.",
+    "Four high-confidence DevOps invalid prompt/command outputs were moved to reversible quarantine; the platform-dependent file-edit example remains pending human review.",
+    "One Debugging patch with incomplete target coverage was moved to reversible semantic quarantine; fractions were recalculated from active Train counts.",
+    "One likely Code Analysis CWE label/function mismatch was moved to reversible quarantine pending review; sampling fractions were recalculated.",
+    "One contradictory Documentation description was moved to reversible quarantine; active Train counts and mix fractions were recalculated.",
+    "Code Analysis Train rows from official test repositories missed by the project-name filter were quarantined using repository URL identities; sampling fractions recomputed.",
+    "A source_commit_url repository-identity audit found and quarantined additional held-out ghostpdl/mujs rows under a MuPDF URL alias; Code Analysis Train count updated.",
+    "URL identity audit added official-test barebox and gst-plugins-good rows hidden by group/project aliases to quarantine; candidate mix fractions unchanged because Code Analysis remains capped at 5,000.",
+    "Counts and hashes were reconciled from each agent manifest after stale candidate-status entries were found; Train mix fractions recalculated from the active manifests."
+  ],
+  "source_basis_updated": "candidate-status.json after semantic, label/safety, quality, benchmark, ambiguity, and cross-agent exclusions"
+}

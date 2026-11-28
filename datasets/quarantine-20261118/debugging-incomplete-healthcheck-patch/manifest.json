@@ -1,0 +1,15 @@
+{
+  "reason": "Patch marks non-running EC2 instances OutOfService but does not implement the separately stated ELB health-check failure condition; preserve as an incomplete/partial target pending review.",
+  "source_candidate": "datasets/training-candidate-assembled-20261118/debugging/train.jsonl before filter",
+  "report": "docs/section1-audit-20261117/debugging-semantic-spotcheck.json",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 1,
+      "sha256": "045ecb8ec2263e165f846a391b6ba869886cdba6b317894d74b9e0ddbb643930",
+      "id": "getmoto__moto-5154",
+      "source_row_sha256": "86b2e9623affd794b6c44250c37950c58e6c5642c0f7b5e2039a39f30efd7354",
+      "repo_name": "getmoto/moto"
+    }
+  }
+}

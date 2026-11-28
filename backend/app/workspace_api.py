@@ -26,6 +26,7 @@ from app.errors import SafeAPIError
 from app.schemas import ChatRequest
 from app.llm_client import complete_chat, LLMUnavailableError, stream_chat, chat_events
 from app.workspace_actions import choose_workspace_action
+from app.quality import generated_content_findings
 from app.workspace_files import root_path, target_path, inventory, read_file, preview_file, MEDIA_TYPES, MAX_BYTES, find_mentioned_file
 import app.sandbox as sandbox
 
@@ -209,7 +210,19 @@ async def workspace_file_reply(conversation_id: UUID, request: ChatRequest):
     proposal = validate_proposal(root, action, request.file_path or '', version)
     # New-file requests can execute without overwriting user data. Mixed/existing
     # changes retain the existing approval UI and version-conflict checks.
-    if all(change['expected_version'] is None for change in proposal['changes']):
+    # Generated content is checked before use: a high-severity security finding
+    # withholds automatic creation and leaves the files as a proposal that needs
+    # explicit human approval.
+    safety = [finding.model_dump() for change in proposal['changes']
+              for finding in generated_content_findings(change['path'], change['content'])]
+    if safety:
+        proposal['safety_findings'] = safety
+        record_audit_event('workspace.create_authorization', 'denied',
+                           reason='generated content has high-severity security findings; human approval required',
+                           metadata={'result_count': len(safety)})
+        listed = '; '.join(f"{item['title']} ({item['path']}:{item['line']})" for item in safety[:5])
+        answer = f"Not created automatically. Security findings need your approval first: {listed}"
+    elif all(change['expected_version'] is None for change in proposal['changes']):
         record_audit_event('workspace.create_authorization', 'started', reason='current_user_intent_model_selected; not explicit human overwrite approval',
                            metadata={'result_count': len(proposal['changes'])})
         result = await asyncio.to_thread(apply_approved_changes, root,

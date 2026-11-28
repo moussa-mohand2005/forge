@@ -1,0 +1,49 @@
+{
+  "source_repo": "DLVulDet/PrimeVul",
+  "mirror_repo": "colin/PrimeVul",
+  "revision": "4fd7158322872d711e90f091dbd8673ef32cb1be",
+  "source_hashes": {
+    "primevul_train.jsonl": {
+      "bytes": 470918175,
+      "sha256": "5cadee7f3383124cc26ef6e67c8dd76c321e5461c94bef399a2f03a28767e6f5"
+    },
+    "primevul_valid.jsonl": {
+      "bytes": 63564497,
+      "sha256": "7f0b4d05b063c20d5cf57478128538b8c0c36354e8def7f2d4febe6773b9dc7c"
+    }
+  },
+  "tokenizer": "training/tokenizers/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 171169,
+      "sha256": "4aac4006f6b1baf6f20b30282b1cc67c0a29b0642c8503c8eac0c61c8f818c92",
+      "over_2048_excluded": 4627,
+      "max_tokens_observed": 219146,
+      "label_counts": {
+        "invalid_source_rows": 1,
+        "1": 3974,
+        "0": 167195
+      },
+      "projects": 627,
+      "group_ids_present": true
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 23379,
+      "sha256": "59ca00a56d364403e6d0b304a036f62a7aa5373d4b7f138d30e6d90037f13a9e",
+      "over_2048_excluded": 569,
+      "max_tokens_observed": 24043,
+      "label_counts": {
+        "0": 22875,
+        "1": 504
+      },
+      "projects": 216,
+      "group_ids_present": true
+    }
+  },
+  "license_review": "pending per underlying source project",
+  "semantic_review": "pending; assistant target faithfully represents source binary label, not human explanation",
+  "records": {}
+}

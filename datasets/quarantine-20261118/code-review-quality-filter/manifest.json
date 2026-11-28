@@ -1,0 +1,24 @@
+{
+  "reason": "Reversible quarantine of Code Review positive rows outside quality thresholds; not destroyed.",
+  "criteria": {
+    "positive": "quality_score >= 0.5, reviewer_comment length >= 50 chars, comment_type in ['bug', 'performance', 'refactor', 'security', 'suggestion']",
+    "negative": "retain is_negative=true with the source target No issues found."
+  },
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 62144,
+      "sha256": "7f0aa7a4f00622bb46727d54cbcd0bb9514868e2130c03c4d3499ab3605f31c3"
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 7382,
+      "sha256": "776d9077938043c1985ab8f0e61898a9fa75856afd931e153d09dde5fd2c0b68"
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 6730,
+      "sha256": "bd9acd7497c17c20dc62d431168ee5180d4b3eb38d740c6d6f8a276d60a4125e"
+    }
+  }
+}

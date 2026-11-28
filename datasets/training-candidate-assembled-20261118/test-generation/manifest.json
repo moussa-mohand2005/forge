@@ -1,0 +1,79 @@
+{
+  "agent": "test-generation",
+  "source": "kjain14/testgeneval",
+  "tokenizer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "max_tokens": 2048,
+  "seed": 20261107,
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 1100,
+      "sha256": "517bbd46831417e263a32bde895dfd99272ea3a5089e0e863f4a00a90e60f897",
+      "repositories": 12
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 134,
+      "sha256": "2a728e9eec2680854e38bbefb52186025a514f3fd2af078dbd14c42a412aedde",
+      "repositories": 6
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 127,
+      "sha256": "42a5d253f75e91e601d514a9c189cbc71037a3bfdacfafebf8c4c5c4c1dc8100",
+      "repositories": 6
+    }
+  },
+  "notes": [
+    "Split by group (repo/project/file) so no group spans splits where a natural group exists.",
+    "training_ready=True is a token+structure flag only, NOT semantic approval.",
+    "license_review=pending: verify the source license before final training.",
+    "Decontaminate against external benchmarks before training.",
+    "Reversible quarantine candidate. Not approved for training: source and license reviews remain pending.",
+    "Exact duplicate handling: lower-priority Train copy removed; Validation copy retained.",
+    "Repository identity restored from source IDs; original source revision was not recorded by the preparation.",
+    "Exact task-ID audit against pinned SWE-bench, SWE-bench Verified, and SWE-Gym-Lite held-out IDs: zero overlap; report: ../../../../docs/section1-audit-20261117/test-generation-swe-overlap.json.",
+    "Excluded all repositories occurring in pinned SWE-bench test, SWE-bench Verified test, or SWE-Gym-Lite benchmark data to remove project-level overlap; removed rows preserved in datasets/quarantine-20261118/test-generation-swe-benchmark-repositories/.",
+    "Excluded 207 Train rows from repositories present in another agent evaluation split; rows are preserved in reversible quarantine.",
+    "Quarantined three exact rows after static semantic review found high-confidence prompt/target mismatches; records and hashes are preserved at datasets/quarantine-20261118/test-generation-semantic-mismatch/."
+  ],
+  "status": "blocked_not_training_ready",
+  "source_manifest_sha256": "a6a92f9322be368532800a13deef730af031e1cc9219c135f67ae2ccce4b5511",
+  "training_ready": false,
+  "license_review": "pending",
+  "repository_group_key": "repo_name",
+  "repository_provenance": "Recovered from source instance IDs matching owner__repo-issue-pull.",
+  "repository_split_integrity": {
+    "overlap_counts": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "verified": true
+  },
+  "source_revision": null,
+  "benchmark_repository_exclusion": {
+    "sources": [
+      "SWE-bench-test",
+      "SWE-bench-Verified",
+      "SWE-Gym-Lite"
+    ],
+    "repository_count": 10,
+    "repository_sha256": "c674e4ce35187e1982870582d2f7000b7871a9251c2521a7f3498572010b3276",
+    "task_level_and_project_level_exclusion": true
+  },
+  "reconstructed_source_revision": "b1d85082bcedf9cc3bfde4191f912c20bd2ab428",
+  "source_revision_reconstruction": "Data-bearing commit from HF history; preparation notebook did not pin the revision. See docs/section1-audit-20261117/testgeneval-source-history.json.",
+  "cross_agent_evaluation_repository_exclusion": {
+    "repositories_sha256": "b49902440d11d13cc55f845c6720cec79a43299c9603d08dd6cc122c3f91e96c",
+    "heldout_repository_count": 563,
+    "removed_rows": 207,
+    "quarantine_file": "datasets\\quarantine-20261118\\cross-agent-eval-repositories\\test-generation-train.jsonl",
+    "quarantine_sha256": "fbace44312dbb3243434f2d3e0ff60b6eb36ae0ebe6cff31444f3eab91dda9fc"
+  },
+  "semantic_mismatch_quarantine": {
+    "records": 3,
+    "quarantine": "datasets/quarantine-20261118/test-generation-semantic-mismatch/",
+    "report": "docs/section1-audit-20261117/test-generation-semantic-spotcheck.json"
+  }
+}

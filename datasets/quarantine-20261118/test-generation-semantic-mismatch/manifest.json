@@ -1,0 +1,41 @@
+{
+  "reason": "Reversible quarantine after static semantic spot-check found high-confidence prompt/target mismatches: test-generation targets do not test the supplied code. Preserve pending human review; no training approval.",
+  "policy": "Remove only exact reviewed candidate rows whose stable IDs and content hashes were revalidated.",
+  "source_candidate": "datasets/training-candidate-assembled-20261118/test-generation",
+  "audit": "docs/section1-audit-20261117/test-generation-semantic-spotcheck.json",
+  "splits": {
+    "train": {
+      "file": "train.jsonl",
+      "records": 1,
+      "sha256": "f0b9b1e3ad3f510c054dd8e6c0212fb665cc15dc338646e2da3c1c36bce6f4aa",
+      "ids": [
+        "Qiskit__qiskit-1643-1384"
+      ],
+      "repositories": [
+        "Qiskit/qiskit"
+      ]
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "records": 1,
+      "sha256": "555fbf46c1c5f4dfa16a4022ba14d7f597a1409eb9387922a426effad0435ebe",
+      "ids": [
+        "pypa__pip-10675-14172"
+      ],
+      "repositories": [
+        "pypa/pip"
+      ]
+    },
+    "test": {
+      "file": "test.jsonl",
+      "records": 1,
+      "sha256": "2cd91aa8929cefc877c41abbe2403f13247d1a3d51cf782ec5a6e68013591ba0",
+      "ids": [
+        "tiangolo__fastapi-4871-15029"
+      ],
+      "repositories": [
+        "tiangolo/fastapi"
+      ]
+    }
+  }
+}

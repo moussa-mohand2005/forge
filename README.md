@@ -10,25 +10,32 @@ Sandbox MVP after explicit approval.
 
 Requirements: Python 3.13+, Node.js, the local `llama-server.exe`, and the
 Qwen GGUF model configured in `scripts/start-forge.ps1`. The launcher accepts
-`-ModelPath`, `-ContextSize`, and `-Threads` so a converted fine-tuned GGUF
-can be selected without editing the script.
+`-ModelPath`, `-LoraPath`, `-ContextSize`, `-Threads`, and `-PythonPath`.
+PowerShell 7 is the supported shell; `start-forge.ps1`, `stop-forge.ps1` and
+`test-start-forge.ps1` also run under Windows PowerShell 5.1 (checked
+28/11/2026). The old PowerShell 5 baseline runner is superseded by
+`backend/benchmark_real.py` and `scripts/compare_models_agents.py`.
+Where to get the model, adapter and data: `docs/obtaining-artifacts.md`.
 
 ```powershell
 & .\scripts\start-forge.ps1
 ```
 
-Example with a converted fine-tuned model:
+With the fine-tuned adapter (QLoRA V3, converted to a GGUF LoRA; see
+`docs/section3-training-2026-11-23.md`). The base model stays unchanged; the
+backend applies the adapter to the debugging, code-review, test-generation,
+documentation and devops agents only:
 
 ```powershell
 & .\scripts\start-forge.ps1 `
-   -ModelPath '<model-path>\forge-finetuned.gguf' `
-  -ContextSize 4096 `
-  -Threads 8
+  -LoraPath 'C:\Users\LENOVO\Models\forge-adapter-v3\forge-lora-v3-f16.gguf'
 ```
 
-Inspect a Colab export before loading it; this command never loads model
-weights and clearly reports whether the path is a GGUF, HF checkpoint, or
-LoRA adapter:
+Project report: `docs/final-report.md`.
+
+Inspect a model export before loading it; this command never loads model
+weights and reports whether the path is a GGUF model, a GGUF LoRA adapter,
+an HF checkpoint, or a PEFT adapter:
 
 ```powershell
 Push-Location backend

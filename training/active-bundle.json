@@ -1,6 +1,6 @@
 {
-  "manifest": "datasets/training-overlap-screened-20261013/manifest.json",
-  "manifest_sha256": "aa924c323632bdd3265b62263515618c3c60678f9829a69d46771f86ecca4392",
-  "semantic_readiness": "datasets/training-overlap-screened-20261013/semantic-readiness.json",
-  "semantic_readiness_sha256": "ed20e3ad47ef5350967c633bdad0e54c2f312f4d7c05900b7fec366fd7cdf223"
+  "manifest": "datasets/bundle-20261123/manifest.json",
+  "manifest_sha256": "bae52444d2ed52a2dd9d8ffa44586e0cb11300168e0debc2e6b282a373baf956",
+  "semantic_readiness": "datasets/bundle-20261123/semantic-readiness.json",
+  "semantic_readiness_sha256": "c38ccf9ff176f25e97d184191f58b7ba876b290dd9a0250fb91c7fcde86a3fdd"
 }
