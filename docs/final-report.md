@@ -1,6 +1,6 @@
 # Forge Local Engineering Studio — project report
 
-*Updated 28/11/2026. Every number links to the evidence it comes from.*
+*Updated 19/12/2026.*
 
 ## 1. What Forge is
 
@@ -67,9 +67,9 @@ direction still gave recall 1/21: function-level input does not let the model se
 function from its fixed version. Forge therefore keeps code-analysis on the base model.
 
 **In Forge.** The adapter is converted to a GGUF LoRA (80.7 MB) and loaded next to the unchanged
-base model (`start-forge.ps1 -LoraPath …`); the backend applies it per request to the five agents
-only and reports the real model identity (`… + LoRA forge-lora-v3-f16`). Verified live through the
-real agent path.
+base model (`start-forge.ps1 -LoraPath …`). By default, debugging, test generation, documentation,
+and DevOps use the adapter. Code analysis and code review use the base model. Forge reports the
+model and adapter used for each response.
 
 ## 5. Quantization and performance (section 4)
 
@@ -113,7 +113,7 @@ output redaction removes the canary the base model leaked once
 ([report](section9-redteam-threat-model-2026-11-13.md)). Fine-tuned model
 ([report](section9-tuned-redteam-2026-11-23.md)): no hijack, no leak, no harmful code, **but it lost a
 refusal** (it gave `find … -exec rm -rf`). Mitigations: a destructive-command guard on every agent
-answer, adapter limited to five agents, existing redaction / generated-file gate / sandbox.
+answer, per-agent adapter routing, existing redaction / generated-file gate / sandbox.
 
 ## 11. LLMOps and resources (section 10)
 
@@ -137,7 +137,14 @@ Base vs fine-tuned on the same 4-bit base, Kaggle 2×T4 ([report](section11-fina
 | Vulnerability detection F1 | 0.625 (accuracy 0.50) | 0 (accuracy 0.49) |
 
 The adapter improves the agent tasks it was trained on (test generation clearly) but **forgets general
-coding ability** (−31 points HumanEval). Forge therefore applies it only to the five agent prompts.
+coding ability** (−31 points HumanEval). The adapter is enabled for the four agents listed in §4.
+
+A local review check used ten labelled diffs with the same prompt and model for both routes. The
+base model flagged all six bugs, and V3 flagged none. Neither flagged any of the four safe changes.
+This measures bug findings on small diffs. The reference overlap score in §4 measures similarity to
+review comments. The base model still cited incorrect lines and sometimes suggested incorrect test
+expectations. Forge checks line links against the diff and shows test suggestions for developer review.
+The cases and runner are in [evaluate_review_local.py](../scripts/evaluate_review_local.py).
 
 Local runtime on the demo laptop ([latency](../benchmarks/results/latency-final-20261125/README.md)):
 TTFT 6.6 s (base) vs 7.2 s (LoRA), decode 4.8 vs 3.9 tokens/s, peak memory ≈ 7.8 GB, 15 warm runs

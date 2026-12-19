@@ -9,7 +9,7 @@ type Measurements = {
   duplication?: {percentage: number; duplicate_lines: number};
 };
 
-export function QualitySummary({result}: {result: QualityScanResult}) {
+export function QualitySummary({result, onNavigate}: {result: QualityScanResult; onNavigate?: (path: string, line: number) => void}) {
   const metrics = result.metrics as Measurements | undefined;
   const debt = metrics?.technical_debt_proxy;
   const value = (n: number | null | undefined) => n == null ? 'unavailable' : String(n);
@@ -19,7 +19,8 @@ export function QualitySummary({result}: {result: QualityScanResult}) {
     {debt && <p><span>[measurements]</span> standards={value(debt.standards_violations)} · CC&gt;10={value(debt.blocks_above_complexity_10)} · duplicate lines={value(metrics?.duplication?.duplicate_lines)} · {value(metrics?.duplication?.percentage)}%</p>}
     {(debt?.measurement_incomplete || result.scan_limited || result.skipped_files?.length > 0) && <p><span>[scope]</span> Partial measurements — inspect missing tools, skipped files and scan limits.</p>}
     {debt && <p><span>[limits]</span> Static indicators, not accuracy, proven vulnerabilities or estimated repair hours. Python and JS/TS maintainability formulas differ.</p>}
-    {result.findings.slice(0, 20).map((finding, index) => <p key={`${finding.path}-${finding.line}-${index}`}><span>[{finding.severity}]</span> {finding.path}{finding.line ? `:${finding.line}` : ''} — {finding.title}</p>)}
+    {result.findings.map((finding, index) => <p key={`${finding.path}-${finding.line}-${index}`}><span>[{finding.severity} · static]</span> {onNavigate && finding.line ? <button type="button" onClick={() => onNavigate(finding.path, finding.line!)}>{finding.path}:{finding.line}</button> : `${finding.path}${finding.line ? `:${finding.line}` : ''}`} — {finding.title}<small> {finding.detail} Suggested: {finding.suggestion}</small></p>)}
+    {result.skipped_files.length > 0 && <details><summary>{result.skipped_files.length} skipped files</summary>{result.skipped_files.map(file => <p key={file.path}>{file.path}: {file.reason}</p>)}</details>}
     {result.metrics && <details><summary>Source metrics, selected rules and tool versions</summary><pre>{JSON.stringify(result.metrics, null, 2)}</pre></details>}
   </div>;
 }

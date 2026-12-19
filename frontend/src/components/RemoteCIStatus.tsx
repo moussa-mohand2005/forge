@@ -1,4 +1,4 @@
-import {useState, type FormEvent} from 'react';
+import {useEffect, useRef, useState, type FormEvent} from 'react';
 
 export type RemoteCIResult = {
   source: 'github_remote'; repository: string; run_id: number; requested_commit: string;
@@ -6,6 +6,7 @@ export type RemoteCIResult = {
   status: string | null; conclusion: string | null; run_url: string | null;
   artifacts: {id: number; name: string; expired: boolean; url: string}[]; warnings: string[];
 };
+export type CurrentCIResult = { repository: string | null; commit_sha: string | null; remote: RemoteCIResult | null; warnings: string[] };
 
 export function isCurrentCIResult(result: RemoteCIResult, repository: string, commit: string, run: string) {
   return result.repository.toLowerCase() === repository.trim().toLowerCase()
@@ -25,13 +26,38 @@ export function RemoteCIResultView({result}: {result: RemoteCIResult}) {
   </div>;
 }
 
-export function RemoteCIStatus() {
+export function RemoteCIStatus({workspacePath, onCurrentChange}: {workspacePath: string; onCurrentChange?: (result: CurrentCIResult | null) => void}) {
   const [repository, setRepository] = useState('');
   const [commit, setCommit] = useState('');
   const [run, setRun] = useState('');
+  const [current, setCurrent] = useState<CurrentCIResult | null>(null);
+  const [checkingCurrent, setCheckingCurrent] = useState(false);
+  const [currentError, setCurrentError] = useState('');
+  const currentSequence = useRef(0);
   const [result, setResult] = useState<RemoteCIResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  async function inspectCurrent() {
+    if (!workspacePath.trim()) return;
+    const sequence = ++currentSequence.current;
+    setCheckingCurrent(true); setCurrentError(''); setCurrent(null); onCurrentChange?.(null);
+    try {
+      const response = await fetch('http://127.0.0.1:8000/api/ci/current', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({workspace_path: workspacePath}),
+      });
+      if (!response.ok) throw new Error('Could not read CI for the current project.');
+      const value = await response.json() as CurrentCIResult;
+      if (sequence !== currentSequence.current) return;
+      setCurrent(value);
+      onCurrentChange?.(value);
+      setRepository(value.repository || '');
+      setCommit(value.commit_sha || '');
+      setRun(value.remote?.run_id ? String(value.remote.run_id) : '');
+    } catch (reason) { if (sequence === currentSequence.current) setCurrentError(reason instanceof Error ? reason.message : 'Current CI unavailable.'); }
+    finally { if (sequence === currentSequence.current) setCheckingCurrent(false); }
+  }
+  useEffect(() => { void inspectCurrent(); return () => { currentSequence.current++; }; }, [workspacePath]);
   async function inspect(event: FormEvent) {
     event.preventDefault(); setBusy(true); setResult(null); setError('');
     try {
@@ -44,7 +70,13 @@ export function RemoteCIStatus() {
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Remote CI unavailable.'); }
     finally { setBusy(false); }
   }
-  return <details className="workflow-output"><summary>GitHub CI — remote results</summary>
+  return <section className="workflow-output"><h3>GitHub CI — current commit</h3>
+    <button type="button" onClick={() => void inspectCurrent()} disabled={checkingCurrent}>{checkingCurrent ? 'Checking…' : 'Refresh current CI'}</button>
+    {currentError && <p role="alert">{currentError}</p>}
+    {current && <><p>Repository: {current.repository || 'unavailable'} · commit: {current.commit_sha?.slice(0, 12) || 'unavailable'}</p>
+      {current.remote ? <RemoteCIResultView result={current.remote} /> : <p>No remote CI result verified for this exact commit.</p>}
+      {current.warnings.map(warning => <p key={warning}>{warning}</p>)}</>}
+    <details><summary>Verify a run manually</summary>
     <form onSubmit={event => void inspect(event)}>
       <label>Repository <input aria-label="GitHub repository" value={repository} placeholder="owner/repo" onChange={e => {setRepository(e.target.value); setResult(null);}} required /></label>
       <label>Commit <input aria-label="CI commit SHA" value={commit} pattern="[a-f0-9]{40}" onChange={e => {setCommit(e.target.value); setResult(null);}} required /></label>
@@ -52,5 +84,6 @@ export function RemoteCIStatus() {
       <button type="submit" disabled={busy}>{busy ? 'Reading GitHub…' : 'Verify remote CI'}</button>
     </form>
     {error && <p role="alert">{error}</p>}{result && isCurrentCIResult(result, repository, commit, run) && <RemoteCIResultView result={result} />}
-  </details>;
+    </details>
+  </section>;
 }

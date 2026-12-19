@@ -78,6 +78,9 @@ def build_docker_command(
     container_name: str,
 ) -> list[str]:
     container_command = ["python", "-m", "pytest", *command[1:]] if command[0].lower().startswith("pytest") else command
+    if command[0].lower().startswith(("npm", "npx")) and "--coverage" in command:
+        # Vitest's default /workspace/coverage conflicts with the read-only mount.
+        container_command = [*container_command, "--coverage.reportsDirectory=/tmp/forge-coverage"]
     node_cache = ['--tmpfs', '/opt/forge/node_modules/.vite-temp:rw,noexec,nosuid,size=32m,mode=1777'] if command[0].lower().startswith(('npm', 'npx')) else []
     return [
         "docker", "run", "--rm",
@@ -94,6 +97,8 @@ def build_docker_command(
         "--read-only",
         "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
         "--env", "HOME=/tmp",
+        "--env", "NO_COLOR=1",
+        "--env", "FORCE_COLOR=0",
         "--env", "COVERAGE_FILE=/tmp/.coverage",
         "--env", "PYTEST_ADDOPTS=-p no:cacheprovider",
         "--mount", f"type=bind,src={workspace},dst=/workspace,readonly",
@@ -172,10 +177,11 @@ def run_docker_sandbox(request: DockerSandboxRequest, *, cancel_event=None) -> S
 
     readiness = docker_readiness(request.image)
     if not readiness.get("ready"):
+        detail = redact_sensitive_text(str(readiness.get("error", ""))).strip()
         result = SandboxResult(
             run_id=run_id,
             status="rejected",
-            stderr=f"Docker Sandbox unavailable: {readiness.get('reason')}",
+            stderr=f"Docker Sandbox unavailable: {readiness.get('reason')}" + (f" ({detail[:300]})" if detail else ""),
             command=request.command,
             workspace_path=workspace_display_path(workspace),
         )

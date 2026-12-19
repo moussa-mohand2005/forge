@@ -4,8 +4,9 @@ llama-server is started with the adapter loaded but not applied
 (``--lora <file> --lora-init-without-apply``), so every request runs on the base
 model unless it asks for the adapter. Agent requests opt in per agent:
 
-- the five agents whose fine-tuning improved the held-out evaluation use the
-  adapter (scale 1.0);
+- debugging, test-generation, documentation and devops use the adapter (scale 1.0);
+- code-review stays on the base model (scale 0.0): a local 10-diff check found
+  six issue verdicts with the base model and none with the adapter;
 - code-analysis stays on the base model (scale 0.0): the fine-tuned model
   missed almost all vulnerable functions (docs/section3-training-2026-11-23.md);
 - chat, file analysis and other JSON endpoints never send the field and keep the
@@ -20,7 +21,7 @@ from __future__ import annotations
 import os
 from pathlib import Path, PureWindowsPath
 
-DEFAULT_ADAPTER_AGENTS = ("debugging", "code-review", "test-generation", "documentation", "devops")
+DEFAULT_ADAPTER_AGENTS = ("debugging", "test-generation", "documentation", "devops")
 
 
 def adapter_path() -> str:

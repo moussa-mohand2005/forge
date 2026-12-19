@@ -24,7 +24,7 @@ from app.audit import record_audit_event, audited_mutation
 from app.workspace_files import directory_page
 from app.errors import SafeAPIError
 from app.schemas import ChatRequest
-from app.llm_client import complete_chat, LLMUnavailableError, stream_chat, chat_events
+from app.llm_client import DEFAULT_MODEL_NAME, complete_chat, LLMUnavailableError, stream_chat, chat_events
 from app.workspace_actions import choose_workspace_action
 from app.quality import generated_content_findings
 from app.workspace_files import root_path, target_path, inventory, read_file, preview_file, MEDIA_TYPES, MAX_BYTES, find_mentioned_file
@@ -231,7 +231,7 @@ async def workspace_file_reply(conversation_id: UUID, request: ChatRequest):
         answer = 'Created files: ' + ', '.join(result['applied'])
     else:
         answer = proposal['summary']
-    return {'answer': answer, 'proposal': proposal}
+    return {'answer': answer, 'proposal': proposal, 'model': DEFAULT_MODEL_NAME}
 
 
 @router.post('/projects/{project_id}/proposals/apply')
@@ -582,7 +582,7 @@ async def saved_chat(conversation_id: UUID, body: SavedChat):
             if file_reply:
                 return await asyncio.to_thread(append_message, conversation_id,
                     MessageInput(id=uuid5(body.request_id, 'assistant'), role='assistant',
-                                 content=file_reply['answer'], payload={'proposal': file_reply['proposal']}))
+                                 content=file_reply['answer'], payload={'proposal': file_reply['proposal'], 'model': file_reply['model']}))
             reply = await complete_chat(chat_request)
         except LLMUnavailableError as exc:
             raise SafeAPIError(exc.status_code, exc.code, str(exc)) from exc
@@ -611,7 +611,7 @@ async def saved_chat_stream(conversation_id: UUID, body: SavedChat):
             if file_reply:
                 row = await asyncio.to_thread(append_message, conversation_id,
                     MessageInput(id=uuid5(body.request_id, 'assistant'), role='assistant',
-                                 content=file_reply['answer'], payload={'proposal': file_reply['proposal']}))
+                                 content=file_reply['answer'], payload={'proposal': file_reply['proposal'], 'model': file_reply['model']}))
                 yield {'type': 'done', 'message': row}
                 return
             async with aclosing(stream_chat(chat_request)) as stream:

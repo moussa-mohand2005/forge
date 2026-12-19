@@ -459,3 +459,84 @@
 .conversation-actions { display: flex; flex-wrap: wrap; gap: 5px; padding: 3px 8px 8px; }
 .conversation-actions button, .conversation-row form button { font-size: 11px; color: #aabbd0; background: transparent; border: 1px solid #394453; border-radius: 4px; padding: 3px 6px; cursor: pointer; }
 .conversation-row .conversation-item { white-space: normal; overflow-wrap: anywhere; text-align: start; }
+
+/* The project workflow stays visible above the editor, even when the assistant is narrow. */
+.forge-workflow-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; flex: 0 0 auto; min-width: 0; min-height: 46px; padding: 5px 10px; background: #202630; border-bottom: 1px solid #354151; }
+.forge-workflow-title { flex: 0 0 auto; margin-right: 8px; color: #7f91aa; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+.forge-workflow-step { display: flex; align-items: center; flex: 0 0 auto; }
+.forge-workflow-arrow { margin: 0 4px; color: #64758b; font-size: 16px; }
+.forge-workflow-action { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 5px 8px; color: #c8d6e8; background: #2b3543; border: 1px solid #42536a; border-radius: 4px; white-space: nowrap; font-size: 11px; }
+.forge-workflow-action:hover:not(:disabled), .forge-workflow-action:focus-visible { background: #365273; outline: 1px solid #83b5ec; }
+.forge-workflow-action:disabled { opacity: .5; cursor: not-allowed; }
+.forge-workflow-indicator { width: 7px; height: 7px; border-radius: 50%; background: #8da1bb; }
+.forge-workflow-action.running .forge-workflow-indicator { background: #efc06e; }
+.forge-workflow-action.done .forge-workflow-indicator { background: #75c694; }
+.forge-workflow-action.failed .forge-workflow-indicator { background: #e58f88; }
+.forge-test-kind { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: 0; color: #94a6bd; white-space: nowrap; font-size: 10px; }
+.forge-test-kind select { padding: 4px 6px; color: #dce7f4; background: #18212c; border: 1px solid #42536a; border-radius: 4px; font-size: 11px; }
+
+.proposal-diff { min-width: 0; border: 1px solid #41536b; border-radius: 5px; background: #18212d; }
+.proposal-diff-heading { display: flex; justify-content: space-between; gap: 10px; padding: 7px 9px; color: #d7e4f3; font-size: 11px; }
+.proposal-diff-heading span { color: #91a5bf; font-size: 10px; }
+.proposal-diff-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: #41536b; }
+.proposal-diff-columns section { min-width: 0; background: #17202b; }
+.proposal-diff-columns h4 { margin: 0; padding: 5px 9px; color: #aebed2; font-size: 10px; font-weight: 600; }
+.proposal-diff-code { max-height: 220px; overflow: auto; color: #bacce0; font: 10px/1.5 Consolas, monospace; }
+.proposal-diff-code > div { display: flex; min-width: max-content; gap: 8px; padding: 0 8px; white-space: pre; }
+.proposal-diff-code code { font: inherit; }
+.proposal-diff-code p { padding: 5px 9px; color: #8295ab; }
+.proposal-line-number { min-width: 23px; color: #637a94; text-align: right; user-select: none; }
+.proposal-diff-code .proposal-removed { color: #f2b6b3; background: #512d32; }
+.proposal-diff-code .proposal-added { color: #aee4b7; background: #254939; }
+.proposal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.proposal-actions > button { flex: 1 1 100px; min-width: 0; }
+.ide-workbench.diff-open .copilot-panel .proposal-diff { display: none; }
+.proposal-actions > button:last-child { padding: 6px 9px; color: #bbcce0; border: 1px solid #526278; border-radius: 4px; font-size: 10px; }
+@media (max-width: 1100px) { .proposal-diff-columns { grid-template-columns: minmax(0, 1fr); } }
+
+.workspace-main .bottom-tabs { gap: 16px; overflow-x: auto; overflow-y: hidden; white-space: nowrap; }
+.workspace-main .bottom-tabs button { flex: 0 0 auto; }
+.workspace-main .terminal-lines { font-family: 'Segoe UI', sans-serif; font-size: 11px; }
+.workspace-main .terminal-lines pre { overflow: auto; max-height: 240px; white-space: pre-wrap; overflow-wrap: anywhere; font: 10px/1.5 Consolas, monospace; }
+.result-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 4px 0 10px; }
+.result-toolbar button, .workspace-main .workflow-output > button { padding: 5px 8px; color: #d6e8fb; background: #2b4664; border: 1px solid #4a6b8c; border-radius: 4px; font-size: 10px; }
+.result-toolbar button:hover:not(:disabled), .workspace-main .workflow-output > button:hover:not(:disabled) { background: #385d83; }
+.result-toolbar button:disabled { opacity: .5; }
+.forge-audit-events { display: grid; gap: 4px; max-height: 230px; overflow: auto; }
+.forge-audit-events > div { display: flex; flex-wrap: wrap; gap: 8px; padding: 5px 7px; border: 1px solid #35455a; border-radius: 4px; background: #1c2938; }
+.forge-audit-events time, .forge-audit-events code { color: #92a8c3; font-size: 10px; }
+.forge-audit-events strong { color: #d5e5f7; }
+.analysis-chat-meta button { padding: 2px 5px; color: #9bc9ff; border: 1px solid #446281; border-radius: 3px; font-size: 10px; }
+.analysis-chat-meta button:hover { background: #2a4665; }
+.workflow-output p > button { color: #9bc9ff; text-decoration: underline; text-underline-offset: 2px; }
+.test-validation-result { display: grid; gap: 7px; margin-top: 10px; padding: 9px; background: #192736; border: 1px solid #39516a; border-radius: 5px; }
+.test-validation-result p { margin: 0; }
+.test-validation-result details > summary { cursor: pointer; color: #a9cafa; }
+.test-validation-result pre { max-height: 180px; overflow: auto; white-space: pre-wrap; }
+
+.research-results { height: 100%; overflow: auto; padding: 24px; color: #d7e4f3; background: #151c26; box-sizing: border-box; }
+.research-results > header { max-width: 880px; margin: 0 auto 24px; }
+.research-results > header span { color: #85b9f2; font-size: 10px; letter-spacing: 2px; font-weight: 700; }
+.research-results h1 { margin: 7px 0; font-size: 25px; }
+.research-results > header p { color: #9fb0c5; line-height: 1.5; }
+.research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 14px; max-width: 1100px; margin: auto; }
+.research-card { display: grid; align-content: start; gap: 13px; padding: 17px; border: 1px solid #3d5066; border-radius: 7px; background: #1e2a38; }
+.research-card-head h2 { margin: 0 0 6px; font-size: 15px; }
+.research-card-head span { color: #8fa5bd; font-size: 10px; }
+.research-measures { border-top: 1px solid #3b4c60; border-bottom: 1px solid #3b4c60; }
+.research-measures > div { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px 0; font-size: 10px; }
+.research-measures > div + div { border-top: 1px solid #334457; }
+.research-measures span { color: #9aadc3; }
+.research-measures strong { color: #d5e8fa; font-weight: 600; }
+.research-card p { margin: 0; color: #c5d5e8; line-height: 1.55; font-size: 11px; }
+.research-card .research-limit { color: #f0c68f; }
+.research-card a { justify-self: start; color: #94caff; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.message-provenance { display: block; margin-top: 8px; color: #86a4c6; font-size: 9px; line-height: 1.45; overflow-wrap: anywhere; }
+.central-proposal-preview { flex: 1; min-width: 0; height: 100%; overflow: auto; padding: 15px; box-sizing: border-box; color: #d7e5f4; background: #171f2b; }
+.central-proposal-preview > header { display: flex; align-items: start; justify-content: space-between; gap: 15px; margin-bottom: 14px; }
+.central-proposal-preview > header div { display: grid; gap: 5px; }
+.central-proposal-preview > header span { color: #99abc1; font-size: 11px; }
+.central-proposal-preview > header button { flex: 0 0 auto; padding: 6px 9px; color: #d6e8fb; background: #2b4664; border: 1px solid #4a6b8c; border-radius: 4px; }
+.central-proposal-preview > div { margin-bottom: 14px; }
+.central-proposal-preview > p { color: #9aacbf; font-size: 11px; }
+.central-proposal-preview [role="alert"] { color: #f0a7a3; }
