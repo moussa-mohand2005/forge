@@ -1,0 +1,129 @@
+/* Forge workbench palette and panel chrome. */
+.ide-app.editor-mode {
+  --forge-frame: #141517;
+  --forge-rail: #191a1d;
+  --forge-pane: #1c1d20;
+  --forge-editor: #202124;
+  --forge-raised: #27292d;
+  --forge-hover: #303237;
+  --forge-border: #34363b;
+  --forge-text: #e8e6e2;
+  --forge-muted: #a7a8ab;
+  --forge-accent: #f1b784;
+  --forge-accent-surface: #3d3027;
+  background: var(--forge-editor);
+  color: var(--forge-text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.ide-app :is(button, select, summary):focus-visible {
+  outline: 2px solid var(--forge-accent);
+  outline-offset: -2px;
+}
+.ide-app .ide-titlebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 480px) minmax(0, 1fr);
+  gap: 12px;
+  background: var(--forge-frame);
+  border-color: var(--forge-border);
+}
+.ide-app .ide-wordmark { color: var(--forge-accent); }
+.ide-app .ide-wordmark strong { color: var(--forge-text); font: 650 18px 'Segoe UI', sans-serif; }
+.ide-app .ide-wordmark > span { color: var(--forge-muted); font-size: 9px; }
+.ide-app .command-search {
+  width: 100%;
+  max-width: none;
+  height: 29px;
+  padding: 0 8px;
+  color: var(--forge-text);
+  background: var(--forge-raised);
+  border: 1px solid var(--forge-border);
+  font-size: 12px;
+}
+.ide-app .command-search > span { min-width: 0; max-width: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ide-app .command-search:hover { background: var(--forge-hover); }
+.ide-app .command-search kbd { margin: 0; color: var(--forge-muted); white-space: nowrap; }
+.ide-app .demo-pill {
+  justify-self: end;
+  background: var(--forge-accent-surface);
+  color: var(--forge-accent);
+  border-color: #5a4637;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.ide-app .forge-activity-rail { background: var(--forge-rail); border-color: var(--forge-border); }
+.ide-app .forge-activity-rail button { color: var(--forge-muted); }
+.ide-app .forge-activity-rail button:hover { color: var(--forge-text); background: var(--forge-hover); }
+.ide-app .forge-activity-rail button.active { color: var(--forge-accent); background: var(--forge-accent-surface); border-left-color: var(--forge-accent); }
+.ide-app .workspace-sidebar { background: var(--forge-pane); border-color: var(--forge-border); }
+.ide-app .forge-sidebar-title { gap: 4px; flex-wrap: wrap; padding: 6px 10px; }
+.ide-app :is(.forge-sidebar-title > span, .forge-sidebar-section > h3) { color: var(--forge-text); font-size: 11px; font-weight: 600; letter-spacing: .07em; }
+.ide-app .forge-sidebar-title button { color: var(--forge-muted); background: transparent; border-color: transparent; }
+.ide-app .forge-sidebar-title button:hover { color: var(--forge-text); background: var(--forge-hover); }
+.ide-app .saved-projects { padding: 8px 11px 10px; color: var(--forge-muted); border-color: var(--forge-border); }
+.ide-app :is(.saved-projects select, .forge-test-kind select) { color: var(--forge-text); background: var(--forge-raised); border-color: var(--forge-border); }
+.ide-app .project-root { color: var(--forge-muted); background: var(--forge-raised); }
+.ide-app :is(.ide-tree .file-node, .ide-tree .folder-node) { height: 28px; color: var(--forge-text); font-size: 12px; }
+.ide-app .ide-tree button:hover { background: var(--forge-hover); }
+.ide-app .ide-tree .file-node.selected { color: var(--forge-text); background: var(--forge-accent-surface); box-shadow: inset 2px 0 var(--forge-accent); }
+.ide-app .file-type { color: #9bc3c4; font: 650 9px/1.4 Consolas, monospace; letter-spacing: 0; text-transform: uppercase; }
+
+.ide-app .workspace-main :is(.code-column, .live-file-editor, .central-proposal-preview) { background: var(--forge-editor); }
+.ide-app .editor-tab-strip { display: flex; flex: 0 0 38px; min-width: 0; background: var(--forge-frame); border-bottom: 1px solid var(--forge-border); }
+.ide-app .editor-tab-strip .code-tabs { flex: 1 1 auto; height: 100%; background: transparent; border: 0; }
+.ide-app .workspace-main .code-tab { height: 100%; color: var(--forge-muted); background: var(--forge-rail); border-right-color: var(--forge-border); }
+.ide-app .workspace-main .code-tab.active { background: var(--forge-editor); color: var(--forge-text); border-top-color: var(--forge-accent); }
+.ide-app .workspace-main .code-tab .tab-close { color: var(--forge-muted); }
+.ide-app .workspace-main .code-tab .tab-close:hover { color: var(--forge-text); background: var(--forge-hover); }
+.editor-layout-controls { display: flex; align-items: center; flex: 0 0 auto; gap: 3px; padding: 0 5px; border-left: 1px solid var(--forge-border); }
+.editor-layout-controls button { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 4px; color: var(--forge-muted); }
+.editor-layout-controls button:hover { color: var(--forge-text); background: var(--forge-hover); }
+.editor-layout-controls button[aria-pressed='true'] { color: var(--forge-accent); }
+.ide-app .code-breadcrumbs { height: 29px; color: var(--forge-muted); border-bottom: 1px solid #ffffff0a; }
+.ide-app .live-line-numbers { color: #96989f; border-right: 1px solid var(--forge-border); }
+.ide-app .live-file-editor textarea { padding-left: 12px; color: var(--forge-text); caret-color: var(--forge-accent); }
+.ide-app .live-file-editor textarea::selection { background: #655044; }
+
+.ide-app .forge-workflow-bar { min-height: 38px; gap: 4px; padding: 4px 9px; background: var(--forge-pane); border-color: var(--forge-border); }
+.ide-app :is(.forge-workflow-title, .forge-workflow-arrow, .forge-test-kind) { color: var(--forge-muted); }
+.ide-app .forge-workflow-action { min-height: 26px; padding: 3px 6px; color: var(--forge-text); background: transparent; border-color: transparent; }
+.ide-app .forge-workflow-action:hover:not(:disabled) { background: var(--forge-hover); outline: none; }
+.ide-app .forge-workflow-action:focus-visible { outline: 2px solid var(--forge-accent); }
+.ide-app :is(.bottom-panel, .bottom-tabs, .terminal-lines) { background: var(--forge-pane); border-color: var(--forge-border); }
+.ide-app .bottom-tabs button { color: var(--forge-muted); }
+.ide-app .bottom-tabs button.active { color: var(--forge-text); border-color: var(--forge-accent); }
+.ide-app .bottom-tabs button:hover { color: var(--forge-text); }
+
+.ide-app .workspace-main .copilot-panel { background: var(--forge-pane); border-color: var(--forge-border); }
+.ide-app .copilot-panel .copilot-heading { height: 42px; border-bottom: 1px solid var(--forge-border); }
+.ide-app .copilot-panel .assistant-brand svg { color: var(--forge-accent); }
+.ide-app .copilot-panel .copilot-compose form { border-color: var(--forge-border); border-radius: 8px; background: var(--forge-raised); }
+.ide-app .copilot-panel .copilot-compose form:focus-within { border-color: var(--forge-accent); }
+.ide-app .copilot-panel .copilot-compose button[type='submit'] { border-radius: 5px; background: var(--forge-accent); color: var(--forge-frame); }
+.ide-app .copilot-panel .chat-empty > svg { color: var(--forge-accent); background: var(--forge-accent-surface); border-color: #5a4637; border-radius: 8px; }
+.ide-app .research-results { background: var(--forge-editor); color: var(--forge-text); }
+.ide-app .research-card { background: var(--forge-pane); border-color: var(--forge-border); }
+.ide-app .ide-statusbar { padding-left: 10px; background: #352a23; color: #f2d9c3; font-size: 10px; border-top: 1px solid #5a4637; }
+.ide-app .ide-statusbar > div { min-width: 0; }
+.ide-app .ide-statusbar > div > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ide-app .panel-resize-handle:is(:hover, :focus-visible) { background: var(--forge-accent); }
+.ide-app .workspace-main :is(.bottom-panel, .copilot-panel)[hidden] { display: none; }
+.ide-app .workspace-main .ide-workbench.assistant-collapsed { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 860px) {
+  .ide-app .workspace-main .ide-workbench { min-width: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 3fr) minmax(0, 2fr); }
+  .ide-app .workspace-main .ide-workbench.assistant-collapsed { grid-template-rows: minmax(0, 1fr); }
+  .ide-app .workspace-main .copilot-panel { border-left: 0; border-top: 1px solid var(--forge-border); }
+  .ide-app .copilot-panel .resize-right { display: none; }
+  .ide-app .workspace-main .bottom-panel { max-height: 35%; }
+}
+
+@media (max-width: 540px) {
+  .ide-app.editor-mode { --left-panel-size: min(var(--sidebar-width, 260px), 28vw); }
+  .ide-app .ide-titlebar { grid-template-columns: auto minmax(0, 1fr); }
+  .ide-app .demo-pill { display: none; }
+  .ide-app .workspace-main .code-breadcrumbs { padding-inline: 8px; }
+  .ide-app .forge-workflow-title { margin-right: 2px; }
+  .ide-app .live-line-numbers { width: 34px; flex-basis: 34px; padding-right: 6px; }
+}
