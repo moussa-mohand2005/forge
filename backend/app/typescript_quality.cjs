@@ -12,6 +12,25 @@ for (const [path, text] of Object.entries(sources)) {
       errors: sf.parseDiagnostics.map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n'))};
     continue;
   }
+  if (process.argv.includes('--generated-test')) {
+    // Generated tests are initially placed beside the selected source file.
+    // Only rewrite a relative import that explicitly names that source path.
+    const extensionPattern = /\.(?:tsx?|[mc]ts|jsx?|[mc]js)$/i;
+    const source = path.replace(/\\/g, '/').replace(/^\.\//, '').replace(extensionPattern, '');
+    const sibling = './' + source.split('/').at(-1);
+    let code = text;
+    for (const node of [...sf.statements].reverse()) {
+      if (!ts.isImportDeclaration(node) || !ts.isStringLiteral(node.moduleSpecifier)) continue;
+      const specifier = node.moduleSpecifier;
+      if (!/^\.{1,2}\//.test(specifier.text)) continue;
+      const target = specifier.text.replace(/^(?:\.{1,2}\/)+/, '').replace(extensionPattern, '');
+      if (target === source && source.includes('/')) {
+        code = code.slice(0, specifier.getStart(sf)) + JSON.stringify(sibling) + code.slice(specifier.end);
+      }
+    }
+    results[path] = {code, errors: []};
+    continue;
+  }
   const complexity = [], standards = [];
   const functions = new Set([ts.SyntaxKind.FunctionDeclaration, ts.SyntaxKind.FunctionExpression, ts.SyntaxKind.ArrowFunction,
     ts.SyntaxKind.MethodDeclaration, ts.SyntaxKind.Constructor, ts.SyntaxKind.GetAccessor, ts.SyntaxKind.SetAccessor]);
