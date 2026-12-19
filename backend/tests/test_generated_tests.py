@@ -182,7 +182,7 @@ def test_typescript_generation_retries_unterminated_test_code(monkeypatch):
     from app.schemas import TestGenerationRequest
 
     invalid = "import { it } from 'vitest';\nit('unfinished"
-    valid = "import { expect, it } from 'vitest';\nimport { add } from '../src/subject';\nit('adds', () => expect(add(1, 2)).toBe(3));"
+    valid = "import { add } from '../src/subject';\nit('adds', () => expect(add(1, 2)).toBe(3));"
     responses = iter((invalid, valid))
     prompts = []
 
@@ -198,7 +198,7 @@ def test_typescript_generation_retries_unterminated_test_code(monkeypatch):
 
     result = asyncio.run(llm_client.generate_tests(request))
 
-    assert result["test_code"] == valid.replace("'../src/subject'", '"./subject"')
+    assert result["test_code"] == "import { expect, it } from 'vitest';\n" + valid.replace("'../src/subject'", '"./subject"')
     assert len(prompts) == 2
     assert "Unterminated string literal" in prompts[1]
 
