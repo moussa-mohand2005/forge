@@ -187,7 +187,9 @@ def test_typescript_generation_retries_unterminated_test_code(monkeypatch):
     prompts = []
 
     async def completion(client, base, payload, model):
+        assert "continue_final_message" not in payload
         prompts.append(payload["messages"][-1]["content"])
+        payload["continue_final_message"] = True
         content = json.dumps({"test_code": next(responses), "explanation": "Checks addition."})
         return {"choices": [{"message": {"content": content}, "finish_reason": "stop"}]}
 

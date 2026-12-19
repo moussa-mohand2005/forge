@@ -256,7 +256,9 @@ Generate focused {test_language} {request.test_kind} tests for the supplied file
     try:
         async with httpx.AsyncClient(timeout=300.0) as client:
             for attempt in range(2 if typescript else 1):
-                data = await generate_completion(client, LLAMA_SERVER_URL, payload, DEFAULT_MODEL_NAME)
+                # Inference can mutate its request during automatic continuation.
+                # Each syntax retry starts a fresh completion.
+                data = await generate_completion(client, LLAMA_SERVER_URL, {**payload}, DEFAULT_MODEL_NAME)
                 raw_answer, metadata = complete_output(data, DEFAULT_MODEL_NAME)
                 result = tests_output(raw_answer)
                 if not typescript:
