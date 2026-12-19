@@ -106,8 +106,8 @@ AGENT_SPECS: dict[str, dict[str, str]] = {
     },
     "code-review": {
         "label": "Code Review",
-        "instruction": "Review the change for bugs, regressions, security risks, and missing tests. Prioritize actionable findings over style comments.",
-        "output": "Return concise Markdown with Verdict, Findings ordered by severity, and Tests to add.",
+        "instruction": "Compare removed and added behavior line by line for bugs, regressions, security risks, and missing tests. Prioritize actionable findings over style comments. Logging a credential or authentication token is a concrete secret-exposure risk. Base any test expectation on the intended pre-change behavior, not on a regression introduced by the diff. Do not invent downstream effects or test APIs absent from the diff.",
+        "output": "Return at most 120 words in three sections: Verdict, Findings, Tests to add. Verdict must be Bug, Security risk, or No issues found. Put one short bullet per actionable finding with severity, added-side file:line, exact diff evidence, and safe fix. If you cannot identify the added-side line from the @@ +N header, omit the line; never guess or cite a removed line. Leave Findings empty when there is no actionable issue. Tests to add must describe behavior in one sentence without code. Do not add uncertainty bullets or speculative impacts.",
     },
     "debugging": {
         "label": "Debugging",

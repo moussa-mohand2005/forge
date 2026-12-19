@@ -17,21 +17,37 @@ PowerShell 7 is the supported shell; `start-forge.ps1`, `stop-forge.ps1` and
 `backend/benchmark_real.py` and `scripts/compare_models_agents.py`.
 Where to get the model, adapter and data: `docs/obtaining-artifacts.md`.
 
+For a fresh checkout, install the project dependencies from its root:
+
+```powershell
+py -3.13 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+npm --prefix frontend ci
+```
+
+Create a local PostgreSQL database named `forg` and set `FORGE_DATABASE_URL`
+for your local PostgreSQL role in `backend/.env`. Use `backend/.env.example`
+as a template. Start Docker Desktop and run `scripts/build-sandbox-images.ps1`
+to enable test execution in Forge.
+
 ```powershell
 & .\scripts\start-forge.ps1
 ```
 
 With the fine-tuned adapter (QLoRA V3, converted to a GGUF LoRA; see
 `docs/section3-training-2026-11-23.md`). The base model stays unchanged; the
-backend applies the adapter to the debugging, code-review, test-generation,
-documentation and devops agents only:
+backend applies the adapter to debugging, test-generation, documentation and
+devops. Code-review and code-analysis use the base model: the adapter missed
+concrete regressions in local review checks:
 
 ```powershell
 & .\scripts\start-forge.ps1 `
-  -LoraPath '%USERPROFILE%\Models\forge-adapter-v3\forge-lora-v3-f16.gguf'
+  -LoraPath "$env:USERPROFILE\Models\forge-adapter-v3\forge-lora-v3-f16.gguf"
 ```
 
-Project report: `docs/final-report.md`.
+On a different computer, pass `-ModelPath`, `-LlamaServerPath`, and `-PythonPath`
+with your local file paths. See the [artifact setup guide](docs/obtaining-artifacts.md)
+and the [project report](docs/final-report.md).
 
 Inspect a model export before loading it; this command never loads model
 weights and reports whether the path is a GGUF model, a GGUF LoRA adapter,
@@ -51,6 +67,29 @@ PowerShell shortcut that fails unless the export is runtime-ready:
 
 The services listen on `127.0.0.1`: Qwen `8080`, API `8000`, and frontend
 `5173`.
+
+## Use the workspace
+
+Open `http://127.0.0.1:5173/`, choose a project in Explorer, and select a source
+file. The workflow bar above the editor leads through Analyze, Review, Generate
+tests, Run tests, Quality & security, and CI/deploy. Analysis and generated
+tests appear in the Forge panel on the right. Review generated code before
+approving its Docker sandbox run. A missing Docker image disables Run tests
+with its reason; prepare the Python and Node images with
+`scripts/build-sandbox-images.ps1` when disk space permits.
+
+The lower panel has Output, Quality, Security, Git & CI, Monitoring, and
+Terminal tabs. GitHub CI is verified against the project's current commit;
+configure `FORGE_GITHUB_REPOSITORIES` to allow a repository lookup. A local
+private repository also needs `FORGE_GITHUB_TOKEN` or an existing `gh auth login`
+on this computer. The GitHub CLI fallback uses its keyring login for read-only
+CI requests; Forge does not copy the token into `.env`. A local check or
+deployment plan never counts as a successful remote CI run. The
+Research Results activity icon opens the measured model, quantization, prompt,
+and agent comparisons with their limitations and source reports.
+
+The current interface acceptance record and remaining demo steps are in
+`docs/section13-ui-ux-acceptance-2026-12-13.md`.
 
 ## Verification
 

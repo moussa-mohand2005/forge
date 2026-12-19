@@ -4,13 +4,32 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 import app.git_ci as git_ci
-from app.git_ci import GitReviewContext
+from app.git_ci import GitReviewContext, changed_lines_from_diff
 import app.sandbox as sandbox
 
 
 def set_test_root(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(git_ci, "PROJECT_ROOT", tmp_path)
     monkeypatch.setattr(sandbox, "PROJECT_ROOT", tmp_path)
+
+
+def test_changed_lines_only_accepts_added_side_diff_locations():
+    diff = """diff --git a/calc.py b/calc.py
+--- a/calc.py
++++ b/calc.py
+@@ -1,2 +1,2 @@
+ def total(price, tax):
+-    return price + tax
++    return price - tax
+diff --git a/other.py b/other.py
+--- a/other.py
++++ b/other.py
+@@ -10,2 +10,3 @@
+ keep()
++added()
+ end()
+"""
+    assert changed_lines_from_diff(diff) == {"calc.py": [2], "other.py": [11]}
 
 
 def test_git_inspection_returns_read_only_status(tmp_path: Path, monkeypatch):

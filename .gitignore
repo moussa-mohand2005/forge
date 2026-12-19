@@ -1,4 +1,5 @@
 backend/runtime/
+/.forge-backups/
 frontend/dist/
 frontend/node_modules/
 **/__pycache__/

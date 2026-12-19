@@ -172,6 +172,12 @@ export async function validateGeneratedTest(request: GeneratedTestValidationRequ
   return payload as GeneratedTestValidationResponse;
 }
 
+export async function getDockerReadiness(image: string): Promise<{ ready: boolean; reason?: string; image?: string; server_version?: string }> {
+  const response = await fetch(`http://127.0.0.1:8000/api/sandbox/docker/readiness?image=${encodeURIComponent(image)}`);
+  if (!response.ok) throw new Error('Docker sandbox readiness could not be checked.');
+  return response.json();
+}
+
 export async function analyzeTestFailure(request: FailureAnalysisRequest): Promise<FailureAnalysisResponse> {
   const response = await fetch(FAILURE_ANALYSIS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request) });
   const payload: FailureAnalysisResponse | { detail?: string } = await response.json();
@@ -228,6 +234,18 @@ export async function getMetricsSummary(): Promise<MetricsSummary> {
   const payload: MetricsSummary | { detail?: string } = await response.json();
   if (!response.ok) throw new Error(('detail' in payload && payload.detail) || 'Forge metrics are unavailable.');
   return payload as MetricsSummary;
+}
+
+export async function getAuditSummary(): Promise<import('../types').AuditSummary> {
+  const response = await fetch('http://127.0.0.1:8000/api/audit/summary');
+  if (!response.ok) throw new Error('Forge audit summary is unavailable.');
+  return response.json();
+}
+
+export async function getTrajectories(limit = 50): Promise<import('../types').TrajectoryResult> {
+  const response = await fetch(`http://127.0.0.1:8000/api/metrics/trajectories?limit=${limit}`);
+  if (!response.ok) throw new Error('Forge audit events are unavailable.');
+  return response.json();
 }
 
 export async function auditSecurity(workspacePath: string): Promise<SecurityAuditResult> {

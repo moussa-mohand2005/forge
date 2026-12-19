@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -67,7 +68,33 @@ class GitReviewResult(BaseModel):
     git_available: bool
     git_status: str = ""
     warnings: list[str] = Field(default_factory=list)
+    changed_lines: dict[str, list[int]] = Field(default_factory=dict)
     review: AgentResult | None = None
+
+
+def changed_lines_from_diff(diff: str) -> dict[str, list[int]]:
+    """Return added-side lines from a unified diff for review-link validation."""
+    result: dict[str, list[int]] = {}
+    path: str | None = None
+    new_line: int | None = None
+    for line in diff.splitlines():
+        if line.startswith('diff --git '):
+            path, new_line = None, None
+        elif line.startswith('+++ b/'):
+            path, new_line = line[6:], None
+            result.setdefault(path, [])
+        elif line.startswith('+++ /dev/null'):
+            path, new_line = None, None
+        elif line.startswith('@@ '):
+            match = re.match(r'^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@', line)
+            new_line = int(match.group(1)) if match and path else None
+        elif path and new_line is not None:
+            if line.startswith('+') and not line.startswith('+++'):
+                result[path].append(new_line)
+                new_line += 1
+            elif line.startswith(' '):
+                new_line += 1
+    return result
 
 
 GIT_COMMANDS: dict[str, list[str]] = {

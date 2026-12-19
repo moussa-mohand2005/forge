@@ -15,14 +15,15 @@ def test_no_adapter_configured_sends_nothing(monkeypatch):
     assert model_label("qwen", "code-review") == "qwen"
 
 
-def test_adapter_applies_per_agent_and_code_analysis_stays_base(monkeypatch):
+def test_adapter_applies_per_agent_and_review_and_analysis_stay_base(monkeypatch):
     monkeypatch.setenv("FORGE_LORA_PATH", r"C:\models\forge-lora-v3-f16.gguf")
     monkeypatch.delenv("FORGE_ADAPTER_AGENTS", raising=False)
-    for agent in ("debugging", "code-review", "test-generation", "documentation", "devops"):
+    for agent in ("debugging", "test-generation", "documentation", "devops"):
         assert lora_fields(agent) == {"lora": [{"id": 0, "scale": 1.0}]}
         assert model_label("qwen", agent) == "qwen + LoRA forge-lora-v3-f16"
-    assert lora_fields("code-analysis") == {"lora": [{"id": 0, "scale": 0.0}]}
-    assert model_label("qwen", "code-analysis") == "qwen"
+    for agent in ("code-review", "code-analysis"):
+        assert lora_fields(agent) == {"lora": [{"id": 0, "scale": 0.0}]}
+        assert model_label("qwen", agent) == "qwen"
 
 
 def test_adapter_agent_list_can_be_overridden(monkeypatch):
@@ -43,10 +44,13 @@ def test_run_agent_sends_the_lora_selection(monkeypatch):
 
     monkeypatch.setattr(agent_service, "generate_completion", fake_completion)
     review = asyncio.run(agent_service.run_agent(AgentRequest(agent_id="code-review", task="Review this", code="x = 1")))
+    debugging = asyncio.run(agent_service.run_agent(AgentRequest(agent_id="debugging", task="Explain this", code="x = 1")))
     analysis = asyncio.run(agent_service.run_agent(AgentRequest(agent_id="code-analysis", task="Analyse", code="x = 1")))
-    assert sent[0]["lora"] == [{"id": 0, "scale": 1.0}]
-    assert sent[1]["lora"] == [{"id": 0, "scale": 0.0}]
-    assert review["model"] == "qwen + LoRA forge-lora-v3-f16"
+    assert sent[0]["lora"] == [{"id": 0, "scale": 0.0}]
+    assert sent[1]["lora"] == [{"id": 0, "scale": 1.0}]
+    assert sent[2]["lora"] == [{"id": 0, "scale": 0.0}]
+    assert review["model"] == "qwen"
+    assert debugging["model"] == "qwen + LoRA forge-lora-v3-f16"
     assert analysis["model"] == "qwen"
 
 

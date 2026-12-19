@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { PanelResizeHandle, usePanelSize } from './components/PanelResizeHandle';
-import { Bot, ChevronDown, ChevronRight, Files, Folder, FolderOpen, Layers3, MessageSquare, Plus, Search, Settings2 } from 'lucide-react';
+import { Bot, ChevronDown, ChevronRight, Files, FlaskConical, Folder, FolderOpen, Layers3, MessageSquare, Plus, Search, Settings2 } from 'lucide-react';
 import { EditorWorkspace } from './EditorWorkspace';
+import { ResearchResults } from './components/ResearchResults';
 import { ConversationList } from './components/ConversationList';
 import { DirectoryExplorer } from './components/DirectoryExplorer';
 import { getFileStamp } from './services/workspaceApi';
@@ -19,7 +20,7 @@ export function App() {
   const [selectedFile, setSelectedFile] = useState('');
   const [file, setFile] = useState<FileContent | null>(null);
   const [query, setQuery] = useState('');
-  const [activeSection, setActiveSection] = useState<'explorer' | 'search' | 'chats' | 'agents' | 'settings'>('explorer');
+  const [activeSection, setActiveSection] = useState<'explorer' | 'search' | 'chats' | 'agents' | 'research' | 'settings'>('explorer');
   const [requestedAgent, setRequestedAgent] = useState<AgentId | undefined>();
   const [error, setError] = useState('');
   const [connection, setConnection] = useState('Connecting');
@@ -317,6 +318,7 @@ export function App() {
       <button className={activeSection === 'search' ? 'active' : ''} title="Search files" onClick={() => setActiveSection('search')}><Search size={20} /></button>
       <button className={activeSection === 'chats' ? 'active' : ''} title="Conversations" onClick={() => setActiveSection('chats')}><MessageSquare size={20} /></button>
       <button className={activeSection === 'agents' ? 'active' : ''} title="Agents" onClick={() => setActiveSection('agents')}><Bot size={20} /></button>
+      <button className={activeSection === 'research' ? 'active' : ''} title="Research Results" onClick={() => setActiveSection('research')}><FlaskConical size={20} /></button>
       <button className={activeSection === 'settings' ? 'active' : ''} title="Settings" onClick={() => setActiveSection('settings')}><Settings2 size={20} /></button>
     </div>
     <aside className="sidebar workspace-sidebar">
@@ -334,12 +336,16 @@ export function App() {
       {activeSection === 'search' && <section className="forge-sidebar-section"><h3>SEARCH FILES</h3><label className="search"><Search size={13} /><input autoFocus aria-label="Search project files" placeholder="Filter files…" value={query} onChange={event => setQuery(event.target.value)} /></label><div className="ide-tree">{paths.map(path => <button className="file-node" key={path} onClick={() => path.endsWith('/') ? setActiveSection('explorer') : void openFile(path)}>{path}</button>)}</div></section>}
       {activeSection === 'chats' && <section className="forge-sidebar-section chat-sidebar"><div className="chat-sidebar-header"><h3>CONVERSATIONS</h3><button className="icon-button" title="New conversation" disabled={!project || busy} onClick={() => void newChat()}><Plus size={15} /></button></div>{project && <ConversationList key={project.id} rows={conversations} selected={conversationId} onSelect={chooseConversation} onChanged={() => { void refreshConversations(project.id).catch(reason => setError(String(reason))); }} />}</section>}
       {activeSection === 'agents' && <section className="forge-sidebar-section"><h3>AGENTS</h3>{([['Code Analysis', 'code-analysis'], ['Code Review', 'code-review'], ['Debugging', 'debugging'], ['Test Generation', 'test-generation'], ['Documentation', 'documentation'], ['DevOps', 'devops']] as const).map(([label, id]) => <button className="forge-agent-item" key={id} onClick={() => { setRequestedAgent(id); setActiveSection('explorer'); }}><Bot size={14} />{label}</button>)}</section>}
+      {activeSection === 'research' && <section className="forge-sidebar-section"><h3>RESEARCH RESULTS</h3><p className="forge-setting-row">Measured comparisons from this project, with their source reports and limitations.</p><button className="forge-agent-item" onClick={() => setActiveSection('explorer')}><Files size={14} />Back to workspace</button></section>}
       {activeSection === 'settings' && <section className="forge-sidebar-section"><h3>SETTINGS</h3><p className="forge-setting-row">Model <strong>Qwen 2.5 Coder</strong></p><p className="forge-setting-row">Storage <strong>PostgreSQL · forg</strong></p><p className="forge-setting-row">Workspace <strong>{project?.path || 'Not selected'}</strong></p></section>}
     </aside>
     <main className="main-shell workspace-main">
       {saveStatus === 'Save failed' && <div className="workspace-notice" role="alert">Your draft is preserved.<button onClick={() => void save()}>Retry save</button><button onClick={downloadDraft}>Download draft</button><button onClick={reloadDisk}>Reload disk version</button></div>}
       {error && <div className="workspace-notice" role="alert">{error}<button onClick={() => { void listProjects().then(rows => { setProjects(rows); setError(''); if (project) void chooseProject(project); else if (rows.length) void chooseProject(rows[0]); }).catch(reason => setError(String(reason))); }}>Retry storage</button></div>}
+      {activeSection === 'research' && <ResearchResults />}
+      <div style={{ display: activeSection === 'research' ? 'none' : 'contents' }}>
       {project && conversationId ? <EditorWorkspace key={project.id} code={file ? draft : ''} editorReady={Boolean(file)} previewFile={file} fileError={fileError} onRetryFile={() => { if (project) void readSelected(project.id, selectedFile); }} saveStatus={saveStatus} onCodeChange={changeContent} onSave={() => { void save(); }} openedFiles={openedFiles} onCloseFile={closeFile} selectedFile={selectedFile} files={files} openFile={openFile} readProjectFile={readProjectFile} model="Qwen 2.5 Coder" workspacePath={project.path} projectId={project.id} conversationId={conversationId} conversationTitle={conversations.find(row => row.id === conversationId)?.title || 'New conversation'} conversations={conversations} onSelectConversation={chooseConversation} onNewConversation={() => void newChat()} onMessagesChanged={() => { void refreshConversations(project.id).catch(reason => setError(String(reason))); }} focusAgent={requestedAgent} /> : <div className="workspace-welcome"><h2>{project ? 'Loading conversations…' : 'Your local engineering workspace'}</h2><p>Projects and conversations are saved in PostgreSQL.</p><button disabled={busy} onClick={() => void chooseNativeProject()}>Open / New project</button></div>}
+      </div>
     </main>
     <div className="ide-statusbar"><div><FolderOpen size={12} /><span>{connection}</span><span>{project?.path}</span></div><div><span>UTF-8</span><span>PostgreSQL · forg</span></div></div>
   </div>;

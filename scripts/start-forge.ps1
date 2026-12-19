@@ -90,7 +90,8 @@ function Start-ForgeService {
         [string]$FilePath,
         [string[]]$Arguments,
         [string]$WorkingDirectory,
-        [string]$HealthUrl = ''
+        [string]$HealthUrl = '',
+        [int]$HealthTimeoutSeconds = 30
     )
 
     if ($WhatIfPreference) {
@@ -115,7 +116,7 @@ function Start-ForgeService {
     Write-Host "[STARTED] $Label (PID $($process.Id))" -ForegroundColor Cyan
     Wait-ForPort -Port $Port -Label $Label
     if ($HealthUrl) {
-        Wait-ForHealth -Url $HealthUrl -Label $Label
+        Wait-ForHealth -Url $HealthUrl -Label $Label -TimeoutSeconds $HealthTimeoutSeconds
     }
 }
 
@@ -144,7 +145,7 @@ if ($null -eq (Get-Command npm.cmd -ErrorAction SilentlyContinue)) {
 }
 
 Write-Host 'Starting Forge local services...' -ForegroundColor White
-Start-ForgeService -Label 'Qwen / llama-server' -Port 8080 -FilePath $LlamaServerPath -Arguments $llamaArguments -WorkingDirectory $projectRoot -HealthUrl 'http://127.0.0.1:8080/health'
+Start-ForgeService -Label 'Qwen / llama-server' -Port 8080 -FilePath $LlamaServerPath -Arguments $llamaArguments -WorkingDirectory $projectRoot -HealthUrl 'http://127.0.0.1:8080/health' -HealthTimeoutSeconds 90
 $env:FORGE_MODEL_PATH = (Resolve-Path -LiteralPath $ModelPath).Path
 $env:FORGE_LORA_PATH = if ($LoraPath) { (Resolve-Path -LiteralPath $LoraPath).Path } else { '' }
 if ($LoraPath) {

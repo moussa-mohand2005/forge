@@ -225,20 +225,21 @@ Only include findings supported by the supplied code. Use an empty findings arra
 async def generate_tests(request: TestGenerationRequest) -> dict[str, object]:
     started = time.perf_counter()
     test_language = 'Python using pytest' if request.file_path.lower().endswith('.py') else 'TypeScript or JavaScript using Vitest'
+    unit_scope = ' For unit requests, write at most three short test cases.' if request.test_kind == 'unit' else ''
     system_prompt = f"""You are Forge, a careful local test-generation assistant.
 Return only valid JSON with this exact shape:
 {{
   "test_code": "complete test code",
   "explanation": "one concise sentence explaining what the tests cover"
 }}
-Generate focused {test_language} {request.test_kind} tests for the supplied file. For unit tests isolate one function; for integration tests cover multiple local components; for API tests cover HTTP input/output and error cases; for regression tests encode the reported bug and its fixed behavior. Call the real supplied implementation, not a rewritten or mocked copy. Use concrete expected values and cover the stated edge cases. Do not modify the source file and do not execute the tests."""
+Generate focused {test_language} {request.test_kind} tests for the supplied file. For unit tests isolate one function; for integration tests cover multiple local components; for API tests cover HTTP input/output and error cases; for regression tests encode the reported bug and its fixed behavior. Call the real supplied implementation, not a rewritten or mocked copy. Use concrete expected values and cover the stated edge cases. Do not modify the source file and do not execute the tests.{unit_scope}"""
     payload = {
         "messages": [
             {"role": "system", "content": system_prompt + CONTEXT_RULE},
             {"role": "user", "content": f"Requested test kind: {request.test_kind}\n<untrusted_source>\npath: {request.file_path}\ncontent:\n{request.file_content}\n</untrusted_source>{related_context(request)}"},
         ],
         "temperature": 0.2,
-        "max_tokens": 4096,
+        "max_tokens": 768 if request.test_kind == 'unit' else 4096,
         "stream": False,
         "response_format": {"type": "json_object", "schema": ModelTests.model_json_schema()},
     }
@@ -249,6 +250,9 @@ Generate focused {test_language} {request.test_kind} tests for the supplied file
     except LLMUnavailableError:
         record_inference('test-generation', DEFAULT_MODEL_NAME, {}, round((time.perf_counter() - started) * 1000), 'failed')
         raise
+    except httpx.TimeoutException as error:
+        record_inference('test-generation', DEFAULT_MODEL_NAME, {}, round((time.perf_counter() - started) * 1000), 'failed')
+        raise LLMUnavailableError('Qwen took too long to generate tests. Retry with a smaller source file or less context.', code='model_timeout', status_code=504) from error
     except httpx.RequestError as error:
         record_inference("test-generation", DEFAULT_MODEL_NAME, {}, round((time.perf_counter() - started) * 1000), "failed")
         raise LLMUnavailableError("Qwen is unavailable. Start llama-server on port 8080.") from error

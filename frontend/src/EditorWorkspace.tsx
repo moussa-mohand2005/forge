@@ -5,19 +5,21 @@ import { FileEditor } from './components/FileEditor';
 import { IntegratedTerminal } from './components/IntegratedTerminal';
 import { FilePreview } from './components/FilePreview';
 import { QualitySummary } from './components/QualitySummary';
-import { RemoteCIStatus } from './components/RemoteCIStatus';
+import { RemoteCIStatus, type CurrentCIResult } from './components/RemoteCIStatus';
 import { ConnectorPanel } from './components/ConnectorPanel';
+import { WorkflowBar, type WorkflowStep } from './components/WorkflowBar';
+import { ProposalDiff } from './components/ProposalDiff';
 import type { ConnectorCall } from './types';
 import { useConversationState } from './components/useConversationState';
 import type { FileContent } from './services/workspaceApi';
 import { ArrowUp, ChevronDown, ChevronRight, Code2, Copy, Cpu, GitBranch, History, PanelBottom, Paperclip, Plus, ShieldCheck, SlidersHorizontal, Sparkles, Square, Terminal, X } from 'lucide-react';
 
-import { analyzeFile, analyzeTestFailure, applyFileEditAndRevalidate, auditSecurity, callTool, createDeployPlan, ForgeApiError, generateTests, getMetricsSummary, getModelStatus, getProjectManifest, getProjectReport, inspectGit, inspectWorkflow, reviewGit, runAgentTeam, runAgentWorkflow, scanQuality, selectProjectContext, validateGeneratedTest } from './services/forgeApi';
-import { generatedTestDefaults, generatedTestRunner } from './utils/generatedTest';
-import type { AgentId, AgentTeamResponse, AgentWorkflowResponse, AnalysisResponse, DeployPlanResult, FailureAnalysisResponse, FileEditResponse, GeneratedTestValidationResponse, GitInspectResult, GitReviewResult, MetricsSummary, ModelStatus, ProjectManifest, ProjectReport, QualityScanResult, SecurityAuditResult, TestGenerationResponse, ToolCallResponse, WorkflowInspection } from './types';
+import { analyzeFile, analyzeTestFailure, applyFileEditAndRevalidate, auditSecurity, callTool, createDeployPlan, ForgeApiError, generateTests, getAuditSummary, getDockerReadiness, getMetricsSummary, getModelStatus, getProjectManifest, getProjectReport, getTrajectories, inspectGit, inspectWorkflow, reviewGit, runAgentTeam, runAgentWorkflow, scanQuality, selectProjectContext, validateGeneratedTest } from './services/forgeApi';
+import { coverageFromOutput, generatedTestDefaults, generatedTestRunner } from './utils/generatedTest';
+import type { AgentId, AgentTeamResponse, AgentWorkflowResponse, AnalysisResponse, AuditSummary, DeployPlanResult, FailureAnalysisResponse, FileEditResponse, GeneratedTestValidationResponse, GitInspectResult, GitReviewResult, MetricsSummary, ModelStatus, ProjectManifest, ProjectReport, QualityScanResult, SecurityAuditResult, TestGenerationResponse, ToolCallResponse, TrajectoryResult, WorkflowInspection } from './types';
 import { collectContext, isContextPath } from './utils/projectContext';
 import { formatContextNotice } from './utils/contextNotice';
-import { applyProposal, loadMessages, requestProposal, saveMessage, sendSavedChatStream, toMessage, type Conversation, type Message, type WorkspaceProposal } from './services/workspaceApi';
+import { applyProposal, getFile, loadMessages, requestProposal, saveMessage, sendSavedChatStream, toMessage, type Conversation, type Message, type WorkspaceProposal } from './services/workspaceApi';
 
 type Props = {
   previewFile: FileContent | null;
@@ -73,6 +75,8 @@ function agentErrorMessage(reason: unknown) {
 
 export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorReady, saveStatus, onCodeChange, onSave, openedFiles, onCloseFile, code, selectedFile, files, openFile, model, readProjectFile, workspacePath, projectId, conversationId, conversationTitle, conversations, onSelectConversation, onNewConversation, onMessagesChanged, focusAgent }: Props) {
   const [contextNotice, setContextNotice] = useConversationState(conversationId, '');
+  const [activeDiff, setActiveDiff] = useState<WorkspaceProposal | null>(null);
+  const [pendingNavigation, setPendingNavigation] = useState<{ path: string; line: number } | null>(null);
   const [assistantWidth, setAssistantWidth] = usePanelSize('right', 300);
   const [terminalHeight, setTerminalHeight] = usePanelSize('bottom', 240);
   const getContext = async () => {
@@ -91,6 +95,24 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setContextNotice(formatContextNotice(selection.items.length, candidates.omitted, selection.omitted, selection.warnings));
     return selection.items;
   };
+  const navigateToFinding = (path: string, line: number) => {
+    if (!path || line < 1) return;
+    setPendingNavigation({ path, line });
+    if (path !== selectedFile) openFile(path);
+  };
+  useEffect(() => { setActiveDiff(null); }, [selectedFile, conversationId]);
+  useEffect(() => {
+    if (!pendingNavigation || pendingNavigation.path !== selectedFile || !editorReady) return;
+    const editor = document.querySelector<HTMLTextAreaElement>('.live-file-editor textarea');
+    if (!editor) return;
+    const lines = code.split('\n');
+    const lineIndex = Math.min(pendingNavigation.line - 1, lines.length - 1);
+    const offset = lines.slice(0, lineIndex).reduce((sum, line) => sum + line.length + 1, 0);
+    editor.focus();
+    editor.setSelectionRange(offset, offset + (lines[lineIndex]?.length || 0));
+    editor.scrollTop = Math.max(0, (lineIndex - 3) * 20);
+    setPendingNavigation(null);
+  }, [pendingNavigation, selectedFile, editorReady, code]);
   const [bottomTab, setBottomTab] = useState('Output');
   const [panelOpen, setPanelOpen] = useState(true);
   const [question, setQuestion] = useConversationState(conversationId, '');
@@ -170,6 +192,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
   const [isAnalyzing, setIsAnalyzing] = useConversationState(conversationId, false);
   const [isGeneratingTests, setIsGeneratingTests] = useConversationState(conversationId, false);
   const [testKind, setTestKind] = useState<'unit' | 'integration' | 'api' | 'regression'>('unit');
+  const [testRunState, setTestRunState] = useState<Record<string, { status: WorkflowStep['status']; ready: boolean; reason?: string }>>({});
   const [selectedAgent, setSelectedAgent] = useState<AgentId>('code-analysis');
   const [agentMode, setAgentMode] = useState<'auto' | AgentId>('auto');
   useEffect(() => {
@@ -183,6 +206,9 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
   const [generationError, setGenerationError] = useConversationState(conversationId, '');
   const [workflow, setWorkflow] = useState<WorkflowInspection | null>(null);
   const [workflowError, setWorkflowError] = useState('');
+  const [reviewStepError, setReviewStepError] = useState(false);
+  const [qualityStepError, setQualityStepError] = useState(false);
+  const [ciStepError, setCiStepError] = useState(false);
   const [isInspecting, setIsInspecting] = useState(false);
   const [gitReview, setGitReview] = useState<GitReviewResult | null>(null);
   const [gitInspect, setGitInspect] = useState<GitInspectResult | null>(null);
@@ -193,6 +219,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
   const [securityAudit, setSecurityAudit] = useState<SecurityAuditResult | null>(null);
   const [isAuditingSecurity, setIsAuditingSecurity] = useState(false);
   const [deployPlan, setDeployPlan] = useState<DeployPlanResult | null>(null);
+  const [currentCI, setCurrentCI] = useState<CurrentCIResult | null>(null);
   const [isLoadingDeployPlan, setIsLoadingDeployPlan] = useState(false);
   const [modelStatus, setModelStatus] = useState<ModelStatus | null>(null);
   const [isLoadingModelStatus, setIsLoadingModelStatus] = useState(false);
@@ -200,15 +227,29 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
   const [isLoadingManifest, setIsLoadingManifest] = useState(false);
   const [metrics, setMetrics] = useState<MetricsSummary | null>(null);
   const [isLoadingMetrics, setIsLoadingMetrics] = useState(false);
+  const [auditSummary, setAuditSummary] = useState<AuditSummary | null>(null);
+  const [trajectories, setTrajectories] = useState<TrajectoryResult | null>(null);
+  const [isLoadingAudit, setIsLoadingAudit] = useState(false);
   const [projectReport, setProjectReport] = useState<ProjectReport | null>(null);
   const [isLoadingReport, setIsLoadingReport] = useState(false);
   const [sandboxResult, setSandboxResult] = useState<ToolCallResponse | null>(null);
   const [selectedCheckIndex, setSelectedCheckIndex] = useState(0);
+  const [ciCheckReadiness, setCiCheckReadiness] = useState<{ ready: boolean; reason?: string } | null>(null);
   const [backendWorkspacePath, setBackendWorkspacePath] = useState(workspacePath);
   const tabs = openedFiles;
   const workflowQuality = workflow?.artifacts.quality_scan as QualityScanResult | undefined;
   const workflowSecurity = workflow?.artifacts.security_audit as SecurityAuditResult | undefined;
   const workflowChecks = (workflow?.artifacts.ci_plan as { checks?: string[][] } | undefined)?.checks || [];
+  const selectedCiCommand = workflowChecks[selectedCheckIndex] || workflowChecks[0];
+  const ciCheckImage = selectedCiCommand?.[0]?.toLowerCase().startsWith('npm') || selectedCiCommand?.[0]?.toLowerCase().startsWith('npx') ? 'forge-sandbox-node:latest' : 'forge-sandbox-python:latest';
+  useEffect(() => {
+    if (!selectedCiCommand) { setCiCheckReadiness(null); return; }
+    let cancelled = false;
+    setCiCheckReadiness(null);
+    getDockerReadiness(ciCheckImage).then(value => { if (!cancelled) setCiCheckReadiness(value); })
+      .catch(() => { if (!cancelled) setCiCheckReadiness({ ready: false, reason: 'readiness_check_failed' }); });
+    return () => { cancelled = true; };
+  }, [ciCheckImage, Boolean(selectedCiCommand)]);
 
   const askAssistant = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -256,7 +297,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     try {
       await persistMessage({ role: 'user', content: message, sourceFile: selectedFile });
       const proposal = await requestProposal(projectId, message, selectedFile, code);
-      await persistMessage({ role: 'assistant', content: proposal.summary, proposal, sourceFile: selectedFile });
+      await persistMessage({ role: 'assistant', content: proposal.summary, proposal, model, sourceFile: selectedFile });
     } catch (reason) {
       setError(agentErrorMessage(reason));
       setQuestion(current => current || message);
@@ -270,7 +311,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsAnalyzing(true);
     try {
       const response = await analyzeFile({ file_path: selectedFile, file_content: code, context_files: await getContext() });
-      await persistMessage({ role: 'assistant', content: response.summary, analysis: response });
+      await persistMessage({ role: 'assistant', content: response.summary, analysis: response, sourceFile: selectedFile });
     } catch (reason) {
       setAnalysisError(agentErrorMessage(reason));
     } finally {
@@ -333,17 +374,19 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     }
   };
 
-  const inspectProject = async () => {
+  const inspectProject = async (destination = 'Output') => {
     if (isInspecting) return;
-    retryWorkflow.current = () => { void inspectProject(); };
+    retryWorkflow.current = () => { void inspectProject(destination); };
     setWorkflowError('');
+    setQualityStepError(false);
     setIsInspecting(true);
     try {
       setWorkflow(await inspectWorkflow(backendWorkspacePath.trim()));
       setSandboxResult(null);
-      setBottomTab('Output');
+      setBottomTab(destination);
       setPanelOpen(true);
     } catch (reason) {
+      setQualityStepError(true);
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge could not inspect the project.');
     } finally {
       setIsInspecting(false);
@@ -354,12 +397,14 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     if (isReviewingGit || !backendWorkspacePath.trim()) return;
     retryWorkflow.current = () => { void runGitReview(); };
     setWorkflowError('');
+    setReviewStepError(false);
     setIsReviewingGit(true);
     try {
       setGitReview(await reviewGit(backendWorkspacePath.trim()));
-      setBottomTab('Output');
+      setBottomTab('Git & CI');
       setPanelOpen(true);
     } catch (reason) {
+      setReviewStepError(true);
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge could not review the Git diff.');
     } finally {
       setIsReviewingGit(false);
@@ -373,7 +418,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsInspectingGit(true);
     try {
       setGitInspect(await inspectGit(backendWorkspacePath.trim(), operation));
-      setBottomTab('Output');
+      setBottomTab('Git & CI');
       setPanelOpen(true);
     } catch (reason) {
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge could not inspect Git.');
@@ -389,7 +434,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsScanningQuality(true);
     try {
       setQualityScan(await scanQuality(backendWorkspacePath.trim()));
-      setBottomTab('Output');
+      setBottomTab('Quality');
       setPanelOpen(true);
     } catch (reason) {
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge quality scan failed.');
@@ -405,13 +450,25 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsLoadingMetrics(true);
     try {
       setMetrics(await getMetricsSummary());
-      setBottomTab('Output');
+      setBottomTab('Monitoring');
       setPanelOpen(true);
     } catch (reason) {
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge metrics are unavailable.');
     } finally {
       setIsLoadingMetrics(false);
     }
+  };
+
+  const refreshAudit = async () => {
+    if (isLoadingAudit) return;
+    setWorkflowError(''); setIsLoadingAudit(true);
+    try {
+      const [summary, events] = await Promise.all([getAuditSummary(), getTrajectories(50)]);
+      setAuditSummary(summary); setTrajectories(events);
+      setBottomTab('Monitoring'); setPanelOpen(true);
+    } catch (reason) {
+      setWorkflowError(reason instanceof Error ? reason.message : 'Forge audit is unavailable.');
+    } finally { setIsLoadingAudit(false); }
   };
 
   const refreshProjectReport = async () => {
@@ -421,7 +478,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsLoadingReport(true);
     try {
       setProjectReport(await getProjectReport());
-      setBottomTab('Output');
+      setBottomTab('Monitoring');
       setPanelOpen(true);
     } catch (reason) {
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge project report is unavailable.');
@@ -437,7 +494,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsAuditingSecurity(true);
     try {
       setSecurityAudit(await auditSecurity(backendWorkspacePath.trim()));
-      setBottomTab('Output');
+      setBottomTab('Security');
       setPanelOpen(true);
     } catch (reason) {
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge security audit failed.');
@@ -450,12 +507,14 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     if (isLoadingDeployPlan || !backendWorkspacePath.trim()) return;
     retryWorkflow.current = () => { void runDeployPlan(); };
     setWorkflowError('');
+    setCiStepError(false);
     setIsLoadingDeployPlan(true);
     try {
       setDeployPlan(await createDeployPlan(backendWorkspacePath.trim()));
-      setBottomTab('Output');
+      setBottomTab('Git & CI');
       setPanelOpen(true);
     } catch (reason) {
+      setCiStepError(true);
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge deployment plan failed.');
     } finally {
       setIsLoadingDeployPlan(false);
@@ -469,7 +528,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsLoadingModelStatus(true);
     try {
       setModelStatus(await getModelStatus());
-      setBottomTab('Output');
+      setBottomTab('Monitoring');
       setPanelOpen(true);
     } catch (reason) {
       setWorkflowError(reason instanceof Error ? reason.message : 'Forge model status is unavailable.');
@@ -496,7 +555,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
 
   const runApprovedCheck = async () => {
     const command = workflowChecks[selectedCheckIndex] || workflowChecks[0];
-    if (!command || !window.confirm(`Run approved check: ${command.join(' ')}`)) return;
+    if (!command || !ciCheckReadiness?.ready || !window.confirm(`Run approved check: ${command.join(' ')}`)) return;
     retryWorkflow.current = () => { void runApprovedCheck(); };
     setWorkflowError('');
     try {
@@ -506,10 +565,58 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     }
   };
 
-  return <div className="ide-workbench" style={{ '--assistant-width': `${assistantWidth}px`, '--terminal-height': `${terminalHeight}px` } as CSSProperties}>
+  const fileActionReason = !selectedFile ? 'Select a source file first.'
+    : !editorReady || previewFile?.editable === false ? 'Open an editable text file first.'
+    : !code.trim() ? 'The selected file is empty.' : undefined;
+  const latestGeneratedTest = [...messages].reverse().find(message => message.generatedTests && message.sourceFile === selectedFile);
+  const selectedTestState = testRunState[selectedFile];
+  const workflowSteps: WorkflowStep[] = [
+    {
+      id: 'analysis', label: 'Analyze',
+      status: isAnalyzing ? 'running' : analysisError ? 'failed' : messages.some(message => message.analysis && message.sourceFile === selectedFile) ? 'done' : 'ready',
+      disabledReason: fileActionReason, onClick: () => void runAnalysis(),
+    },
+    {
+      id: 'review', label: 'Review',
+      status: isReviewingGit ? 'running' : reviewStepError || gitReview?.status === 'git_unavailable' ? 'failed' : gitReview ? 'done' : 'ready',
+      disabledReason: !backendWorkspacePath.trim() ? 'Open a project first.' : undefined,
+      onClick: () => void runGitReview(),
+    },
+    {
+      id: 'generate', label: 'Generate tests',
+      status: isGeneratingTests ? 'running' : generationError ? 'failed' : latestGeneratedTest ? 'done' : 'ready',
+      disabledReason: fileActionReason, onClick: () => void runTestGeneration(),
+    },
+    {
+      id: 'run', label: 'Run tests', status: selectedTestState?.status || 'ready',
+      disabledReason: !latestGeneratedTest ? 'Generate tests for the selected file first.' : !selectedTestState?.ready ? selectedTestState?.reason || 'Checking Docker sandbox readiness.' : undefined,
+      onClick: () => {
+        const cards = [...document.querySelectorAll<HTMLElement>('.test-generation-message')].filter(element => element.dataset.sourceFile === selectedFile);
+        const card = cards[cards.length - 1];
+        card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card?.querySelector<HTMLButtonElement>('.generated-test-runner > button')?.click();
+      },
+    },
+    {
+      id: 'quality', label: 'Quality & security',
+      status: isInspecting ? 'running' : qualityStepError ? 'failed' : workflow?.status === 'completed' ? 'done' : 'ready',
+      disabledReason: !backendWorkspacePath.trim() ? 'Open a project first.' : undefined,
+      onClick: () => void inspectProject('Quality'),
+    },
+    {
+      id: 'ci', label: 'CI / deploy',
+      status: isLoadingDeployPlan ? 'running' : ciStepError ? 'failed' : deployPlan ? 'done' : 'ready',
+      disabledReason: !backendWorkspacePath.trim() ? 'Open a project first.' : undefined,
+      onClick: () => void runDeployPlan(),
+    },
+  ];
+
+  return <div className={`ide-workbench ${activeDiff ? 'diff-open' : ''}`} style={{ '--assistant-width': `${assistantWidth}px`, '--terminal-height': `${terminalHeight}px` } as CSSProperties}>
     <div className="code-column">
+      <WorkflowBar steps={workflowSteps} testKind={testKind} onTestKindChange={setTestKind} />
       <div className="code-tabs">
-        {tabs.map((path) => <div className={`code-tab ${selectedFile === path ? 'active' : ''}`} key={path} title={path}><button onClick={() => openFile(path)} aria-current={selectedFile === path ? 'page' : undefined}><span className="file-type">{path.split('.').pop()?.slice(0, 5) || 'file'}</span><span className="tab-filename">{path.split('/').pop()}</span>{selectedFile === path && saveStatus !== 'Saved' && <span className="tab-dirty" aria-label={saveStatus}>●</span>}</button><button className="tab-close" aria-label={`Close ${path}`} onClick={() => onCloseFile(path)}><X size={13} /></button></div>)}
+        {tabs.map((path) => <div className={`code-tab ${selectedFile === path && !activeDiff ? 'active' : ''}`} key={path} title={path}><button onClick={() => { setActiveDiff(null); openFile(path); }} aria-current={selectedFile === path && !activeDiff ? 'page' : undefined}><span className="file-type">{path.split('.').pop()?.slice(0, 5) || 'file'}</span><span className="tab-filename">{path.split('/').pop()}</span>{selectedFile === path && saveStatus !== 'Saved' && <span className="tab-dirty" aria-label={saveStatus}>●</span>}</button><button className="tab-close" aria-label={`Close ${path}`} onClick={() => onCloseFile(path)}><X size={13} /></button></div>)}
+        {activeDiff && <div className="code-tab active" title="Proposal diff"><button aria-current="page" onClick={() => {}}>Diff: {activeDiff.changes[0]?.path || 'proposal'}</button><button className="tab-close" aria-label="Close proposal diff" onClick={() => setActiveDiff(null)}><X size={13} /></button></div>}
         <button className="panel-toggle" aria-label="Toggle bottom panel" onClick={() => setPanelOpen((open) => !open)}><PanelBottom size={16} /></button>
         <button className="panel-toggle" aria-label="Run security audit" onClick={runSecurityAudit} disabled={isAuditingSecurity}><ShieldCheck size={16} /></button>
         <button className="panel-toggle" aria-label="Create deployment plan" onClick={runDeployPlan} disabled={isLoadingDeployPlan}><Terminal size={16} /></button>
@@ -520,17 +627,67 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
         <button className="panel-toggle" title="Inspect Git diff" aria-label="Inspect Git diff" onClick={() => void runGitInspect('diff')} disabled={isInspectingGit}><Code2 size={16} /></button>
         <button className="panel-toggle" title="Inspect Git history" aria-label="Inspect Git history" onClick={() => void runGitInspect('log')} disabled={isInspectingGit}><History size={16} /></button>
       </div>
-      <div className="code-breadcrumbs">{selectedFile.split('/').map((segment, index) => <span key={`${segment}-${index}`}>{index > 0 && <ChevronRight size={12} />} {segment}</span>)}<span className="file-save-status" role="status">{selectedFile ? (fileError ? 'Unavailable' : editorReady ? (previewFile?.editable === false ? 'Preview' : saveStatus) : 'Loading…') : ''}</span>{saveStatus === 'Save failed' && <button className="file-save-retry" onClick={onSave}>Retry save</button>}</div>
-      <div className="source-container editable-source">{fileError ? <div className="file-editor-empty" role="alert"><p>{fileError}</p><button className="file-save-retry" onClick={onRetryFile}>Retry opening file</button></div> : previewFile?.editable === false ? <FilePreview key={`${projectId}:${previewFile.path}:${previewFile.version}`} file={previewFile} projectId={projectId} /> : <FileEditor path={selectedFile} value={code} ready={editorReady} onChange={onCodeChange} onSave={onSave} />}</div>
-      <section className="bottom-panel" hidden={!panelOpen}><PanelResizeHandle edge="bottom" size={terminalHeight} onResize={setTerminalHeight} /><div className="bottom-tabs">{['Output', 'Terminal'].map((tab) => <button className={bottomTab === tab ? 'active' : ''} onClick={() => setBottomTab(tab)} key={tab}>{tab}</button>)}<button className="close-panel" aria-label="Hide bottom panel" onClick={() => setPanelOpen(false)}><X size={14} /></button></div>{bottomTab === 'Output' ? <div className="terminal-lines"><p><span>[forge]</span> Local workspace ready.</p><p><span>[model]</span> Qwen answers stay on this computer.</p><p><span>[context]</span> {selectedFile || 'No file selected'}</p>{workflow && <div className="workflow-output"><p><span>[workflow]</span> {workflow.status} · {workflow.nodes.join(' → ')}</p><p><span>[ci]</span> {workflowChecks.map((check) => check.join(' ')).join(', ') || 'No checks detected'}</p>{workflowChecks.length > 0 && <><label className="workspace-path-control">Check to run <select aria-label="Select CI check" value={Math.min(selectedCheckIndex, workflowChecks.length - 1)} onChange={(event) => setSelectedCheckIndex(Number(event.target.value))}>{workflowChecks.map((check, index) => <option value={index} key={`${check.join(' ')}-${index}`}>{check.join(' ')}</option>)}</select></label><button className="generate-tests-button" type="button" onClick={runApprovedCheck}>Run selected check</button></>}{workflowQuality && <QualitySummary result={workflowQuality} />}{workflowSecurity && <SecurityAuditSummary result={workflowSecurity} />}{sandboxResult && <pre>{JSON.stringify(sandboxResult.result, null, 2)}</pre>}</div>}{qualityScan && <QualitySummary result={qualityScan} />}{metrics && <MetricsSummaryView metrics={metrics} />}{projectReport && <ProjectReportSummary result={projectReport} />}{workflowError && <p className="chat-error" role="alert">{workflowError}</p>}</div> : null}<IntegratedTerminal projectId={projectId} visible={panelOpen && bottomTab === 'Terminal'} /></section>
+      <div className="code-breadcrumbs">{activeDiff ? <span>PROPOSAL <ChevronRight size={12} /> {activeDiff.changes.map(change => change.path).join(', ')}</span> : selectedFile.split('/').map((segment, index) => <span key={`${segment}-${index}`}>{index > 0 && <ChevronRight size={12} />} {segment}</span>)}<span className="file-save-status" role="status">{!activeDiff && selectedFile ? (fileError ? 'Unavailable' : editorReady ? (previewFile?.editable === false ? 'Preview' : saveStatus) : 'Loading…') : ''}</span>{saveStatus === 'Save failed' && <button className="file-save-retry" onClick={onSave}>Retry save</button>}</div>
+      <div className="source-container editable-source">{activeDiff ? <CentralProposalPreview projectId={projectId} proposal={activeDiff} onClose={() => setActiveDiff(null)} /> : fileError ? <div className="file-editor-empty" role="alert"><p>{fileError}</p><button className="file-save-retry" onClick={onRetryFile}>Retry opening file</button></div> : previewFile?.editable === false ? <FilePreview key={`${projectId}:${previewFile.path}:${previewFile.version}`} file={previewFile} projectId={projectId} /> : <FileEditor path={selectedFile} value={code} ready={editorReady} onChange={onCodeChange} onSave={onSave} />}</div>
+      <section className="bottom-panel" hidden={!panelOpen}>
+        <PanelResizeHandle edge="bottom" size={terminalHeight} onResize={setTerminalHeight} />
+        <div className="bottom-tabs">
+          {['Output', 'Quality', 'Security', 'Git & CI', 'Monitoring', 'Terminal'].map(tab =>
+            <button className={bottomTab === tab ? 'active' : ''} onClick={() => setBottomTab(tab)} key={tab}>{tab}</button>)}
+          <button className="close-panel" aria-label="Hide bottom panel" onClick={() => setPanelOpen(false)}><X size={14} /></button>
+        </div>
+        {bottomTab === 'Output' && <div className="terminal-lines">
+          <p><span>[forge]</span> Local workspace ready.</p>
+          <p><span>[context]</span> {selectedFile || 'No file selected'}</p>
+          <div className="result-toolbar"><button onClick={() => void inspectProject()} disabled={isInspecting}>Inspect project</button><button onClick={() => void inspectManifest()} disabled={isLoadingManifest}>Project manifest</button></div>
+          {workflow && <p><span>[workflow]</span> {workflow.status} · {workflow.nodes.join(' → ')}</p>}
+          {projectManifest && <ProjectManifestSummary result={projectManifest} />}
+          {workflowError && <p className="chat-error" role="alert">{workflowError}</p>}
+        </div>}
+        {bottomTab === 'Quality' && <div className="terminal-lines">
+          <div className="result-toolbar"><button onClick={() => void runQualityScan()} disabled={isScanningQuality}>{isScanningQuality ? 'Scanning…' : 'Scan quality'}</button></div>
+          {(qualityScan || workflowQuality) ? <QualitySummary result={(qualityScan || workflowQuality)!} onNavigate={navigateToFinding} /> : <p>Run a quality scan to see findings and source metrics.</p>}
+        </div>}
+        {bottomTab === 'Security' && <div className="terminal-lines">
+          <div className="result-toolbar"><button onClick={() => void runSecurityAudit()} disabled={isAuditingSecurity}>{isAuditingSecurity ? 'Scanning…' : 'Security audit'}</button></div>
+          {(securityAudit || workflowSecurity) ? <SecurityAuditSummary result={(securityAudit || workflowSecurity)!} /> : <p>Run a security audit to see sensitive files and findings.</p>}
+        </div>}
+        {bottomTab === 'Git & CI' && <div className="terminal-lines">
+          <div className="result-toolbar">
+            <button onClick={() => void runGitInspect('status')}>Git status</button>
+            <button onClick={() => void runGitInspect('diff')}>Git diff</button>
+            <button onClick={() => void runGitInspect('log')}>Git history</button>
+            <button onClick={() => void runGitReview()} disabled={isReviewingGit}>AI review</button>
+            <button onClick={() => void inspectProject('Git & CI')} disabled={isInspecting}>Discover checks</button>
+            <button onClick={() => void runDeployPlan()} disabled={isLoadingDeployPlan}>Deploy plan</button>
+          </div>
+          {gitInspect && <GitInspectSummary result={gitInspect} />}
+          {gitReview && <GitReviewSummary result={gitReview} onNavigate={navigateToFinding} />}
+          {workflowChecks.length > 0 && <div className="workflow-output">
+            <p><span>[local CI plan]</span> {workflowChecks.map(check => check.join(' ')).join(', ')}</p>
+            <label>Check to run <select aria-label="Select CI check" value={Math.min(selectedCheckIndex, workflowChecks.length - 1)} onChange={event => setSelectedCheckIndex(Number(event.target.value))}>{workflowChecks.map((check, index) => <option value={index} key={check.join(' ') + index}>{check.join(' ')}</option>)}</select></label>
+            <button type="button" onClick={() => void runApprovedCheck()} disabled={!ciCheckReadiness?.ready} title={!ciCheckReadiness?.ready ? `Docker sandbox unavailable: ${ciCheckReadiness?.reason || 'checking readiness'}` : undefined}>Run selected check with approval</button>
+            {!ciCheckReadiness?.ready && <p>Docker sandbox {ciCheckImage}: {ciCheckReadiness?.reason || 'checking readiness'}</p>}
+            {sandboxResult && <pre>{JSON.stringify(sandboxResult.result, null, 2)}</pre>}
+          </div>}
+          {deployPlan && <DeployPlanSummary result={deployPlan} ci={currentCI} test={selectedTestState?.status || null} />}
+          <RemoteCIStatus workspacePath={backendWorkspacePath} onCurrentChange={setCurrentCI} />
+        </div>}
+        {bottomTab === 'Monitoring' && <div className="terminal-lines">
+          <div className="result-toolbar">
+            <button onClick={() => void refreshMetrics()} disabled={isLoadingMetrics}>Refresh metrics</button>
+            <button onClick={() => void refreshAudit()} disabled={isLoadingAudit}>Refresh audit</button>
+            <button onClick={() => void refreshModelStatus()} disabled={isLoadingModelStatus}>Model status</button>
+            <button onClick={() => void refreshProjectReport()} disabled={isLoadingReport}>Project report</button>
+          </div>
+          {metrics && <MetricsSummaryView metrics={metrics} />}
+          {auditSummary && <AuditTrailSummary summary={auditSummary} trajectories={trajectories} />}
+          {modelStatus && <ModelStatusSummary result={modelStatus} />}
+          {projectReport && <ProjectReportSummary result={projectReport} />}
+        </div>}
+        <IntegratedTerminal projectId={projectId} visible={panelOpen && bottomTab === 'Terminal'} />
+      </section>
     </div>
-    {securityAudit && <SecurityAuditSummary result={securityAudit} />}
-    {deployPlan && <DeployPlanSummary result={deployPlan} />}
-    {modelStatus && <ModelStatusSummary result={modelStatus} />}
-    {projectManifest && <ProjectManifestSummary result={projectManifest} />}
-    {gitReview && <GitReviewSummary result={gitReview} />}
-    {gitInspect && <GitInspectSummary result={gitInspect} />}
-    <RemoteCIStatus />
     <aside className="copilot-panel">
       <PanelResizeHandle edge="right" size={assistantWidth} onResize={setAssistantWidth} />
       <div className="copilot-heading">
@@ -568,7 +725,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
       {unsaved.length > 0 && <button onClick={() => { void Promise.all(unsaved.map(persistMessage)).catch(reason => setError(String(reason))); }}>Retry saving {unsaved.length} unsaved messages</button>}
       {contextNotice && <p role="status" style={{ padding: '8px 16px', fontSize: 12 }}>{contextNotice}</p>}
       <ConnectorPanel conversationId={conversationId} selected={connectorCalls} onChange={setConnectorCalls} />
-      <div className="copilot-body">{!loadingHistory && messages.length === 0 && <div className="chat-empty"><Sparkles size={20} /><span>How can I help?</span><p dir="auto">اسأل، خطّط، أو اطلب تعديلًا في مشروعك.</p></div>}{messages.map((message, index) => <div className={message.role === 'user' ? 'chat-message user-message' : 'chat-message'} key={message.id || `${message.role}-${index}`}>{message.proposal ? <WorkspaceProposalMessage projectId={projectId} proposal={message.proposal} openFile={openFile} onApplied={onMessagesChanged} /> : message.analysis ? <AnalysisChatMessage analysis={message.analysis} /> : message.generatedTests ? <TestGenerationChatMessage result={message.generatedTests} selectedFile={message.sourceFile || ''} code={message.sourceFile === selectedFile ? code : ''} initialWorkspace={workspacePath} /> : message.agentRun ? <AgentRunChatMessage run={message.agentRun} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this ${message.agentRun?.selected_agent} analysis:\n${message.content}`)} /> : message.agentTeam ? <AgentTeamChatMessage team={message.agentTeam} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this coordinated team review:\n${message.content}`)} /> : <ChatContent text={message.content} plain={message.role === 'user'} />}</div>)}{streamingReply && <div className="chat-message" aria-label="Streaming response"><ChatContent text={streamingReply} /></div>}{isSending && <p className="chat-loading" role="status">{streamingReply ? 'Qwen is responding…' : 'Qwen is thinking…'}</p>}{isProposing && <p className="chat-loading" role="status">Qwen is preparing file changes…</p>}{isRunningAgent && <p className="chat-loading" role="status">Forge is routing the task to an agent…</p>}{isRunningTeam && <p className="chat-loading" role="status">Forge is running the coordinated team…</p>}{isAnalyzing && <p className="chat-loading" role="status">Qwen is analyzing {selectedFile.split('/').pop()}…</p>}{isGeneratingTests && <p className="chat-loading" role="status">Qwen is writing tests for {selectedFile.split('/').pop()}…</p>}{error && <div className="chat-error" role="alert"><span>{error}</span>{question.trim() && question.trim().length <= 12000 && <button type="button" className="chat-retry-button" onClick={() => chatForm.current?.requestSubmit()} disabled={isSending || isProposing || loadingHistory}>Retry</button>}</div>}{analysisError && <p className="chat-error" role="alert">{analysisError}</p>}{generationError && <p className="chat-error" role="alert">{generationError}</p>}</div>
+      <div className="copilot-body">{!loadingHistory && messages.length === 0 && <div className="chat-empty"><Sparkles size={20} /><span>How can I help?</span><p dir="auto">اسأل، خطّط، أو اطلب تعديلًا في مشروعك.</p></div>}{messages.map((message, index) => <div className={message.role === 'user' ? 'chat-message user-message' : 'chat-message'} key={message.id || `${message.role}-${index}`}>{message.proposal ? <WorkspaceProposalMessage projectId={projectId} proposal={message.proposal} openFile={openFile} onApplied={onMessagesChanged} onOpenDiff={() => setActiveDiff(message.proposal!)} /> : message.analysis ? <AnalysisChatMessage analysis={message.analysis} sourceFile={message.sourceFile || ''} onNavigate={navigateToFinding} /> : message.generatedTests ? <TestGenerationChatMessage result={message.generatedTests} selectedFile={message.sourceFile || ''} code={message.sourceFile === selectedFile ? code : ''} initialWorkspace={workspacePath} onRunStateChange={message.id === latestGeneratedTest?.id ? state => setTestRunState(current => ({ ...current, [message.sourceFile || '']: state })) : undefined} /> : message.agentRun ? <AgentRunChatMessage run={message.agentRun} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this ${message.agentRun?.selected_agent} analysis:\n${message.content}`)} /> : message.agentTeam ? <AgentTeamChatMessage team={message.agentTeam} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this coordinated team review:\n${message.content}`)} /> : <ChatContent text={message.content} plain={message.role === 'user'} />}{message.role === 'assistant' && <MessageProvenance message={message} />}</div>)}{streamingReply && <div className="chat-message" aria-label="Streaming response"><ChatContent text={streamingReply} /></div>}{isSending && <p className="chat-loading" role="status">{streamingReply ? 'Qwen is responding…' : 'Qwen is thinking…'}</p>}{isProposing && <p className="chat-loading" role="status">Qwen is preparing file changes…</p>}{isRunningAgent && <p className="chat-loading" role="status">Forge is routing the task to an agent…</p>}{isRunningTeam && <p className="chat-loading" role="status">Forge is running the coordinated team…</p>}{isAnalyzing && <p className="chat-loading" role="status">Qwen is analyzing {selectedFile.split('/').pop()}…</p>}{isGeneratingTests && <p className="chat-loading" role="status">Qwen is writing tests for {selectedFile.split('/').pop()}…</p>}{error && <div className="chat-error" role="alert"><span>{error}</span>{question.trim() && question.trim().length <= 12000 && <button type="button" className="chat-retry-button" onClick={() => chatForm.current?.requestSubmit()} disabled={isSending || isProposing || loadingHistory}>Retry</button>}</div>}{analysisError && <p className="chat-error" role="alert">{analysisError}</p>}{generationError && <p className="chat-error" role="alert">{generationError}</p>}</div>
       <div className="copilot-compose">
         <form ref={chatForm} onSubmit={askAssistant}>
           <textarea dir="auto" rows={3} aria-label="Message Forge" placeholder="Ask Forge anything…" value={question} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} disabled={isSending || isProposing || loadingHistory} />
@@ -586,12 +743,60 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
   </div>;
 }
 
-function WorkspaceProposalMessage({ projectId, proposal, openFile, onApplied }: { projectId: string; proposal: WorkspaceProposal; openFile: (path: string) => void; onApplied: () => void }) {
+function MessageProvenance({ message }: { message: Message }) {
+  const models = message.agentTeam?.results.map(result => `${result.agent_id}: ${result.model}`)
+    || [message.agentRun?.result.model || message.analysis?.model || message.generatedTests?.model || message.model].filter((value): value is string => Boolean(value));
+  return <small className="message-provenance">{models.length ? models.map(label => `${label} · adapter ${label.includes('+ LoRA ') ? 'applied' : 'base / none'}`).join(' | ') : 'Model and adapter metadata unavailable for this saved answer'}</small>;
+}
+
+function CentralProposalPreview({ projectId, proposal, onClose }: { projectId: string; proposal: WorkspaceProposal; onClose: () => void }) {
+  const [previews, setPreviews] = useState<Record<string, { content: string; stale: boolean }> | null>(null);
+  const [error, setError] = useState('');
+  const proposalKey = JSON.stringify(proposal.changes);
+  useEffect(() => {
+    let cancelled = false;
+    setPreviews(null); setError('');
+    Promise.all(proposal.changes.map(async change => {
+      if (change.expected_version === null) return [change.path, { content: '', stale: false }] as const;
+      const current = await getFile(projectId, change.path);
+      return [change.path, { content: current.content, stale: current.version !== change.expected_version }] as const;
+    })).then(rows => { if (!cancelled) setPreviews(Object.fromEntries(rows)); })
+      .catch(reason => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load the original file.'); });
+    return () => { cancelled = true; };
+  }, [projectId, proposalKey]);
+  return <section className="central-proposal-preview" aria-label="Proposal diff in editor">
+    <header><div><strong>Review proposed changes</strong><span>{proposal.summary}</span></div><button type="button" onClick={onClose}>Back to editor</button></header>
+    {!previews && !error && <p>Loading file versions…</p>}
+    {error && <p role="alert">{error}</p>}
+    {previews && proposal.changes.map(change => <div key={change.path}>
+      <ProposalDiff path={change.path} before={previews[change.path]?.content || ''} after={change.content} isNew={change.expected_version === null} />
+      {previews[change.path]?.stale && <p role="alert">This file changed after the proposal was created. Request a new proposal.</p>}
+    </div>)}
+    <p>Use Apply or Cancel in the Forge proposal card after reviewing the diff.</p>
+  </section>;
+}
+
+function WorkspaceProposalMessage({ projectId, proposal, openFile, onApplied, onOpenDiff }: { projectId: string; proposal: WorkspaceProposal; openFile: (path: string) => void; onApplied: () => void; onOpenDiff: () => void }) {
   const [applied, setApplied] = useState(Boolean(proposal.applied));
   const [busy, setBusy] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [error, setError] = useState('');
+  const [previews, setPreviews] = useState<Record<string, { content: string; stale: boolean }> | null>(null);
+  const proposalKey = JSON.stringify(proposal.changes);
+  useEffect(() => {
+    let cancelled = false;
+    setPreviews(null);
+    Promise.all(proposal.changes.map(async change => {
+      if (change.expected_version === null) return [change.path, { content: '', stale: false }] as const;
+      const current = await getFile(projectId, change.path);
+      return [change.path, { content: current.content, stale: current.version !== change.expected_version }] as const;
+    })).then(rows => { if (!cancelled) setPreviews(Object.fromEntries(rows)); })
+      .catch(reason => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Could not load the original file for review.'); });
+    return () => { cancelled = true; };
+  }, [projectId, proposalKey]);
+  const stale = proposal.changes.some(change => previews?.[change.path]?.stale);
   const apply = async () => {
-    if (busy || applied || !window.confirm('Apply these approved changes to the project?')) return;
+    if (busy || applied || dismissed || !previews || stale || !window.confirm('Apply the reviewed changes to the project?')) return;
     setBusy(true); setError('');
     try {
       await applyProposal(projectId, proposal);
@@ -601,7 +806,21 @@ function WorkspaceProposalMessage({ projectId, proposal, openFile, onApplied }: 
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Forge could not apply the changes.'); }
     finally { setBusy(false); }
   };
-  return <div className="workspace-proposal"><strong>{proposal.summary}</strong>{proposal.changes.map(change => <details key={change.path}><summary>{change.path}</summary><pre>{change.content}</pre></details>)}{proposal.changes.length > 0 ? <button type="button" className="copy-tests-button" onClick={() => void apply()} disabled={busy || applied}>{applied ? 'Changes applied' : busy ? 'Applying…' : 'Apply changes'}</button> : <p>No file changes proposed.</p>}{error && <p className="chat-error" role="alert">{error}</p>}</div>;
+  return <div className="workspace-proposal">
+    <strong>{proposal.summary}</strong>
+    {dismissed ? <p>Proposal cancelled. No files were changed.</p> : <>
+      {!previews && !error && <p>Loading original files for review…</p>}
+      {previews && proposal.changes.map(change => <ProposalDiff key={change.path} path={change.path} before={previews[change.path]?.content || ''} after={change.content} isNew={change.expected_version === null} />)}
+      {stale && !applied && <p className="chat-error" role="alert">A file changed since this proposal was prepared. Request a new proposal before applying it.</p>}
+      {proposal.changes.length > 0 && <div className="proposal-actions">
+        <button type="button" onClick={onOpenDiff}>Open diff in editor</button>
+        <button type="button" className="copy-tests-button" onClick={() => void apply()} disabled={busy || applied || !previews || stale}>{applied ? 'Changes applied' : busy ? 'Applying…' : 'Apply changes'}</button>
+        {!applied && <button type="button" onClick={() => setDismissed(true)} disabled={busy}>Cancel</button>}
+      </div>}
+      {proposal.changes.length === 0 && <p>No file changes proposed.</p>}
+    </>}
+    {error && <p className="chat-error" role="alert">{error}</p>}
+  </div>;
 }
 
 function AgentRunChatMessage({ run, onPrepareChanges }: { run: AgentWorkflowResponse; onPrepareChanges: () => void }) {
@@ -624,25 +843,41 @@ function AgentTeamChatMessage({ team, onPrepareChanges }: { team: AgentTeamRespo
   </div>;
 }
 
-function AnalysisChatMessage({ analysis }: { analysis: AnalysisResponse }) {
+function AnalysisChatMessage({ analysis, sourceFile, onNavigate }: { analysis: AnalysisResponse; sourceFile: string; onNavigate: (path: string, line: number) => void }) {
   return <div className="analysis-chat-message">
-    <div className="analysis-chat-header"><span><Sparkles size={12} /> Code analysis</span><small>{analysis.findings.length} finding{analysis.findings.length === 1 ? '' : 's'}</small></div>
+    <div className="analysis-chat-header"><span><Sparkles size={12} /> AI code analysis</span><small>{analysis.model} · {analysis.findings.length} finding{analysis.findings.length === 1 ? '' : 's'}</small></div>
     <p className="analysis-chat-summary">{analysis.summary}</p>
     {analysis.findings.length > 0 ? <div className="analysis-chat-findings">{analysis.findings.map((finding, index) => <article className={`analysis-chat-finding ${finding.severity}`} key={`${finding.title}-${index}`}>
-      <div className="analysis-chat-meta"><span>{finding.severity}</span>{finding.line && <span>Line {finding.line}</span>}</div>
+      <div className="analysis-chat-meta"><span>{finding.severity}</span>{sourceFile && finding.line && <button type="button" onClick={() => onNavigate(sourceFile, finding.line!)}>{sourceFile}:{finding.line} · Open line</button>}</div>
       <strong>{finding.title}</strong>
       <p>{finding.explanation}</p>
       <pre>{finding.suggestion}</pre>
-    </article>)}</div> : <p className="analysis-chat-empty">No issues found in this file.</p>}
+    </article>)}</div> : <p className="analysis-chat-empty">The model returned no findings for this file.</p>}
   </div>;
 }
 
 function SecurityAuditSummary({ result }: { result: SecurityAuditResult }) {
-  return <div className="workflow-output"><p><span>[security]</span> {result.files_checked} files checked · {result.sensitive_files.length} sensitive filenames · {result.quality_findings.length} quality findings</p><p><span>[severity]</span> high={result.summary.quality_high || 0}, medium={result.summary.quality_medium || 0}, low={result.summary.quality_low || 0}</p>{result.sensitive_files.slice(0, 10).map((file) => <p key={file.path}><span>[review]</span> {file.path} — {file.reason}</p>)}</div>;
+  return <div className="workflow-output">
+    <p><span>[security]</span> {result.files_checked} files checked · {result.sensitive_files.length} sensitive filenames · {result.quality_findings.length} quality findings</p>
+    <p><span>[severity]</span> high={result.summary.quality_high || 0}, medium={result.summary.quality_medium || 0}, low={result.summary.quality_low || 0}</p>
+    {result.sensitive_files.map(file => <p key={file.path}><span>[{file.severity}]</span> {file.path} — {file.reason}</p>)}
+    {result.quality_findings.map((finding, index) => <p key={`${finding.path}-${index}`}><span>[{finding.severity}]</span> {finding.path}:{finding.line || '?'} — {finding.title}: {finding.detail}. {finding.suggestion}</p>)}
+    {!result.sensitive_files.length && !result.quality_findings.length && <p>No findings in scanned files.</p>}
+  </div>;
 }
 
-function DeployPlanSummary({ result }: { result: DeployPlanResult }) {
-  return <div className="workflow-output"><p><span>[deploy]</span> targets={result.targets.join(', ') || 'none'} · approval required</p><p><span>[checks]</span> {result.checks.map((check) => check.join(' ')).join(', ') || 'none'}</p>{result.proposed_commands.slice(0, 6).map((command) => <p key={command.join(' ')}><span>[proposed]</span> {command.join(' ')}</p>)}{result.warnings.slice(0, 6).map((warning) => <p key={warning}><span>[warning]</span> {warning}</p>)}</div>;
+function DeployPlanSummary({ result, ci, test }: { result: DeployPlanResult; ci: CurrentCIResult | null; test: WorkflowStep['status'] | null }) {
+  const verifiedCI = ci?.remote?.binding_status === 'matched' && ci.remote.conclusion === 'success';
+  return <div className="workflow-output">
+    <p><span>[deploy plan only]</span> targets={result.targets.join(', ') || 'none'} · approval required · nothing deployed</p>
+    <p><span>[test gate]</span> {test === 'done' ? 'Latest generated test for selected file passed' : test === 'failed' ? 'Latest generated test failed' : test === 'running' ? 'Test running' : 'No passing generated test shown for selected file'}</p>
+    <p><span>[remote CI gate]</span> {verifiedCI ? `Successful GitHub CI verified for ${ci?.commit_sha?.slice(0, 12)}` : 'No successful GitHub CI verified for the checked commit'}</p>
+    <ol><li>Review the generated test result and local checks.</li><li>Refresh and verify remote CI for the exact commit.</li><li>Review the proposed commands and warnings below.</li><li>Request human approval before any build, push or publish action.</li></ol>
+    <p><span>[checks]</span> {result.checks.map(check => check.join(' ')).join(', ') || 'none'}</p>
+    {!result.proposed_commands.length && <p><span>[commands]</span> No deployment commands proposed for this project.</p>}
+    {result.proposed_commands.map(command => <p key={command.join(' ')}><span>[proposed]</span> {command.join(' ')}</p>)}
+    {result.warnings.map(warning => <p key={warning}><span>[warning]</span> {warning}</p>)}
+  </div>;
 }
 
 function SafetyFlags({ flags }: { flags?: string[] }) {
@@ -662,8 +897,50 @@ function ProjectManifestSummary({ result }: { result: ProjectManifest }) {
   return <div className="workflow-output"><p><span>[manifest]</span> {result.files_scanned} files · {result.workspace_path}{result.truncated ? ' · truncated' : ''}</p><p><span>[languages]</span> {Object.entries(result.languages).map(([name, count]) => `${name}=${count}`).join(', ') || 'none'}</p><p><span>[project]</span> configs={result.config_files.length} · tests={result.test_files.length} · symbols={symbols}</p><p><span>[frameworks]</span> {result.frameworks.map((item) => item.name).join(', ') || 'none'}</p><p><span>[dependencies]</span> {result.dependencies.slice(0, 8).map((item) => item.name).join(', ') || 'none'}</p>{result.warnings.length > 0 && <p><span>[warnings]</span> {result.warnings.join('; ')}</p>}</div>;
 }
 
-function GitReviewSummary({ result }: { result: GitReviewResult }) {
-  return <section className="workflow-output"><p><span>[git-review]</span> {result.status} · {result.workspace_path}</p>{result.git_status && <pre>{result.git_status}</pre>}{result.warnings.map((warning) => <p key={warning}><span>[warning]</span> {warning}</p>)}{result.review && <><p><span>[code-review]</span> {result.review.status} · {result.review.model}</p><pre>{result.review.result}</pre></>}</section>;
+function parseReviewSections(text: string) {
+  const sections: Record<string, string[]> = { verdict: [], findings: [], tests: [] };
+  let section = 'verdict';
+  for (const line of text.split(/\r?\n/)) {
+    const heading = line.match(/^\s*(?:#{1,4}\s*)?(?:\*\*)?(Verdict|Findings|Tests(?: to add)?):?(?:\*\*)?\s*(.*)$/i);
+    if (heading) { section = heading[1].toLowerCase().startsWith('tests') ? 'tests' : heading[1].toLowerCase(); if (heading[2]) sections[section].push(heading[2]); continue; }
+    if (/^\s*(?:[-*]|\d+[.)])\s+Finding\s*:/i.test(line) && section === 'verdict') section = 'findings';
+    if (/^\s*Next step\s*:/i.test(line) && section === 'findings') section = 'tests';
+    sections[section].push(line);
+  }
+  const findings = sections.findings.join('\n').split(/(?=^(?:[-*]|\d+[.)])\s+)/m)
+    .map(item => item.replace(/^(?:[-*]|\d+[.)])\s+/, '').trim())
+    .filter(item => item && !/^(?:Finding\s*:\s*)?(?:none|no issues?(?: found)?\.?|n\/a)$/i.test(item));
+  return { verdict: sections.verdict.join('\n').trim(), findings, tests: sections.tests.join('\n').trim() };
+}
+
+function GitReviewSummary({ result, onNavigate }: { result: GitReviewResult; onNavigate: (path: string, line: number) => void }) {
+  const review = result.review;
+  const parsed = review ? parseReviewSections(review.result) : null;
+  return <section className="workflow-output git-review-summary">
+    <p><span>[git-review]</span> {result.status} · {result.workspace_path}</p>
+    {result.git_status && <details><summary>Git status</summary><pre>{result.git_status}</pre></details>}
+    {result.warnings.map(warning => <p key={warning}><span>[warning]</span> {warning}</p>)}
+    {result.status === 'no_changes' && <p>No tracked changes to review.</p>}
+    {review && parsed && <>
+      <p><span>[code-review]</span> {review.status} · {review.model}</p>
+      {review.status === 'truncated' && <p className="chat-error" role="alert">The model response was incomplete. Run Review again before acting on it.</p>}
+      {parsed.verdict && <p className="git-review-verdict">{parsed.verdict.replace(/^\*\*Verdict:?\*\*\s*/i, '')}</p>}
+      {parsed.findings.length > 0 && <div className="analysis-chat-findings">{parsed.findings.map((finding, index) => {
+        const location = finding.match(/(?:^|[\s`(])([\w./-]+\.[\w]+):(\d+)\b/);
+        const severity = finding.match(/\b(high|medium|low|critical)\b/i)?.[1]?.toLowerCase();
+        const verifiedLocation = location && (result.changed_lines?.[location[1]] || []).includes(Number(location[2]));
+        const onlyChangedLine = location && result.changed_lines?.[location[1]]?.length === 1 ? result.changed_lines[location[1]][0] : null;
+        return <article className={`analysis-chat-finding ${severity || ''}`} key={index}>
+          <div className="analysis-chat-meta"><span>{severity || 'AI finding'}</span>{verifiedLocation ? <button type="button" onClick={() => onNavigate(location![1], Number(location![2]))}>{location![1]}:{location![2]} · Open line</button> : location && <><span>{location[1]}:{location[2]} · AI line not verified</span>{onlyChangedLine && <button type="button" onClick={() => onNavigate(location[1], onlyChangedLine)}>Open changed line {onlyChangedLine}</button>}</>}</div>
+          <p>{finding}</p>
+        </article>;
+      })}</div>}
+      {parsed.tests && <details><summary>Tests to add · AI suggestions</summary><p>Check expected values against the behavior you want to preserve.</p><pre>{parsed.tests}</pre></details>}
+      {!parsed.findings.length && <p>No actionable findings were returned by the model. Review the diff yourself before accepting the change.</p>}
+      {!parsed.verdict && !parsed.findings.length && !parsed.tests && <pre>{review.result}</pre>}
+      <SafetyFlags flags={review.safety_flags} />
+    </>}
+  </section>;
 }
 
 function GitInspectSummary({ result }: { result: GitInspectResult }) {
@@ -701,7 +978,26 @@ function MetricsSummaryView({ metrics }: { metrics: MetricsSummary }) {
   </div>;
 }
 
-function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspace }: { result: TestGenerationResponse; selectedFile: string; code: string; initialWorkspace: string }) {
+function AuditTrailSummary({ summary, trajectories }: { summary: AuditSummary; trajectories: TrajectoryResult | null }) {
+  return <section className="workflow-output">
+    <h3>Audit and agent trajectory</h3>
+    <p>{summary.events} audited operations · last event {summary.last_event_at || 'unavailable'}</p>
+    <p>Operations: {Object.entries(summary.by_operation).map(([name, count]) => `${name} ${count}`).join(' · ') || 'none'}</p>
+    <p>Outcomes: {Object.entries(summary.by_status).map(([name, count]) => `${name} ${count}`).join(' · ') || 'none'}</p>
+    <p>Latest trace events ({trajectories?.window || 'no window'}):</p>
+    <div className="forge-audit-events">
+      {(trajectories?.events || []).map((event, index) => <div key={`${event.trace_id}-${event.timestamp}-${index}`}>
+        <time>{event.timestamp}</time><strong>{event.stage}</strong><span>{event.status}</span>
+        {event.agent_id && <span>agent {event.agent_id}</span>}{event.tool_name && <span>tool {event.tool_name}</span>}
+        {typeof event.approved === 'boolean' && <span>approved {String(event.approved)}</span>}
+        {event.trace_id && <code title={event.trace_id}>trace {event.trace_id.slice(0, 8)}</code>}
+      </div>)}
+      {!trajectories?.events.length && <p>No trace events recorded yet.</p>}
+    </div>
+  </section>;
+}
+
+function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspace, onRunStateChange }: { result: TestGenerationResponse; selectedFile: string; code: string; initialWorkspace: string; onRunStateChange?: (state: { status: WorkflowStep['status']; ready: boolean; reason?: string }) => void }) {
   const [copied, setCopied] = useState(false);
   const [workspacePath, setWorkspacePath] = useState(initialWorkspace);
   const [testPath, setTestPath] = useState(() => generatedTestDefaults(selectedFile).testPath);
@@ -716,6 +1012,23 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
   const [replacementEdit, setReplacementEdit] = useState('');
   const [editResult, setEditResult] = useState<FileEditResponse | null>(null);
   const [isApplyingEdit, setIsApplyingEdit] = useState(false);
+  const [dockerReadiness, setDockerReadiness] = useState<{ ready: boolean; reason?: string; image?: string } | null>(null);
+  const [readinessError, setReadinessError] = useState('');
+  const sandboxImage = generatedTestRunner(testPath) === 'npm' ? 'forge-sandbox-node:latest' : 'forge-sandbox-python:latest';
+  const refreshReadiness = async () => {
+    setReadinessError('');
+    try {
+      const readiness = await getDockerReadiness(sandboxImage);
+      setDockerReadiness(readiness);
+      onRunStateChange?.({ status: 'ready', ready: readiness.ready, reason: readiness.ready ? undefined : readiness.reason === 'sandbox_image_missing' ? `${sandboxImage} is missing. Build sandbox images first.` : readiness.reason });
+    } catch (reason) {
+      setDockerReadiness(null);
+      const message = reason instanceof Error ? reason.message : 'Docker readiness is unavailable.';
+      setReadinessError(message);
+      onRunStateChange?.({ status: 'ready', ready: false, reason: message });
+    }
+  };
+  useEffect(() => { void refreshReadiness(); }, [sandboxImage]);
 
   async function copyTests() {
     await navigator.clipboard.writeText(result.test_code);
@@ -725,14 +1038,19 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
 
   async function validateTest() {
     if (isValidating) return;
+    if (!dockerReadiness?.ready) { await refreshReadiness(); return; }
     if (!window.confirm(`Run generated test in ${workspacePath}/${testPath}?`)) return;
     setValidationError('');
     setIsValidating(true);
+    onRunStateChange?.({ status: 'running', ready: true });
     try {
-      setValidation(await validateGeneratedTest({ workspace_path: workspacePath, test_path: testPath, test_code: result.test_code, runner: generatedTestRunner(testPath), coverage: withCoverage, approved: true }));
+      const outcome = await validateGeneratedTest({ workspace_path: workspacePath, test_path: testPath, test_code: result.test_code, runner: generatedTestRunner(testPath), coverage: withCoverage, approved: true });
+      setValidation(outcome);
+      onRunStateChange?.({ status: outcome.status === 'completed' ? 'done' : 'failed', ready: true });
       setFailureAnalysis(null);
     } catch (reason) {
       setValidationError(reason instanceof Error ? reason.message : 'Generated test validation was rejected.');
+      onRunStateChange?.({ status: 'failed', ready: true });
     } finally {
       setIsValidating(false);
     }
@@ -764,6 +1082,7 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
     if (!window.confirm(`Apply one exact replacement to ${workspacePath}/${selectedFile}, then re-run ${testPath}?`)) return;
     setIsApplyingEdit(true);
     setValidationError('');
+    onRunStateChange?.({ status: 'running', ready: true });
     try {
       const { edit, validation: rerun } = await applyFileEditAndRevalidate(
         { workspace_path: workspacePath, file_path: selectedFile, expected_text: expectedEdit, replacement_text: replacementEdit, approved: true },
@@ -771,6 +1090,7 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
       );
       setEditResult(edit);
       setValidation(rerun);
+      onRunStateChange?.({ status: rerun.status === 'completed' ? 'done' : 'failed', ready: true });
       setFailureAnalysis(null);
       if (edit.status === 'applied') {
         setExpectedEdit('');
@@ -778,12 +1098,13 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
       }
     } catch (reason) {
       setValidationError(reason instanceof Error ? reason.message : 'Forge could not apply the edit and re-run the test.');
+      onRunStateChange?.({ status: 'failed', ready: true });
     } finally {
       setIsApplyingEdit(false);
     }
   }
 
-  return <div className="test-generation-message">
+  return <div className="test-generation-message" data-source-file={selectedFile}>
     {validationError && retryFailureAnalysis.current && <button type="button" className="copy-tests-button" onClick={() => retryFailureAnalysis.current?.()} disabled={isAnalyzingFailure}>Retry failure analysis</button>}
     <div className="analysis-chat-header"><span><Sparkles size={12} /> Generated tests</span><small>Review before running</small></div>
     <p className="analysis-chat-summary">{result.explanation}</p>
@@ -793,8 +1114,17 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
       <label>Backend workspace <input value={workspacePath} onChange={(event) => setWorkspacePath(event.target.value)} /></label>
       <label>Test path <input value={testPath} onChange={(event) => setTestPath(event.target.value)} /></label>
       <label><input type="checkbox" checked={withCoverage} onChange={(event) => setWithCoverage(event.target.checked)} /> Collect coverage</label>
-      <button type="button" className="copy-tests-button" onClick={validateTest} disabled={isValidating || !workspacePath.trim() || !testPath.trim()}>{isValidating ? 'Running…' : 'Run generated test'}</button>
-      {validation && <><pre>{`${validation.status} · exit ${validation.exit_code ?? 'n/a'} · ${validation.duration_ms} ms\nCounts: ${Object.entries(validation.test_summary || {}).map(([key, value]) => `${key}=${value}`).join(', ') || 'n/a'}\nFailures: ${validation.failure_details?.join(' | ') || 'none'}\n${validation.stdout}`}</pre>{validation.status !== 'completed' && <button type="button" className="copy-tests-button" onClick={analyzeFailure} disabled={isAnalyzingFailure}>{isAnalyzingFailure ? 'Analyzing failure…' : 'Explain failure'}</button>}{failureAnalysis && <div className="workflow-output"><p><span>[failure]</span> confidence={failureAnalysis.confidence} · {failureAnalysis.summary}</p><p><span>[causes]</span> {failureAnalysis.likely_causes.join(' · ')}</p>{failureAnalysis.next_steps.map((step, index) => <p key={`${step}-${index}`}><span>[next]</span> {step}</p>)}</div>}<details className="generated-test-runner"><summary>Apply exact file edit</summary><label>Expected text<textarea value={expectedEdit} onChange={(event) => setExpectedEdit(event.target.value)} /></label><label>Replacement text<textarea value={replacementEdit} onChange={(event) => setReplacementEdit(event.target.value)} /></label><button type="button" className="copy-tests-button" onClick={applyExactEdit} disabled={isApplyingEdit || !expectedEdit || !replacementEdit}>{isApplyingEdit ? 'Applying & re-running…' : 'Apply approved edit & re-run'}</button>{editResult && <p role="status"><span>[edit]</span> {editResult.status} · {editResult.message}</p>}</details></>}
+      <p role="status">Docker sandbox: {dockerReadiness?.ready ? `ready (${sandboxImage})` : dockerReadiness?.reason === 'sandbox_image_missing' ? `${sandboxImage} is missing. Build sandbox images first.` : dockerReadiness?.reason || readinessError || 'Checking…'} <button type="button" onClick={() => void refreshReadiness()}>Refresh</button></p>
+      <button type="button" className="copy-tests-button" onClick={validateTest} disabled={isValidating || !dockerReadiness?.ready || !workspacePath.trim() || !testPath.trim()}>{isValidating ? 'Running…' : 'Run generated test'}</button>
+      {validation && <div className="test-validation-result">
+        <p role="status"><strong>{validation.status}</strong> · exit {validation.exit_code ?? 'n/a'} · {validation.duration_ms} ms · {Object.entries(validation.test_summary || {}).map(([key, value]) => `${key} ${value}`).join(' · ') || 'No test counts reported'}</p>
+        {withCoverage && <p>Coverage: {coverageFromOutput(validation.stdout + '\n' + validation.stderr) || 'unavailable in runner output'}</p>}
+        {(validation.failure_details || []).length > 0 && <p>Failures: {validation.failure_details?.join(' · ')}</p>}
+        <details><summary>Runner output</summary><pre>{validation.stdout || 'No standard output.'}</pre>{validation.stderr && <pre>{validation.stderr}</pre>}</details>
+        {validation.status !== 'completed' && <button type="button" className="copy-tests-button" onClick={analyzeFailure} disabled={isAnalyzingFailure}>{isAnalyzingFailure ? 'Analyzing failure…' : 'Explain failure'}</button>}
+        {failureAnalysis && <div className="workflow-output"><p><span>[failure]</span> confidence={failureAnalysis.confidence} · {failureAnalysis.summary}</p><p><span>[causes]</span> {failureAnalysis.likely_causes.join(' · ')}</p>{failureAnalysis.next_steps.map((step, index) => <p key={`${step}-${index}`}><span>[next]</span> {step}</p>)}</div>}
+        <details className="generated-test-runner"><summary>Apply exact file edit</summary><label>Expected text<textarea value={expectedEdit} onChange={event => setExpectedEdit(event.target.value)} /></label><label>Replacement text<textarea value={replacementEdit} onChange={event => setReplacementEdit(event.target.value)} /></label><button type="button" className="copy-tests-button" onClick={applyExactEdit} disabled={isApplyingEdit || !expectedEdit || !replacementEdit}>{isApplyingEdit ? 'Applying & re-running…' : 'Apply approved edit & re-run'}</button>{editResult && <p role="status"><span>[edit]</span> {editResult.status} · {editResult.message}</p>}</details>
+      </div>}
       {validationError && <p className="chat-error" role="alert">{validationError}</p>}
     </div>
   </div>;

@@ -115,6 +115,7 @@ export type GitReviewResult = {
   git_available: boolean;
   git_status: string;
   warnings: string[];
+  changed_lines: Record<string, number[]>;
   review: AgentResponse | null;
 };
 
@@ -271,6 +272,27 @@ export type MetricsSummary = {
   };
   last_event_at: string | null;
 };
+
+export type AuditSummary = {
+  events: number;
+  by_operation: Record<string, number>;
+  by_status: Record<string, number>;
+  last_event_at: string | null;
+};
+
+export type TrajectoryEvent = {
+  timestamp: string;
+  trace_id: string | null;
+  stage: string;
+  status: string;
+  agent_id?: string;
+  tool_name?: string;
+  approved?: boolean;
+  duration_ms?: number;
+  error_code?: string;
+};
+
+export type TrajectoryResult = { events: TrajectoryEvent[]; window: string; limit: number };
 
 export type ToolCallRequest = {
   name: string;

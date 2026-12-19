@@ -19,8 +19,9 @@ from app.llm_client import LLMUnavailableError, analyze_failure, analyze_file, c
 from app.agent_service import run_agent
 from app.agents import AgentRequest, AgentResult, AgentTeamRequest, AgentTeamResult, agent_catalog, run_agent_team
 from app.agent_workflow import AgentWorkflowRequest, AgentWorkflowResponse, run_agent_workflow
-from app.git_ci import CIPlanRequest, CIPlanResult, GitInspectRequest, GitInspectResult, GitReviewRequest, GitReviewResult, build_ci_plan, build_git_review_context, inspect_git
-from app.remote_ci import RemoteCIRequest, RemoteCIResult, inspect_remote_ci
+from app.git_ci import CIPlanRequest, CIPlanResult, GitInspectRequest, GitInspectResult, GitReviewRequest, GitReviewResult, build_ci_plan, build_git_review_context, changed_lines_from_diff, inspect_git
+from app.remote_ci import CurrentCIRequest, CurrentCIResult, RemoteCIRequest, RemoteCIResult, inspect_current_ci, inspect_remote_ci
+from app.research_evidence import read_research_evidence
 from app.generated_tests import GeneratedTestRequest, GeneratedTestResult, run_generated_test
 from app.docker_sandbox import DockerSandboxRequest, docker_policy, docker_readiness, run_docker_sandbox_async
 from app.sandbox import SandboxRequest, SandboxResult, record_rejected_request, run_sandbox, sandbox_policy
@@ -49,6 +50,11 @@ from app.workspace_api import router as workspace_router
 
 app = FastAPI(title="Forge Local API", version="0.1.0")
 app.include_router(workspace_router)
+
+
+@app.get('/api/research/evidence/{slug}')
+def research_evidence(slug: str):
+    return read_research_evidence(slug)
 request_logger = logging.getLogger("forge.request")
 app.add_exception_handler(SafeAPIError, handle_safe_error)
 app.add_exception_handler(HTTPException, handle_http_error)
@@ -177,8 +183,8 @@ async def get_docker_sandbox_policy() -> dict[str, object]:
 
 
 @app.get("/api/sandbox/docker/readiness")
-async def get_docker_sandbox_readiness() -> dict[str, object]:
-    return await asyncio.to_thread(docker_readiness)
+async def get_docker_sandbox_readiness(image: str | None = None) -> dict[str, object]:
+    return await asyncio.to_thread(docker_readiness, image)
 
 
 @app.post("/api/sandbox/docker/run", response_model=SandboxResult)
@@ -218,6 +224,14 @@ async def remote_ci_status(request: RemoteCIRequest) -> RemoteCIResult:
     return await inspect_remote_ci(request)
 
 
+@app.post('/api/ci/current', response_model=CurrentCIResult)
+async def current_ci_status(request: CurrentCIRequest) -> CurrentCIResult:
+    try:
+        return await inspect_current_ci(request)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+
+
 @app.post("/api/git/review", response_model=GitReviewResult)
 async def review_git_workspace(request: GitReviewRequest) -> GitReviewResult:
     try:
@@ -250,6 +264,7 @@ async def review_git_workspace(request: GitReviewRequest) -> GitReviewResult:
             git_available=True,
             git_status=context.status,
             warnings=context.warnings,
+            changed_lines=changed_lines_from_diff(context.diff),
             review=review,
         )
     except LLMUnavailableError as error:
