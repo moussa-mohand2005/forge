@@ -18,18 +18,26 @@ MAX_DUPLICATION_WINDOWS = 100_000
 MAX_REPORTED_GROUPS = 100
 
 
-def _typescript_metrics(sources: dict[str, str]) -> dict:
+def _typescript_metrics(sources: dict[str, str], *, generated_test: bool = False) -> dict:
     if not sources:
         return {"version": None, "files": {}}
     script = Path(__file__).with_name("typescript_quality.cjs")
     try:
-        result = subprocess.run(["node", str(script)], input=json.dumps(sources), text=True,
+        command = ["node", str(script)]
+        if generated_test:
+            command.append("--generated-test")
+        result = subprocess.run(command, input=json.dumps(sources), text=True,
                                 encoding="utf-8", capture_output=True, timeout=30)
         if result.returncode != 0:
             return {"version": None, "files": {}, "error": "Node/TypeScript compiler unavailable or failed"}
         return json.loads(result.stdout)
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return {"version": None, "files": {}, "error": "Node/TypeScript metrics unavailable or timed out"}
+
+
+def check_generated_typescript(path: str, source: str) -> dict | None:
+    """Check syntax and normalize the selected source import for a sibling test."""
+    return _typescript_metrics({path: source}, generated_test=True).get("files", {}).get(path)
 
 
 def _tool_version(name: str) -> dict:

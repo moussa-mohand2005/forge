@@ -175,6 +175,32 @@ def test_python_coverage_selects_only_the_generated_file(tmp_path, monkeypatch):
         config._ensure_unconfigure()
 
 
+def test_typescript_generation_retries_unterminated_test_code(monkeypatch):
+    import asyncio
+    import json
+    from app import llm_client
+    from app.schemas import TestGenerationRequest
+
+    invalid = "import { it } from 'vitest';\nit('unfinished"
+    valid = "import { expect, it } from 'vitest';\nimport { add } from '../src/subject';\nit('adds', () => expect(add(1, 2)).toBe(3));"
+    responses = iter((invalid, valid))
+    prompts = []
+
+    async def completion(client, base, payload, model):
+        prompts.append(payload["messages"][-1]["content"])
+        content = json.dumps({"test_code": next(responses), "explanation": "Checks addition."})
+        return {"choices": [{"message": {"content": content}, "finish_reason": "stop"}]}
+
+    monkeypatch.setattr(llm_client, "generate_completion", completion)
+    request = TestGenerationRequest(file_path="src/subject.ts", file_content="export const add = (a: number, b: number) => a + b;")
+
+    result = asyncio.run(llm_client.generate_tests(request))
+
+    assert result["test_code"] == valid.replace("'../src/subject'", '"./subject"')
+    assert len(prompts) == 2
+    assert "Unterminated string literal" in prompts[1]
+
+
 def test_generated_parent_cannot_be_replaced_during_create(tmp_path, monkeypatch):
     import asyncio, os, pytest
     if os.name != 'nt': pytest.skip('Windows junction race regression')

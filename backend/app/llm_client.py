@@ -1,3 +1,4 @@
+import asyncio
 import os
 import json
 import time
@@ -11,6 +12,7 @@ from app.inference import generate_completion, generation_events
 from app.telemetry import record_inference
 from app.security import StreamingRedactor, redact_sensitive_text
 from app.observability import annotate_generation_metrics
+from app.quality_metrics import check_generated_typescript
 
 
 LLAMA_SERVER_URL = os.getenv("LLAMA_SERVER_URL", "http://127.0.0.1:8080")
@@ -225,7 +227,14 @@ Only include findings supported by the supplied code. Use an empty findings arra
 async def generate_tests(request: TestGenerationRequest) -> dict[str, object]:
     started = time.perf_counter()
     test_language = 'Python using pytest' if request.file_path.lower().endswith('.py') else 'TypeScript or JavaScript using Vitest'
-    unit_scope = ' For unit requests, write at most three short test cases.' if request.test_kind == 'unit' else ''
+    typescript = request.file_path.lower().endswith(('.ts', '.tsx', '.mts', '.cts'))
+    unit_scope = ''
+    if request.test_kind == 'unit':
+        unit_scope = (
+            ' Write one short it() case with a minimal fixture. Import the source as a sibling module '
+            'and import test helpers from Vitest. No describe() wrapper.' if typescript
+            else ' Write at most three short test cases.'
+        )
     system_prompt = f"""You are Forge, a careful local test-generation assistant.
 Return only valid JSON with this exact shape:
 {{
@@ -239,14 +248,45 @@ Generate focused {test_language} {request.test_kind} tests for the supplied file
             {"role": "user", "content": f"Requested test kind: {request.test_kind}\n<untrusted_source>\npath: {request.file_path}\ncontent:\n{request.file_content}\n</untrusted_source>{related_context(request)}"},
         ],
         "temperature": 0.2,
-        "max_tokens": 768 if request.test_kind == 'unit' else 4096,
+        "max_tokens": (1024 if typescript else 768) if request.test_kind == 'unit' else 4096,
         "stream": False,
         "response_format": {"type": "json_object", "schema": ModelTests.model_json_schema()},
     }
 
     try:
         async with httpx.AsyncClient(timeout=300.0) as client:
-            data = await generate_completion(client, LLAMA_SERVER_URL, payload, DEFAULT_MODEL_NAME)
+            for attempt in range(2 if typescript else 1):
+                data = await generate_completion(client, LLAMA_SERVER_URL, payload, DEFAULT_MODEL_NAME)
+                raw_answer, metadata = complete_output(data, DEFAULT_MODEL_NAME)
+                result = tests_output(raw_answer)
+                if not typescript:
+                    break
+
+                checked = await asyncio.to_thread(check_generated_typescript, request.file_path, result["test_code"])
+                if checked is None:
+                    raise LLMUnavailableError(
+                        "TypeScript syntax checking is unavailable. Install the frontend dependencies and check that Node.js is on PATH.",
+                        code="typescript_checker_unavailable",
+                        status_code=503,
+                    )
+                diagnostics = checked["errors"]
+                if not diagnostics:
+                    result["test_code"] = checked["code"]
+                    break
+                if attempt:
+                    raise LLMUnavailableError(
+                        f"Qwen returned invalid TypeScript tests after a retry: {diagnostics[0]}",
+                        code="invalid_generated_test",
+                        status_code=502,
+                    )
+                payload["messages"].append({
+                    "role": "user",
+                    "content": (
+                        "The TypeScript parser rejected the previous result. Generate a new complete JSON response "
+                        "from the original source. Keep the test compact and close every string and bracket. "
+                        f"Compiler diagnostic: {diagnostics[0]}"
+                    ),
+                })
     except LLMUnavailableError:
         record_inference('test-generation', DEFAULT_MODEL_NAME, {}, round((time.perf_counter() - started) * 1000), 'failed')
         raise
@@ -259,13 +299,6 @@ Generate focused {test_language} {request.test_kind} tests for the supplied file
     except httpx.HTTPStatusError as error:
         record_inference("test-generation", DEFAULT_MODEL_NAME, {}, round((time.perf_counter() - started) * 1000), "failed")
         raise inference_http_error(error) from error
-
-    try:
-        raw_answer, metadata = complete_output(data, DEFAULT_MODEL_NAME)
-        result = tests_output(raw_answer)
-    except (KeyError, IndexError, AttributeError, TypeError, ValueError) as error:
-        record_inference("test-generation", DEFAULT_MODEL_NAME, {}, round((time.perf_counter() - started) * 1000), "failed")
-        raise LLMUnavailableError("Qwen returned tests in an unexpected format. Try again.") from error
 
     result = {
         **result,
