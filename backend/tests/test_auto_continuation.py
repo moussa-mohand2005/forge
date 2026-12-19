@@ -67,8 +67,11 @@ def test_json_test_code_is_joined_before_validation(monkeypatch):
     ])
     response = TestClient(app).post('/api/tests/generate', json={'file_path': 'src/add.ts', 'file_content': 'export const add = (a,b) => a+b;'})
     assert response.status_code == 200
-    assert response.json()['test_code'] == 'it("adds", () => expect(1 + 2).toBe(3));'
-    assert calls[0]['max_tokens'] == 4096
+    assert response.json()['test_code'] == (
+        "import { expect, it } from 'vitest';\n"
+        'it("adds", () => expect(1 + 2).toBe(3));'
+    )
+    assert calls[0]['max_tokens'] == 1024
     assert len(calls) == 2
 
 
