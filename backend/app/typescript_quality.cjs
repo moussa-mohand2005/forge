@@ -3,6 +3,27 @@ const fs = require('node:fs');
 const ts = require('../../frontend/node_modules/typescript');
 const sources = JSON.parse(fs.readFileSync(0, 'utf8'));
 const results = {};
+
+function missingVitestImports(sourceFile) {
+  const options = { noLib: true, noResolve: true };
+  const host = ts.createCompilerHost(options);
+  host.getSourceFile = name => name === sourceFile.fileName ? sourceFile : undefined;
+  const checker = ts.createProgram([sourceFile.fileName], options, host).getTypeChecker();
+  const helpers = new Set(['afterAll', 'afterEach', 'beforeAll', 'beforeEach', 'describe', 'expect', 'it', 'suite', 'test', 'vi']);
+  const missing = new Set();
+  function visit(node) {
+    const parent = node.parent;
+    if (ts.isIdentifier(node) && helpers.has(node.text) && parent &&
+        (ts.isCallExpression(parent) || ts.isPropertyAccessExpression(parent)) &&
+        parent.expression === node && !checker.getSymbolAtLocation(node)) {
+      missing.add(node.text);
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sourceFile);
+  return [...missing].sort();
+}
+
 for (const [path, text] of Object.entries(sources)) {
   const extension = path.toLowerCase().split('.').pop();
   const kind = ({tsx: ts.ScriptKind.TSX, jsx: ts.ScriptKind.JSX, js: ts.ScriptKind.JS, mjs: ts.ScriptKind.JS, cjs: ts.ScriptKind.JS})[extension] || ts.ScriptKind.TS;
@@ -28,6 +49,8 @@ for (const [path, text] of Object.entries(sources)) {
         code = code.slice(0, specifier.getStart(sf)) + JSON.stringify(sibling) + code.slice(specifier.end);
       }
     }
+    const missing = missingVitestImports(sf);
+    if (missing.length) code = `import { ${missing.join(', ')} } from 'vitest';\n${code}`;
     results[path] = {code, errors: []};
     continue;
   }
