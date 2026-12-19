@@ -12,7 +12,7 @@ import { ProposalDiff } from './components/ProposalDiff';
 import type { ConnectorCall } from './types';
 import { useConversationState } from './components/useConversationState';
 import type { FileContent } from './services/workspaceApi';
-import { ArrowUp, ChevronDown, ChevronRight, Code2, Copy, Cpu, GitBranch, History, PanelBottom, Paperclip, Plus, ShieldCheck, SlidersHorizontal, Sparkles, Square, Terminal, X } from 'lucide-react';
+import { ArrowUp, ChevronDown, ChevronRight, Code2, Copy, PanelBottom, PanelRight, Paperclip, Plus, ShieldCheck, SlidersHorizontal, Sparkles, Square, X } from 'lucide-react';
 
 import { analyzeFile, analyzeTestFailure, applyFileEditAndRevalidate, auditSecurity, callTool, createDeployPlan, ForgeApiError, generateTests, getAuditSummary, getDockerReadiness, getMetricsSummary, getModelStatus, getProjectManifest, getProjectReport, getTrajectories, inspectGit, inspectWorkflow, reviewGit, runAgentTeam, runAgentWorkflow, scanQuality, selectProjectContext, validateGeneratedTest } from './services/forgeApi';
 import { coverageFromOutput, generatedTestDefaults, generatedTestRunner } from './utils/generatedTest';
@@ -115,6 +115,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
   }, [pendingNavigation, selectedFile, editorReady, code]);
   const [bottomTab, setBottomTab] = useState('Output');
   const [panelOpen, setPanelOpen] = useState(true);
+  const [assistantOpen, setAssistantOpen] = useState(true);
   const [question, setQuestion] = useConversationState(conversationId, '');
   const [includeFile, setIncludeFile] = useConversationState(conversationId, false);
   const [messages, setMessages] = useConversationState<Message[]>(conversationId, []);
@@ -611,25 +612,22 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     },
   ];
 
-  return <div className={`ide-workbench ${activeDiff ? 'diff-open' : ''}`} style={{ '--assistant-width': `${assistantWidth}px`, '--terminal-height': `${terminalHeight}px` } as CSSProperties}>
+  return <div className={`ide-workbench ${activeDiff ? 'diff-open' : ''} ${assistantOpen ? '' : 'assistant-collapsed'}`} style={{ '--assistant-width': `${assistantWidth}px`, '--terminal-height': `${terminalHeight}px` } as CSSProperties}>
     <div className="code-column">
       <WorkflowBar steps={workflowSteps} testKind={testKind} onTestKindChange={setTestKind} />
-      <div className="code-tabs">
+      <div className="editor-tab-strip">
+      <div className="code-tabs" aria-label="Open files">
         {tabs.map((path) => <div className={`code-tab ${selectedFile === path && !activeDiff ? 'active' : ''}`} key={path} title={path}><button onClick={() => { setActiveDiff(null); openFile(path); }} aria-current={selectedFile === path && !activeDiff ? 'page' : undefined}><span className="file-type">{path.split('.').pop()?.slice(0, 5) || 'file'}</span><span className="tab-filename">{path.split('/').pop()}</span>{selectedFile === path && saveStatus !== 'Saved' && <span className="tab-dirty" aria-label={saveStatus}>●</span>}</button><button className="tab-close" aria-label={`Close ${path}`} onClick={() => onCloseFile(path)}><X size={13} /></button></div>)}
         {activeDiff && <div className="code-tab active" title="Proposal diff"><button aria-current="page" onClick={() => {}}>Diff: {activeDiff.changes[0]?.path || 'proposal'}</button><button className="tab-close" aria-label="Close proposal diff" onClick={() => setActiveDiff(null)}><X size={13} /></button></div>}
-        <button className="panel-toggle" aria-label="Toggle bottom panel" onClick={() => setPanelOpen((open) => !open)}><PanelBottom size={16} /></button>
-        <button className="panel-toggle" aria-label="Run security audit" onClick={runSecurityAudit} disabled={isAuditingSecurity}><ShieldCheck size={16} /></button>
-        <button className="panel-toggle" aria-label="Create deployment plan" onClick={runDeployPlan} disabled={isLoadingDeployPlan}><Terminal size={16} /></button>
-        <button className="panel-toggle" aria-label="Check model status" onClick={refreshModelStatus} disabled={isLoadingModelStatus}><Cpu size={16} /></button>
-        <button className="panel-toggle" aria-label="Inspect project manifest" onClick={inspectManifest} disabled={isLoadingManifest}><Code2 size={16} /></button>
-        <button className="panel-toggle" aria-label="Review Git diff" onClick={runGitReview} disabled={isReviewingGit}><ShieldCheck size={16} /></button>
-        <button className="panel-toggle" title="Inspect Git status" aria-label="Inspect Git status" onClick={() => void runGitInspect('status')} disabled={isInspectingGit}><GitBranch size={16} /></button>
-        <button className="panel-toggle" title="Inspect Git diff" aria-label="Inspect Git diff" onClick={() => void runGitInspect('diff')} disabled={isInspectingGit}><Code2 size={16} /></button>
-        <button className="panel-toggle" title="Inspect Git history" aria-label="Inspect Git history" onClick={() => void runGitInspect('log')} disabled={isInspectingGit}><History size={16} /></button>
+      </div>
+      <div className="editor-layout-controls" aria-label="Editor layout">
+        <button type="button" aria-label="Toggle bottom panel" aria-controls="forge-bottom-panel" aria-pressed={panelOpen} title="Toggle bottom panel" onClick={() => setPanelOpen(open => !open)}><PanelBottom size={16} /></button>
+        <button type="button" aria-label="Toggle Forge assistant" aria-controls="forge-assistant-panel" aria-pressed={assistantOpen} title="Toggle Forge assistant" onClick={() => setAssistantOpen(open => !open)}><PanelRight size={16} /></button>
+      </div>
       </div>
       <div className="code-breadcrumbs">{activeDiff ? <span>PROPOSAL <ChevronRight size={12} /> {activeDiff.changes.map(change => change.path).join(', ')}</span> : selectedFile.split('/').map((segment, index) => <span key={`${segment}-${index}`}>{index > 0 && <ChevronRight size={12} />} {segment}</span>)}<span className="file-save-status" role="status">{!activeDiff && selectedFile ? (fileError ? 'Unavailable' : editorReady ? (previewFile?.editable === false ? 'Preview' : saveStatus) : 'Loading…') : ''}</span>{saveStatus === 'Save failed' && <button className="file-save-retry" onClick={onSave}>Retry save</button>}</div>
       <div className="source-container editable-source">{activeDiff ? <CentralProposalPreview projectId={projectId} proposal={activeDiff} onClose={() => setActiveDiff(null)} /> : fileError ? <div className="file-editor-empty" role="alert"><p>{fileError}</p><button className="file-save-retry" onClick={onRetryFile}>Retry opening file</button></div> : previewFile?.editable === false ? <FilePreview key={`${projectId}:${previewFile.path}:${previewFile.version}`} file={previewFile} projectId={projectId} /> : <FileEditor path={selectedFile} value={code} ready={editorReady} onChange={onCodeChange} onSave={onSave} />}</div>
-      <section className="bottom-panel" hidden={!panelOpen}>
+      <section className="bottom-panel" id="forge-bottom-panel" hidden={!panelOpen}>
         <PanelResizeHandle edge="bottom" size={terminalHeight} onResize={setTerminalHeight} />
         <div className="bottom-tabs">
           {['Output', 'Quality', 'Security', 'Git & CI', 'Monitoring', 'Terminal'].map(tab =>
@@ -688,7 +686,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
         <IntegratedTerminal projectId={projectId} visible={panelOpen && bottomTab === 'Terminal'} />
       </section>
     </div>
-    <aside className="copilot-panel">
+    <aside className="copilot-panel" id="forge-assistant-panel" hidden={!assistantOpen}>
       <PanelResizeHandle edge="right" size={assistantWidth} onResize={setAssistantWidth} />
       <div className="copilot-heading">
         <span className="assistant-brand"><Sparkles size={17} /><strong>Forge</strong></span>

@@ -8,6 +8,7 @@ import './workspace.css';
 import './panels.css';
 import './chat.css';
 import './editor.css';
+import './workbench-theme.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
