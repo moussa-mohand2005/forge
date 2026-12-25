@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 from threading import Lock
+from time import perf_counter
 from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks
@@ -10,7 +11,7 @@ from pydantic import BaseModel, Field
 from app.database import database
 from app.errors import SafeAPIError
 from app.rag_embeddings import MODEL_ID
-from app.rag_service import Scope, lookup
+from app.rag_service import Scope, lookup, record_retrieval
 from app.workspace_files import root_path
 
 router = APIRouter(prefix="/projects/{project_id}/knowledge")
@@ -117,7 +118,15 @@ def clear(project_id: UUID):
 
 @router.post("/search")
 def search(project_id: UUID, query: Query):
-    return lookup(project_id, query, query.question)
+    started = perf_counter()
+    report = lookup(project_id, query, query.question)
+    record_retrieval(
+        started,
+        report["mode"],
+        report["results"],
+        failed=all(e["status"] == "failed" for e in report["engines"].values()),
+    )
+    return report
 
 
 @router.post("/reference")

@@ -19,7 +19,7 @@ from starlette.requests import HTTPConnection
 
 from app.database import database
 from app.rag_api import router as knowledge_router
-from app.rag_service import Scope, prepare as prepare_retrieval
+from app.rag_service import Scope, can_replay, prepare as prepare_retrieval
 from app.terminal import serve_terminal
 from app.proposal_edits import apply_approved_changes
 from app.audit import record_audit_event, audited_mutation
@@ -551,6 +551,11 @@ async def prepare_saved_chat(conversation_id: UUID, body: SavedChat):
             return db.execute('SELECT * FROM forge.messages WHERE id=%s AND conversation_id=%s', (answer_id, conversation_id)).fetchone()
     cached = await asyncio.to_thread(existing)
     if cached:
+        metadata = (cached.get('payload') or {}).get('retrieval')
+        if metadata is not None:
+            root = await asyncio.to_thread(conversation_root, conversation_id)
+            if not await asyncio.to_thread(can_replay, root, body.rag, metadata):
+                raise SafeAPIError(409, 'stale_retrieval', 'Sources changed. Ask again with a new request.')
         return cached, None
     await asyncio.to_thread(append_message, conversation_id,
                             MessageInput(id=body.request_id, role='user', content=body.message))
@@ -558,6 +563,10 @@ async def prepare_saved_chat(conversation_id: UUID, body: SavedChat):
     history = []
     length = 0
     for row in reversed(page['messages']):
+        # Old evidence can be stale or revoked. Never feed a retrieved answer back
+        # into the action router or another scope as trusted chat history.
+        if row['role'] == 'assistant' and (row.get('payload') or {}).get('retrieval'):
+            continue
         if row['id'] == body.request_id:
             continue
         if len(history) >= 4 or length + len(row['content']) > 2000:

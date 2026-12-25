@@ -42,7 +42,7 @@ def trace_event(stage, status, *, duration_ms=None, agent_id=None, tool_name=Non
     event = {'timestamp': datetime.now(timezone.utc).isoformat(), 'trace_id': current_trace_id(),
              'span_id': span_id or _span.get(), 'parent_span_id': parent_span_id,
              'stage': stage if stage in {'request', 'workflow.agent', 'routing', 'agent.inference', 'tool',
-                 'approval', 'inference', 'generation.round', 'diagnostic', 'training'} else 'operation',
+                 'approval', 'retrieval', 'inference', 'generation.round', 'diagnostic', 'training'} else 'operation',
              'status': status if status in {'started', 'completed', 'failed', 'denied', 'cancelled', 'not_required'} else 'failed'}
     if duration_ms is not None and isinstance(duration_ms, (int, float)) and math.isfinite(duration_ms):
         event['duration_ms'] = max(0, round(duration_ms, 3))
@@ -57,6 +57,17 @@ def trace_event(stage, status, *, duration_ms=None, agent_id=None, tool_name=Non
                    'budget_ms', 'request_ms', 'tokens_per_second', 'manifest_id', 'prompt_sha256', 'status_code'}
         event['details'] = {k: v for k, v in details.items() if k in allowed and (
             (type(v) in (int, float) and math.isfinite(v)) or (k.endswith(('sha256', '_id')) and isinstance(v, str) and re.fullmatch(r'[a-f0-9]{32,64}', v)))}
+        if stage == 'retrieval':
+            mode = details.get('mode')
+            if mode in ('none', 'bm25', 'graph', 'vector', 'bm25+graph', 'bm25+vector',
+                        'graph+vector', 'bm25+graph+vector'):
+                event['details']['mode'] = mode
+            ids = details.get('chunk_ids')
+            if isinstance(ids, list):
+                event['details']['chunk_ids'] = [i for i in ids if type(i) is int and 0 < i < 2**63][:300]
+            reserve = details.get('answer_reserve')
+            if type(reserve) is int and 0 < reserve <= 8192:
+                event['details']['answer_reserve'] = reserve
     if not event['trace_id']: return
     try:
         directory = sandbox.PROJECT_ROOT / 'backend/runtime/telemetry'

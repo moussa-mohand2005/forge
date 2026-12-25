@@ -320,6 +320,9 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
       });
       onMessagesChanged();
     } catch (reason) {
+      if (reason instanceof Error && 'code' in reason && reason.code === 'stale_retrieval') {
+        pendingRequest.current = null;
+      }
       setError(agentErrorMessage(reason));
       setQuestion(current => current || message);
     } finally {
