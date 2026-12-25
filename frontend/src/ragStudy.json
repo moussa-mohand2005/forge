@@ -1,0 +1,260 @@
+{
+  "revision": "e7228cd43519881e0c131ace3ea1f5242a7349c1",
+  "rows": [
+    {
+      "mode": "none",
+      "label": "No retrieval",
+      "empty": 8,
+      "ms": 0.0,
+      "tokens": 0,
+      "r5": 0.0,
+      "r10": 0.0,
+      "packed": 0.0,
+      "p5": 0.0,
+      "mrr": 0,
+      "qa": {
+        "correct": 2,
+        "abstained": 3,
+        "wrongClaim": 1,
+        "citations": 2,
+        "valid": 0,
+        "grounded": 0,
+        "negativeAbstained": true
+      }
+    },
+    {
+      "mode": "selector",
+      "label": "Context selector",
+      "empty": 0,
+      "ms": 54.64,
+      "tokens": 191.3,
+      "r5": 0.02439024,
+      "r10": 0.10365854,
+      "packed": 0.0,
+      "p5": 0.00487805,
+      "mrr": 0.01716996,
+      "qa": {
+        "correct": 1,
+        "abstained": 5,
+        "wrongClaim": 0,
+        "citations": 0,
+        "valid": 0,
+        "grounded": 0,
+        "negativeAbstained": true
+      }
+    },
+    {
+      "mode": "bm25",
+      "label": "BM25",
+      "empty": 3,
+      "ms": 126.94,
+      "tokens": 232.5,
+      "r5": 0.62804878,
+      "r10": 0.70528455,
+      "packed": 0.54878049,
+      "p5": 0.14634146,
+      "mrr": 0.55497484,
+      "qa": {
+        "correct": 5,
+        "abstained": 1,
+        "wrongClaim": 0,
+        "citations": 4,
+        "valid": 4,
+        "grounded": 4,
+        "negativeAbstained": true
+      }
+    },
+    {
+      "mode": "vector",
+      "label": "Vector",
+      "empty": 6,
+      "ms": 24.25,
+      "tokens": 169.9,
+      "r5": 0.58943089,
+      "r10": 0.63821138,
+      "packed": 0.45731707,
+      "p5": 0.14146341,
+      "mrr": 0.45603949,
+      "qa": {
+        "correct": 4,
+        "abstained": 1,
+        "wrongClaim": 1,
+        "citations": 4,
+        "valid": 3,
+        "grounded": 2,
+        "negativeAbstained": true
+      }
+    },
+    {
+      "mode": "graph",
+      "label": "Graph",
+      "empty": 0,
+      "ms": 272.5,
+      "tokens": 242.6,
+      "r5": 0.26626016,
+      "r10": 0.35772358,
+      "packed": 0.24390244,
+      "p5": 0.06585366,
+      "mrr": 0.27799071,
+      "qa": {
+        "correct": 2,
+        "abstained": 4,
+        "wrongClaim": 0,
+        "citations": 1,
+        "valid": 1,
+        "grounded": 1,
+        "negativeAbstained": true
+      }
+    },
+    {
+      "mode": "pair",
+      "label": "Vector + BM25",
+      "empty": 3,
+      "ms": 152.5,
+      "tokens": 217.9,
+      "r5": 0.65650407,
+      "r10": 0.7601626,
+      "packed": 0.59552846,
+      "p5": 0.15853659,
+      "mrr": 0.58510937,
+      "qa": {
+        "correct": 5,
+        "abstained": 1,
+        "wrongClaim": 0,
+        "citations": 4,
+        "valid": 4,
+        "grounded": 4,
+        "negativeAbstained": true
+      }
+    },
+    {
+      "mode": "triple",
+      "label": "All three (RRF)",
+      "empty": 0,
+      "ms": 433.78,
+      "tokens": 236.4,
+      "r5": 0.67479675,
+      "r10": 0.76626016,
+      "packed": 0.53455285,
+      "p5": 0.16097561,
+      "mrr": 0.57657278,
+      "qa": {
+        "correct": 5,
+        "abstained": 1,
+        "wrongClaim": 0,
+        "citations": 4,
+        "valid": 2,
+        "grounded": 2,
+        "negativeAbstained": true
+      }
+    }
+  ],
+  "tests": [
+    {
+      "mode": "none",
+      "scale": 0,
+      "passed": 0,
+      "invalid": 0
+    },
+    {
+      "mode": "none",
+      "scale": 1,
+      "passed": 0,
+      "invalid": 0
+    },
+    {
+      "mode": "triple",
+      "scale": 0,
+      "passed": 0,
+      "invalid": 0
+    },
+    {
+      "mode": "triple",
+      "scale": 1,
+      "passed": 0,
+      "invalid": 0
+    }
+  ],
+  "delta": {
+    "r5": [
+      1.83,
+      -4.27,
+      8.54
+    ],
+    "packed": [
+      -6.1,
+      -14.63,
+      1.83
+    ]
+  },
+  "breakdown": {
+    "name": {
+      "n": 32,
+      "r5": {
+        "none": 0.0,
+        "selector": 0.0,
+        "bm25": 0.9375,
+        "vector": 0.84375,
+        "graph": 0.5,
+        "pair": 0.90625,
+        "triple": 1.0
+      }
+    },
+    "meaning": {
+      "n": 31,
+      "r5": {
+        "none": 0.0,
+        "selector": 0.06451613,
+        "bm25": 0.38709677,
+        "vector": 0.35483871,
+        "graph": 0.03225806,
+        "pair": 0.41935484,
+        "triple": 0.38709677
+      }
+    },
+    "link": {
+      "n": 19,
+      "r5": {
+        "none": 0.0,
+        "selector": 0.0,
+        "bm25": 0.5,
+        "vector": 0.54385965,
+        "graph": 0.25438596,
+        "pair": 0.62280702,
+        "triple": 0.59649123
+      }
+    },
+    "outsideOpenFile": {
+      "n": 60,
+      "r5": {
+        "none": 0.0,
+        "selector": 0.03333333,
+        "bm25": 0.65833333,
+        "vector": 0.63333333,
+        "graph": 0.25833333,
+        "pair": 0.68333333,
+        "triple": 0.70833333
+      }
+    }
+  },
+  "peakMiB": {
+    "selector": 81.5,
+    "triple": 206.1
+  },
+  "indexes": [
+    {
+      "name": "sample",
+      "chunks": 61,
+      "build_ms": 6448.354,
+      "update_ms": 190.364,
+      "row_bytes": 129837
+    },
+    {
+      "name": "forge",
+      "chunks": 286,
+      "build_ms": 28781.51,
+      "update_ms": 217.684,
+      "row_bytes": 625232
+    }
+  ]
+}

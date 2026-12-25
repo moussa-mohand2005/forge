@@ -1,3 +1,57 @@
+import study from '../ragStudy.json';
+
+const percent = (n: number) => (100 * n).toFixed(1) + '%';
+
+function RetrievalStudy() {
+  const [gap, low, high] = study.delta.r5;
+  return <article className="research-card retrieval-study">
+    <div className="research-card-head">
+      <h2>Repository retrieval · Seven methods</h2>
+      <span>Forge + sample app · {study.revision.slice(0, 8)} · 10 development questions excluded</span>
+    </div>
+    <div className="retrieval-scroll" tabIndex={0} role="region" aria-label="Retrieval comparison">
+      <table>
+        <caption>82 answerable questions · 8 without evidence · 320 context tokens</caption>
+        <thead><tr>{['Method', 'Recall@5', 'Recall@10', 'P@5', 'MRR@10', 'Packed recall', 'Empty / 8', 'Median ms', 'Avg tokens']
+          .map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+        <tbody>{study.rows.map(r => <tr key={r.mode}>
+          <th scope="row">{r.label}</th>
+          <td><span className="recall-bar" style={{backgroundSize: percent(r.r5) + ' 2px'}}>{percent(r.r5)}</span></td>
+          <td>{percent(r.r10)}</td><td>{percent(r.p5)}</td><td>{r.mrr.toFixed(3)}</td>
+          <td>{percent(r.packed)}</td><td>{r.empty}</td><td>{r.ms.toFixed(1)}</td><td>{r.tokens}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>Packed recall measures how much reference evidence fit in the prompt. Empty counts searches that returned
+      nothing for questions without evidence. The three-engine Recall@5 difference versus two engines was {gap} percentage
+      points (paired 95% bootstrap interval {low} to {high}).</p>
+    <details>
+      <summary>Qwen answers, Docker tests and resource costs</summary>
+      <div className="retrieval-scroll" tabIndex={0} role="region" aria-label="Answer comparison">
+        <table>
+          <caption>Qwen 2.5 Coder 7B · LoRA off · 4 factual questions and 1 missing answer per method</caption>
+          <thead><tr>{['Method', 'Correct / 5', 'Valid citations', 'Grounded / 4', 'Wrong claims', 'Abstained on missing']
+            .map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+          <tbody>{study.rows.map(({mode, label, qa}) => <tr key={mode}>
+            <th scope="row">{label}</th><td>{qa.correct}</td>
+            <td>{qa.citations ? qa.valid + ' / ' + qa.citations : '—'}</td>
+            <td>{qa.grounded}</td><td>{qa.wrongClaim}</td><td>{qa.negativeAbstained ? 'Yes' : 'No'}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <p>Docker assertions passed · {study.tests.map(t =>
+        (t.mode === 'none' ? 'No retrieval' : 'All three') + ' / LoRA ' + (t.scale ? 'on' : 'off') + ' ' + t.passed + '/2'
+      ).join(' · ')}</p>
+      <p>Cold Python peak for one Forge query including setup · Selector {study.peakMiB.selector} MiB · All three {study.peakMiB.triple} MiB</p>
+      {study.indexes.map(i => <p key={i.name}>{i.name} · {i.chunks} chunks · {(i.row_bytes / 1024).toFixed(1)} KiB in rows ·
+        {' '}{(i.build_ms / 1000).toFixed(2)} s build · {Math.round(i.update_ms)} ms single edit</p>)}
+    </details>
+    <p className="research-limit">Two small code snapshots on one CPU. The selector excludes the open file.
+      Only five questions per method reached Qwen. These probes cannot establish an overall winner.</p>
+    <a href="http://127.0.0.1:8000/api/research/evidence/rag-study" target="_blank" rel="noreferrer">Open retrieval study ↗</a>
+  </article>;
+}
+
 type Result = {
   title: string;
   sample: string;
@@ -43,6 +97,7 @@ const results: Result[] = [
 export function ResearchResults() {
   return <section className="research-results" aria-label="Research Results">
     <header><span>FORGE STUDY</span><h1>Research Results</h1><p>Measured results and limitations from the project experiments. Each card opens its source report.</p></header>
+    <RetrievalStudy />
     <div className="research-grid">{results.map(result => <article className="research-card" key={result.title}>
       <div className="research-card-head"><h2>{result.title}</h2><span>{result.sample}</span></div>
       <div className="research-measures">{result.measures.map(([metric, first, second]) => <div key={metric}><span>{metric}</span><strong>{first}</strong><strong>{second}</strong></div>)}</div>
