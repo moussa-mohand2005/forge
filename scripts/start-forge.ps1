@@ -10,7 +10,8 @@ param(
     [ValidateRange(512, 32768)]
     [int]$ContextSize = 8192,
     [ValidateRange(1, 64)]
-    [int]$Threads = 8
+    [int]$Threads = 8,
+    [switch]$LowMemory
 )
 
 $ErrorActionPreference = 'Stop'
@@ -121,6 +122,9 @@ function Start-ForgeService {
 }
 
 $llamaArguments = @('-m', $ModelPath, '-c', $ContextSize, '-t', $Threads, '--host', '127.0.0.1', '--port', '8080')
+if ($LowMemory) {
+    $llamaArguments += @('--no-repack', '--cache-ram', '0', '--parallel', '1')
+}
 if ($LoraPath) {
     $llamaArguments += @('--lora', $LoraPath, '--lora-init-without-apply')
 }

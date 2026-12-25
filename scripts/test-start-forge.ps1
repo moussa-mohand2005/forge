@@ -19,6 +19,11 @@ if ($customOutput -notmatch [regex]::Escape($customModel) -or $customOutput -not
     throw 'WhatIf mode did not propagate the custom model and runtime settings.'
 }
 
+$lowMemory = & $scriptPath -WhatIf -LowMemory -ContextSize 4096 -LoraPath 'C:\models\v3.gguf' | Out-String
+if ($lowMemory -notmatch '--no-repack --cache-ram 0 --parallel 1' -or
+    $lowMemory -notmatch '--lora-init-without-apply' -or $output -match '--no-repack') {
+    throw 'The optional low-memory settings must preserve adapter initialization and default behavior.'
+}
 Write-Output 'PASS: WhatIf mode describes all Forge services.'
 
 $stopScriptPath = Join-Path $PSScriptRoot 'stop-forge.ps1'

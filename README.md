@@ -6,6 +6,10 @@ model, route tasks to six specialist agents, inspect Git status/diff/history
 read-only, discover CI checks, and run allowlisted checks through a local
 Sandbox MVP after explicit approval.
 
+Read the [full project report](docs/final-report.md) and the
+[three-model CPU batching study](docs/cpu-batching-20261225/README.md).
+The study includes raw trials, model hashes and a Docker acceptance check.
+
 ## Start locally
 
 Requirements: Python 3.13+, Node.js, the local `llama-server.exe`, and the
@@ -92,6 +96,24 @@ The current interface acceptance record and remaining demo steps are in
 `docs/section13-ui-ux-acceptance-2026-12-13.md`.
 
 ## Verification
+
+On a memory-constrained laptop sharing RAM with Docker Desktop, start from
+stopped services and use the optional single-request mode. It disables
+weight repacking and the host prompt cache. The default launcher keeps its
+original settings. Running servers retain their previous options until restarted.
+
+```powershell
+& .\scripts\start-forge.ps1 -LowMemory -ContextSize 4096 -LoraPath "$env:USERPROFILE\Models\forge-adapter-v3\forge-lora-v3-f16.gguf"
+```
+
+With both sandbox images installed, run the real Docker acceptance check
+from a Git checkout. It uses a temporary workspace and does not require a model.
+
+```powershell
+python scripts/verify_restored_workspace.py
+```
+
+Run the general checks with the project environment active.
 
 ```powershell
 python -m pytest backend/tests -q

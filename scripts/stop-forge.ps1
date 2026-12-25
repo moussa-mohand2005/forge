@@ -11,7 +11,7 @@ function Stop-ForgePort {
 
     $connections = @(Get-NetTCPConnection -State Listen -LocalPort $Port -ErrorAction SilentlyContinue)
     if ($connections.Count -eq 0) {
-        Write-Host "[NOT RUNNING] $Label on port $Port" -ForegroundColor DarkGray
+        Write-Output "[NOT RUNNING] $Label on port $Port"
         return
     }
 
