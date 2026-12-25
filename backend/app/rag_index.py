@@ -53,7 +53,7 @@ def sync_chunks(db, project_id, path, text, stats):
     stats["removed_chunks"] += len(old)
 
 
-def refresh(db, project_id: UUID):
+def refresh(db, project_id: UUID, *, on_source=None):
     stats = dict(
         changed_files=0,
         unchanged_files=0,
@@ -74,6 +74,8 @@ def refresh(db, project_id: UUID):
         )
         old = {r["path"]: (r["digest"], r["version"]) for r in files}
         for path, text in sources(root):
+            if on_source is not None:
+                on_source(path, text)
             digest = sha256(text.encode()).hexdigest()
             if old.pop(path, None) == (digest, VERSION):
                 stats["unchanged_files"] += 1

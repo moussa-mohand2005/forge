@@ -40,34 +40,36 @@ class Chunk:
         return sha256(self.content.encode()).hexdigest()
 
 
+def declaration_name(node):
+    value = node.child_by_field_name("value")
+    if node.type in DECLARATIONS or (
+        node.type in {"variable_declarator", "public_field_definition", "field_definition", "pair"}
+        and value
+        and value.type in {"arrow_function", "function_expression", "class"}
+    ):
+        return (node.child_by_field_name("name") or node.child_by_field_name("key")
+                or node.child_by_field_name("property"))
+    return None
+
+
 def code_boundaries(source, grammar):
     tree = Parser(Language(grammar())).parse(source)
     stack = [(tree.root_node, "")]
     while stack:
         node, scope = stack.pop()
-        value = node.child_by_field_name("value")
-        if node.type in DECLARATIONS or (
-            node.type in {"variable_declarator", "public_field_definition", "field_definition", "pair"}
-            and value
-            and value.type in {"arrow_function", "function_expression", "class"}
-        ):
-            name = (
-                node.child_by_field_name("name")
-                or node.child_by_field_name("key")
-                or node.child_by_field_name("property")
-            )
-            if name:
-                label = source[name.start_byte : name.end_byte].decode()
-                parent = node
-                while parent.parent and parent.parent.type in {
-                    "decorated_definition",
-                    "export_statement",
-                    "lexical_declaration",
-                    "variable_declaration",
-                }:
-                    parent = parent.parent
-                yield parent.start_byte, parent.end_byte, scope, label
-                scope = f"{scope}.{label}" if scope else label
+        name = declaration_name(node)
+        if name:
+            label = source[name.start_byte : name.end_byte].decode()
+            parent = node
+            while parent.parent and parent.parent.type in {
+                "decorated_definition",
+                "export_statement",
+                "lexical_declaration",
+                "variable_declaration",
+            }:
+                parent = parent.parent
+            yield parent.start_byte, parent.end_byte, scope, label
+            scope = f"{scope}.{label}" if scope else label
         stack.extend((child, scope) for child in reversed(node.named_children))
 
 
