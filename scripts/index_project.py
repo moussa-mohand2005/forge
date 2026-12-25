@@ -1,6 +1,7 @@
 """Refresh the local retrieval index for one saved workspace."""
 
 import argparse
+import asyncio
 import json
 from pathlib import Path
 import sys
@@ -22,6 +23,8 @@ def main():
     queries.add_argument("--query", help="Refresh vectors and search the saved project")
     queries.add_argument("--bm25", help="Search source text, filenames and symbols without a model")
     queries.add_argument("--graph", nargs="?", const="", help="Trace a symbol or use --file")
+    queries.add_argument("--hybrid", help="Fuse all three rankings and prepare Qwen context")
+    parser.add_argument("--answer-tokens", type=int, default=2048)
     parser.add_argument("--file", help="Open project-relative file for graph search")
     parser.add_argument("--depth", type=int, default=2)
     parser.add_argument("--max-nodes", type=int, default=30)
@@ -36,6 +39,11 @@ def main():
             parser.error("--graph needs a question or --file")
         builder = GraphBuilder()
     load_dotenv(BACKEND / ".env")
+    if args.hybrid is not None:
+        if args.vectors:
+            parser.error("--hybrid already refreshes vectors")
+        print(json.dumps(asyncio.run(hybrid(args)), default=str, indent=2))
+        return
     with database() as db:
         stats = refresh(db, args.project_id, on_source=builder.add_source if builder else None)
         if builder:
@@ -67,6 +75,31 @@ def main():
 
             stats["results"] = lexical_search(db, args.project_id, args.bm25, args.k)
     print(json.dumps(stats, default=str, indent=2))
+
+
+async def hybrid(args):
+    import httpx
+    from app.context_selection import select_retrieved_context
+    from app.llm_client import LLAMA_SERVER_URL
+    from app.rag_hybrid import retrieve
+    from app.schemas import ChatRequest
+
+    request = ChatRequest(message=args.hybrid, file_path=args.file)
+    with database() as db:
+        report = retrieve(
+            db,
+            args.project_id,
+            args.hybrid,
+            opened=args.file,
+            depth=args.depth,
+            max_nodes=args.max_nodes,
+            k=args.k,
+        )
+    async with httpx.AsyncClient(timeout=10, trust_env=False) as client:
+        report["qwen"] = await select_retrieved_context(
+            request, report["results"], client, LLAMA_SERVER_URL, answer_tokens=args.answer_tokens
+        )
+    return report
 
 
 if __name__ == "__main__":

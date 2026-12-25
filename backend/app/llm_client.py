@@ -37,7 +37,7 @@ def build_messages(request: ChatRequest) -> list[dict[str, str]]:
         {
             "role": "system",
             "content": "You are Forge, a concise local software-engineering assistant. Answer using the supplied code context when it is relevant."
-                       + ("" if request.file_content else
+                       + ("" if request.file_content or request.context_files else
                           " No file content is attached to this message. If the user refers to a file (for example"
                           " 'this file' or a file name), do not say you cannot access files: ask them to attach it with"
                           " the paperclip 'Attach file' button next to the message box, in the user's language.")

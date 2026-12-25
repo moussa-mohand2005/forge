@@ -13,6 +13,7 @@ from app.schemas import _safe_project_path
 
 
 ContextMode = Literal["compact", "full"]
+CONTEXT_LIMITS = {"compact": (6, 60_000), "full": (12, 100_000)}
 
 
 def _context_path(value: str) -> str:
@@ -140,7 +141,7 @@ def _chunks(candidate: ContextCandidate, reason: str, rank: int, max_chars: int,
 
 
 def select_context(request: ContextSelectionRequest) -> ContextSelectionResult:
-    max_items, max_chars = (6, 60_000) if request.mode == "compact" else (12, 100_000)
+    max_items, max_chars = CONTEXT_LIMITS[request.mode]
     warnings: list[str] = []
     omitted: list[str] = []
     import_paths = set() if PurePosixPath(request.selected_file).suffix == '.py' else _imports(request.selected_content)
@@ -182,3 +183,83 @@ def select_context(request: ContextSelectionRequest) -> ContextSelectionResult:
         if included and included[-1].end_line < len(candidate.content.splitlines()):
             warnings.append(f'{candidate.path}: partial_context (line ranges shown)')
     return ContextSelectionResult(items=items, omitted=omitted, warnings=sorted(set(warnings))[:100], mode=request.mode)
+
+
+async def select_retrieved_context(request, spans, client, base_url, *, answer_tokens=2048, mode="compact"):
+    """Fit an RRF prefix without replacing attachments, dropping history or shrinking the reply."""
+    import httpx
+    from app.llm_client import build_messages
+    from app.model_output import LLMUnavailableError
+    from app.rag_hybrid import mode_for
+    from app.schemas import ChatRequest, ContextFile
+    from app.token_budget import check_budget
+
+    if not 1 <= answer_tokens <= 8192 or mode not in ("compact", "full"):
+        raise ValueError("Invalid context settings")
+    max_items, max_chars = CONTEXT_LIMITS[mode]
+    files = list(request.context_files)
+    size = sum(len(f.content) for f in files)
+    candidates = []
+    omitted = []
+    for span in spans:
+        path = span["path"]
+        if (path == request.file_path and request.file_content) or any(f.path == path for f in files):
+            omitted.append((path, "already_attached"))
+            continue
+        if len(files) + len(candidates) >= max_items or size + len(span["content"]) > max_chars:
+            omitted.append((path, "context_limit"))
+            continue
+        try:
+            item = ContextFile(
+                path=_context_path(path), content=span["content"], start_line=span["start_line"],
+                end_line=span["end_line"], rank=len(candidates) + 1, reason="rrf:" + mode_for([span])
+            )
+        except ValueError:
+            omitted.append((path, "unsupported_context"))
+            continue
+        candidates.append((span, item))
+        size += len(item.content)
+
+    async def measure(count):
+        selected = files + [item for _, item in candidates[:count]]
+        chat = ChatRequest(**{**request.model_dump(), "context_files": selected})
+        messages = build_messages(chat)
+        payload = {"messages": list(messages), "max_tokens": answer_tokens}
+        try:
+            budget = await check_budget(client, base_url, payload)
+        except LLMUnavailableError as exc:
+            if exc.code == "context_too_large":
+                return None
+            raise
+        if payload["max_tokens"] != answer_tokens or payload["messages"] != messages:
+            return None
+        return budget
+
+    # Usually one measurement suffices. Bisect only when the full prefix is too large.
+    count = len(candidates)
+    budget = None
+    status = "ready"
+    try:
+        budget = await measure(count)
+        if budget is None:
+            low, high = 0, count - 1
+            while low <= high:
+                mid = (low + high) // 2
+                trial = await measure(mid)
+                if trial is None:
+                    high = mid - 1
+                else:
+                    count, budget, low = mid, trial, mid + 1
+            if budget is None:
+                status = "context_too_large"
+    except (httpx.HTTPError, LLMUnavailableError):
+        status = "tokenizer_unavailable"
+        budget = None
+    if budget is None:
+        count = 0
+    omitted.extend((s["path"], "token_limit" if budget else status) for s, _ in candidates[count:])
+    used = [s for s, _ in candidates[:count]]
+    if not used and budget:
+        status = "no_evidence" if not spans else "no_context_selected"
+    return dict(status=status, mode=mode_for(used), budget=budget, omitted=omitted,
+                context_files=[item.model_dump() for _, item in candidates[:count]])

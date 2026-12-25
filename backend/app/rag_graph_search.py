@@ -3,7 +3,7 @@
 from collections import deque
 import re
 
-from app.rag_bm25 import tokenize
+from app.rag_terms import tokenize
 from app.rag_index import VERSION
 
 

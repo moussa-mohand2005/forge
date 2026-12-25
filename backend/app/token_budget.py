@@ -3,7 +3,7 @@ from app.model_output import LLMUnavailableError
 from app.observability import set_server_props
 
 
-async def check_budget(client, base_url: str, payload: dict) -> None:
+async def check_budget(client, base_url: str, payload: dict) -> dict:
     try:
         response = await client.get(f'{base_url}/props')
         response.raise_for_status()
@@ -43,5 +43,6 @@ async def check_budget(client, base_url: str, payload: dict) -> None:
                 , code='context_too_large', status_code=503
             )
         payload['max_tokens'] = min(desired, available)
+        return dict(capacity=capacity, input_tokens=len(tokens), answer_tokens=payload['max_tokens'], margin=32)
     except (KeyError, IndexError, TypeError, ValueError) as error:
         raise LLMUnavailableError('Cannot verify the server token budget; generation was not started.') from error
