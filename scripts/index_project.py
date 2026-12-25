@@ -18,7 +18,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project_id", type=UUID)
     parser.add_argument("--vectors", action="store_true", help="Embed new chunks locally")
-    parser.add_argument("--query", help="Refresh vectors and search the saved project")
+    queries = parser.add_mutually_exclusive_group()
+    queries.add_argument("--query", help="Refresh vectors and search the saved project")
+    queries.add_argument("--bm25", help="Search source text, filenames and symbols without a model")
     parser.add_argument("-k", type=int, default=5)
     args = parser.parse_args()
     load_dotenv(BACKEND / ".env")
@@ -33,6 +35,10 @@ def main():
             stats["embedded"] = embed_project(db, args.project_id, encoder)
             if args.query is not None:
                 stats["results"] = search(db, args.project_id, encoder, args.query, args.k)
+        if args.bm25 is not None:
+            from app.rag_bm25 import search as lexical_search
+
+            stats["results"] = lexical_search(db, args.project_id, args.bm25, args.k)
     print(json.dumps(stats, default=str, indent=2))
 
 
