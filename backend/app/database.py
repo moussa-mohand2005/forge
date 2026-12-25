@@ -1,4 +1,4 @@
-"""Local PostgreSQL storage. File content stays on the filesystem."""
+"""Local PostgreSQL storage including opt-in repository index snapshots."""
 import os
 from contextlib import contextmanager
 from pathlib import Path
@@ -25,7 +25,8 @@ def database():
             with _lock:
                 if not _ready:
                     connection.execute('SELECT pg_advisory_xact_lock(706031)')
-                    connection.execute((Path(__file__).parent / 'migrations/001_workspace.sql').read_text(encoding='utf-8'))
+                    for migration in sorted((Path(__file__).parent / 'migrations').glob('*.sql')):
+                        connection.execute(migration.read_text(encoding='utf-8'))
                     connection.commit()
                     _ready = True
             yield connection
