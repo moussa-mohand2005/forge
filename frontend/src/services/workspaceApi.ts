@@ -5,7 +5,7 @@ const BASE = 'http://127.0.0.1:8000/api/workspace';
 export type Project = { id: string; name: string; path: string; selected_file: string };
 export type Conversation = { id: string; project_id: string; title: string; updated_at?: string; pinned?: boolean; archived?: boolean };
 export type WorkspaceProposal = { summary: string; applied?: boolean; changes: { path: string; content: string; expected_version: string | null }[] };
-export type Message = { id?: string; seq?: number; role: 'user' | 'assistant'; content: string; model?: string; sourceFile?: string; proposal?: WorkspaceProposal; analysis?: AnalysisResponse; generatedTests?: TestGenerationResponse; agentRun?: AgentWorkflowResponse; agentTeam?: AgentTeamResponse };
+export type Message = { retrieval?: import('../types').Retrieval; id?: string; seq?: number; role: 'user' | 'assistant'; content: string; model?: string; sourceFile?: string; proposal?: WorkspaceProposal; analysis?: AnalysisResponse; generatedTests?: TestGenerationResponse; agentRun?: AgentWorkflowResponse; agentTeam?: AgentTeamResponse };
 export type StoredMessage = { id: string; seq: number; role: 'user' | 'assistant'; content: string; payload: Omit<Message, 'id' | 'seq' | 'role' | 'content'> };
 export type Tree = { entries: { path: string; kind: 'file' | 'directory'; version: string }[]; truncated: boolean };
 export type FileContent = { path: string; content: string; version: string; kind?: 'text' | 'large-text' | 'image' | 'pdf' | 'audio' | 'video' | 'binary'; size?: number; mime?: string; editable?: boolean; next_offset?: number | null };
@@ -30,6 +30,17 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
   if (data === null) throw new WorkspaceApiError('Forge returned an unreadable response. Retry the request.', 'invalid_response');
   return data as T;
 }
+
+export type IndexInfo = { files: number; chunks: number; vectors: number; updated_at: string | null; model: string; stage: string; processed: number };
+export const knowledge = (id: string) => {
+  const url = '/projects/' + id + '/knowledge';
+  return {
+    status: () => request<IndexInfo>(url),
+    index: (rebuild: boolean) => request(url + '/index?rebuild=' + rebuild, {}),
+    clear: () => request(url + '/clear', {}),
+    verify: (source: import('../types').Citation) => request<{ valid: boolean }>(url + '/reference', source),
+  };
+};
 
 export const listProjects = () => request<Project[]>('/projects');
 export const browseFolders = (path = '.') => request<Folders>(`/folders?path=${encodeURIComponent(path)}`);

@@ -185,7 +185,7 @@ def select_context(request: ContextSelectionRequest) -> ContextSelectionResult:
     return ContextSelectionResult(items=items, omitted=omitted, warnings=sorted(set(warnings))[:100], mode=request.mode)
 
 
-async def select_retrieved_context(request, spans, client, base_url, *, answer_tokens=2048, mode="compact"):
+async def select_retrieved_context(request, spans, client, base_url, *, answer_tokens=2048, mode="compact", render=None):
     """Fit an RRF prefix without replacing attachments, dropping history or shrinking the reply."""
     import httpx
     from app.llm_client import build_messages
@@ -223,7 +223,9 @@ async def select_retrieved_context(request, spans, client, base_url, *, answer_t
     async def measure(count):
         selected = files + [item for _, item in candidates[:count]]
         chat = ChatRequest(**{**request.model_dump(), "context_files": selected})
-        messages = build_messages(chat)
+        messages = (render or build_messages)(chat)
+        if messages is None:
+            return None
         payload = {"messages": list(messages), "max_tokens": answer_tokens}
         try:
             budget = await check_budget(client, base_url, payload)

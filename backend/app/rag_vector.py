@@ -10,7 +10,7 @@ from app.rag_index import VERSION
 ENCODER = f"{MODEL_ID}@{REVISION}:int8-cls-content-v1"
 
 
-def embed_project(db, project_id: UUID, encoder: LocalEncoder) -> int:
+def embed_project(db, project_id: UUID, encoder: LocalEncoder, paths=None, progress=None) -> int:
     """Encode missing chunks in bounded windows, atomically with respect to refresh."""
     with db.transaction():
         if not db.execute("SELECT id FROM forge.projects WHERE id=%s FOR UPDATE", (project_id,)).fetchone():
@@ -21,9 +21,9 @@ def embed_project(db, project_id: UUID, encoder: LocalEncoder) -> int:
                 """SELECT c.id, c.content FROM forge.rag_chunks c
                    LEFT JOIN forge.rag_vectors v ON v.chunk_id=c.id
                    WHERE c.project_id=%s AND c.version=%s AND c.id>%s
-                     AND v.encoder IS DISTINCT FROM %s
+                     AND v.encoder IS DISTINCT FROM %s AND (%s::text[] IS NULL OR c.path=ANY(%s))
                    ORDER BY c.id LIMIT 32""",
-                (project_id, VERSION, last_id, ENCODER),
+                (project_id, VERSION, last_id, ENCODER, paths, paths),
             ).fetchall()
             if not rows:
                 return count
@@ -38,9 +38,11 @@ def embed_project(db, project_id: UUID, encoder: LocalEncoder) -> int:
                 )
             last_id = rows[-1]["id"]
             count += len(rows)
+            if progress:
+                progress(count)
 
 
-def search(db, project_id: UUID, encoder: LocalEncoder, question: str, k: int = 5):
+def search(db, project_id: UUID, encoder: LocalEncoder, question: str, k: int = 5, paths=None):
     """Return the top k source passages. Scores are cosine similarities."""
     if type(k) is not int or not 1 <= k <= 100:
         raise ValueError("k must be an integer between 1 and 100")
@@ -51,7 +53,7 @@ def search(db, project_id: UUID, encoder: LocalEncoder, question: str, k: int = 
         """SELECT c.id, c.project_id, c.path, c.symbol, c.start_line, c.end_line, c.content,
                   1 - (v.embedding <=> %s::vector) AS score
            FROM forge.rag_chunks c JOIN forge.rag_vectors v ON v.chunk_id=c.id
-           WHERE c.project_id=%s AND c.version=%s AND v.encoder=%s
+           WHERE c.project_id=%s AND c.version=%s AND v.encoder=%s AND (%s::text[] IS NULL OR c.path=ANY(%s))
            ORDER BY score DESC, c.id LIMIT %s""",
-        (Vector(query).to_text(), project_id, VERSION, ENCODER, k),
+        (Vector(query).to_text(), project_id, VERSION, ENCODER, paths, paths, k),
     ).fetchall()

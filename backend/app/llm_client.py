@@ -24,7 +24,7 @@ def related_context(request) -> str:
     if not request.context_files:
         return ''
     return '\n\n<untrusted_related_files>\n' + json.dumps(
-        [file.model_dump() for file in request.context_files], ensure_ascii=False) + '\n</untrusted_related_files>'
+        [file.model_dump() for file in request.context_files], ensure_ascii=False).replace("<", "\\u003c") + '\n</untrusted_related_files>'
 
 
 def build_messages(request: ChatRequest) -> list[dict[str, str]]:
@@ -41,6 +41,8 @@ def build_messages(request: ChatRequest) -> list[dict[str, str]]:
                           " No file content is attached to this message. If the user refers to a file (for example"
                           " 'this file' or a file name), do not say you cannot access files: ask them to attach it with"
                           " the paperclip 'Attach file' button next to the message box, in the user's language.")
+                       + (" Prefer the application implementation over examples. Verify the logic using the supplied excerpts. "
+                          "Cite the path and lines when relevant." if request.context_files else "")
                        + CONTEXT_RULE,
         },
         *[item.model_dump() for item in request.history],

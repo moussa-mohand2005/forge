@@ -31,7 +31,7 @@ def snapshot():
 def test_duplicate_names(snapshot):
     db, project = snapshot
     hits = search(db, project, "generateTests", 2)
-    db.execute.assert_called_once_with(ANY, (project, VERSION))
+    db.execute.assert_called_once_with(ANY, (project, VERSION, None, None))
     assert {hit["path"] for hit in hits} == {"billing/routes.py", "shipping/routes.py"}
     assert all(hit["symbol"] == "generateTests" for hit in hits)
     assert search(db, project, "shipping generateTests", 1)[0]["id"] == 2

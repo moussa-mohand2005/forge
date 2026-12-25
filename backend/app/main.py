@@ -45,7 +45,7 @@ from app.schemas import AnalysisRequest, AnalysisResponse, ChatRequest, ChatResp
 from app.errors import SafeAPIError, handle_http_error, handle_safe_error, handle_unexpected_error, handle_validation_error
 from app.audit import audit_summary
 from app.training_readiness import TrainingReadiness, build_training_readiness
-from app.workspace_api import router as workspace_router
+from app.workspace_api import router as workspace_router, local_request
 
 
 app = FastAPI(title="Forge Local API", version="0.1.0")
@@ -346,7 +346,9 @@ async def run_agent_team_route(request: AgentTeamRequest) -> AgentTeamResult:
 
 
 @app.post("/api/workflows/agent", response_model=AgentWorkflowResponse)
-async def run_agent_workflow_route(request: AgentWorkflowRequest) -> AgentWorkflowResponse:
+async def run_agent_workflow_route(request: AgentWorkflowRequest, http_request: Request) -> AgentWorkflowResponse:
+    if request.rag:
+        local_request(http_request)
     try:
         return await run_agent_workflow(request)
     except LLMUnavailableError as error:

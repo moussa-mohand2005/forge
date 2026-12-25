@@ -24,7 +24,11 @@ export type ContextCandidate = { path: string; content: string; kind: 'source' |
 export type ContextSelectionRequest = { selected_file: string; selected_content: string; candidates: ContextCandidate[]; mode: 'compact' | 'full' };
 export type ContextSelectionResponse = { items: ContextFile[]; omitted: string[]; warnings: string[]; mode: 'compact' | 'full' };
 
+export type KnowledgeScope = { scope: 'project' | 'current' | 'files'; paths: string[]; opened?: string };
+export type Citation = { path: string; start_line: number; end_line: number; digest: string };
+export type Retrieval = { status: string; mode: string; failed: string[]; sources: Citation[] };
 export type ChatRequest = {
+  rag?: KnowledgeScope;
   context_files?: ContextFile[];
   message: string;
   file_path?: string;
@@ -93,6 +97,7 @@ export type AgentTeamResponse = {
 };
 
 export type AgentWorkflowResponse = {
+  retrieval?: Retrieval;
   selected_agent: AgentId;
   steps: string[];
   result: AgentResponse;

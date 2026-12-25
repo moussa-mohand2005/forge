@@ -16,7 +16,7 @@ def document(row):
             + tokenize(row["content"]))
 
 
-def search(db, project_id: UUID, question: str, k: int = 5):
+def search(db, project_id: UUID, question: str, k: int = 5, paths=None):
     if type(k) is not int or not 1 <= k <= 100:
         raise ValueError("k must be an integer between 1 and 100")
     if not isinstance(question, str) or not question.strip():
@@ -28,8 +28,8 @@ def search(db, project_id: UUID, question: str, k: int = 5):
         raise ValueError("Too many search terms")
     rows = db.execute(
         """SELECT id, project_id, path, symbol, start_line, end_line, content
-           FROM forge.rag_chunks WHERE project_id=%s AND version=%s ORDER BY id""",
-        (project_id, VERSION),
+           FROM forge.rag_chunks WHERE project_id=%s AND version=%s AND (%s::text[] IS NULL OR path=ANY(%s)) ORDER BY id""",
+        (project_id, VERSION, paths, paths),
     ).fetchall()
     if not rows:
         return []

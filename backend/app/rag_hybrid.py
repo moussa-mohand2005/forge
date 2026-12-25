@@ -52,7 +52,7 @@ def fuse(project_id, rankings, sources):
     return sorted(groups, key=lambda g: (-g["score"], g["path"], g["start_line"]))
 
 
-def retrieve(db, project_id, question, *, opened=None, depth=2, max_nodes=30, k=5):
+def retrieve(db, project_id, question, *, opened=None, depth=2, max_nodes=30, k=5, paths=None):
     if not question.strip() or not 1 <= k <= 100 or not 0 <= depth <= 5 or not 1 <= max_nodes <= 200:
         raise ValueError("Invalid hybrid search parameters")
     limit = max(POOL, k)
@@ -76,19 +76,19 @@ def retrieve(db, project_id, question, *, opened=None, depth=2, max_nodes=30, k=
     def lexical():
         from app.rag_bm25 import search
 
-        return search(db, project_id, keywords, limit) if keywords else []
+        return search(db, project_id, keywords, limit, paths) if keywords else []
 
     def vector():
         from app.rag_vector import LocalEncoder, embed_project, search
 
         encoder = LocalEncoder()
-        stats["embedded"] = embed_project(db, project_id, encoder)
-        return [r for r in search(db, project_id, encoder, question, limit) if r["score"] >= MIN_COSINE]
+        stats["embedded"] = embed_project(db, project_id, encoder, paths)
+        return [r for r in search(db, project_id, encoder, question, limit, paths) if r["score"] >= MIN_COSINE]
 
     # The project row stays locked through retrieval. Each engine gets a savepoint
     # so even a failed SQL statement cannot abort the other searches.
     with db.transaction():
-        stats = refresh(db, project_id, on_source=collect)
+        stats = refresh(db, project_id, on_source=collect, paths=paths)
         for name, run in (("vector", vector), ("bm25", lexical), ("graph", graph)):
             try:
                 with db.transaction():
@@ -102,6 +102,9 @@ def retrieve(db, project_id, question, *, opened=None, depth=2, max_nodes=30, k=
             rankings[name] = rows
 
     spans = fuse(project_id, rankings, sources)[:k]
+    from hashlib import sha256
+    for span in spans:
+        span["digest"] = sha256(sources[span["path"]]).hexdigest()
     return dict(index=stats, engines=states, results=spans, mode=mode_for(spans))
 
 

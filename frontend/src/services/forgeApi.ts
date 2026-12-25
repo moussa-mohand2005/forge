@@ -129,7 +129,7 @@ export async function runAgentTeam(request: { agent_ids: AgentId[]; task: string
   return payload as AgentTeamResponse;
 }
 
-export async function runAgentWorkflow(request: { task: string; agent_id?: AgentId; file_path?: string; code?: string; language?: string; context?: string; connector_calls?: import('../types').ConnectorCall[] }): Promise<AgentWorkflowResponse> {
+export async function runAgentWorkflow(request: { rag?: import('../types').KnowledgeScope & { project_id: string }; task: string; agent_id?: AgentId; file_path?: string; code?: string; language?: string; context?: string; connector_calls?: import('../types').ConnectorCall[] }): Promise<AgentWorkflowResponse> {
   let response: Response;
   try {
     response = await fetch('http://127.0.0.1:8000/api/workflows/agent', {

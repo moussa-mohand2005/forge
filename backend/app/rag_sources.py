@@ -52,7 +52,7 @@ def read_text(path: Path):
     return data.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
 
 
-def sources(root: Path):
+def sources(root: Path, paths=None):
     pending = [(root, [])]
     visited = total = 0
     while pending:
@@ -88,6 +88,8 @@ def sources(root: Path):
                         spec.match_file(path.relative_to(base).as_posix() + ("/" if directory else ""))
                         for base, spec in rules
                     ):
+                        continue
+                    if paths is not None and relative not in paths and not (directory and any(p.startswith(relative + "/") for p in paths)):
                         continue
                     if directory:
                         pending.append((path, rules))

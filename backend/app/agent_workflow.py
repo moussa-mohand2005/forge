@@ -12,9 +12,11 @@ from app.agent_routing import choose_agent
 from app.agents import AgentId, AgentRequest, AgentResult
 from app.connector_context import ConnectorCall, read_connector_context
 from app.observability import observed
+from app.rag_service import AgentScope, prepare_agent
 
 
 class AgentWorkflowRequest(BaseModel):
+    rag: AgentScope | None = None
     task: str = Field(min_length=1, max_length=12_000)
     agent_id: AgentId | None = None
     file_path: str | None = Field(default=None, max_length=1_000)
@@ -26,12 +28,14 @@ class AgentWorkflowRequest(BaseModel):
 
 
 class AgentWorkflowResponse(BaseModel):
+    retrieval: dict | None = None
     selected_agent: AgentId
     steps: list[str]
     result: AgentResult
 
 
 class AgentWorkflowState(TypedDict, total=False):
+    retrieval: dict | None
     request: dict[str, Any]
     selected_agent: AgentId
     steps: list[str]
@@ -69,8 +73,12 @@ async def _run_node(state: AgentWorkflowState) -> AgentWorkflowState:
         language=request.language,
         context=context or None,
     )
+    retrieval = None
+    if request.rag:
+        agent_request, retrieval = await prepare_agent(agent_request, request.rag)
+        steps.append("retrieve_context")
     result = await run_agent(agent_request)
-    return {"steps": [*steps, "run_agent"], "result": result}
+    return {"retrieval": retrieval, "steps": [*steps, "run_agent"], "result": result}
 
 
 def build_agent_graph():
@@ -87,6 +95,7 @@ def build_agent_graph():
 async def run_agent_workflow(request: AgentWorkflowRequest) -> AgentWorkflowResponse:
     state = await build_agent_graph().ainvoke({"request": request.model_dump()})
     return AgentWorkflowResponse(
+        retrieval=state.get("retrieval"),
         selected_agent=state["selected_agent"],
         steps=state["steps"],
         result=AgentResult.model_validate(state["result"]),

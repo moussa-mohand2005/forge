@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { PanelResizeHandle, usePanelSize } from './components/PanelResizeHandle';
+import { KnowledgeBase, SourceLinks } from './components/KnowledgeBase';
+import { knowledge } from './services/workspaceApi';
+import type { Citation, KnowledgeScope } from './types';
 import { ChatContent } from './components/ChatContent';
 import { FileEditor } from './components/FileEditor';
 import { IntegratedTerminal } from './components/IntegratedTerminal';
@@ -76,7 +79,7 @@ function agentErrorMessage(reason: unknown) {
 export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorReady, saveStatus, onCodeChange, onSave, openedFiles, onCloseFile, code, selectedFile, files, openFile, model, readProjectFile, workspacePath, projectId, conversationId, conversationTitle, conversations, onSelectConversation, onNewConversation, onMessagesChanged, focusAgent }: Props) {
   const [contextNotice, setContextNotice] = useConversationState(conversationId, '');
   const [activeDiff, setActiveDiff] = useState<WorkspaceProposal | null>(null);
-  const [pendingNavigation, setPendingNavigation] = useState<{ path: string; line: number } | null>(null);
+  const [pendingNavigation, setPendingNavigation] = useState<{ path: string; line: number; end?: number; digest?: string } | null>(null);
   const [assistantWidth, setAssistantWidth] = usePanelSize('right', 300);
   const [terminalHeight, setTerminalHeight] = usePanelSize('bottom', 240);
   const getContext = async () => {
@@ -105,18 +108,53 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     if (!pendingNavigation || pendingNavigation.path !== selectedFile || !editorReady) return;
     const editor = document.querySelector<HTMLTextAreaElement>('.live-file-editor textarea');
     if (!editor) return;
-    const lines = code.split('\n');
+    const normalized = code.replace(/\r\n?/g, '\n');
+    const lines = normalized.split('\n');
     const lineIndex = Math.min(pendingNavigation.line - 1, lines.length - 1);
     const offset = lines.slice(0, lineIndex).reduce((sum, line) => sum + line.length + 1, 0);
-    editor.focus();
-    editor.setSelectionRange(offset, offset + (lines[lineIndex]?.length || 0));
-    editor.scrollTop = Math.max(0, (lineIndex - 3) * 20);
-    setPendingNavigation(null);
+    const end = pendingNavigation.end ?? lineIndex + 1;
+    const length = lines.slice(lineIndex, end).join('\n').length;
+    let cancelled = false;
+    const reveal = async () => {
+      if (pendingNavigation.digest) {
+        const bytes = new TextEncoder().encode(normalized.replace(/^\uFEFF/, ''));
+        const hash = await crypto.subtle.digest('SHA-256', bytes);
+        if (cancelled) return;
+        if (Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('') !== pendingNavigation.digest) {
+          setPendingNavigation(null);
+          setError('Source changed. Ask again to refresh sources.');
+          return;
+        }
+      }
+      editor.focus();
+      editor.setSelectionRange(offset, offset + length);
+      editor.scrollTop = Math.max(0, (lineIndex - 3) * 20);
+      setPendingNavigation(null);
+    };
+    void reveal();
+    return () => { cancelled = true; };
   }, [pendingNavigation, selectedFile, editorReady, code]);
   const [bottomTab, setBottomTab] = useState('Output');
   const [panelOpen, setPanelOpen] = useState(true);
   const [assistantOpen, setAssistantOpen] = useState(true);
   const [question, setQuestion] = useConversationState(conversationId, '');
+  const [scope, setScope] = useConversationState<KnowledgeScope | null>(conversationId, null);
+  const getScope = () => {
+    if (!scope) return undefined;
+    if (scope.scope === 'current' && !selectedFile) throw new Error('Open a file or choose Project.');
+    if (scope.scope === 'files' && !scope.paths.length) throw new Error('Select files in Knowledge Base.');
+    return { ...scope, opened: selectedFile || undefined };
+  };
+  const openSource = async (source: Citation) => {
+    try {
+      if (saveStatus !== 'Saved') throw new Error('Save your changes before opening a source.');
+      const result = await knowledge(projectId).verify(source);
+      if (!result.valid) throw new Error('Source changed or no longer available. Ask again to refresh sources.');
+      setActiveDiff(null);
+      setPendingNavigation({ path: source.path, line: source.start_line, end: source.end_line, digest: source.digest });
+      if (source.path !== selectedFile) openFile(source.path);
+    } catch (reason) { setError(String(reason)); }
+  };
   const [includeFile, setIncludeFile] = useConversationState(conversationId, false);
   const [messages, setMessages] = useConversationState<Message[]>(conversationId, []);
   const [loadingHistory, setLoadingHistory] = useConversationState(conversationId, true);
@@ -264,7 +302,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setStreamingReply('');
     try {
       if (includeFile && (!selectedFile || !editorReady || previewFile?.editable === false || !isContextPath(selectedFile))) throw new Error('Select an editable text file to include it in the conversation.');
-      const request = { message, context_files: [], ...(includeFile ? { file_path: selectedFile, file_content: code } : {}) };
+      const request = { message, context_files: [], rag: getScope(), ...(includeFile && !scope ? { file_path: selectedFile, file_content: code } : {}) };
       const signature = JSON.stringify(request);
       if (pendingRequest.current?.message !== signature) pendingRequest.current = { message: signature, id: crypto.randomUUID() };
       const response = await sendSavedChatStream(conversationId, request, pendingRequest.current.id,
@@ -343,10 +381,12 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
     setIsRunningAgent(true);
     setGenerationError('');
     try {
+      const rag = getScope();
       await persistMessage({ role: 'user', content: task, sourceFile: selectedFile });
-      const relatedContext = selectedFile ? await getContext() : [];
-      const response = await runAgentWorkflow({ task, ...(agentMode === 'auto' ? {} : { agent_id: selectedAgent }), ...(selectedFile ? { file_path: selectedFile, code, language: selectedFile.split('.').pop() } : {}), context: relatedContext.map(item => `${item.path}:\n${item.content}`).join('\n\n'), connector_calls: connectorCalls });
-      await persistMessage({ role: 'assistant', content: response.result.result, sourceFile: selectedFile, agentRun: response });
+      const withCode = selectedFile && (!rag || rag.scope !== 'files' || rag.paths.includes(selectedFile));
+      const relatedContext = selectedFile && !rag ? await getContext() : [];
+      const response = await runAgentWorkflow({ task, ...(rag ? { rag: { ...rag, project_id: projectId } } : {}), ...(agentMode === 'auto' ? {} : { agent_id: selectedAgent }), ...(withCode ? { file_path: selectedFile, code: rag ? undefined : code, language: selectedFile.split('.').pop() } : {}), context: relatedContext.map(item => `${item.path}:\n${item.content}`).join('\n\n'), connector_calls: connectorCalls });
+      await persistMessage({ role: 'assistant', content: response.result.result, sourceFile: selectedFile, agentRun: response, retrieval: response.retrieval });
     } catch (reason) {
       setGenerationError(agentErrorMessage(reason));
       setQuestion(current => current || task);
@@ -714,6 +754,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
         </div>
       </div>
       <div className="assistant-chat-switcher"><select dir="auto" aria-label="Choose conversation" value={conversationId} onChange={event => onSelectConversation(event.target.value)}>{conversations.map(row => <option key={row.id} value={row.id}>{row.title || 'New conversation'}</option>)}</select><ChevronDown size={14} aria-hidden="true" /></div>
+      <KnowledgeBase key={conversationId} project={projectId} files={files} current={selectedFile} revision={messages.length} value={scope} change={next => { setScope(next); setIncludeFile(false); }} />
       {loadingHistory && <p role="status">Loading saved conversation…</p>}
       {historyError && <p role="alert" className="chat-error">{historyError}</p>}
       {hasOlder && <button onClick={() => void showOlder()}>Load older messages</button>}
@@ -723,13 +764,13 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
       {unsaved.length > 0 && <button onClick={() => { void Promise.all(unsaved.map(persistMessage)).catch(reason => setError(String(reason))); }}>Retry saving {unsaved.length} unsaved messages</button>}
       {contextNotice && <p role="status" style={{ padding: '8px 16px', fontSize: 12 }}>{contextNotice}</p>}
       <ConnectorPanel conversationId={conversationId} selected={connectorCalls} onChange={setConnectorCalls} />
-      <div className="copilot-body">{!loadingHistory && messages.length === 0 && <div className="chat-empty"><Sparkles size={20} /><span>How can I help?</span><p dir="auto">اسأل، خطّط، أو اطلب تعديلًا في مشروعك.</p></div>}{messages.map((message, index) => <div className={message.role === 'user' ? 'chat-message user-message' : 'chat-message'} key={message.id || `${message.role}-${index}`}>{message.proposal ? <WorkspaceProposalMessage projectId={projectId} proposal={message.proposal} openFile={openFile} onApplied={onMessagesChanged} onOpenDiff={() => setActiveDiff(message.proposal!)} /> : message.analysis ? <AnalysisChatMessage analysis={message.analysis} sourceFile={message.sourceFile || ''} onNavigate={navigateToFinding} /> : message.generatedTests ? <TestGenerationChatMessage result={message.generatedTests} selectedFile={message.sourceFile || ''} code={message.sourceFile === selectedFile ? code : ''} initialWorkspace={workspacePath} onRunStateChange={message.id === latestGeneratedTest?.id ? state => setTestRunState(current => ({ ...current, [message.sourceFile || '']: state })) : undefined} /> : message.agentRun ? <AgentRunChatMessage run={message.agentRun} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this ${message.agentRun?.selected_agent} analysis:\n${message.content}`)} /> : message.agentTeam ? <AgentTeamChatMessage team={message.agentTeam} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this coordinated team review:\n${message.content}`)} /> : <ChatContent text={message.content} plain={message.role === 'user'} />}{message.role === 'assistant' && <MessageProvenance message={message} />}</div>)}{streamingReply && <div className="chat-message" aria-label="Streaming response"><ChatContent text={streamingReply} /></div>}{isSending && <p className="chat-loading" role="status">{streamingReply ? 'Qwen is responding…' : 'Qwen is thinking…'}</p>}{isProposing && <p className="chat-loading" role="status">Qwen is preparing file changes…</p>}{isRunningAgent && <p className="chat-loading" role="status">Forge is routing the task to an agent…</p>}{isRunningTeam && <p className="chat-loading" role="status">Forge is running the coordinated team…</p>}{isAnalyzing && <p className="chat-loading" role="status">Qwen is analyzing {selectedFile.split('/').pop()}…</p>}{isGeneratingTests && <p className="chat-loading" role="status">Qwen is writing tests for {selectedFile.split('/').pop()}…</p>}{error && <div className="chat-error" role="alert"><span>{error}</span>{question.trim() && question.trim().length <= 12000 && <button type="button" className="chat-retry-button" onClick={() => chatForm.current?.requestSubmit()} disabled={isSending || isProposing || loadingHistory}>Retry</button>}</div>}{analysisError && <p className="chat-error" role="alert">{analysisError}</p>}{generationError && <p className="chat-error" role="alert">{generationError}</p>}</div>
+      <div className="copilot-body">{!loadingHistory && messages.length === 0 && <div className="chat-empty"><Sparkles size={20} /><span>How can I help?</span><p dir="auto">اسأل، خطّط، أو اطلب تعديلًا في مشروعك.</p></div>}{messages.map((message, index) => <div className={message.role === 'user' ? 'chat-message user-message' : 'chat-message'} key={message.id || `${message.role}-${index}`}>{message.proposal ? <WorkspaceProposalMessage projectId={projectId} proposal={message.proposal} openFile={openFile} onApplied={onMessagesChanged} onOpenDiff={() => setActiveDiff(message.proposal!)} /> : message.analysis ? <AnalysisChatMessage analysis={message.analysis} sourceFile={message.sourceFile || ''} onNavigate={navigateToFinding} /> : message.generatedTests ? <TestGenerationChatMessage result={message.generatedTests} selectedFile={message.sourceFile || ''} code={message.sourceFile === selectedFile ? code : ''} initialWorkspace={workspacePath} onRunStateChange={message.id === latestGeneratedTest?.id ? state => setTestRunState(current => ({ ...current, [message.sourceFile || '']: state })) : undefined} /> : message.agentRun ? <AgentRunChatMessage run={message.agentRun} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this ${message.agentRun?.selected_agent} analysis:\n${message.content}`)} /> : message.agentTeam ? <AgentTeamChatMessage team={message.agentTeam} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this coordinated team review:\n${message.content}`)} /> : <ChatContent text={message.content} plain={message.role === 'user'} />}{message.retrieval && <SourceLinks data={message.retrieval} navigate={source => void openSource(source)} />}{message.role === 'assistant' && <MessageProvenance message={message} />}</div>)}{streamingReply && <div className="chat-message" aria-label="Streaming response"><ChatContent text={streamingReply} /></div>}{isSending && <p className="chat-loading" role="status">{streamingReply ? 'Qwen is responding…' : 'Qwen is thinking…'}</p>}{isProposing && <p className="chat-loading" role="status">Qwen is preparing file changes…</p>}{isRunningAgent && <p className="chat-loading" role="status">Forge is routing the task to an agent…</p>}{isRunningTeam && <p className="chat-loading" role="status">Forge is running the coordinated team…</p>}{isAnalyzing && <p className="chat-loading" role="status">Qwen is analyzing {selectedFile.split('/').pop()}…</p>}{isGeneratingTests && <p className="chat-loading" role="status">Qwen is writing tests for {selectedFile.split('/').pop()}…</p>}{error && <div className="chat-error" role="alert"><span>{error}</span>{question.trim() && question.trim().length <= 12000 && <button type="button" className="chat-retry-button" onClick={() => chatForm.current?.requestSubmit()} disabled={isSending || isProposing || loadingHistory}>Retry</button>}</div>}{analysisError && <p className="chat-error" role="alert">{analysisError}</p>}{generationError && <p className="chat-error" role="alert">{generationError}</p>}</div>
       <div className="copilot-compose">
         <form ref={chatForm} onSubmit={askAssistant}>
           <textarea dir="auto" rows={3} aria-label="Message Forge" placeholder="Ask Forge anything…" value={question} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} disabled={isSending || isProposing || loadingHistory} />
           <div className="assistant-compose-actions">
             <label className={`assistant-file-toggle${includeFile ? ' active' : ''}`} title={selectedFile ? `Include ${selectedFile} in this conversation` : 'Select a text file to include it'}>
-              <input type="checkbox" aria-label="Include selected file" checked={includeFile} onChange={event => setIncludeFile(event.target.checked)} disabled={isSending || isProposing || loadingHistory || (!includeFile && (!selectedFile || !editorReady || previewFile?.editable === false))} />
+              <input type="checkbox" aria-label="Include selected file" checked={includeFile} onChange={event => { setScope(null); setIncludeFile(event.target.checked); }} disabled={isSending || isProposing || loadingHistory || (!includeFile && (!selectedFile || !editorReady || previewFile?.editable === false))} />
               <Paperclip size={14} /><span dir="auto">{includeFile ? selectedFile.split('/').pop() || 'Selected file' : 'Attach file'}</span>
             </label>
             <button type="submit" aria-label="Send to Forge" disabled={isSending || isProposing || loadingHistory || !question.trim()}><ArrowUp size={18} /></button>

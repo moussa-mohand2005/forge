@@ -18,6 +18,8 @@ from psycopg.types.json import Jsonb
 from starlette.requests import HTTPConnection
 
 from app.database import database
+from app.rag_api import router as knowledge_router
+from app.rag_service import Scope, prepare as prepare_retrieval
 from app.terminal import serve_terminal
 from app.proposal_edits import apply_approved_changes
 from app.audit import record_audit_event, audited_mutation
@@ -39,6 +41,7 @@ def local_request(request: HTTPConnection):
 
 
 router = APIRouter(prefix='/api/workspace', tags=['workspace'], dependencies=[Depends(local_request)])
+router.include_router(knowledge_router)
 _writes = Lock()
 _chats: WeakValueDictionary = WeakValueDictionary()
 
@@ -103,6 +106,7 @@ class MessageInput(BaseModel):
 
 
 class SavedChat(ChatRequest):
+    rag: Scope | None = None
     request_id: UUID
 
 
@@ -561,11 +565,22 @@ async def prepare_saved_chat(conversation_id: UUID, body: SavedChat):
         history.insert(0, {'role': row['role'], 'content': row['content']})
         length += len(row['content'])
     chat_request = ChatRequest(**body.model_dump(exclude={'request_id', 'history'}), history=history)
-    if not chat_request.file_content:
+    if not body.rag and not chat_request.file_content:
         found = await asyncio.to_thread(find_mentioned_file, await asyncio.to_thread(conversation_root, conversation_id), body.message)
         if found:
             chat_request.file_path, chat_request.file_content = found[0], found[1]['content']
     return None, chat_request
+
+
+async def saved_context(conversation_id, body, chat):
+    if not body.rag:
+        return chat, {}
+    def project_for_chat():
+        with database() as db:
+            return require_conversation(db, conversation_id)["project_id"]
+    project_id = await asyncio.to_thread(project_for_chat)
+    chat, meta = await prepare_retrieval(project_id, body.rag, chat)
+    return chat, {"retrieval": meta}
 
 
 @router.post('/conversations/{conversation_id}/chat')
@@ -578,7 +593,8 @@ async def saved_chat(conversation_id: UUID, body: SavedChat):
         if cached:
             return cached
         try:
-            file_reply = await workspace_file_reply(conversation_id, chat_request)
+            chat_request, extra = await saved_context(conversation_id, body, chat_request)
+            file_reply = None if body.rag else await workspace_file_reply(conversation_id, chat_request)
             if file_reply:
                 return await asyncio.to_thread(append_message, conversation_id,
                     MessageInput(id=uuid5(body.request_id, 'assistant'), role='assistant',
@@ -587,7 +603,7 @@ async def saved_chat(conversation_id: UUID, body: SavedChat):
         except LLMUnavailableError as exc:
             raise SafeAPIError(exc.status_code, exc.code, str(exc)) from exc
         return await asyncio.to_thread(append_message, conversation_id,
-            MessageInput(id=uuid5(body.request_id, 'assistant'), role='assistant', content=reply['answer'], payload={'model': reply['model']}))
+            MessageInput(id=uuid5(body.request_id, 'assistant'), role='assistant', content=reply['answer'], payload={**extra, 'model': reply['model']}))
 
 
 @router.post('/conversations/{conversation_id}/chat/stream')
@@ -598,6 +614,8 @@ async def saved_chat_stream(conversation_id: UUID, body: SavedChat):
     await lock.acquire()
     try:
         cached, chat_request = await prepare_saved_chat(conversation_id, body)
+        if not cached:
+            chat_request, extra = await saved_context(conversation_id, body, chat_request)
     except BaseException:
         lock.release()
         raise
@@ -607,7 +625,7 @@ async def saved_chat_stream(conversation_id: UUID, body: SavedChat):
             if cached:
                 yield {'type': 'done', 'message': cached}
                 return
-            file_reply = await workspace_file_reply(conversation_id, chat_request)
+            file_reply = None if body.rag else await workspace_file_reply(conversation_id, chat_request)
             if file_reply:
                 row = await asyncio.to_thread(append_message, conversation_id,
                     MessageInput(id=uuid5(body.request_id, 'assistant'), role='assistant',
@@ -619,7 +637,7 @@ async def saved_chat_stream(conversation_id: UUID, body: SavedChat):
                     if event['type'] == 'done':
                         row = await asyncio.to_thread(append_message, conversation_id,
                             MessageInput(id=uuid5(body.request_id, 'assistant'), role='assistant',
-                                         content=event['answer'], payload={'model': event['model']}))
+                                         content=event['answer'], payload={**extra, 'model': event['model']}))
                         yield {'type': 'done', 'message': row}
                     else:
                         yield event

@@ -53,7 +53,7 @@ def sync_chunks(db, project_id, path, text, stats):
     stats["removed_chunks"] += len(old)
 
 
-def refresh(db, project_id: UUID, *, on_source=None):
+def refresh(db, project_id: UUID, *, on_source=None, paths=None):
     stats = dict(
         changed_files=0,
         unchanged_files=0,
@@ -72,8 +72,8 @@ def refresh(db, project_id: UUID, *, on_source=None):
         files = db.execute(
             "SELECT path,digest,version FROM forge.rag_files WHERE project_id=%s", (project_id,)
         )
-        old = {r["path"]: (r["digest"], r["version"]) for r in files}
-        for path, text in sources(root):
+        old = {r["path"]: (r["digest"], r["version"]) for r in files if paths is None or r["path"] in paths}
+        for path, text in sources(root, paths):
             if on_source is not None:
                 on_source(path, text)
             digest = sha256(text.encode()).hexdigest()
@@ -94,4 +94,6 @@ def refresh(db, project_id: UUID, *, on_source=None):
                 "DELETE FROM forge.rag_chunks WHERE project_id=%s AND path=ANY(%s)", params
             ).rowcount
             db.execute("DELETE FROM forge.rag_files WHERE project_id=%s AND path=ANY(%s)", params)
+        db.execute("""INSERT INTO forge.rag_status(project_id) VALUES (%s)
+                    ON CONFLICT (project_id) DO UPDATE SET updated_at=clock_timestamp()""", (project_id,))
     return stats

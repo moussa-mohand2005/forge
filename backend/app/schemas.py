@@ -31,7 +31,7 @@ class ContextFile(BaseModel):
             raise ValueError('Context requires a safe relative project path')
         if any(re.fullmatch(r'node_modules|dist|build|\.git|\.ssh|\.aws|\.venv|venv|__pycache__|\.env(?:\..*)?|id_rsa|id_ed25519', p, re.I) for p in parts):
             raise ValueError('Excluded context path')
-        if not re.search(r'\.(?:[cm]?[jt]sx?|json|py|toml|ini|cfg|md)$', value, re.I):
+        if not re.search(r'\.(?:[cm]?[jt]sx?|json|py|toml|ini|cfg|md|markdown|txt|rst|css|html)$', value, re.I):
             raise ValueError('Unsupported context file')
         return value
 
