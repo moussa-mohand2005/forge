@@ -2,7 +2,7 @@
 
 Forge is a local AI workspace for software engineering. Ask a question about a repository, open the exact lines behind an answer, review a proposed test and run it in Docker after approval. A React and TypeScript editor connects to FastAPI, a PostgreSQL search index and Qwen2.5-Coder-7B-Instruct running on the CPU through llama.cpp.
 
-[Engineering report (PDF)](rap/Forge.pdf) · [Retrieval study](benchmarks/rag-study/README.md)
+[Engineering report (PDF)](rap/Forge.pdf) · [Retrieval study](#repository-search)
 
 [Run locally](#run-locally) · [Try the sample project](#walk-through-a-task) · [Architecture](#architecture) · [Training and evaluation](#training-and-evaluation) · [Repository search](#repository-search) · [Runtime](#runtime) · [Verification](#verification)
 
@@ -133,7 +133,7 @@ The React and TypeScript editor sends a task and project identity to FastAPI. Th
 | Run a generated test | Check approval and Docker readiness, execute a temporary suite and collect results. | `/api/tests/validate` |
 | Prepare delivery | Discover checks, inspect quality and security findings, then draft a deployment plan. | `/api/ci/plan` and `/api/deploy/plan` |
 
-The selection step sees the task. Source excerpts go to the chosen specialist. In the [two-item team experiment](benchmarks/results/ablation-single-vs-team-20261125/README.md), passing earlier findings between agents took 1.7–5.2 times as long and consumed roughly three to four times as many prompt tokens. We saw no measurable quality gain in that small sample.
+The selection step sees the task. Source excerpts go to the chosen specialist. In the two-item team experiment, passing earlier findings between agents took 1.7–5.2 times as long and consumed roughly three to four times as many prompt tokens. We saw no measurable quality gain in that small sample.
 
 ### From a selected file to a project-aware answer
 
@@ -216,7 +216,7 @@ The deployment exercise used three project shapes. A Node web application produc
 
 ### Data and model selection
 
-We prepared a system, user and assistant message for each training record. Preparation removed exact duplicates and dropped records longer than 2,048 tokens. Repository grouping was used where available. The [dataset manifests and notebooks](datasets/README.md) identify each source and document the preparation. TestGenEval code has a non-commercial restriction.
+We prepared a system, user and assistant message for each training record. Preparation removed exact duplicates and dropped records longer than 2,048 tokens. Repository grouping was used where available. The [dataset manifests and notebooks](datasets/) identify each source and document the preparation. TestGenEval code has a non-commercial restriction.
 
 | Specialist | Source | Training | Validation | Test |
 |---|---|---:|---:|---:|
@@ -316,7 +316,7 @@ Adding graph search gained 1.83 percentage points of Recall@5. The paired 95% bo
 
 **Did better rankings improve answers?** We collected 35 real Qwen responses, five per condition, with the adapter disabled. BM25, the pair and all three engines each answered five questions correctly. Of four answers needing a citation, the first two methods supplied four valid references each and the three-engine method supplied two. All seven methods abstained on the one unanswerable question.
 
-**How were generated assertions verified?** A separate experiment crossed retrieval off or on with V3 off or on for two inputs. The Docker runner caught the same error in all eight generated assertions. Each expected list omitted the case-folded whole identifier. The four configurations each scored zero out of two on this property. The [study record](benchmarks/rag-study/README.md) includes raw rankings, per-question scores, memory boundaries and rerun instructions.
+**How were generated assertions verified?** A separate experiment crossed retrieval off or on with V3 off or on for two inputs. The Docker runner caught the same error in all eight generated assertions. Each expected list omitted the case-folded whole identifier. The four configurations each scored zero out of two on this property. The [saved results](benchmarks/rag-study/) include ranked passages, scored answers and measured runs.
 
 ### What changes with the question?
 
@@ -330,11 +330,11 @@ The November quantisation comparison measured native decode speed on a 16 GiB la
 
 In the December CPU batching experiment, a restored Qwen file had a different digest. We keep the series separate. Four parallel sequences increased aggregate decoding from 3.95 to 7.78 tokens/s. The entire batch took 15.28 seconds compared with 4.81 seconds for one sequence. Queue throughput and the wait for a single answer lead to different choices.
 
-Monitoring records routing, tools, generation rounds, time to first token, visible output latency and resource use. Use the [controlled latency runs](benchmarks/results/latency-final-20261125/README.md) for timings. Missing power or price inputs leave energy and cost unknown.
+Monitoring records routing, tools, generation rounds, time to first token, visible output latency and resource use. See the controlled latency measurements below. Missing power or price inputs leave energy and cost unknown.
 
 ### Streaming latency and experiment identity
 
-The [controlled local run](benchmarks/results/latency-final-20261125/README.md) used the same five prompts, three warm rounds, one cold request per route and exactly 128 output tokens per request. All 32 requests completed. The table reports warm means except for peak memory.
+The controlled local run used the same five prompts, three warm rounds, one cold request per route and exactly 128 output tokens per request. All 32 requests completed. The table reports warm means except for peak memory.
 
 | Measurement | Base | V3 |
 |---|---:|---:|
@@ -373,7 +373,45 @@ To audit the retrieval comparison offline, start with a clean copy of the saved 
 git diff -- frontend/src/ragStudy.json
 ```
 
-A new experiment can overwrite measured files. Follow the [regeneration procedure](benchmarks/rag-study/README.md) in a separate checkout and preserve the original outputs for comparison.
+### Reproduce the retrieval study
+
+For a fresh measurement use a separate checkout of the study commit with full history.
+Install backend requirements and frontend dependencies, configure backend/.env
+for a local Forge PostgreSQL database with pgvector enabled, and prepare the Python
+sandbox with `scripts/build-sandbox-images.ps1`. The index runner uses temporary
+projects inside rolled-back transactions after normal schema initialization.
+
+```powershell
+python -m pip install -r backend/requirements.txt
+npm --prefix frontend ci
+python scripts/rag_infrastructure.py download
+python scripts/rag_infrastructure.py check
+```
+
+Use llama.cpp b10999 in a separate terminal, setting the model and adapter paths
+to the local Qwen2.5-Coder-7B-Instruct Q4_K_M and forge-lora-v3-f16 GGUF files.
+
+```powershell
+llama-server -m $model -c 4096 -t 8 --host 127.0.0.1 --port 8080 --no-repack --cache-ram 0 --parallel 1 --lora $adapter --lora-init-without-apply
+```
+
+The generation script checks the model, adapter and context size. Temperature is
+zero, seed 42, with 24 output tokens for answers and 48 for assertions. Prompt
+templates and per-request scales are in `scripts/rag_generation.py`. The following
+commands overwrite measured artifacts in that checkout. Omit `--fresh` only to
+resume an interrupted stage with unchanged prompts and settings.
+Request hashes bind each row to its reconstructed prompt, scale, generation
+settings, output cap and source revision. They were computed after matching the
+original run to the final prompts. New runs compute them before generation.
+
+```powershell
+python scripts/evaluate_rag.py
+python scripts/rag_memory.py
+python scripts/rag_generation.py base --fresh
+python scripts/rag_generation.py tests --fresh
+python scripts/rag_generation.py qa --fresh
+python scripts/score_rag.py
+```
 
 | Symptom | First check |
 |---|---|
@@ -391,7 +429,7 @@ The 62-page engineering report follows the research questions from prior work an
 |---|---|
 | Training | [QLoRA notebook](datasets/train-qlora.ipynb) · [V3 Unsloth notebook](datasets/train-qlora-unsloth.ipynb) |
 | Model evaluation | [Final benchmark notebook](datasets/final-benchmark.ipynb) |
-| Repository retrieval | [Study protocol and saved runs](benchmarks/rag-study/README.md) · [Evaluator](scripts/evaluate_rag.py) · [Scorer](scripts/score_rag.py) |
+| Repository retrieval | [Saved runs](benchmarks/rag-study/) · [Regeneration](#reproduce-the-retrieval-study) · [Evaluator](scripts/evaluate_rag.py) · [Scorer](scripts/score_rag.py) |
 | Docker test execution | [Test cases](evaluation/section6/cases.json) |
 
 ## Bibliography

@@ -8,12 +8,12 @@ from fastapi.responses import PlainTextResponse
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = {
-    'rag-study': 'benchmarks/rag-study/README.md',
+    'rag-study': 'README.md',
     'model-choice': 'README.md',
     'fine-tuning': 'README.md',
     'quantization': 'README.md',
     'benchmark': 'README.md',
-    'agent-ablation': 'benchmarks/results/ablation-single-vs-team-20261125/README.md',
+    'agent-ablation': 'README.md',
     'final-report': 'README.md',
 }
 
