@@ -46,8 +46,8 @@ concrete regressions in local review checks:
 ```
 
 On a different computer, pass `-ModelPath`, `-LlamaServerPath`, and `-PythonPath`
-with your local file paths. See the [artifact setup guide](docs/obtaining-artifacts.md)
-and the [project report](docs/final-report.md).
+with your local file paths. See the artifact setup guide
+and the project report.
 
 Inspect a model export before loading it; this command never loads model
 weights and reports whether the path is a GGUF model, a GGUF LoRA adapter,
@@ -333,7 +333,7 @@ executed or automatically fixed by this scan. JS/TS maintainability uses a
 different experimental formula: do not compare it numerically with Radon MI.
 
 The original-model development study is documented in
-[`docs/section5-completion-2026-10-20.md`](docs/section5-completion-2026-10-20.md).
+`docs/section5-completion-2026-10-20.md`.
 Its 12 cases preserve actual raw requests/responses and ground truth. The final
 `comparison-report-v2.json` uses exact rule+line TP/FP/FN; only 3/4 model security
 patches passed independent Docker tests, with the failed path fix rejected.
@@ -371,4 +371,4 @@ MCP mutation is disabled by default. Trusted hosts must explicitly enable it and
 obtain independent human approval; model-supplied `approved` is not authorization.
 The standard SDK subprocess, live public GitHub/SQLite reads, original-model
 assistant lookup, multilingual routing results and limitations are documented in
-[the section 7 runbook](docs/section7-integration-2026-10-16.md).
+the section 7 runbook.
