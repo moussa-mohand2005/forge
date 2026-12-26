@@ -1,10 +1,10 @@
 # Forge Local Engineering Studio
 
+![Forge connects the editor to hybrid retrieval, local Qwen inference on CPU, six agents and approved test execution.](docs/report/figures/local-workspace.png)
+
 **Can a laptop-sized language model help a developer find a bug, write a useful test and investigate the failure?** We built Forge to follow that process from the first question about a repository to a test run in Docker. The editor, inference server and search index run locally. The developer can inspect the evidence behind an answer and decide whether to run the proposed test.
 
 [Illustrated report (PDF)](docs/report/Forge.pdf) · [LaTeX source](docs/report/Forge.tex) · [Experimental records](docs/final-report.md) · [Retrieval study](benchmarks/rag-study/README.md) · [Model files](docs/obtaining-artifacts.md)
-
-![Forge showing the sample TypeScript project, file explorer, editor and assistant](docs/report/figures/workspace.png)
 
 Forge connects a **React and TypeScript workspace**, six specialised agents and a local Qwen server. A developer can follow a question from the source file to the model's evidence, turn a proposed behaviour into a test, and inspect the outcome without leaving the editor.
 
@@ -80,6 +80,8 @@ With Docker Desktop running, build the Python and Node images. The initial build
 The verification script uses a temporary workspace and both Docker images. It can run without Qwen. When finished with Forge, use `.\scripts\stop-forge.ps1` to stop the local application services.
 
 ## Walk through a task
+
+![Forge showing the sample TypeScript project, file explorer, editor and assistant](docs/report/figures/workspace.png)
 
 ### Check an answer against the repository
 
@@ -210,7 +212,7 @@ The [deployment exercise](docs/section8-deploy-scenario-2026-11-07.md) used thre
 
 ## Training and evaluation
 
-![From six task datasets through QLoRA to evaluation and local adapter deployment](docs/report/figures/training.png)
+![Six datasets supplied 21,132 training examples for V3. Fully passing generated test suites rose from 15 to 36 out of 50.](docs/report/figures/training-pipeline.png)
 
 ### Data and model selection
 
@@ -245,6 +247,8 @@ The prepared training partitions totalled 231,550 records. Human review comments
 Each preparation notebook produces a split manifest. The [dataset audit](docs/dataset-cards-2026-11-23.md) also used 128 MinHash permutations with a Jaccard threshold of 0.8. The audit found no flagged near-duplicate among the evaluated items.
 
 ### Two training runs
+
+![From six task datasets through QLoRA to evaluation and local adapter deployment](docs/report/figures/training.png)
 
 We froze the 4-bit NF4 base and trained rank-16 adapters with alpha 32 on seven projections. This updated 40.4 million parameters, about 0.53% of the model. One epoch used assistant-only loss, an effective batch of 16 and a cosine learning-rate schedule starting at 0.0002. The training stage tightened the limit to 1,024 tokens and capped each agent at 6,000 examples. The table above describes the available splits before that step.
 
