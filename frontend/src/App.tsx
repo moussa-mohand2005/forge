@@ -1,14 +1,13 @@
 import { confirmAction } from './utils/confirmAction';
-import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { PanelResizeHandle, usePanelSize } from './components/PanelResizeHandle';
-import { Bot, ChevronDown, ChevronRight, Files, FlaskConical, Folder, FolderOpen, Layers3, MessageSquare, Plus, Search, Settings2 } from 'lucide-react';
+import { Bot, Files, FlaskConical, Folder, FolderOpen, Layers3, MessageSquare, Plus, Search, Settings2 } from 'lucide-react';
 import { EditorWorkspace } from './EditorWorkspace';
 import { ProjectPicker } from './components/ProjectPicker';
 import { ResearchResults } from './components/ResearchResults';
 import { ConversationList } from './components/ConversationList';
 import { DirectoryExplorer } from './components/DirectoryExplorer';
 import { getFileStamp } from './services/workspaceApi';
-import { buildFileTree, type FileTreeNode } from './utils/fileTree';
 import { isContextPath } from './utils/projectContext';
 import type { AgentId } from './types';
 import { activateProject, createConversation, getFile, getTree, listConversations, listProjects, selectFile,
@@ -51,7 +50,6 @@ export function App() {
   const editingRef = useRef(false);
   const files = useMemo(() => tree.entries.filter(item => item.kind === 'file').map(item => item.path), [tree]);
   const paths = useMemo(() => tree.entries.filter(item => item.path.toLowerCase().includes(query.toLowerCase())).map(item => item.path + (item.kind === 'directory' ? '/' : '')), [tree, query]);
-  const fileTree = useMemo(() => buildFileTree(paths), [paths]);
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => { if (editingRef.current) { event.preventDefault(); event.returnValue = ''; } };
@@ -297,10 +295,6 @@ export function App() {
     editingRef.current = false; setEditing(false);
     void readSelected(currentProject.current, selectedRef.current);
   };
-  const renderTree = (nodes: FileTreeNode[], depth = 0): ReactNode => nodes.map(node => node.kind === 'folder'
-    ? <TreeFolder key={node.path} node={node} depth={depth} renderTree={renderTree} />
-    : <button key={node.path} title={node.path} className={node.path === selectedFile ? 'selected file-node' : 'file-node'} style={{ paddingLeft: 16 + depth * 16 }} onClick={() => void openFile(node.path)}><span className="file-type">{node.name.split('.').pop()}</span><span>{node.name}</span></button>);
-
   return <div className="app ide-app editor-mode" style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties}>
     <input ref={browserPickerRef} className="browser-project-input" type="file" multiple onChange={chooseBrowserProject} {...({ webkitdirectory: 'true', directory: 'true' } as Record<string, string>)} />
     <div className="ide-titlebar"><div className="ide-wordmark"><Layers3 size={19} /><strong>forge</strong><span>LOCAL STUDIO</span></div><button className="command-search" disabled={busy} onClick={() => void chooseFolder()}><FolderOpen size={14} /><span>{project?.name || 'Open a project'}</span><kbd>Open folder</kbd></button><span className="demo-pill">LOCAL QWEN</span></div>
@@ -335,7 +329,7 @@ export function App() {
       {error && <div className="workspace-notice" role="alert">{error}<button onClick={() => { void listProjects().then(rows => { setProjects(rows); setError(''); if (project) void chooseProject(project); else if (rows.length) void chooseProject(rows[0]); }).catch(reason => setError(String(reason))); }}>Retry storage</button></div>}
       {activeSection === 'research' && <ResearchResults />}
       <div style={{ display: activeSection === 'research' ? 'none' : 'contents' }}>
-      {project && conversationId ? <EditorWorkspace key={project.id} code={file ? draft : ''} editorReady={Boolean(file)} previewFile={file} fileError={fileError} onRetryFile={() => { if (project) void readSelected(project.id, selectedFile); }} saveStatus={saveStatus} onCodeChange={changeContent} onSave={() => { void save(); }} openedFiles={openedFiles} onCloseFile={closeFile} selectedFile={selectedFile} files={files} openFile={openFile} readProjectFile={readProjectFile} model="Qwen 2.5 Coder" workspacePath={project.path} projectId={project.id} conversationId={conversationId} conversationTitle={conversations.find(row => row.id === conversationId)?.title || 'New conversation'} conversations={conversations} onSelectConversation={chooseConversation} onNewConversation={() => void newChat()} onMessagesChanged={() => { void refreshConversations(project.id).catch(reason => setError(String(reason))); }} focusAgent={requestedAgent} /> : <div className="workspace-welcome"><h2>{project ? 'Loading conversations…' : 'Your local engineering workspace'}</h2><p>Projects and conversations are saved in PostgreSQL.</p><button disabled={busy} onClick={() => void chooseFolder()}>Open / New project</button></div>}
+      {project && conversationId ? <EditorWorkspace key={project.id} code={file ? draft : ''} editorReady={Boolean(file)} previewFile={file} fileError={fileError} onRetryFile={() => { if (project) void readSelected(project.id, selectedFile); }} saveStatus={saveStatus} onCodeChange={changeContent} onSave={() => { void save(); }} openedFiles={openedFiles} onCloseFile={closeFile} selectedFile={selectedFile} files={files} openFile={openFile} readProjectFile={readProjectFile} model="Qwen 2.5 Coder" workspacePath={project.path} projectId={project.id} conversationId={conversationId} conversations={conversations} onSelectConversation={chooseConversation} onNewConversation={() => void newChat()} onMessagesChanged={() => { void refreshConversations(project.id).catch(reason => setError(String(reason))); }} focusAgent={requestedAgent} /> : <div className="workspace-welcome"><h2>{project ? 'Loading conversations…' : 'Your local engineering workspace'}</h2><p>Projects and conversations are saved in PostgreSQL.</p><button disabled={busy} onClick={() => void chooseFolder()}>Open / New project</button></div>}
       </div>
     </main>
     {showPicker && <ProjectPicker onClose={() => setShowPicker(false)} onOpen={row => {
@@ -344,9 +338,4 @@ export function App() {
     }} />}
     <div className="ide-statusbar"><div><FolderOpen size={12} /><span>{connection}</span><span>{project?.path}</span></div><div><span>UTF-8</span><span>PostgreSQL · forg</span></div></div>
   </div>;
-}
-
-function TreeFolder({ node, depth, renderTree }: { node: Extract<FileTreeNode, { kind: 'folder' }>; depth: number; renderTree: (nodes: FileTreeNode[], depth?: number) => ReactNode }) {
-  const [expanded, setExpanded] = useState(depth === 0);
-  return <div className="tree-folder"><button className="folder-node" style={{ paddingLeft: 12 + depth * 16 }} onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}{expanded ? <FolderOpen size={14} /> : <Folder size={14} />}<span>{node.name}</span></button>{expanded && renderTree(node.children, depth + 1)}</div>;
 }

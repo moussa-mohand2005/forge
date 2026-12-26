@@ -16,7 +16,7 @@ import { ProposalDiff } from './components/ProposalDiff';
 import type { ConnectorCall } from './types';
 import { useConversationState } from './components/useConversationState';
 import type { FileContent } from './services/workspaceApi';
-import { ArrowUp, ChevronDown, ChevronRight, Code2, Copy, PanelBottom, PanelRight, Paperclip, Plus, ShieldCheck, SlidersHorizontal, Sparkles, Square, X } from 'lucide-react';
+import { ArrowUp, ChevronDown, ChevronRight, Code2, Copy, PanelBottom, PanelRight, Paperclip, Plus, ShieldCheck, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 
 import { analyzeFile, analyzeTestFailure, applyFileEditAndRevalidate, auditSecurity, callTool, createDeployPlan, ForgeApiError, generateTests, getAuditSummary, getDockerReadiness, getMetricsSummary, getModelStatus, getProjectManifest, getProjectReport, getTrajectories, inspectGit, inspectWorkflow, reviewGit, runAgentTeam, runAgentWorkflow, scanQuality, selectProjectContext, validateGeneratedTest } from './services/forgeApi';
 import { coverageFromOutput, generatedTestDefaults, generatedTestRunner } from './utils/generatedTest';
@@ -44,19 +44,12 @@ type Props = {
   workspacePath: string;
   projectId: string;
   conversationId: string;
-  conversationTitle: string;
   conversations: Conversation[];
   onSelectConversation: (id: string) => void;
   onNewConversation: () => void;
   onMessagesChanged: () => void;
   focusAgent?: AgentId;
 };
-
-function highlight(line: string) {
-  return line.split(/(\/\/.*$|'[^']*'|"[^"]*"|\b(?:import|from|const|return|async|await|try|catch|export|default|if|new)\b|\b\d+\b)/g).map((part, index) => (
-    <span key={index} className={part.startsWith('//') ? 'syntax-comment' : /^['"]/.test(part) ? 'syntax-string' : /^(import|from|const|return|async|await|try|catch|export|default|if|new)$/.test(part) ? 'syntax-keyword' : /^\d+$/.test(part) ? 'syntax-number' : ''}>{part}</span>
-  ));
-}
 
 function agentErrorMessage(reason: unknown) {
   const message = reason instanceof Error ? reason.message : 'Forge request could not be completed.';
@@ -77,7 +70,7 @@ function agentErrorMessage(reason: unknown) {
   return message.toLowerCase().startsWith(labels[code].toLowerCase()) ? message : `${labels[code]}: ${message}`;
 }
 
-export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorReady, saveStatus, onCodeChange, onSave, openedFiles, onCloseFile, code, selectedFile, files, openFile, model, readProjectFile, workspacePath, projectId, conversationId, conversationTitle, conversations, onSelectConversation, onNewConversation, onMessagesChanged, focusAgent }: Props) {
+export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorReady, saveStatus, onCodeChange, onSave, openedFiles, onCloseFile, code, selectedFile, files, openFile, model, readProjectFile, workspacePath, projectId, conversationId, conversations, onSelectConversation, onNewConversation, onMessagesChanged, focusAgent }: Props) {
   const [contextNotice, setContextNotice] = useConversationState(conversationId, '');
   const [activeDiff, setActiveDiff] = useState<WorkspaceProposal | null>(null);
   const [pendingNavigation, setPendingNavigation] = useState<{ path: string; line: number; end?: number; digest?: string } | null>(null);
@@ -275,7 +268,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
   const [sandboxResult, setSandboxResult] = useState<ToolCallResponse | null>(null);
   const [selectedCheckIndex, setSelectedCheckIndex] = useState(0);
   const [ciCheckReadiness, setCiCheckReadiness] = useState<{ ready: boolean; reason?: string } | null>(null);
-  const [backendWorkspacePath, setBackendWorkspacePath] = useState(workspacePath);
+  const backendWorkspacePath = workspacePath;
   const tabs = openedFiles;
   const workflowQuality = workflow?.artifacts.quality_scan as QualityScanResult | undefined;
   const workflowSecurity = workflow?.artifacts.security_audit as SecurityAuditResult | undefined;
