@@ -7,7 +7,7 @@ type FolderNode = Extract<FileTreeNode, { kind: 'folder' }>;
 function sortNodes(nodes: FileTreeNode[]) {
   return nodes.sort((a, b) => {
     if (a.kind !== b.kind) return a.kind === 'folder' ? -1 : 1;
-    return a.name.localeCompare(b.name);
+    return a.name.localeCompare(b.name, 'en');
   });
 }
 

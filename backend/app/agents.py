@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 from app.security import redact_sensitive_text
+from app.response_language import ENGLISH_OUTPUT, OUTPUT_REMINDER
 
 AgentId = Literal[
     "code-analysis",
@@ -161,10 +162,11 @@ def build_agent_prompt(request: AgentRequest) -> list[dict[str, str]]:
                 "State when evidence is insufficient. Do not show chain-of-thought or internal reasoning. Keep the response focused and complete; include all necessary test code."
                 + ("" if (request.code or request.diff or request.context) else
                    " No code is attached. If the task refers to a file or 'this code', ask the user to attach it with"
-                   " the paperclip 'Attach file' button, in the user's language, instead of saying you cannot access files.")
+                   " the paperclip 'Attach file' button instead of saying you cannot access files.")
+                + ENGLISH_OUTPUT
             ),
         },
-        {"role": "user", "content": redact_sensitive_text("\n\n".join(evidence))},
+        {"role": "user", "content": redact_sensitive_text("\n\n".join(evidence)) + OUTPUT_REMINDER},
     ]
 
 

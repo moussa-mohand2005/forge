@@ -1,7 +1,9 @@
+import { confirmAction } from './utils/confirmAction';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { PanelResizeHandle, usePanelSize } from './components/PanelResizeHandle';
 import { Bot, ChevronDown, ChevronRight, Files, FlaskConical, Folder, FolderOpen, Layers3, MessageSquare, Plus, Search, Settings2 } from 'lucide-react';
 import { EditorWorkspace } from './EditorWorkspace';
+import { ProjectPicker } from './components/ProjectPicker';
 import { ResearchResults } from './components/ResearchResults';
 import { ConversationList } from './components/ConversationList';
 import { DirectoryExplorer } from './components/DirectoryExplorer';
@@ -9,7 +11,7 @@ import { getFileStamp } from './services/workspaceApi';
 import { buildFileTree, type FileTreeNode } from './utils/fileTree';
 import { isContextPath } from './utils/projectContext';
 import type { AgentId } from './types';
-import { activateProject, createConversation, getFile, getTree, listConversations, listProjects, selectFile, pickFolder, openProject,
+import { activateProject, createConversation, getFile, getTree, listConversations, listProjects, selectFile,
   watchProject, writeFile, importProject, getFilePreview, type Project, type Conversation, type Tree, type FileContent } from './services/workspaceApi';
 
 export function App() {
@@ -39,20 +41,9 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const currentProject = useRef('');
   const browserPickerRef = useRef<HTMLInputElement>(null);
-  const choosingFolder = useRef(false);
-  const chooseNativeProject = async () => {
-    if (choosingFolder.current || busy) return;
-    choosingFolder.current = true;
-    try {
-      if (!(await save())) return;
-      setBusy(true); setError('');
-      const selection = await pickFolder();
-      const row = await openProject(selection.path);
-      setProjects(current => [row, ...current.filter(item => item.id !== row.id)]);
-      await chooseProject(row);
-    } catch (reason) {
-      if (!(reason instanceof Error && reason.message.includes('cancelled'))) setError(String(reason));
-    } finally { choosingFolder.current = false; setBusy(false); }
+  const [showPicker, setShowPicker] = useState(false);
+  const chooseFolder = async () => {
+    if (!busy && await save()) setShowPicker(true);
   };
   const readSequence = useRef(0);
   const navigationSequence = useRef(0);
@@ -300,8 +291,8 @@ export function App() {
     link.href = url; link.download = (selectedRef.current.split('/').pop() || 'file') + '.draft.txt';
     link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  const reloadDisk = () => {
-    if (editingRef.current && !window.confirm('Discard the unsaved editor changes and reload the file from disk? Download your draft first if you need to keep it.')) return;
+  const reloadDisk = async () => {
+    if (editingRef.current && !(await confirmAction('Discard the unsaved editor changes and reload the file from disk? Download your draft first if you need to keep it.', 'Discard and reload'))) return;
     if (saveInFlight.current) return;
     editingRef.current = false; setEditing(false);
     void readSelected(currentProject.current, selectedRef.current);
@@ -312,7 +303,7 @@ export function App() {
 
   return <div className="app ide-app editor-mode" style={{ '--sidebar-width': `${sidebarWidth}px` } as CSSProperties}>
     <input ref={browserPickerRef} className="browser-project-input" type="file" multiple onChange={chooseBrowserProject} {...({ webkitdirectory: 'true', directory: 'true' } as Record<string, string>)} />
-    <div className="ide-titlebar"><div className="ide-wordmark"><Layers3 size={19} /><strong>forge</strong><span>LOCAL STUDIO</span></div><button className="command-search" disabled={busy} onClick={() => void chooseNativeProject()}><FolderOpen size={14} /><span>{project?.name || 'Open a project'}</span><kbd>Open folder</kbd></button><span className="demo-pill">LOCAL QWEN</span></div>
+    <div className="ide-titlebar"><div className="ide-wordmark"><Layers3 size={19} /><strong>forge</strong><span>LOCAL STUDIO</span></div><button className="command-search" disabled={busy} onClick={() => void chooseFolder()}><FolderOpen size={14} /><span>{project?.name || 'Open a project'}</span><kbd>Open folder</kbd></button><span className="demo-pill">LOCAL QWEN</span></div>
     <div className="forge-activity-rail" aria-label="Forge navigation">
       <button className={activeSection === 'explorer' ? 'active' : ''} title="Explorer" onClick={() => setActiveSection('explorer')}><Files size={20} /></button>
       <button className={activeSection === 'search' ? 'active' : ''} title="Search files" onClick={() => setActiveSection('search')}><Search size={20} /></button>
@@ -324,7 +315,7 @@ export function App() {
     <aside className="sidebar workspace-sidebar">
       <PanelResizeHandle edge="left" size={sidebarWidth} onResize={setSidebarWidth} />
       {activeSection === 'explorer' && <>
-        <div className="forge-sidebar-title"><span>EXPLORER</span><button disabled={busy} onClick={() => void chooseNativeProject()}>Open project</button><button disabled={busy} title="Import a copy; changes will not affect the original folder" onClick={() => browserPickerRef.current?.click()}>Import copy</button></div>
+        <div className="forge-sidebar-title"><span>EXPLORER</span><button disabled={busy} onClick={() => void chooseFolder()}>Open project</button><button disabled={busy} title="Import a copy; changes will not affect the original folder" onClick={() => browserPickerRef.current?.click()}>Import copy</button></div>
         <div className="saved-projects"><label>PROJECT<select aria-label="Saved projects" value={project?.id || ''} disabled={busy} onChange={event => { const row = projects.find(item => item.id === event.target.value); if (row) void chooseProject(row); }}><option value="" disabled>Select project</option>{projects.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label></div>
         <div className="ide-sidebar-files"><div className="explorer-heading"><span>{project?.name || 'NO PROJECT'}</span><div><button className="icon-button" title="New file" disabled={!project || busy} onClick={() => { setEntryKind('file'); setEntryName(''); }}><Plus size={15} /></button><button className="icon-button" title="New folder" disabled={!project || busy} onClick={() => { setEntryKind('directory'); setEntryName(''); }}><Folder size={15} /></button></div></div>
           <div className="project-root" title={project?.path}><strong>{project?.path || 'No project selected'}</strong><span>{files.length}</span></div>
@@ -344,9 +335,13 @@ export function App() {
       {error && <div className="workspace-notice" role="alert">{error}<button onClick={() => { void listProjects().then(rows => { setProjects(rows); setError(''); if (project) void chooseProject(project); else if (rows.length) void chooseProject(rows[0]); }).catch(reason => setError(String(reason))); }}>Retry storage</button></div>}
       {activeSection === 'research' && <ResearchResults />}
       <div style={{ display: activeSection === 'research' ? 'none' : 'contents' }}>
-      {project && conversationId ? <EditorWorkspace key={project.id} code={file ? draft : ''} editorReady={Boolean(file)} previewFile={file} fileError={fileError} onRetryFile={() => { if (project) void readSelected(project.id, selectedFile); }} saveStatus={saveStatus} onCodeChange={changeContent} onSave={() => { void save(); }} openedFiles={openedFiles} onCloseFile={closeFile} selectedFile={selectedFile} files={files} openFile={openFile} readProjectFile={readProjectFile} model="Qwen 2.5 Coder" workspacePath={project.path} projectId={project.id} conversationId={conversationId} conversationTitle={conversations.find(row => row.id === conversationId)?.title || 'New conversation'} conversations={conversations} onSelectConversation={chooseConversation} onNewConversation={() => void newChat()} onMessagesChanged={() => { void refreshConversations(project.id).catch(reason => setError(String(reason))); }} focusAgent={requestedAgent} /> : <div className="workspace-welcome"><h2>{project ? 'Loading conversations…' : 'Your local engineering workspace'}</h2><p>Projects and conversations are saved in PostgreSQL.</p><button disabled={busy} onClick={() => void chooseNativeProject()}>Open / New project</button></div>}
+      {project && conversationId ? <EditorWorkspace key={project.id} code={file ? draft : ''} editorReady={Boolean(file)} previewFile={file} fileError={fileError} onRetryFile={() => { if (project) void readSelected(project.id, selectedFile); }} saveStatus={saveStatus} onCodeChange={changeContent} onSave={() => { void save(); }} openedFiles={openedFiles} onCloseFile={closeFile} selectedFile={selectedFile} files={files} openFile={openFile} readProjectFile={readProjectFile} model="Qwen 2.5 Coder" workspacePath={project.path} projectId={project.id} conversationId={conversationId} conversationTitle={conversations.find(row => row.id === conversationId)?.title || 'New conversation'} conversations={conversations} onSelectConversation={chooseConversation} onNewConversation={() => void newChat()} onMessagesChanged={() => { void refreshConversations(project.id).catch(reason => setError(String(reason))); }} focusAgent={requestedAgent} /> : <div className="workspace-welcome"><h2>{project ? 'Loading conversations…' : 'Your local engineering workspace'}</h2><p>Projects and conversations are saved in PostgreSQL.</p><button disabled={busy} onClick={() => void chooseFolder()}>Open / New project</button></div>}
       </div>
     </main>
+    {showPicker && <ProjectPicker onClose={() => setShowPicker(false)} onOpen={row => {
+      setShowPicker(false);
+      void chooseProject(row);
+    }} />}
     <div className="ide-statusbar"><div><FolderOpen size={12} /><span>{connection}</span><span>{project?.path}</span></div><div><span>UTF-8</span><span>PostgreSQL · forg</span></div></div>
   </div>;
 }

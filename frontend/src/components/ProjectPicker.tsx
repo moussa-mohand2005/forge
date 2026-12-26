@@ -8,6 +8,12 @@ export function ProjectPicker({ onOpen, onClose }: { onOpen: (project: Project) 
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const generation = useRef(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current!;
+    element.showModal();
+    return () => element.close();
+  }, []);
   const browse = async (value: string) => {
     const current = ++generation.current;
     setBusy(true); setError('');
@@ -42,13 +48,13 @@ export function ProjectPicker({ onOpen, onClose }: { onOpen: (project: Project) 
     catch (reason) { setError(String(reason)); }
     finally { setBusy(false); event.target.value = ''; }
   };
-  return <div className="workspace-modal-backdrop"><section className="workspace-dialog" role="dialog" aria-modal="true" aria-label="Open project">
-    <header><h2>Open a project folder</h2><button onClick={onClose}>Close</button></header>
-    <div className="workspace-picker-actions"><label className="browser-folder-button">Browse folder…<input type="file" multiple onChange={chooseBrowserFolder} {...({ webkitdirectory: 'true', directory: 'true' } as Record<string, string>)} /></label><button type="button" disabled={busy} onClick={() => void chooseNativeFolder()}>Open actual folder…</button></div>
+  return <dialog ref={dialog} className="workspace-dialog" aria-label="Open project" onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}>
+    <header><h2>Open a project folder</h2><button disabled={busy} onClick={onClose}>Close</button></header>
+    <div className="workspace-picker-actions"><label className="browser-folder-button">Import a copy…<input type="file" disabled={busy} multiple onChange={chooseBrowserFolder} {...({ webkitdirectory: 'true', directory: 'true' } as Record<string, string>)} /></label><button type="button" disabled={busy} onClick={() => void chooseNativeFolder()}>System folder picker…</button></div>
     <form onSubmit={event => { event.preventDefault(); void browse(path); }}><label>Folder path<input value={path} onChange={event => setPath(event.target.value)} /></label><button disabled={busy}>Browse</button></form>
     <div className="folder-picker-list">{folders?.parent && <button disabled={busy} onClick={() => void browse(folders.parent!)}>← Parent folder</button>}{folders?.folders.map(folder => <button key={folder.path} disabled={busy} onClick={() => void browse(folder.path)}>📁 {folder.name}</button>)}</div>
     <button disabled={busy} onClick={() => void open(false)}>Open this folder</button>
     <form onSubmit={event => { event.preventDefault(); void open(true); }}><label>New project folder<input placeholder="my-project" value={name} onChange={event => setName(event.target.value)} /></label><button disabled={busy || !name.trim()}>Create and open</button></form>
     {error && <p role="alert" className="chat-error">{error}</p>}
-  </section></div>;
+  </dialog>;
 }

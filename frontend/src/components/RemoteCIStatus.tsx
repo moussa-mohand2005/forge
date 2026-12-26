@@ -59,7 +59,11 @@ export function RemoteCIStatus({workspacePath, onCurrentChange}: {workspacePath:
   }
   useEffect(() => { void inspectCurrent(); return () => { currentSequence.current++; }; }, [workspacePath]);
   async function inspect(event: FormEvent) {
-    event.preventDefault(); setBusy(true); setResult(null); setError('');
+    event.preventDefault(); setResult(null); setError('');
+    if (!repository.trim()) return setError('Enter a GitHub repository in owner/repo format.');
+    if (!/^[a-f0-9]{40}$/.test(commit.trim())) return setError('Enter a full 40-character lowercase commit SHA.');
+    if (!Number.isSafeInteger(Number(run)) || Number(run) < 1) return setError('Enter a positive integer for the workflow run ID.');
+    setBusy(true);
     try {
       const response = await fetch('http://127.0.0.1:8000/api/ci/status', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -77,7 +81,7 @@ export function RemoteCIStatus({workspacePath, onCurrentChange}: {workspacePath:
       {current.remote ? <RemoteCIResultView result={current.remote} /> : <p>No remote CI result verified for this exact commit.</p>}
       {current.warnings.map(warning => <p key={warning}>{warning}</p>)}</>}
     <details><summary>Verify a run manually</summary>
-    <form onSubmit={event => void inspect(event)}>
+    <form noValidate onSubmit={event => void inspect(event)}>
       <label>Repository <input aria-label="GitHub repository" value={repository} placeholder="owner/repo" onChange={e => {setRepository(e.target.value); setResult(null);}} required /></label>
       <label>Commit <input aria-label="CI commit SHA" value={commit} pattern="[a-f0-9]{40}" onChange={e => {setCommit(e.target.value); setResult(null);}} required /></label>
       <label>Run ID <input aria-label="GitHub workflow run ID" type="number" min="1" value={run} onChange={e => {setRun(e.target.value); setResult(null);}} required /></label>

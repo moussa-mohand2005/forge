@@ -24,7 +24,14 @@
 .workspace-notice { padding: 8px 12px; background: #423426; color: #ffe2b5; font-size: 12px; overflow-wrap: anywhere; }
 .workspace-notice button { margin-left: 10px; }
 .workspace-welcome { margin: auto; padding: 30px; text-align: center; }
-.workspace-modal-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #000a; }
+dialog.workspace-dialog { margin: auto; color: #eee; background: #202020; border-color: #555; border-radius: 6px; }
+dialog.workspace-dialog::backdrop { background: #000a; }
+.forge-confirm { margin: auto; max-width: min(440px, 85vw); padding: 20px; color: #eee; background: #202020; border: 1px solid #555; border-radius: 6px; text-align: right; }
+.forge-confirm::backdrop { background: #0009; }
+.forge-confirm p { text-align: left; margin: 0 0 20px; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.5; }
+.forge-confirm button { margin-left: 10px; padding: 6px 14px; color: white; border: none; background: #414141; border-radius: 3px; cursor: pointer; }
+.forge-confirm button:last-child { background: #0869a6; }
+.forge-confirm button:focus-visible { outline: 1px solid #75beff; outline-offset: 3px; }
 .workspace-dialog { width: min(600px, 94vw); max-height: 85vh; overflow: auto; background: #202731; border: 1px solid #516077; padding: 22px; border-radius: 10px; box-shadow: 0 20px 80px #0009; }
 .workspace-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .workspace-dialog h2 { font-size: 18px; }

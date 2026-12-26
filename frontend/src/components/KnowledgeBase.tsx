@@ -1,3 +1,4 @@
+import { confirmAction } from '../utils/confirmAction';
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, Database, FileText, RefreshCw, Trash2 } from 'lucide-react';
 import type { Citation, KnowledgeScope, Retrieval } from '../types';
@@ -37,7 +38,7 @@ export function KnowledgeBase({ project, files, current, revision, value, change
   }, [project, open, running, revision, reload]);
 
   async function command(action: 'index' | 'rebuild' | 'clear') {
-    if (action === 'clear' && !window.confirm('Clear this project index? Your files will stay on disk.')) return;
+    if (action === 'clear' && !(await confirmAction('Clear this project index? Your files will stay on disk.', 'Clear index'))) return;
     setError('');
     setPending(true);
     try {
@@ -72,7 +73,7 @@ export function KnowledgeBase({ project, files, current, revision, value, change
       {info && <>
         <div className="kb-state" role="status"><strong>{state}</strong><span>{info.files} files · {info.chunks} chunks</span></div>
         <div>{info.model.split('/').pop()} · {info.vectors} vectors</div>
-        <div>Updated {info.updated_at ? new Date(info.updated_at).toLocaleString() : '—'}</div>
+        <div>Updated {info.updated_at ? new Date(info.updated_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—'}</div>
       </>}
       <div className="kb-actions">
         <button disabled={pending || running} onClick={() => void command('index')}>Index</button>

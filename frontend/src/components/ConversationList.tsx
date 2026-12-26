@@ -16,7 +16,7 @@ export function ConversationList({ rows, selected, onSelect, onChanged }: {
     catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
     finally { setBusy(false); }
   };
-  const visible = rows.filter(row => Boolean(row.archived) === archived && row.title.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+  const visible = rows.filter(row => Boolean(row.archived) === archived && row.title.toLowerCase().includes(query.toLowerCase()));
   return <div className="conversation-manager">
     <input aria-label="Search conversations" placeholder="Search conversations…" dir="auto" value={query} onChange={event => setQuery(event.target.value)} />
     <label><input type="checkbox" checked={archived} onChange={event => setArchived(event.target.checked)} />Archived</label>

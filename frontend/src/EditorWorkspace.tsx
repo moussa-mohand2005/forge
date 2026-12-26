@@ -1,3 +1,4 @@
+import { confirmAction } from './utils/confirmAction';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { PanelResizeHandle, usePanelSize } from './components/PanelResizeHandle';
 import { KnowledgeBase, SourceLinks } from './components/KnowledgeBase';
@@ -599,7 +600,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
 
   const runApprovedCheck = async () => {
     const command = workflowChecks[selectedCheckIndex] || workflowChecks[0];
-    if (!command || !ciCheckReadiness?.ready || !window.confirm(`Run approved check: ${command.join(' ')}`)) return;
+    if (!command || !ciCheckReadiness?.ready || !(await confirmAction(`Run approved check: ${command.join(' ')}`, 'Run check'))) return;
     retryWorkflow.current = () => { void runApprovedCheck(); };
     setWorkflowError('');
     try {
@@ -767,7 +768,7 @@ export function EditorWorkspace({ previewFile, fileError, onRetryFile, editorRea
       {unsaved.length > 0 && <button onClick={() => { void Promise.all(unsaved.map(persistMessage)).catch(reason => setError(String(reason))); }}>Retry saving {unsaved.length} unsaved messages</button>}
       {contextNotice && <p role="status" style={{ padding: '8px 16px', fontSize: 12 }}>{contextNotice}</p>}
       <ConnectorPanel conversationId={conversationId} selected={connectorCalls} onChange={setConnectorCalls} />
-      <div className="copilot-body">{!loadingHistory && messages.length === 0 && <div className="chat-empty"><Sparkles size={20} /><span>How can I help?</span><p dir="auto">اسأل، خطّط، أو اطلب تعديلًا في مشروعك.</p></div>}{messages.map((message, index) => <div className={message.role === 'user' ? 'chat-message user-message' : 'chat-message'} key={message.id || `${message.role}-${index}`}>{message.proposal ? <WorkspaceProposalMessage projectId={projectId} proposal={message.proposal} openFile={openFile} onApplied={onMessagesChanged} onOpenDiff={() => setActiveDiff(message.proposal!)} /> : message.analysis ? <AnalysisChatMessage analysis={message.analysis} sourceFile={message.sourceFile || ''} onNavigate={navigateToFinding} /> : message.generatedTests ? <TestGenerationChatMessage result={message.generatedTests} selectedFile={message.sourceFile || ''} code={message.sourceFile === selectedFile ? code : ''} initialWorkspace={workspacePath} onRunStateChange={message.id === latestGeneratedTest?.id ? state => setTestRunState(current => ({ ...current, [message.sourceFile || '']: state })) : undefined} /> : message.agentRun ? <AgentRunChatMessage run={message.agentRun} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this ${message.agentRun?.selected_agent} analysis:\n${message.content}`)} /> : message.agentTeam ? <AgentTeamChatMessage team={message.agentTeam} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this coordinated team review:\n${message.content}`)} /> : <ChatContent text={message.content} plain={message.role === 'user'} />}{message.retrieval && <SourceLinks data={message.retrieval} navigate={source => void openSource(source)} />}{message.role === 'assistant' && <MessageProvenance message={message} />}</div>)}{streamingReply && <div className="chat-message" aria-label="Streaming response"><ChatContent text={streamingReply} /></div>}{isSending && <p className="chat-loading" role="status">{streamingReply ? 'Qwen is responding…' : 'Qwen is thinking…'}</p>}{isProposing && <p className="chat-loading" role="status">Qwen is preparing file changes…</p>}{isRunningAgent && <p className="chat-loading" role="status">Forge is routing the task to an agent…</p>}{isRunningTeam && <p className="chat-loading" role="status">Forge is running the coordinated team…</p>}{isAnalyzing && <p className="chat-loading" role="status">Qwen is analyzing {selectedFile.split('/').pop()}…</p>}{isGeneratingTests && <p className="chat-loading" role="status">Qwen is writing tests for {selectedFile.split('/').pop()}…</p>}{error && <div className="chat-error" role="alert"><span>{error}</span>{question.trim() && question.trim().length <= 12000 && <button type="button" className="chat-retry-button" onClick={() => chatForm.current?.requestSubmit()} disabled={isSending || isProposing || loadingHistory}>Retry</button>}</div>}{analysisError && <p className="chat-error" role="alert">{analysisError}</p>}{generationError && <p className="chat-error" role="alert">{generationError}</p>}</div>
+      <div className="copilot-body">{!loadingHistory && messages.length === 0 && <div className="chat-empty"><Sparkles size={20} /><span>How can I help?</span><p>Ask a question, plan a task, or request a change to your project.</p></div>}{messages.map((message, index) => <div className={message.role === 'user' ? 'chat-message user-message' : 'chat-message'} key={message.id || `${message.role}-${index}`}>{message.proposal ? <WorkspaceProposalMessage projectId={projectId} proposal={message.proposal} openFile={openFile} onApplied={onMessagesChanged} onOpenDiff={() => setActiveDiff(message.proposal!)} /> : message.analysis ? <AnalysisChatMessage analysis={message.analysis} sourceFile={message.sourceFile || ''} onNavigate={navigateToFinding} /> : message.generatedTests ? <TestGenerationChatMessage result={message.generatedTests} selectedFile={message.sourceFile || ''} code={message.sourceFile === selectedFile ? code : ''} initialWorkspace={workspacePath} onRunStateChange={message.id === latestGeneratedTest?.id ? state => setTestRunState(current => ({ ...current, [message.sourceFile || '']: state })) : undefined} /> : message.agentRun ? <AgentRunChatMessage run={message.agentRun} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this ${message.agentRun?.selected_agent} analysis:\n${message.content}`)} /> : message.agentTeam ? <AgentTeamChatMessage team={message.agentTeam} onPrepareChanges={() => void proposeFileChanges(`Prepare a safe proposal for the selected file based on this coordinated team review:\n${message.content}`)} /> : <ChatContent text={message.content} plain={message.role === 'user'} />}{message.retrieval && <SourceLinks data={message.retrieval} navigate={source => void openSource(source)} />}{message.role === 'assistant' && <MessageProvenance message={message} />}</div>)}{streamingReply && <div className="chat-message" aria-label="Streaming response"><ChatContent text={streamingReply} /></div>}{isSending && <p className="chat-loading" role="status">{streamingReply ? 'Qwen is responding…' : 'Qwen is thinking…'}</p>}{isProposing && <p className="chat-loading" role="status">Qwen is preparing file changes…</p>}{isRunningAgent && <p className="chat-loading" role="status">Forge is routing the task to an agent…</p>}{isRunningTeam && <p className="chat-loading" role="status">Forge is running the coordinated team…</p>}{isAnalyzing && <p className="chat-loading" role="status">Qwen is analyzing {selectedFile.split('/').pop()}…</p>}{isGeneratingTests && <p className="chat-loading" role="status">Qwen is writing tests for {selectedFile.split('/').pop()}…</p>}{error && <div className="chat-error" role="alert"><span>{error}</span>{question.trim() && question.trim().length <= 12000 && <button type="button" className="chat-retry-button" onClick={() => chatForm.current?.requestSubmit()} disabled={isSending || isProposing || loadingHistory}>Retry</button>}</div>}{analysisError && <p className="chat-error" role="alert">{analysisError}</p>}{generationError && <p className="chat-error" role="alert">{generationError}</p>}</div>
       <div className="copilot-compose">
         <form ref={chatForm} onSubmit={askAssistant}>
           <textarea dir="auto" rows={3} aria-label="Message Forge" placeholder="Ask Forge anything…" value={question} onChange={event => setQuestion(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} disabled={isSending || isProposing || loadingHistory} />
@@ -838,7 +839,7 @@ function WorkspaceProposalMessage({ projectId, proposal, openFile, onApplied, on
   }, [projectId, proposalKey]);
   const stale = proposal.changes.some(change => previews?.[change.path]?.stale);
   const apply = async () => {
-    if (busy || applied || dismissed || !previews || stale || !window.confirm('Apply the reviewed changes to the project?')) return;
+    if (busy || applied || dismissed || !previews || stale || !(await confirmAction('Apply the reviewed changes to the project?', 'Apply changes'))) return;
     setBusy(true); setError('');
     try {
       await applyProposal(projectId, proposal);
@@ -1081,7 +1082,7 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
   async function validateTest() {
     if (isValidating) return;
     if (!dockerReadiness?.ready) { await refreshReadiness(); return; }
-    if (!window.confirm(`Run generated test in ${workspacePath}/${testPath}?`)) return;
+    if (!(await confirmAction(`Run generated test in ${workspacePath}/${testPath}?`, 'Run test'))) return;
     setValidationError('');
     setIsValidating(true);
     onRunStateChange?.({ status: 'running', ready: true });
@@ -1121,7 +1122,7 @@ function TestGenerationChatMessage({ result, selectedFile, code, initialWorkspac
 
   async function applyExactEdit() {
     if (!selectedFile || !expectedEdit || !replacementEdit || isApplyingEdit) return;
-    if (!window.confirm(`Apply one exact replacement to ${workspacePath}/${selectedFile}, then re-run ${testPath}?`)) return;
+    if (!(await confirmAction(`Apply one exact replacement to ${workspacePath}/${selectedFile}, then re-run ${testPath}?`, 'Apply and rerun'))) return;
     setIsApplyingEdit(true);
     setValidationError('');
     onRunStateChange?.({ status: 'running', ready: true });
