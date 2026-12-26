@@ -2,23 +2,30 @@
 
 ![Forge connects the editor to hybrid retrieval, local Qwen inference on CPU, six agents and approved test execution.](docs/report/figures/local-workspace.png)
 
-**Can a laptop-sized language model help a developer find a bug, write a useful test and investigate the failure?** We built Forge to follow that process from the first question about a repository to a test run in Docker. The editor, inference server and search index run locally. The developer can inspect the evidence behind an answer and decide whether to run the proposed test.
+Forge is a local AI workspace for software engineering. Ask a question about a repository, open the exact lines behind an answer, review a proposed test and run it in Docker after approval. A React and TypeScript editor connects to FastAPI, a PostgreSQL search index and Qwen2.5-Coder-7B-Instruct running on the CPU through llama.cpp.
 
-[Illustrated report (PDF)](docs/report/Forge.pdf) · [LaTeX source](docs/report/Forge.tex) · [Experimental records](docs/final-report.md) · [Retrieval study](benchmarks/rag-study/README.md) · [Model files](docs/obtaining-artifacts.md)
+[Engineering report (PDF)](docs/report/Forge.pdf) · [LaTeX source](docs/report/Forge.tex) · [Experimental records](docs/final-report.md) · [Retrieval study](benchmarks/rag-study/README.md) · [Model files](docs/obtaining-artifacts.md)
 
-Forge connects a **React and TypeScript workspace**, six specialised agents and a local Qwen server. A developer can follow a question from the source file to the model's evidence, turn a proposed behaviour into a test, and inspect the outcome without leaving the editor.
+[Run locally](#run-locally) · [Try the sample project](#walk-through-a-task) · [Architecture](#architecture) · [Training and evaluation](#training-and-evaluation) · [Repository search](#repository-search) · [Runtime](#runtime) · [Verification](#verification)
 
-| Engineering result | What it means in Forge |
+### Where to look
+
+| What you want to do | What Forge provides |
 |---|---|
-| **21,132 examples across six tasks** | A single 80.7 MB adapter can specialise an installed model on a request-by-request basis. |
-| **36 of 50 generated suites fully passing**, up from 15 | Test generation benefits from adaptation. Code review follows a separate route selected on labelled changes. |
-| **100% Recall@5 on 32 name questions** | Three-engine search retrieved the labelled evidence for every identifier lookup in that subset. The editor can open a cited range directly. |
-| **8 of 8 refactored functions passed the hidden tests** | The model reduced total non-blank lines from 125 to 71 on eight small Python exercises. |
-| **Six live isolation probes passed** | The runner was checked for network access, privileges, read-only storage and enforcement of CPU, memory and process limits. |
+| Ask about code | Hybrid repository search and clickable citations with file paths and line ranges |
+| Review a change | Git diffs, static findings and six specialists selected according to the task |
+| Check behaviour | Generated pytest or Vitest suites with approval and isolated Docker execution |
+| Understand a response | Model route, retrieval metadata and per-request timings |
 
-The [engineering report](docs/report/Forge.pdf) follows the application from a two-task counterexample to the evidence behind a release decision. Each study below identifies its workload and links to its records.
+### Selected results
 
-[Run locally](#run-locally) · [Walk through a task](#walk-through-a-task) · [Architecture](#architecture) · [Training and evaluation](#training-and-evaluation) · [Repository search](#repository-search) · [Runtime](#runtime) · [Verification](#verification)
+| Experiment | Result | Scope |
+|---|---|---|
+| Generated test suites | **15/50 to 36/50** fully passing with V3. Line coverage moved from 91.7% to 87.6%. | The same 50 correct Python implementations supplied to both routes. |
+| Code review | **6/6** planted regressions found by the base model. All four safe diffs were left unflagged. | Ten labelled changes. Forge uses the base model for review. |
+| Repository retrieval | **67.5% Recall@5** with three engines. **59.6% packed recall** with vector search and BM25. | Seven retrieval conditions, 82 answerable evaluation questions and a fixed prompt budget. |
+| Refactoring | **8/8** functions passed the hidden tests. Non-blank lines went from 125 to 71. | Eight Python exercises with the original signatures preserved. |
+| Execution controls | **Six Docker isolation probes passed.** | Network, privileges, read-only access, CPU, memory and process limits. |
 
 ## Run locally
 
@@ -66,7 +73,16 @@ $launch.LoraPath = "$env:USERPROFILE\Models\forge-adapter-v3\forge-lora-v3-f16.g
 & .\scripts\start-forge.ps1 @launch
 ```
 
-Open `http://127.0.0.1:5173/`. The API serves `/docs`, `/api/health` and `/api/model/status` on port `8000`. The model listens on port `8080`. Low-memory mode serves one request at a time and leaves more RAM available for Docker. Restart the services to change these options.
+Open [the Forge editor](http://127.0.0.1:5173/). The API listens on port `8000` and the model on port `8080`.
+
+| Check | Address |
+|---|---|
+| Backend responds | [API health](http://127.0.0.1:8000/api/health) |
+| Qwen server is reachable | [Model status](http://127.0.0.1:8000/api/model/status) |
+| Test runner is ready | [Docker readiness](http://127.0.0.1:8000/api/sandbox/docker/readiness) |
+| API reference | [Interactive API docs](http://127.0.0.1:8000/docs) |
+
+Low-memory mode serves one request at a time and leaves more RAM available for Docker. Restart the services to change these options.
 
 ### 4. Enable test execution
 
@@ -405,8 +421,19 @@ A new experiment can overwrite measured files. Follow the [regeneration procedur
 | Run tests is unavailable | Inspect `/api/sandbox/docker/readiness` and build the image for the selected language. |
 | CI status is unknown | Check the repository allowlist, read access, remote commit and workflow run for that commit. |
 
-For the complete methods, failure examples and discussion, read the [engineering report](docs/report/Forge.pdf). The [evidence index](docs/final-report.md) links each experiment to its underlying records. The [report build instructions](docs/report/README.md) explain how to reproduce the PDF.
+## Research and reproducibility
+
+The 62-page engineering report follows the research questions from prior work and system design through source processing, experiments and conclusions. The linked records below let readers inspect the notebooks, test cases and scoring code behind the results. [Read the report](docs/report/Forge.pdf)
+
+| Topic | Evidence and entry point |
+|---|---|
+| Prior work and design choices | [State of the art](docs/report/related-work.tex) · [Research approach](docs/report/approach.tex) |
+| Training | [QLoRA notebook](datasets/train-qlora.ipynb) · [V3 Unsloth notebook](datasets/train-qlora-unsloth.ipynb) |
+| Model evaluation | [Final benchmark notebook](datasets/final-benchmark.ipynb) · [Measured results](docs/section11-final-benchmark-2026-11-28.md) |
+| Repository retrieval | [Study protocol and saved runs](benchmarks/rag-study/README.md) · [Evaluator](scripts/evaluate_rag.py) · [Scorer](scripts/score_rag.py) |
+| Docker test execution | [Test cases](evaluation/section6/cases.json) · [Isolation results](docs/section6-tests-sandbox-2026-10-20.md) |
+| Report build | [LaTeX instructions](docs/report/README.md) · [Experimental records](docs/final-report.md) |
 
 ## Bibliography
 
-The engineering report includes 21 numbered references covering the models, training datasets, retrieval methods, evaluation benchmarks and implementation tools. [Bibliography source](docs/report/bibliography.tex)
+The report contains 21 numbered references with notes explaining how each source relates to Forge. They cover the model families, training data, retrieval methods, evaluation benchmarks and implementation tools. [Bibliography and contextual notes](docs/report/bibliography.tex)
