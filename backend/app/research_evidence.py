@@ -9,12 +9,12 @@ from fastapi.responses import PlainTextResponse
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = {
     'rag-study': 'benchmarks/rag-study/README.md',
-    'model-choice': 'docs/section2-qwen-phi-2026-11-24.md',
-    'fine-tuning': 'docs/section3-training-2026-11-23.md',
-    'quantization': 'docs/section4-quantization-2026-11-17.md',
-    'benchmark': 'docs/section11-final-benchmark-2026-11-28.md',
+    'model-choice': 'README.md',
+    'fine-tuning': 'README.md',
+    'quantization': 'README.md',
+    'benchmark': 'README.md',
     'agent-ablation': 'benchmarks/results/ablation-single-vs-team-20261125/README.md',
-    'final-report': 'docs/final-report.md',
+    'final-report': 'README.md',
 }
 
 

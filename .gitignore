@@ -39,7 +39,11 @@ docs/semantic-*/
 ai-review.json
 *.tsbuildinfo
 
-# Raw dataset sources and data tables stay out of Git (download/rebuild them; see docs/obtaining-artifacts.md)
+# Raw dataset sources and data tables stay out of Git
 datasets/**/*.parquet
 datasets/**/*.csv
 datasets/**/.cache/
+
+# Report sources are local. Publish the final PDF.
+/rap/*
+!/rap/Forge.pdf
