@@ -6,7 +6,17 @@
 
 ![Forge showing the sample TypeScript project, file explorer, editor and assistant](docs/report/figures/workspace.png)
 
-Two results shaped the application. Our QLoRA adapter raised the number of fully passing generated suites from **15 to 36 out of 50**, yet missed every planted bug in a small review exercise. We now choose the model route per task. In repository search, a third retrieval engine improved recall in the first five results, yet **less evidence reached the model** under a short prompt budget. We measure both stages.
+Forge connects a **React and TypeScript workspace**, six specialised agents and a local Qwen server. A developer can follow a question from the source file to the model's evidence, turn a proposed behaviour into a test, and inspect the outcome without leaving the editor.
+
+| Engineering result | What it means in Forge |
+|---|---|
+| **21,132 examples across six tasks** | A single 80.7 MB adapter can specialise an installed model on a request-by-request basis. |
+| **36 of 50 generated suites fully passing**, up from 15 | Test generation benefits from adaptation. Code review follows a separate route selected on labelled changes. |
+| **100% Recall@5 on 32 name questions** | Three-engine search retrieved the labelled evidence for every identifier lookup in that subset. The editor can open a cited range directly. |
+| **8 of 8 refactored functions passed the hidden tests** | The model reduced total non-blank lines from 125 to 71 on eight small Python exercises. |
+| **Six live isolation probes passed** | The runner was checked for network access, privileges, read-only storage and enforcement of CPU, memory and process limits. |
+
+The [55-page report](docs/report/Forge.pdf) follows the application from a two-task counterexample to the evidence behind a release decision. Each study below identifies its workload and links to its records.
 
 [Run locally](#run-locally) · [Walk through a task](#walk-through-a-task) · [Architecture](#architecture) · [Training and evaluation](#training-and-evaluation) · [Repository search](#repository-search) · [Runtime](#runtime) · [Verification](#verification)
 
@@ -117,6 +127,28 @@ The React and TypeScript editor sends a task and project identity to FastAPI. Th
 
 The selection step sees the task. Source excerpts go to the chosen specialist. In the [two-item team experiment](benchmarks/results/ablation-single-vs-team-20261125/README.md), passing earlier findings between agents took 1.7–5.2 times as long and consumed roughly three to four times as many prompt tokens. We saw no measurable quality gain in that small sample.
 
+### From a selected file to a project-aware answer
+
+The sample's `TaskForm.tsx` declares the initial value of `priority`. Its [type definition](sample-frontend-app/src/types.ts) lists the legal values. Asking for the default and asking which priorities are allowed sound similar, yet the answers come from different declarations. The [import collector](docs/context-import-resolution-2026-10-16.md) follows the relationship between the component and its type file.
+
+- **Python** supports common absolute and relative imports, aliases and package initialisers. Standalone backend requests use the Python abstract syntax tree.
+- **JavaScript and TypeScript** support local imports, directory indexes and common project aliases. The editor reads literal and single-wildcard mappings from the applicable project configuration.
+- **Selection order** gives direct dependencies priority over deeper ones. The collector bounds the search to 12 files and 100,000 characters overall. The server checks the rendered prompt with the model tokenizer.
+
+### What survives a retry?
+
+The [saved conversation service](backend/app/workspace_api.py) derives a stable answer ID from the request ID. A browser retry can recover the completed result in the same conversation. For an action that created a file, this avoids writing a second copy. If the stored retrieval evidence has become stale, Forge asks for a new request.
+
+A project-wide answer may contain text from several files. When the developer narrows the scope, earlier assistant messages carrying retrieval metadata are excluded from the short history. The service keeps up to four messages and 2,000 characters of eligible history. The past conversation remains visible without silently extending the new search scope.
+
+The [action selector](backend/app/workspace_actions.py) distinguishes an example of a release note from a request to create one. It returns either `reply` or `file_changes`. The application validates the proposed path, content and operation. It can accept a JSON object wrapped in a Markdown fence or containing literal line breaks in a source string, a practical improvement identified during live editor checks.
+
+### What happens when an answer reaches the token limit?
+
+The [generation client](backend/app/inference.py) checks the server's finish reason. On a length stop it sends the exact partial assistant message back to llama.cpp for continuation. This preserves indentation and partial JSON strings. The server budget is checked again because the preceding output now occupies input space. Forge limits each logical answer to four rounds, 8,192 cumulative output tokens and 100,000 characters. A generation trace records the individual rounds.
+
+![The English Agents panel and manual specialist selection](docs/report/figures/agents.png)
+
 ### Which requests use the adapter?
 
 | Route | With V3 loaded | Reason |
@@ -139,11 +171,42 @@ The [routing policy](backend/app/model_adapters.py) keeps one base model in memo
 
 The [Docker record](docs/section6-tests-sandbox-2026-10-20.md) covers six isolation checks. The [end-to-end record](docs/section13-e2e-2026-11-26.md) follows approval, a repair and a rerun against a real checkout, including a Windows line-ending issue found during the exercise.
 
+### How TypeScript tests reach Docker
+
+A developer selects a test kind and file. The [generation endpoint](backend/app/llm_client.py) requests a JSON object with separate code and explanation fields. The TypeScript unit prompt calls for a short Vitest case, a sibling import of the supplied implementation and a minimal fixture. The direct endpoint initially allocates 1,024 tokens for TypeScript unit tests, 768 for Python units and 4,096 for the other test kinds.
+
+The TypeScript parser checks the result. A syntax error sends the first compiler diagnostic back to Qwen for one fresh generation from the original source. If the replacement still fails to parse, the interface reports the error. A valid candidate is presented for review. Only an approved run can check its assertions against the actual implementation.
+
+| Test kind | Behaviour examined in the Python and TypeScript cases |
+|---|---|
+| Unit | A clamp function respects both limits. |
+| Integration | Catalogue and checkout components agree on the purchase. |
+| API | A real HTTP handler doubles the supplied value. |
+| Regression | Slug conversion preserves the intended behaviour after a known defect. |
+
+The [eight development cases](evaluation/section6/cases.json) compare a correct version with an intentionally faulty implementation and an independent mutation. Seven cases met the acceptance conditions after development and repairs. A dependency or import error earns no credit for detecting a bug. This measurement includes repairs and is distinct from the 50-suite generation benchmark.
+
+The [isolation study](docs/section6-tests-sandbox-2026-10-20.md) also explains a practical Vitest issue. Vite needs a writable place to bundle its configuration. Forge supplies a private 32 MiB cache alongside 64 MiB of temporary storage and keeps the project read-only inside the container. The study checked cleanup after a timeout, an output overflow and cancellation.
+
+### From a warning to a verified change
+
+The [quality study](docs/section5-completion-2026-10-20.md) compared static tools and Qwen on twelve labelled examples. When both rule and line had to match, static tools reached 80% F1 and the model reached 25%. Scoring the same model outputs by category alone gave 87.5% F1. The difference explains why Forge validates source references before treating them as navigation targets.
+
+A separate set of four proposed security repairs used independent behaviour checks in Docker. All four original cases triggered the expected failure and the four reference implementations passed. Three model repairs met the same criteria. The remaining proposal retained the original path behaviour and the independent check rejected it.
+
+In the [refactoring exercise](docs/section2-refactoring-explanation-2026-11-28.md), eight functions went from 39 decision points to 19 and mean maximum nesting fell from 2.75 to 1.62. All eight passed the hidden tests. Reading the changes also revealed that `merge_intervals` modified its input in place. That observation distinguishes a correct return value from preservation of the caller's state.
+
 ### External sources and CI
 
 Inference and repository search run locally. Model downloads, image builds and optional remote connectors can use the network. The [MCP integration](docs/section7-integration-2026-10-16.md) provides read-only document, GitHub and database sources. Database reads use configured tables and columns. The caller cannot submit arbitrary SQL. Inspect `GET /api/connectors` and the [configuration template](backend/.env.example) before attaching evidence. A configured connector may still be unreachable.
 
 For private GitHub CI reads, allow the repository in `FORGE_GITHUB_REPOSITORIES` and provide `FORGE_GITHUB_TOKEN` or a local `gh auth login`. Match the workflow result to the current commit. The [standard workflow](.github/workflows/ci.yml) runs application checks. The [optional AI review](.github/workflows/ai-review.yml) requires a separately configured trusted runner. A local plan alone gives no evidence of a successful GitHub run.
+
+### Checking the revision and planning deployment
+
+The [CI binding exercise](docs/section8-remote-ci-binding-2026-11-07.md) looked up a real workflow run. With the expected repository, commit, workflow path and run ID, the panel displayed success and three artifacts. Changing the requested commit withheld the conclusion and artifacts. A repository outside the allowlist stopped the lookup before a network request. The frontend also discards results for a selection that has since changed.
+
+The [deployment exercise](docs/section8-deploy-scenario-2026-11-07.md) used three project shapes. A Node web application produced test, build and Docker suggestions. A Python service produced container and Compose options. A library containing only packaging metadata yielded no deployment target. The plans document why a command applies and leave actual publication to the operator.
 
 ## Training and evaluation
 
@@ -164,6 +227,23 @@ We prepared a system, user and assistant message for each training record. Prepa
 
 In the [CPU baseline](docs/section2-qwen-phi-2026-11-24.md), Qwen and Phi-4-mini both passed eight executable exercises. Phi used about 43% less memory and was faster. Qwen matched the task references more closely across all six specialists. We chose Qwen for adaptation and tested whether the extra similarity translated into working code.
 
+### How the six corpora became one training mix
+
+The prepared training partitions totalled 231,550 records. Human review comments made up 80.7% of that pool. After applying the length rule and per-task cap, review contributed 28.4% of V3's 21,132 examples. The change preserved room for documentation, analysis and the other specialist formats. The percentages count examples. Long answers can still contribute more assistant tokens than short answers.
+
+![Shares of prepared training examples and examples used in V3 across six tasks](docs/report/figures/mix.png)
+
+| Task | Training transformation | V3 examples |
+|---|---|---:|
+| Debugging | Pair the issue and repository with the upstream patch in unified diff form. | 437 |
+| Review | Pair a file path and diff hunk with a human comment, including clean changes. | 6,000 |
+| Analysis | Keep the function, weakness description and repair direction together. Separate projects from the official test split. | 3,634 |
+| Tests | Pair source with its real test file and retain complete targets. | 360 |
+| Documentation | Remove the original docstring before asking the model to describe the function. | 4,701 |
+| DevOps | Map a natural-language request to one Bash command and check its syntax without running it. | 6,000 |
+
+Each preparation notebook produces a split manifest. The [dataset audit](docs/dataset-cards-2026-11-23.md) also used 128 MinHash permutations with a Jaccard threshold of 0.8. The audit found no flagged near-duplicate among the evaluated items.
+
 ### Two training runs
 
 We froze the 4-bit NF4 base and trained rank-16 adapters with alpha 32 on seven projections. This updated 40.4 million parameters, about 0.53% of the model. One epoch used assistant-only loss, an effective batch of 16 and a cosine learning-rate schedule starting at 0.0002. The training stage tightened the limit to 1,024 tokens and capped each agent at 6,000 examples. The table above describes the available splits before that step.
@@ -175,7 +255,13 @@ We froze the 4-bit NF4 base and trained rank-16 adapters with alpha 32 on seven 
 
 The training sets differ. Loss alone cannot isolate the effect of the training stack. We used the V3 checkpoint selected by validation loss and exported an 80.7 MB GGUF adapter for local use. The [training record](docs/section3-training-2026-11-23.md) describes the checkpoint and conversion.
 
-### What improved and what regressed
+### From a notebook checkpoint to a local adapter
+
+The exported adapter has **392 tensors**. Each of 28 layers contributes two low-rank matrices for each of seven projections. The [conversion and runtime record](docs/section3-training-2026-11-23.md) identifies the F16 export and its digest. The [artifact inspector](backend/app/model_artifact.py) distinguishes a complete model, a GGUF adapter and a training checkpoint.
+
+The integration test found a subtle runtime issue. With llama.cpp b10999 the loaded adapter could remain active even after launch with the delayed-application option. Forge resets the global scale and sends an explicit selection with each request. That check keeps the review and test-generation routes distinguishable on the same local server.
+
+### How the benchmarks shaped the routing policy
 
 ![Base and V3 compared on coding tasks, generated suites and vulnerability detection](docs/report/figures/adaptation.png)
 
@@ -208,6 +294,16 @@ Forge checks the project boundary, ignore rules, file eligibility and secret fil
 
 Reciprocal rank fusion adds `1 / (60 + rank)` for each list containing a passage. A result at ranks two and four receives about .03175. A first-place result in just one list receives .01639. Forge merges overlapping spans, checks access and file freshness again, and counts tokens with the model's chat template. The compact selector permits six items and 60,000 characters before the token check. The default reservation for the answer is 2,048 tokens.
 
+### Reading a search result from the inside
+
+The [tokenizer](backend/app/rag_terms.py) retains the whole case-folded identifier alongside its parts. A search for `readUserID` can match `readuserid`, `read`, `user` and `id`. A query for `TaskForm.tsx` keeps the filename as well as the component name, its parts and extension. Matching an exact name and matching a remembered fragment can therefore reach the same chunk.
+
+The [graph traversal](backend/app/rag_graph_search.py) selects starting nodes from exact symbols, labels, paths and the active file. It follows incoming and outgoing relationships in breadth-first order. Test neighbours receive priority within an expansion. Unresolved targets are recorded separately so they cannot displace resolved evidence. A declaration line links each result to a passage that the lexical and vector engines can identify too.
+
+![Index ready in the English Knowledge Base panel](docs/report/figures/index.png)
+
+The [recorded refresh](benchmarks/rag-study/index.json) built 286 passages for the selected Forge modules in 28.78 seconds after the encoder was loaded. A single controlled edit re-embedded one passage in a 218 ms refresh. The sample application produced 61 passages in 6.45 seconds and its edit re-embedded two in 190 ms. These measurements isolate the cost of indexing from model generation.
+
 ### Seven retrieval conditions
 
 We labelled [100 questions](benchmarks/rag-study/questions.json) against two snapshots at `e7228cd4`. Ten questions were reserved for development. Scores below use 82 answerable evaluation questions. **Empty** counts how often a method returned no passages for the eight questions without supporting evidence. The study packed at most three complete passages into 320 excerpt tokens, a tighter budget than the live application.
@@ -228,7 +324,17 @@ Adding graph search gained 1.83 percentage points of Recall@5. The paired 95% bo
 
 **Did better rankings improve answers?** We collected 35 real Qwen responses, five per condition, with the adapter disabled. BM25, the pair and all three engines each answered five questions correctly. Of four answers needing a citation, the first two methods supplied four valid references each and the three-engine method supplied two. All seven methods abstained on the one unanswerable question.
 
-**Did the model write a useful test?** A separate experiment crossed retrieval off or on with V3 off or on for two inputs. All eight generated assertions failed in Docker. Qwen omitted the complete case-folded token even when the relevant function was present. This small experiment gives no basis for choosing one configuration over another. The [study record](benchmarks/rag-study/README.md) includes raw rankings, per-question scores, memory boundaries and rerun instructions.
+**How were generated assertions verified?** A separate experiment crossed retrieval off or on with V3 off or on for two inputs. The Docker runner caught the same error in all eight generated assertions. Each expected list omitted the case-folded whole identifier. The four configurations each scored zero out of two on this property. The [study record](benchmarks/rag-study/README.md) includes raw rankings, per-question scores, memory boundaries and rerun instructions.
+
+### What changes with the question?
+
+![Two-engine and three-engine recall at five by question family](docs/report/figures/families.png)
+
+For the 32 name questions, adding graph evidence brought Recall@5 from 90.6% to 100%. For 31 meaning questions the pair reached 41.9% and all three reached 38.7%. For 19 relationship questions the corresponding figures were 62.3% and 59.6%. The mix of question types explains how the best overall ranking can differ from the best result for a specific task.
+
+One question asked which handler the parent passes to a child. The model correctly named `toggleTask`, then cited its definition. The labelled evidence was the binding in `App.tsx`. Keeping separate scores for the value, citation and combined answer makes this distinction visible in the [saved responses](benchmarks/rag-study/qa.jsonl).
+
+![Research Results showing the seven conditions and answer-level comparison](docs/report/figures/research.png)
 
 ## Runtime
 
@@ -239,6 +345,22 @@ In the [December CPU batching experiment](docs/cpu-batching-20261225/README.md),
 ![Monitoring tab with request history and local execution measurements](docs/report/figures/monitor.png)
 
 Monitoring records routing, tools, generation rounds, time to first token, visible output latency and resource use. This screenshot shows mixed development history. Use the [controlled latency runs](benchmarks/results/latency-final-20261125/README.md) for timings and the [telemetry record](docs/section10-llmops-2026-10-16.md) for measurement scope. Missing power or price inputs leave energy and cost unknown.
+
+### Streaming latency and experiment identity
+
+The [controlled local run](benchmarks/results/latency-final-20261125/README.md) used the same five prompts, three warm rounds, one cold request per route and exactly 128 output tokens per request. All 32 requests completed. The table reports warm means except for peak memory.
+
+| Measurement | Base | V3 |
+|---|---:|---:|
+| Time to first token | 6.64 s | 7.23 s |
+| Time for 128 output tokens | 33.2 s | 40.3 s |
+| Prefill | 14.0 tokens/s | 13.0 tokens/s |
+| Decode | 4.78 tokens/s | 3.91 tokens/s |
+| Peak resident memory | 7.89 GB | 7.68 GB |
+
+On the base route about 26.6 seconds of output followed the first token. Streaming makes that time available for reading. A developer who needs a complete generated file still depends on the total time.
+
+The [experiment manifest](backend/app/experiment_manifest.py) associates model, dataset, prompt, inference settings, runtime and environment evidence with a stable identifier. The November and December Qwen digests start with `509287f7` and `60e05f21` respectively. Tracking both explains why timings from those files are presented as separate series.
 
 ## Verification
 
