@@ -366,6 +366,16 @@ On the base route about 26.6 seconds of output followed the first token. Streami
 
 The [experiment manifest](backend/app/experiment_manifest.py) associates model, dataset, prompt, inference settings, runtime and environment evidence with a stable identifier. The November and December Qwen digests start with `509287f7` and `60e05f21` respectively. Tracking both explains why timings from those files are presented as separate series.
 
+### From training to the running workspace
+
+![Preparing the six datasets, training V3 on a Kaggle T4 and evaluating generated tests.](docs/report/figures/training-overview.png)
+
+The 231,550 prepared training records already reflect deduplication. The 1,024-token limit and the cap of 6,000 examples per task selected 21,132 examples for V3.
+
+![Forge connects repository search, Qwen, the specialist agents and approved tests.](docs/report/figures/workspace-flow.png)
+
+The GPU represents the Kaggle training stage. In the local workspace, llama.cpp runs Qwen on the CPU and applies the exported adapter according to the selected task.
+
 ## Verification
 
 Use the virtual environment from the installation steps. These checks cover the backend, frontend, production build and documentation.
