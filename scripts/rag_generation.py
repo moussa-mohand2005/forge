@@ -15,6 +15,7 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmarks/rag-study"
 REV = "e7228cd43519881e0c131ace3ea1f5242a7349c1"
+SOURCE_REV = "3db0837bea9ce43828b6f7684754853eef7cffb2"
 SERVER = "http://127.0.0.1:8080"
 MODES = ["none", "selector", "bm25", "vector", "graph", "pair", "triple"]
 PANEL = ["S11", "S16", "F11", "F16", "F60"]
@@ -24,7 +25,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 
 def pinned(path):
-    return subprocess.check_output(["git", "show", f"{REV}:{path}"], cwd=ROOT).decode(
+    return subprocess.check_output(["git", "show", f"{SOURCE_REV}:{path}"], cwd=ROOT).decode(
         "utf-8-sig"
     )
 
