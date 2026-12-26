@@ -16,7 +16,7 @@ Forge connects a **React and TypeScript workspace**, six specialised agents and 
 | **8 of 8 refactored functions passed the hidden tests** | The model reduced total non-blank lines from 125 to 71 on eight small Python exercises. |
 | **Six live isolation probes passed** | The runner was checked for network access, privileges, read-only storage and enforcement of CPU, memory and process limits. |
 
-The [55-page report](docs/report/Forge.pdf) follows the application from a two-task counterexample to the evidence behind a release decision. Each study below identifies its workload and links to its records.
+The [engineering report](docs/report/Forge.pdf) follows the application from a two-task counterexample to the evidence behind a release decision. Each study below identifies its workload and links to its records.
 
 [Run locally](#run-locally) · [Walk through a task](#walk-through-a-task) · [Architecture](#architecture) · [Training and evaluation](#training-and-evaluation) · [Repository search](#repository-search) · [Runtime](#runtime) · [Verification](#verification)
 
@@ -392,3 +392,7 @@ A new experiment can overwrite measured files. Follow the [regeneration procedur
 | CI status is unknown | Check the repository allowlist, read access, remote commit and workflow run for that commit. |
 
 For the complete methods, failure examples and discussion, read the [engineering report](docs/report/Forge.pdf). The [evidence index](docs/final-report.md) links each experiment to its underlying records. The [report build instructions](docs/report/README.md) explain how to reproduce the PDF.
+
+## Bibliography
+
+The engineering report includes 21 numbered references covering the models, training datasets, retrieval methods, evaluation benchmarks and implementation tools. [Bibliography source](docs/report/bibliography.tex)
