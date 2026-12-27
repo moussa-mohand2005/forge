@@ -6,7 +6,7 @@ Forge is a local AI workspace for software engineering. Ask a question about a r
 
 [Engineering report (PDF)](rap/Forge.pdf) · [Retrieval study](#repository-search)
 
-[Run locally](#run-locally) · [Try the sample project](#walk-through-a-task) · [Architecture](#architecture) · [Training and evaluation](#training-and-evaluation) · [Repository search](#repository-search) · [Runtime](#runtime) · [Verification](#verification)
+[Evaluator guide](#evaluator-guide) · [Run locally](#run-locally) · [Try the sample project](#walk-through-a-task) · [Architecture](#architecture) · [Training and evaluation](#training-and-evaluation) · [Repository search](#repository-search) · [Runtime](#runtime) · [Verification](#verification)
 
 ### Where to look
 
@@ -26,6 +26,23 @@ Forge is a local AI workspace for software engineering. Ask a question about a r
 | Repository retrieval | **67.5% Recall@5** with three engines. **59.6% packed recall** with vector search and BM25. | Seven retrieval conditions, 82 answerable evaluation questions and a fixed prompt budget. |
 | Refactoring | **8/8** functions passed the hidden tests. Non-blank lines went from 125 to 71. | Eight Python exercises with the original signatures preserved. |
 | Execution controls | **Six Docker isolation probes passed.** | Network, privileges, read-only access, CPU, memory and process limits. |
+
+## Evaluator guide
+
+Forge explores three software-engineering questions on a small local model. We compare a quantised baseline with a trained adapter, evaluate how repository evidence reaches an answer, and verify what the workspace can execute after user approval.
+
+| Question | How we tested it | What the results support |
+|---|---|---|
+| When is task-specific fine-tuning useful? | We compared the same base model before and after applying V3 on HumanEval, MBPP, generated suites and PrimeVul. We also reviewed ten labelled diffs. [Training and evaluation](#training-and-evaluation) | V3 increased the number of fully passing generated suites. The base model performed better on general coding and the labelled review exercise, which informs the per-agent routing policy. |
+| Can search find evidence that fits in a model prompt? | We labelled 100 questions over two frozen source trees, held out 10 for development, and scored seven conditions at the ranking, prompt-packing and answer stages. [Repository search](#repository-search) | All three engines led Recall@5. Vector search with BM25 retained more labelled evidence under the study's 320-token excerpt budget. |
+| What happens when Forge proposes a change or a test? | We exercised validation, explicit approval, Docker execution and a rerun against the intended implementation. The isolation checks covered six controls. [Architecture](#architecture) | The developer can inspect the proposal, approve the relevant action and check the resulting outcome against the source or the run output. |
+
+### Review the project from GitHub
+
+1. Inspect the workflow and the numerical results above. The project includes the [engineering report](rap/Forge.pdf), [training notebooks and source manifests](datasets/) and [saved retrieval artifacts](benchmarks/rag-study/).
+2. Validate the published retrieval scores offline. Run the scorer and its tests from [Verification](#verification). This path requires Python and test dependencies. It uses saved evidence and does not require Qwen, Docker or PostgreSQL.
+3. Review the application checks for the commit under evaluation. CI covers backend tests, the deterministic security smoke check, the starter dataset and documentation links, then frontend tests and the TypeScript production build. [CI workflow](.github/workflows/ci.yml)
+4. To evaluate live behaviour, follow [Run locally](#run-locally) and [Walk through a task](#walk-through-a-task). Open the cited line in TaskForm and inspect a generated test before approving it. The sample contains a deliberate logic error so the review and execution steps have a concrete target.
 
 ## Run locally
 
@@ -316,6 +333,20 @@ Forge checks the project boundary, ignore rules, file eligibility and secret fil
 
 Reciprocal rank fusion adds `1 / (60 + rank)` for each list containing a passage. A result at ranks two and four receives about .03175. A first-place result in just one list receives .01639. Forge merges overlapping spans, checks access and file freshness again, and counts tokens with the model's chat template. The compact selector permits six items and 60,000 characters before the token check. The default reservation for the answer is 2,048 tokens.
 
+### How we measure retrieval and answer quality
+
+Gold evidence identifies a file and a line range. A matching passage must overlap that range in the same file. An answer may rely on more than one evidence range, so the study distinguishes finding one supporting passage from recovering every labelled passage.
+
+| Measure | What a reviewer is checking |
+|---|---|
+| Recall@5 and Recall@10 | The share of the question's gold evidence found in the first five or ten candidates. |
+| Precision@5 | How many of the five rank positions contain evidence hits under the scorer's matching rule. |
+| MRR@10 | How early the first evidence hit appears. A match at rank 1 scores 1, rank 2 scores 0.5, and a question with no match in the first ten scores 0. |
+| Packed recall | The share of gold evidence still present after packing up to three complete passages into 320 excerpt tokens. |
+| Answer and citation scores | The value or identifier in the model response and the validity of the cited passage are checked separately. A correct answer with a link to the wrong lines gets no grounded-answer credit. |
+
+Reviewers can inspect the [labelled questions](benchmarks/rag-study/questions.json), [raw rankings](benchmarks/rag-study/rankings.jsonl), [saved Qwen responses](benchmarks/rag-study/qa.jsonl) and [scoring implementation](scripts/score_rag.py).
+
 ### Reading a search result from the inside
 
 The [tokenizer](backend/app/rag_terms.py) retains the whole case-folded identifier alongside its parts. A search for `readUserID` can match `readuserid`, `read`, `user` and `id`. A query for `TaskForm.tsx` keeps the filename as well as the component name, its parts and extension. Matching an exact name and matching a remembered fragment can therefore reach the same chunk.
@@ -477,4 +508,40 @@ The 62-page engineering report follows the research questions from prior work an
 
 ## Bibliography
 
-The report contains 21 numbered references with notes explaining how each source relates to Forge. They cover the model families, training data, retrieval methods, evaluation benchmarks and implementation tools.
+The numbering matches the engineering report. Each note identifies how the source informs Forge and points to the corresponding implementation or experiment. [Annotated references in the report](rap/Forge.pdf)
+
+### Models, training and benchmarks
+
+| Ref. | Source | How Forge uses it |
+|---:|---|---|
+| 1 | [Hui et al., Qwen2.5-Coder Technical Report (2024)](https://arxiv.org/abs/2409.12186) | We selected Qwen2.5-Coder-7B-Instruct as the shared base for all six agents. Table 16 provides published 7B and 32B comparisons. Our own local comparison uses the quantised 7B export and identical CPU conditions for both baselines. [Model selection](#data-and-model-selection) |
+| 2 | [Microsoft Research, Phi-4-Mini Technical Report (2025)](https://arxiv.org/abs/2503.01743) | Phi-4-Mini is the smaller baseline. Both models passed the eight execution exercises. The comparison also measures memory usage and how closely each model's outputs agree with the specialist references. [Model selection](#data-and-model-selection) |
+| 9 | [Hu et al., LoRA (2022)](https://arxiv.org/abs/2106.09685) | The learned update uses two low-rank matrices per target projection. V3 exports the resulting adapter separately as GGUF. The local server uses the selected adapter scale for each request. [Adapter policy](backend/app/model_adapters.py) |
+| 10 | [Dettmers et al., QLoRA (2023)](https://arxiv.org/abs/2305.14314) | The Kaggle runs keep the 4-bit NF4 base frozen and optimise the adapter. Forge's V3 uses rank 16 and covers seven projections per layer. [V3 notebook](datasets/train-qlora-unsloth.ipynb) |
+| 11 | [Chen et al., HumanEval (2021)](https://arxiv.org/abs/2107.03374) | We run tests against generated Python completions over 164 tasks, and compare greedy pass@1 and five-sample pass@5. This measures how well V3 retains general coding ability. [Final benchmark](datasets/final-benchmark.ipynb) |
+| 12 | [Austin et al., MBPP (2021)](https://arxiv.org/abs/2108.07732) | We use 257 sanitised Python problems as a second executable benchmark. The table reports greedy pass@1 on the split used in this project. [Benchmark results](#how-the-benchmarks-shaped-the-routing-policy) |
+| 13 | [ggml-org, llama.cpp b10999](https://github.com/ggml-org/llama.cpp/releases/tag/b10999) | We serve the GGUF base on the local CPU and load the optional V3 adapter. The app checks the model server and selects the adapter explicitly, so one model server supports multiple task routes. [Local launcher](scripts/start-forge.ps1) |
+
+### Data for the six specialists
+
+| Ref. | Source | How Forge turns the data into a task |
+|---:|---|---|
+| 3 | [Pan et al., SWE-Gym (2025)](https://arxiv.org/abs/2412.21139) | The debugging task uses a repository identifier and issue as context, with an upstream patch as the target. That gives the model examples of what to repair and how to express the change. [Preparation notebook](datasets/debugging/prepare-debugging.ipynb) |
+| 4 | [Takizawa, github-codereview](https://huggingface.co/datasets/ronantakizawa/github-codereview) | The review task uses changed lines and comments. Clean changes help represent when a diff can pass without a finding. The application still routes reviews to the base model, following the labelled regression exercise. [Preparation notebook](datasets/code-review/prepare-code-review.ipynb) |
+| 5 | [Ding et al., PrimeVul (2024)](https://arxiv.org/abs/2403.18624) | We rebuilt the analysis corpus from vulnerable and repaired C/C++ functions. Held-out projects are separated from training. The final comparison uses 100 vulnerable and 100 fixed functions and reports F1. [Dataset builder](datasets/code-analysis/build_from_primevul.py) |
+| 6 | [Jain, Synnaeve and Rozière, TestGenEval (2024)](https://arxiv.org/abs/2410.00752) | Source files and their real tests establish the desired test output during training. Forge also runs a separate experiment where both routes generate tests for the same 50 correct implementations. [Preparation notebook](datasets/test-generation/prepare-test-generation.ipynb) |
+| 7 | [Husain et al., CodeSearchNet (2019)](https://arxiv.org/abs/1909.09436) | We use the Python subset. For the documentation task, the input is the function with its original docstring removed, and that docstring becomes the target. [Preparation notebook](datasets/documentation/prepare-documentation.ipynb) |
+| 8 | [Westenfelder, NL2SH-ALFA](https://huggingface.co/datasets/westenfelder/NL2SH-ALFA) | A natural-language request maps to one Bash command. Syntax checking filters the examples while keeping the training-data preparation free from command execution. [Preparation notebook](datasets/devops/prepare-devops.ipynb) |
+
+### Retrieval and execution
+
+| Ref. | Source | How Forge uses it |
+|---:|---|---|
+| 14 | [Lewis et al., Retrieval-Augmented Generation (2020)](https://arxiv.org/abs/2005.11401) | Forge retrieves code passages at request time and supplies them to Qwen with the question. Source links carry file and line information so the developer can inspect the evidence. [Ask a repository question](#check-an-answer-against-the-repository) |
+| 15 | [Robertson and Zaragoza, BM25 and Beyond (2009)](https://doi.org/10.1561/1500000019) | Lexical scoring uses term frequency and length normalisation. It helps exact symbols and paths compete with passages that discuss a similar concept but lack the identifier. [Lexical retrieval](backend/app/rag_bm25.py) |
+| 16 | [Lv and Zhai, Lower-Bounding Term Frequency Normalization (2011)](https://doi.org/10.1145/2063576.2063584) | Forge uses BM25Plus with a zero offset in its lexical engine. The normaliser retains full identifiers and their constituent terms before scoring. [Term normalisation](backend/app/rag_terms.py) |
+| 17 | [BAAI, BGE-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) | The locally pinned encoder maps questions and code passages to 384-dimensional embeddings for semantic retrieval. [Encoder and artifact checks](backend/app/rag_embeddings.py) |
+| 18 | [pgvector](https://github.com/pgvector/pgvector) | PostgreSQL stores passage embeddings and returns candidates by cosine similarity. The hybrid route applies a 0.65 similarity threshold. [Vector retrieval](backend/app/rag_vector.py) |
+| 19 | [Cormack, Clarke and Büttcher, Reciprocal Rank Fusion (2009)](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf) | Forge adds rank contributions from BM25, vector and graph, with an offset of 60. We then check how many reference passages fit in a fixed prompt budget. [Fusion implementation](backend/app/rag_hybrid.py) |
+| 20 | [Model Context Protocol Python SDK](https://github.com/modelcontextprotocol/python-sdk) | The MCP client/server path reads evidence from configured sources. Repo documents, GitHub data and database rows are treated as context, with connector permissions and input validation on the application side. [MCP server](backend/app/mcp_server.py) |
+| 21 | [Docker CLI reference for container execution](https://docs.docker.com/reference/cli/docker/container/run/) | Forge's generated-test runner uses a read-only workspace and root filesystem, disabled networking and resource limits. The output is tied to the approved run. [Docker runner](backend/app/docker_sandbox.py) |
