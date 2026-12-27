@@ -25,7 +25,7 @@ jobs:
     environment: forge-ai-review
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -38,7 +38,7 @@ jobs:
           FORGE_REVIEW_WORKFLOW_SHA: ${{ github.sha }}
           FORGE_REVIEW_RUN_ID: ${{ github.run_id }}
         run: python scripts/ci_ai_review.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ai-review-${{ github.run_id }}
