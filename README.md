@@ -375,7 +375,10 @@ git diff -- frontend/src/ragStudy.json
 
 ### Reproduce the retrieval study
 
-For a fresh measurement use a separate checkout of the study commit with full history.
+For a fresh measurement use a separate checkout and set `FORGE_RAG_SNAPSHOT_REPO`
+to a private clone containing the original study commit `e7228cd43519881e0c131ace3ea1f5242a7349c1`.
+That snapshot includes two sample Markdown files removed from the published
+repository. The offline scorer above uses only the saved results.
 Install backend requirements and frontend dependencies, configure backend/.env
 for a local Forge PostgreSQL database with pgvector enabled, and prepare the Python
 sandbox with `scripts/build-sandbox-images.ps1`. The index runner uses temporary

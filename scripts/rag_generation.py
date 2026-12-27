@@ -4,6 +4,7 @@ import argparse
 import ast
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -15,7 +16,6 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "benchmarks/rag-study"
 REV = "e7228cd43519881e0c131ace3ea1f5242a7349c1"
-SOURCE_REV = "d69bcbc05c9099e88e474f5f5d911e9d12f1afb0"
 SERVER = "http://127.0.0.1:8080"
 MODES = ["none", "selector", "bm25", "vector", "graph", "pair", "triple"]
 PANEL = ["S11", "S16", "F11", "F16", "F60"]
@@ -25,9 +25,15 @@ sys.path.insert(0, str(ROOT / "backend"))
 
 
 def pinned(path):
-    return subprocess.check_output(["git", "show", f"{SOURCE_REV}:{path}"], cwd=ROOT).decode(
-        "utf-8-sig"
-    )
+    snapshot_repo = os.environ.get("FORGE_RAG_SNAPSHOT_REPO")
+    if not snapshot_repo:
+        raise RuntimeError(
+            "Set FORGE_RAG_SNAPSHOT_REPO to a private clone of the original study history. "
+            "To rescore the published artifacts without that snapshot, run scripts/score_rag.py."
+        )
+    return subprocess.check_output(
+        ["git", "show", f"{REV}:{path}"], cwd=snapshot_repo
+    ).decode("utf-8-sig")
 
 
 def generate(client, messages, scale, limit):
