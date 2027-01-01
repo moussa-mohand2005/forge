@@ -1,8 +1,20 @@
-# Forge Local Engineering Studio
+<p align="center">
+  <img src="assets/readme/forge-logo.svg" alt="Forge Local Studio" width="400">
+</p>
 
-**Explore a codebase, review changes and run generated tests from one local workspace.**
+<h1 align="center">Forge Local Engineering Studio</h1>
 
-[Quickstart](#run-locally) · [Contents](#contents) · [Results](#model-evaluation-and-scientific-analysis) · [Sample project](#walk-through-a-task) · [API](#api-reference) · [Engineering report (PDF)](rap/Forge.pdf) · [GitHub Actions](https://github.com/moussa-mohand2005/forge/actions/workflows/ci.yml)
+<p align="center"><strong>Explore a codebase, review changes and run generated tests from one local workspace.</strong></p>
+
+<p align="center">
+  <a href="#run-locally">Quickstart</a> ·
+  <a href="#contents">Contents</a> ·
+  <a href="#model-evaluation-and-scientific-analysis">Results</a> ·
+  <a href="#walk-through-a-task">Sample project</a> ·
+  <a href="#api-reference">API</a> ·
+  <a href="rap/Forge.pdf">Engineering report (PDF)</a> ·
+  <a href="https://github.com/moussa-mohand2005/forge/actions/workflows/ci.yml">GitHub Actions</a>
+</p>
 
 ![Forge connects the editor to hybrid retrieval, local Qwen inference on CPU, six agents and approved test execution.](assets/readme/local-workspace.png)
 
